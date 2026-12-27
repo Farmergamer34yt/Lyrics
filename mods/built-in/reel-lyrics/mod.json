@@ -1,0 +1,39 @@
+// Reel lyrics: the cuts of short videos for the lines of a song.
+// This mod comes with the app and is switched on from the start. It uses nothing but what every mod can use,
+// so it is a good place to look things up. How to make your own: "Make a mod" on the page Mods, or docs/MODDING.md.
+{
+  name: "Reel lyrics",
+  author: "Lyrics",
+  version: "1.0",
+  about: "Lines change like the cuts of short videos: swipes, whip pans, punch zooms, spins and flashes, right on the beat. With three caption styles and an upright video as a theme.",
+
+  // How one line turns into the next.
+  // style: the file with the movement. ms: how long it takes.
+  // moods, genres, energy: where it fits best. The app picks from the ones that fit, so a ballad gets the soft ones.
+  transitions: [
+    { name: "Swipe up", style: "transitions/swipe-up.css", ms: 480, moods: "hyper uplifting party chill", how: "often" },
+    { name: "Whip pan", style: "transitions/whip-pan.css", ms: 460, moods: "hyper fierce party", genres: "hiphop edm kpop pop", energy: [0.45, 1], how: "often" },
+    { name: "Punch in", style: "transitions/punch-in.css", ms: 440, moods: "hyper fierce party anthem", energy: [0.4, 1], how: "often" },
+    { name: "Snap back", style: "transitions/snap-back.css", ms: 460, moods: "hyper uplifting anthem", energy: [0.35, 1], how: "often" },
+    { name: "Spin cut", style: "transitions/spin-cut.css", ms: 520, moods: "hyper party euphoric", energy: [0.55, 1] },
+    { name: "Flash cut", style: "transitions/flash-cut.css", ms: 420, moods: "fierce hyper dark", energy: [0.5, 1] },
+    { name: "Shake cut", style: "transitions/shake-cut.css", ms: 460, moods: "fierce dark", genres: "hiphop rock metal", energy: [0.55, 1] },
+    { name: "Slice", style: "transitions/slice.css", ms: 520, moods: "fierce dark hyper", energy: [0.4, 1] },
+    { name: "Smear", style: "transitions/smear.css", ms: 460, moods: "hyper retro party", energy: [0.35, 1] },
+    { name: "Glitch cut", style: "transitions/glitch-cut.css", ms: 420, moods: "cosmic dark fierce", genres: "edm", energy: [0.4, 1] },
+    { name: "Card flip", style: "transitions/card-flip.css", ms: 620, moods: "uplifting sweet chill nostalgic" },
+    { name: "Photo stack", style: "transitions/photo-stack.css", ms: 640, moods: "nostalgic sweet romantic chill" },
+    { name: "Soft swipe", style: "transitions/soft-swipe.css", ms: 760, moods: "romantic melancholy dreamy chill", energy: [0, 0.6], how: "often" },
+    { name: "Cross blur", style: "transitions/cross-blur.css", ms: 820, moods: "dreamy melancholy romantic ethereal lonely heartbreak", energy: [0, 0.6], how: "often" },
+  ],
+
+  // How the letters look.
+  letterings: [
+    { name: "Reel captions", style: "letterings/captions.css", moods: "hyper party uplifting", genres: "pop hiphop kpop", size: 0.86 },
+    { name: "Boxed captions", style: "letterings/boxed.css", moods: "chill uplifting sweet nostalgic", size: 0.8 },
+    { name: "Yellow pop", style: "letterings/yellow-pop.css", moods: "hyper fierce party", genres: "hiphop edm", size: 0.92 },
+  ],
+
+  // A world for the words: an upright video that is swiped on with every line. This one is made with code.
+  themes: [{ file: "reel.js", style: "reel.css" }],
+}

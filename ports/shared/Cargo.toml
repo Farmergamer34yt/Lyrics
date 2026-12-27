@@ -1,0 +1,26 @@
+[package]
+name = "lyrics-shared"
+description = "What the Windows and the Linux port of Lyrics have in common: the window, the page, the ears"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+build = "build.rs"
+
+[dependencies]
+arboard.workspace = true
+base64.workspace = true
+dirs.workspace = true
+getrandom.workspace = true
+global-hotkey.workspace = true
+interprocess.workspace = true
+png.workspace = true
+realfft.workspace = true
+serde_json.workspace = true
+tao.workspace = true
+tray-icon.workspace = true
+wry.workspace = true
+
+[build-dependencies]
+cc = "1"

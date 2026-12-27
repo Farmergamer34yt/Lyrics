@@ -1,0 +1,3394 @@
+# Everything on one page
+
+All guides in one file, to read from the start to the end, to print, or to search with `Ctrl F`. It is made from the single guides by `tools/everything.py`, so changes belong into those.
+
+## Contents
+
+**Start**
+
+- [First steps](#first-steps)
+- [Install Lyrics](#install-lyrics)
+- [When something does not work](#when-something-does-not-work)
+- [Questions and answers](#questions-and-answers)
+
+**Use**
+
+- [The show](#the-show)
+- [Every setting](#every-setting)
+- [Games](#games)
+- [Songs and mods for others: .lyrpack](#songs-and-mods-for-others-lyrpack)
+
+**Make**
+
+- [Make your own mod](#make-your-own-mod)
+- [Everything a mod can use](#everything-a-mod-can-use)
+- [Lists of names](#lists-of-names)
+- [Parts of the app](#parts-of-the-app)
+
+**Build**
+
+- [How it all fits together](#how-it-all-fits-together)
+- [How the app sits on a system](#how-the-app-sits-on-a-system)
+- [Working on Lyrics](#working-on-lyrics)
+- [Put this project on GitHub](#put-this-project-on-github)
+
+**About**
+
+- [What is new](#what-is-new)
+- [Security](#security)
+
+---
+
+## First steps
+
+From nothing to your first game, step by step. It takes about ten minutes.
+
+![The home screen](pictures/home.jpg)
+
+### 1. Install Lyrics
+
+1. Open the page **Releases** of this project. It is on the right side of the front page.
+2. Take the file for your computer: `Lyrics-macOS.dmg`, `Lyrics-Windows-setup.exe`, or one of the files with `Linux` in the name.
+3. Open it and follow what it says. [Install](#install-lyrics) has every step for every system.
+
+On Linux, also install Chromium, Chrome, Brave, Edge or Vivaldi if none of them is there. Lyrics then draws two to four times as fast.
+
+### 2. See what it does, without any music
+
+1. Open Lyrics.
+2. Press **Play the demo**. Its words were written for it, and nothing has to be set up.
+3. Press `Esc` when you have seen enough.
+
+### 3. Play a song of your own
+
+1. Start a song in the player you always use: Spotify, Apple Music, a tab in the browser.
+2. **Only on a Mac:** open **Menu**, **Players**, and press **Link** next to that player. macOS asks once whether Lyrics may read it. Press **OK**.
+3. Go back to Lyrics. The title appears after a few seconds, then the first line.
+
+Nothing happens? [This page](#nothing-happens-when-a-song-plays) has the answer for every system.
+
+### 4. Let it listen
+
+The beat, the band on the stage, the games and Auto sync are made from the sound.
+
+1. Open **Menu**, **Settings**, **Sound**.
+2. Switch on **Listen to the music**. On a Mac, macOS asks once for the permission.
+3. Look at **What it hears now** on the same page. After a few seconds it shows the beat.
+4. Let one song play from the start to the end. From now on Lyrics knows when each word of it is sung.
+
+Only the sound that your computer plays is used, never the microphone. It stays on your computer.
+
+### 5. Learn five keys
+
+| Key | What it does |
+|---|---|
+| `M` | opens the menu |
+| `G` | opens the games |
+| `R` | surprise me: another show for the same song |
+| `Space` | play or pause |
+| `Esc` | leaves whatever is open |
+
+Move the mouse, and a bar with the same things comes up at the bottom. [All keys](#keys-in-the-show)
+
+### 6. Make it look the way you like
+
+1. Open **Menu**, **Styles**.
+2. Move the mouse over a tile to see it, and click to pick it.
+3. Something you never want to see again? **Leave it out**, the small button on its tile, keeps it away.
+4. **Back to Auto** gives the choice back to Lyrics.
+
+![The page Styles](pictures/styles.jpg)
+
+### 7. Play your first game
+
+1. Start a song and press `G`.
+2. Press **Play alone** under **Hit the beat**.
+3. Press **New here? Learn to play**, and start with **The first notes**. The lessons work without a song.
+4. Go back, set the level to **Easy**, and press **Play**. The keys are `D` `F` `J` `K` `L`.
+
+A controller works, too. Press any button once, and Lyrics knows it. [Everything about the games](#games)
+
+![Hit the beat](pictures/beat.jpg)
+
+### 8. Make something of your own
+
+1. Open **Menu**, **Mods**, and press **Make a mod**.
+2. Pick **Effects for words** and press **Make it**. A small working example opens.
+3. Change the word in it to one that is in your song.
+4. Press **Save and run**, and wait for the word.
+
+[The guide for mods](#make-your-own-mod) goes on from here, up to whole games.
+
+### 9. Send it to a friend
+
+1. Press **Share** on the card of the mod, or **Share this song** on the page **Songs**.
+2. Send the file that lands in your downloads. It ends in `.lyrpack`.
+3. Your friend opens it with a double click and has exactly the same.
+
+### Where to go now
+
+- [The show](#the-show): how it is made, and what every page of the menu is for
+- [Every setting](#every-setting)
+- [Songs for others](#songs-and-mods-for-others-lyrpack): notes that you make yourself
+- [Questions and answers](#questions-and-answers)
+
+---
+
+## Install Lyrics
+
+1. Open the page **[Releases](../../../releases/latest)** of this project, or its website.
+2. Take the file for your computer from this table.
+3. Follow the steps for your system below.
+
+Everything the app needs is in the file, except for a few system libraries on Linux.
+
+| Your computer | File |
+|---|---|
+| Mac with macOS 15 or newer, Apple chip or Intel | `Lyrics-macOS.dmg` |
+| Windows 10 or 11 | `Lyrics-Windows-setup.exe` |
+| Windows, without installing anything | `Lyrics-Windows-portable.zip` |
+| Ubuntu, Debian, Mint, Pop!_OS | `Lyrics-Linux-x86_64.deb` |
+| Fedora, openSUSE | `Lyrics-Linux-x86_64.rpm` |
+| Arch, Manjaro, EndeavourOS, CachyOS | `Lyrics-Linux-x86_64.pkg.tar.zst` |
+| Any other Linux | `Lyrics-Linux-x86_64.tar.gz` |
+| Phone, tablet, Chromebook, or just to try it | the version in the browser, see below |
+
+Linux computers with an ARM chip take the files with `arm64` in their name.
+
+### macOS
+
+1. Open `Lyrics-macOS.dmg` and drag **Lyrics** onto **Applications**.
+2. Open Lyrics. The first time, macOS says that it could not check the app. Press **Done**.
+3. Open **System Settings**, **Privacy & Security**, and scroll down to **Security**.
+4. Press **Open Anyway** next to Lyrics, and confirm it. You do this once.
+5. Lyrics opens. Play a song, open **Menu**, **Players**, and press **Link** next to your player.
+
+Why macOS asks: apps from outside the App Store are checked when their makers pay Apple for an account. This one is made by people in their free time. If you prefer to be sure, [build it yourself](#build-it-yourself): then macOS does not ask at all.
+
+Lyrics then asks for two things:
+
+- **Control Spotify, Music or your browser.** That is how it knows which song is on, and how the play button works.
+- **Hear the sound of your Mac.** For the beat, the band and Auto sync. Nothing is recorded, and nothing leaves the computer.
+
+If you have pressed No by mistake: System Settings, Privacy & Security, **Automation** and **Screen & System Audio Recording**.
+
+*To remove it*, move Lyrics from Applications to the bin. Mods and songs are in `~/Library/Application Support/LyricsApp`.
+
+### Windows
+
+1. Open `Lyrics-Windows-setup.exe`.
+2. Windows may say that it protected your PC, because it has not seen this file often. Press **More info**, then **Run anyway**.
+3. Go through the installer. It installs for you alone and needs no administrator.
+4. Open Lyrics from the Start menu. It is also a small symbol next to the clock.
+5. Play a song in Spotify, iTunes, a browser or any other player that shows up in the media controls of Windows. There is nothing to link.
+
+Lyrics draws with WebView2, which is part of Windows 11 and of nearly every Windows 10. If it is missing, Lyrics says so and opens the download.
+
+*To remove it*, open Settings, Apps, Lyrics. Mods and songs stay in `%LOCALAPPDATA%\Lyrics`.
+
+For many computers at once: `Lyrics-Windows-setup.exe /S` installs without questions.
+
+### Linux
+
+1. Open a terminal in the folder with the file, usually `cd ~/Downloads`.
+2. Type the command for your system.
+3. Open **Lyrics** from the menu of your desktop, or type `lyrics`.
+4. Open **Settings**, **Graphics**, **Engine**, and see whether it names your graphics card. If not, [get it fast](#get-it-fast).
+
+**Ubuntu, Debian, Mint, Pop!_OS** (from Ubuntu 22.04 and Debian 12 on)
+
+```
+sudo apt install ./Lyrics-Linux-x86_64.deb
+```
+
+**Fedora**
+
+```
+sudo dnf install ./Lyrics-Linux-x86_64.rpm
+```
+
+**openSUSE**
+
+```
+sudo zypper install --allow-unsigned-rpm ./Lyrics-Linux-x86_64.rpm
+```
+
+**Arch, Manjaro, EndeavourOS, CachyOS**
+
+```
+sudo pacman -U ./Lyrics-Linux-x86_64.pkg.tar.zst
+sudo pacman -S --needed chromium
+```
+
+The second line is optional and makes the show much faster, see below.
+
+**Everything else**
+
+```
+tar xzf Lyrics-Linux-x86_64.tar.gz
+cd Lyrics-*/
+./install.sh
+```
+
+It installs into `~/.local`, for you alone. When a library is missing, it says which one and how to get it.
+
+*To remove it*:
+
+| Installed with | Command |
+|---|---|
+| `apt` | `sudo apt remove lyrics` |
+| `dnf` | `sudo dnf remove lyrics` |
+| `zypper` | `sudo zypper remove lyrics` |
+| `pacman` | `sudo pacman -R lyrics` |
+| `./install.sh` | `./install.sh --uninstall`, or `python3 install.py --uninstall` in the source code |
+
+Settings, mods and songs stay in `~/.local/share/lyrics`. Only have one of them at a time: before you change from `install.sh` to a package, take the old one away.
+
+#### Get it fast
+
+Lyrics has two engines on Linux and picks the better one by itself:
+
+- **A browser that is installed**: Chromium, Chrome, Brave, Edge or Vivaldi. The show opens in a window of it, without tabs, with a profile of its own that has nothing to do with your other tabs. In our tests this was two to four times as fast as the other one. Browsers from Snap or Flatpak live in a cage and cannot be used for this.
+- **WebKitGTK**, which comes with the package. It is always there and needs no browser.
+
+Step by step:
+
+1. Install one of these browsers, if none is there. Arch: `sudo pacman -S --needed chromium`. Debian: `sudo apt install chromium`. Fedora: `sudo dnf install chromium`. Ubuntu: the `.deb` from [google.com/chrome](https://www.google.com/chrome/).
+2. With an NVIDIA card, use the driver from NVIDIA, not nouveau. On Arch that is `nvidia-open`.
+3. Quit Lyrics and open it again.
+4. Look at **Settings**, **Graphics**, **Engine**. It says what draws the show, and whether the graphics card is used. There you can also pick one of the two yourself.
+5. Not the graphics card? `lyrics --check` in a terminal names the cards, their drivers and the engine. [What to do then](#it-stutters)
+
+Lyrics follows every player that speaks MPRIS: Spotify, Firefox, Chrome, VLC, Rhythmbox, Strawberry, mpv with its plugin and most others. It hears the sound through PulseAudio or PipeWire. Two things depend on your desktop:
+
+- The **symbol in the bar** needs a desktop that shows such symbols. On GNOME that is the extension AppIndicator.
+- **Keys that work everywhere** are not allowed on Wayland. Put `lyrics --toggle`, `lyrics --playpause` and so on onto keys in the settings of your desktop instead.
+
+Mods and songs are in `~/.local/share/lyrics`.
+
+### In the browser
+
+1. Open the website of this project and press **Try it in the browser**.
+2. Press **Play the demo**, or **Choose music** for files of your own. In Chrome and Edge on a computer it can also listen to another tab.
+
+Nothing is installed, and it works on every system.
+
+Chrome, Edge and Safari can keep it like an app: **Install** in the address bar, or on an iPhone **Share**, **Add to Home Screen**. It then also starts without internet.
+
+What a browser cannot do: see what other apps play, stay on top of other windows, and open `.lyrpack` files with a double click (Chrome and Edge can do that once it is installed).
+
+### New versions
+
+Lyrics looks once a day whether there is a new version and tells you on the home screen and under Settings, About. Nothing is installed by itself.
+
+1. Quit Lyrics (on Linux `lyrics --quit`).
+2. Take the new file from the page Releases.
+3. Install it over the old one, the same way as the first time. Settings, mods, songs and scores stay.
+
+### Is the file real?
+
+Every release has a file `SHA256SUMS.txt` with the checksums. And GitHub signs what it has built, so you can check where a file comes from:
+
+```
+gh attestation verify Lyrics-macOS.dmg --repo owner/project
+```
+
+### Build it yourself
+
+1. Get the source code: **Code**, **Download ZIP** on the front page, or `git clone`.
+2. Get Python 3.8 or newer, and what stands below for your system.
+3. Open a terminal in the folder of the project and type:
+
+```
+python3 install.py
+```
+
+It builds Lyrics and installs it for you alone. Some downloads bring a finished package along in the folder `dist`. Then nothing is built and nothing else is needed, except on a Mac. `--build` builds it in any case.
+
+`python3 install.py --package` makes the files for a release instead and puts them into `dist/`.
+
+| System | What you need |
+|---|---|
+| macOS 15 or newer | Apple's command line tools. The installer asks for them when they are missing |
+| Linux | [Rust](https://rustup.rs) and a few libraries. When one is missing, the installer tells you the command that gets them |
+| Windows | [Rust](https://rustup.rs), `winget install BrechtSanders.WinLibs.POSIX.UCRT`, `winget install NSIS.NSIS`, then a new window and `python install.py` |
+
+Lyrics for Windows can also be built on Linux: `sudo apt install gcc-mingw-w64-x86-64 nsis`, then `python3 ports/windows/package.py`.
+
+To try changes to the page you need none of this, only Python: `python3 build.py --serve`.
+
+---
+
+## When something does not work
+
+Start with the first point that fits. If nothing helps, open **Settings**, **About**, **Report a problem**.
+
+### No words
+
+- The song is not in the open library that Lyrics asks ([LRCLIB](https://lrclib.net)). Open **Now playing**, **Look for other lyrics**: sometimes they are there under another name. Everybody can add songs to the library, and a [mod](#a-place-for-words) can bring another one.
+- Live versions, remixes and sped-up versions often have a name that nobody knows. The same button helps.
+- Is there a connection to the internet? Words of songs that you have played before are remembered.
+
+### Nothing happens when a song plays
+
+**On a Mac**: open **Players** and press **Link** next to the app or the browser that you use. If you have pressed No when macOS asked, open System Settings, Privacy & Security, **Automation**, and switch the player on for Lyrics.
+
+For music sites in a browser, one switch is needed in the browser itself. *Chrome, Edge, Brave, Arc*: in the menu bar **View**, **Developer**, **Allow JavaScript from Apple Events**. *Safari*: Settings, Advanced, **Show features for web developers**, then **Developer**, **Allow JavaScript from Apple Events**. Firefox does not have this switch, so it cannot be read on a Mac.
+
+**On Windows**: press the volume keys or open the quick settings next to the clock. If Windows does not show the song there, it does not know about it, and neither does Lyrics. In Spotify: Settings, Display, **Show desktop overlay when using media keys**. In Firefox: `media.hardwaremediakeys.enabled` in `about:config` has to be true.
+
+**On Linux**: `playerctl metadata` shows what your desktop knows. Players from a Flatpak or a Snap are seen as well, as long as they are allowed to talk to the session bus.
+
+### No beat, no band, no Auto sync
+
+- Is **Listen to the music** on, under Settings, Sound? *What it hears now* shows whether something arrives.
+- **Mac**: System Settings, Privacy & Security, **Screen & System Audio Recording**, lower list, Lyrics has to be on. Then quit Lyrics and open it again.
+- **Windows**: Lyrics hears the device that is set as the output of Windows. A player that takes the device for itself (*exclusive mode*, often in programs for hi-fi) cannot be heard.
+- **Linux**: Lyrics needs PulseAudio or PipeWire with `pipewire-pulse`. In `pavucontrol`, **Recording**, Lyrics should listen to the *Monitor* of your speakers.
+- Music that plays on another device (a phone, a speaker in the next room) does not go through this computer. The words still come in time, but there is nothing to hear.
+
+### The words are early or late
+
+- Play the song once from the start to the end with Auto sync on. The second time they sit.
+- Move the timing under **Now playing**, or press `K` right when a line begins.
+- Late with wireless headphones, for every song? Set *Sound arrives later* under Now playing.
+
+### It stutters
+
+- Settings, **Graphics** says when something is wrong with the computer, and what helps:
+  - *The graphics card is not used.* Install its newest driver and start the computer again. Over a remote desktop it cannot be used.
+  - *Two graphics cards, and the slower one is used.* Windows: Settings, System, Display, Graphics. Add `msedgewebview2.exe` (it is in `C:\Program Files (x86)\Microsoft\EdgeWebView\Application`, in the folder with the highest number) and choose *High performance*. On a desktop computer, also look where the cable of the screen goes: it belongs into the card, not into the board.
+  - *This screen only shows 30 pictures per second.* Windows: Settings, System, Display, Advanced display. If 60 Hz is missing there, the cable or the plug is too slow for 4K. With HDMI, both plugs need HDMI 2.0 or newer and the cable should say *Premium High Speed*. DisplayPort is fine as it is.
+- **Auto**, **Test again**, or a lower level by hand.
+- Close games and other programs that draw a lot. They share the graphics card with the show.
+- A laptop on battery slows itself down. Plug it in to see whether that is it.
+- Still slow? Let the show run for a minute, press **Copy these numbers** on the same page, and paste them into a report.
+- **Linux**: install Chromium, Chrome, Brave, Edge or Vivaldi, and Lyrics uses it to draw the show ([why](#get-it-fast)). *Settings, Graphics, Engine* shows what is used, `lyrics --check` names cards and drivers. NVIDIA cards need the driver from NVIDIA, with nouveau they are slow.
+
+### The window stays black or empty
+
+- **Linux**: wait a moment. When nothing is drawn for 14 seconds, Lyrics tries the next way by itself and remembers it. To choose one yourself:
+  - `lyrics --engine own` uses the engine that is built in, `lyrics --engine browser` the browser, `lyrics --engine auto` lets Lyrics decide again
+  - `LYRICS_BROWSER_ARGS=--ozone-platform=x11 lyrics` puts the browser onto X11, if its window flickers on Wayland
+  - `WEBKIT_DISABLE_DMABUF_RENDERER=1 lyrics --engine own` is the slow way that always works
+- **Windows**: update *Microsoft Edge WebView2 Runtime*, and the driver of the graphics card.
+- Start with all mods off: on the page Mods, or rename the folder `Mods`.
+
+### The keys that work everywhere do not work
+
+Another program may use the same keys. On Windows and Linux [you can change them](#keys-that-work-everywhere). On Wayland no program may do this: put `lyrics --toggle` onto a key in the settings of your desktop.
+
+### A controller does not react
+
+- Press a button once. Browsers and the windows of the app only see a controller after that.
+- **Mac**: Xbox and PlayStation controllers work over Bluetooth and by cable. Older ones for the Xbox 360 do not.
+- **Linux**: your user needs access to the device. Installing `steam-devices` sets that up on most systems.
+- Buttons in the wrong places can be set anew in the game: **Controls**, press the lane, then the button.
+
+### A mod does not do anything
+
+[When something does not work](#when-something-does-not-work-1) in the guide for mods.
+
+### Tell us about it
+
+A report with these three things is easy to work with:
+
+- what you did, what happened, and what you expected,
+- the version (Settings, About) and your system,
+- on Windows and Linux what `lyrics --check` prints. It looks for players and sound and says what it found, nothing else.
+
+With `LYRICS_LOG=1` in front of the command, the app writes down what it does.
+
+---
+
+## Questions and answers
+
+### About the app
+
+**What does it cost?**
+Nothing. There are no ads, no account and nothing to buy.
+
+**Do I need Spotify Premium?**
+No. Lyrics looks at what your computer plays. How you pay for the music, and where, makes no difference.
+
+**Which players work?**
+Windows and Linux: every player that shows up in the media controls of the system. Mac: Spotify, Apple Music, and music sites in Safari, Chrome, Edge, Brave, Arc, Vivaldi and Opera. In a browser without installing: files of your own, another tab, or the room.
+
+**Does it work without internet?**
+Songs that you have played before keep their words. New ones need a connection for a moment. The demo, the lessons, mods and songs with their own sound work without it.
+
+**Does it work on a phone?**
+The version in the browser does, with files of your own or with what it hears in the room. There is no app in the stores of Apple and Google.
+
+**Is it safe?**
+The code is open, and GitHub builds the files from it. [What the app does and does not do](#security)
+
+### About songs
+
+**Where do the words come from?**
+From [LRCLIB](https://lrclib.net), an open library that everybody can add to. No words are part of this project.
+
+**A song has no words. What can I do?**
+1. Open **Now playing** and press **Look for other lyrics**.
+2. Nothing there? Add the song on [lrclib.net](https://lrclib.net). It takes effect when you play it the next time.
+3. Or keep words of your own in a [song pack](#words-of-your-own).
+
+**The words are wrong.**
+Same button. It shows all versions that the library has.
+
+**Why are the words better the second time?**
+The first time Lyrics listens. After that it knows when every word is sung, and when the song turns.
+
+**Can it translate?**
+Not by itself. Songs in Korean show how they sound in Latin letters. A [mod](#make-your-own-mod) can add more.
+
+### About speed
+
+**Which computer do I need?**
+Any. There are six levels, and *Potato* needs no graphics chip.
+
+**It is slow on Linux.**
+1. Install a browser it can use. Arch: `sudo pacman -S --needed chromium`. Debian: `sudo apt install chromium`. Fedora: `sudo dnf install chromium`. Ubuntu: the `.deb` from [google.com/chrome](https://www.google.com/chrome/). Browsers from Snap and Flatpak don't count.
+2. Open **Settings**, **Graphics**, **Engine**. It has to name your graphics card.
+3. NVIDIA: install the driver from NVIDIA (`nvidia-open` on Arch), not nouveau.
+4. Still slow? `lyrics --check` in a terminal shows what is used.
+
+**It is slow in 4K.**
+Take *Ultra*, not *Extreme*. *Ultra* is made for 4K. [More](#graphics)
+
+### About making things
+
+**Do I have to know how to program?**
+No. Most mods are a few names and numbers in a small file, and the app has a working example of each kind.
+
+**Can I use a picture from the internet?**
+Only when its maker allows it. The same goes for sounds and fonts, above all when you share the mod.
+
+**Can I change the app itself?**
+Yes, and publish your version, too. [How to begin](#working-on-lyrics), and [what to keep in mind](#your-own-version-of-the-app).
+
+**How do I put it on GitHub?**
+One command: `python3 publish.py`. [Every step](#put-this-project-on-github)
+
+---
+
+## The show
+
+Play a song in any player. Lyrics finds out what is on, looks up the words, listens along, and builds a show for this song. You do not have to do anything. This page is for when you want to. New here? [First steps](#first-steps) shows it one by one.
+
+![A line of a song in front of northern lights](pictures/show.jpg)
+
+### The first song
+
+1. Only on a Mac: open **Menu**, **Players** once and press **Link** for the apps and the browser you use. On Windows and Linux there is nothing to link.
+2. Start a song. After a few seconds the title appears, and then the first line.
+3. Move the mouse: a bar with the controls comes up at the bottom. **Menu** has everything else.
+4. Let it play to the end. The first time, Lyrics listens to all of it and learns when each word is sung. The next time every word sits exactly.
+
+### Keys in the show
+
+| Key | What it does |
+|---|---|
+| `M` | the menu |
+| `G` | the games |
+| `Space` | play or pause |
+| `Enter` | type anything, and the show performs it |
+| `R` | surprise me |
+| `W` | another theme for this part |
+| `H` | a drop |
+| `S` | lines, rides or both |
+| `T` | tap the beat, four times or more |
+| `V` | the next visualizer |
+| `C` | the crowd in front |
+| `1` to `8` | classic pictures. `0` is Auto |
+| `\` | Auto sync on or off |
+| <code>&#124;</code> | listen to this song again |
+| `[` and `]` | the words come later or earlier |
+| `K` | the next line starts right now. With `Shift` this line does, with `Alt` it is taken back |
+| `Esc` | leave |
+
+You can also drag a word through the picture, or hold the mouse and let go. Mods can add keys of their own. They are listed under Help.
+
+**With a controller**
+
+| Button | What it does |
+|---|---|
+| the menu button | opens the menu, and closes it |
+| `A` | chooses, or play and pause |
+| `B` | back |
+| `Y` | the games |
+| `X` | surprise me |
+| the shoulder buttons | other songs, and other pages in the menu |
+
+The names on the screen are the ones of your controller.
+
+### Keys that work everywhere
+
+These also work while another app is in front.
+
+| | macOS | Windows and Linux |
+|---|---|---|
+| Show or hide Lyrics | `⌥⌘L` | `Ctrl Alt Shift L` |
+| Small window in a corner | `⌃⌥⌘M` | `Ctrl Alt Shift M` |
+| Save a picture | `⌃⌥⌘S` | `Ctrl Alt Shift S` |
+| Play or pause | `⌃⌥⌘P` | `Ctrl Alt Shift P` |
+| Previous and next song | `⌃⌥⌘←` `⌃⌥⌘→` | `Ctrl Alt Shift ←` `→` |
+| The next display | `⌃⌥⌘D` | `Ctrl Alt Shift D` |
+| Record a clip | `⌥⌘R` | |
+
+To change them on Windows and Linux:
+
+1. Quit Lyrics.
+2. Open the file `window.json` in the folder of the app: `%LOCALAPPDATA%\Lyrics` or `~/.local/share/lyrics`.
+3. Add for example `"keys": { "toggle": "Ctrl+Alt+K" }`. The names are `toggle`, `mini`, `snapshot`, `playpause`, `next`, `previous` and `display`.
+4. Save it and open Lyrics.
+
+**On Wayland** (Linux) no program may listen to keys everywhere. Put the commands below onto keys in the settings of your desktop:
+
+1. Open the keyboard settings of your desktop, **Shortcuts**, **Custom** or **Commands**. In Hyprland it is a line in `hyprland.conf`, for example `bind = CTRL ALT, L, exec, lyrics --toggle`. In Sway it is `bindsym Ctrl+Alt+l exec lyrics --toggle`.
+2. Add a new one with the command `lyrics --toggle` and the keys you like.
+3. Do the same for `lyrics --playpause`, `lyrics --mini` and whatever else you need.
+
+### Commands
+
+On Windows and Linux Lyrics takes commands, so you can put them on any key, into a script or onto a stream deck. If it is running already, they go to the one that runs.
+
+```
+lyrics --toggle            show or hide it
+lyrics --full  --mini      full screen, small window in a corner
+lyrics --playpause  --next  --previous
+lyrics --snapshot          save a picture of the show
+lyrics --page Games        open a page of the menu
+lyrics --check             look for players, sound and graphics, and say what was found
+lyrics --engine browser    what draws the show on Linux: auto, browser or own
+lyrics --quit
+lyrics song.lyrpack        add a song or a mod
+```
+
+On Windows the program is `Lyrics.exe` in `%LOCALAPPDATA%\Programs\Lyrics`.
+
+### How the show is made
+
+- **Mood.** Lyrics reads the words and listens to the sound. A song can start wild and turn dark: then the look turns with it. *Now playing* shows the moods of the song as a line, and lets you pick another one.
+- **Kind of music.** The music store says what kind of music it is. Each of the 22 kinds has pictures, letterings, rides and moves of its own. A fast rap gets fast cars, a folk song a campfire.
+- **Words that set something off.** About 1,900 words have a scene, and more make a single word move. Sing about rain and it rains. English works best, and there are many words in Korean and Spanish. [All of them](#lists-of-names) are in a list.
+- **Themes.** For one part of a song the words show up inside a little world: a chat, a newspaper, a karaoke room, a departure board. There are 28.
+- **Rides.** A car, a train, a dragon or a lift carries the lines past.
+- **The band.** Lyrics hears which instruments play and puts them on a stage behind the words: a pianist, strings, a big band. K-pop songs get a dance group instead.
+- **Some songs have a show of their own**, drawn for just that song.
+
+The same song always gets the same show. **Surprise me** makes another one.
+
+### The menu
+
+![The page Now playing](pictures/menu.jpg)
+
+| Page | What is there |
+|---|---|
+| Now playing | mood, kind of music, other lyrics, timing |
+| Styles | everything the show can use, to look at and to pick: themes, pictures, letterings, rides, scenes, moves. What you do not like, you can leave out |
+| Games | [six games](#games) made from the song that plays |
+| Songs | [your own songs and notes](#songs-and-mods-for-others-lyrpack), and files from friends |
+| Mods | [changes to the app](#make-your-own-mod), made by others or by you |
+| Players | what plays, and the last songs |
+| Settings | [everything that can be changed](#every-setting). The field at the top finds any setting |
+| Help | keys and answers |
+
+[Every setting](#every-setting) has a page of its own.
+
+#### Change how a song looks
+
+1. Play it and open **Menu**, **Now playing**. The mood and the kind of music that were found are at the top. Another **Genre** changes the whole look, for this song or **for everything by this artist**.
+2. Open **Styles** and pick what you like: themes, pictures, letterings, rides, scenes, moves, and how words come and go.
+3. Open **Songs** and press **Keep this look**, if it should always look like this.
+
+### Graphics
+
+**Auto** tests the computer once, in less than a second, and picks one of six levels. When a song is too much, it steps down by itself. **Potato** needs no graphics chip at all. **Extreme** draws more than any screen shows today.
+
+**4K screens**: every level has a limit for the dots of the moving picture and of the drawings on it, so a bigger window hardly means more work. *Ultra* draws the picture with 2560 by 1440 dots there and brings its edges out, and the words are always as sharp as the screen. *Extreme* draws every dot of 4K and wants a big graphics card.
+
+**Fast screens**: a picture lasts for one, two or three changes of the screen. With 144 Hz the show runs at 144, or at a steady 72 when the level asks for 60 or the computer needs more time.
+
+The page also shows how the last minutes went. When something is wrong with the computer itself, for example when the graphics card is not used, it says so and what helps. **Copy these numbers** puts everything into one text, for a question or a report.
+
+If it stutters, look at the *frame rate* and the *sharpness of the picture* first. They cost the most.
+
+### Words that come too early or too late
+
+1. Let the song play from the start to the end with **Listen to the music** switched on. **Auto sync** puts every word where it belongs.
+2. Still off? Open **Now playing** and move the timing, or press `K` right when a line begins.
+3. Late for every song, with wireless headphones? Lyrics knows from the system how late they are. If a pair does not tell the truth, **Sound arrives later** sets it by hand.
+4. Wrong words? **Look for other lyrics** shows what else the library has.
+
+### Pictures and clips
+
+**Save what you see** under Settings, Window takes a picture. On a Mac it also records clips with sound. They land in *Movies, Lyrics Clips* on a Mac and in *Pictures, Lyrics* on other systems.
+
+### Another language
+
+Every text of the menu can be translated with a mod: **Mods**, **Make a mod**, **A language**. As soon as there is one, **Settings**, **Show** has a choice of languages. The words of songs are never translated.
+
+---
+
+## Every setting
+
+Open **Menu**, **Settings**, or press `M` and choose it. Everything counts right away and is remembered. The field at the top finds a setting by any word in it.
+
+You can leave all of it alone. **Auto** picks what suits the song.
+
+### Show
+
+| Setting | Choices | What it does |
+|---|---|---|
+| Language of the app | English, and the languages of your mods | It is only there when a mod brings a language. The words of songs stay as they are |
+| Genre theme | Auto, off, or one of 22 kinds of music | Pictures, letters, rides and moves that suit the music |
+| Follow the mood | On, off | When a song turns quiet, dark or wild, the look turns with it |
+| Mood | Auto, or one of 33 | Auto reads it from the words and the sound |
+| Lines and rides | Mix, lines only, rides only | Rides carry the words past in a car, a train or a dragon |
+| Themes for the words | Often, now and then, all the time, when the words ask for it, never | For one part of a song the words show up inside a chat, a newspaper, a karaoke room |
+| Which theme | Auto, or one of 28 | |
+| Background | Auto, styles, landscapes | |
+| Scenes for words | On, off | Fire, rain, crown and thousands of other words set something off, in English, Korean and Spanish |
+| Word moves | On, off | Words that knock, sway or hop with the music |
+| The band | In breaks, always, off | The instruments that are heard in the song, played behind the words and behind the games |
+| Crowd in front | Auto, off, always | |
+| Stage lights | Auto, off, lasers, equalizer, spotlights, orbit, everything | |
+| Visualizer | Auto, off, ring, ridges, ribbons, orb, and those of your mods | |
+| Chorus drops | On, off | The big moment when the chorus begins |
+| Giant words behind the chorus | On, off | |
+| Colors | Auto, album only, my hue, or one of 11 sets | Auto mixes the cover, the genre and the mood |
+| Impact | 0 to 200 | How hard beats and big words hit |
+| Speed of the background | 10 to 300 | |
+| Specials for single songs | On, off | The shows that were drawn for one song only |
+| Particles | Auto, off, confetti, hearts, snow, embers, bubbles | |
+| Weather over landscapes | On, off | |
+| Old tape look | Off, VHS | |
+| Film bars | On, off | |
+| Chaos | Off, on | Forget what fits and mix everything |
+
+### Words
+
+| Setting | Choices | What it does |
+|---|---|---|
+| How much at a time | Full lines, three words | |
+| Text size | 50 to 170 | |
+| Legibility | Readable, glowing | *Readable* adds a fine outline and a soft shade behind the words |
+| Korean as it sounds | On, off | Songs in Korean show how each line is said, in Latin letters |
+| Translation | Off, English, romanized, both | Only there when a script of your own translates (Mac) |
+| Lettering | Auto, or one of about 45 | Neon, chrome, fire, gold, graffiti, handwritten ... |
+| Coming in | Auto, or one of 28 | How the letters arrive |
+| One line into the next | Often, now and then, every line, off, or one of 14 | Swipes, spins and cuts. They come from the mod *Reel lyrics* |
+| Moving while they stand | Auto, or one of 11 | |
+| Leaving | Auto, or one of 16 | |
+
+### Graphics
+
+![The page Graphics](pictures/graphics.jpg)
+
+| Level | For |
+|---|---|
+| Auto | tests this computer and picks one of the others. When a song is too much for a while, the pictures get softer first, and then it goes one level down. It goes up again when there is room |
+| Potato | old or very slow computers. Needs no graphics chip |
+| Low | older laptops |
+| Medium | most laptops, or to save battery |
+| High | newer computers |
+| Ultra | fast graphics, also in 4K |
+| Extreme | big graphics cards. Draws every dot of a 4K screen |
+
+**The show, in the last minutes** says how many pictures per second were drawn and how many were planned. When something is wrong with the computer itself, a note says what it is and what helps. **Test again** repeats the test. **Copy these numbers** puts everything into one text for a question or a report.
+
+**What draws the show** (only on Linux): *Auto*, *Browser* or *Built in*. [Why there are two](#get-it-fast)
+
+**Fine tuning** makes a level of your own:
+
+| Setting | From | To |
+|---|---|---|
+| Frame rate | 20 per second | as fast as it goes |
+| Sharpness of the picture | very soft | extra sharp |
+| Background pictures | plain colors | all of them |
+| Picture moves on | every third frame | every frame |
+| Light and film effects | off | all, with light rays |
+| Word effects | simple | rich |
+| Sparks and particles | none | lots |
+| Band on stage | off | full |
+| Crowd | off | huge |
+| Landscapes and rides | off | on |
+| Scenes and visualizers | off | on |
+| Changes between pictures | a simple fade | all of them |
+| Camera moves | off | on |
+| Blur behind menus | off | on |
+| Game road | simple | full |
+
+The first two cost the most. Change them first when it stutters.
+
+**Show the frame rate** puts a small number into the corner.
+
+### K-pop
+
+| Setting | Choices | What it does |
+|---|---|---|
+| Concept | Auto, or one of 13 | Colors, pictures, letters and outfits: fresh, girl crush, cyber, royal, Y2K, street, dreamy, school days, city lights, summer, noir, festival, ballad |
+| Dance group | On, off | In breaks, behind games and for the last pose. *Off* shows the band instead |
+| Light sticks in the crowd | On, off | |
+| Fan chant | On, off | The crowd calls the name and the title in the breaks |
+| Korean as it sounds | On, off | |
+| K-pop look for every song | Off, on | |
+
+**Play the K-pop demo** shows all of it without music.
+
+### Sound
+
+| Setting | What it does |
+|---|---|
+| Listen to the music | Beats, drops, the band, the games and Auto sync need it. Only the sound that is playing is used, never the microphone |
+| Auto sync | Listens to the singing and puts every line where it belongs |
+| What it hears now | The instruments and the beat, right at this moment. Good to see whether anything arrives |
+
+*Sound arrives later*, for wireless headphones, is on the page **Now playing**.
+
+### Window
+
+| Setting | What it does |
+|---|---|
+| Full screen | |
+| Small window in a corner | |
+| Stay on top of other windows | Not on Wayland, where no program may do that by itself |
+| Display | Moves to the next one, when there are several |
+| Open when music starts | |
+| Open when I log in | |
+| Save what you see | A picture of the show. On a Mac also a clip with sound |
+
+What the system does not allow is not shown.
+
+### Data
+
+| Button | What it does |
+|---|---|
+| Clear the list | The songs on the home screen |
+| Bring them back | Everything that you have left out under **Styles** |
+| Back to the start | All settings. Scores, saved timings, songs and mods stay |
+
+### About
+
+The version, what is new in it, whether there is a newer one, and the way to report a problem. The daily look for a new version can be switched off here.
+
+### Where all of this is kept
+
+| System | Folder |
+|---|---|
+| macOS | `~/Library/Application Support/LyricsApp`, and the settings in `~/Library/WebKit/app.lyrics.show` |
+| Windows | `%LOCALAPPDATA%\Lyrics` |
+| Linux | `~/.local/share/lyrics` |
+
+Mods and songs are ordinary folders in there. To take everything along to another computer with the same system, quit Lyrics on both and copy what the table names.
+
+---
+
+## Games
+
+Every game is made from the song that plays: its words, its beat, its instruments. There is no list of songs to choose from, because every song works. While you play, everything that shakes, flashes or gets in the way is left out.
+
+![The page Games](pictures/games.jpg)
+
+### Start one
+
+1. Play a song in your player.
+2. Press `G`, or open **Menu**, **Games**.
+3. Pick a game and a level, and press **Play**.
+4. `Esc` leaves the game. The song goes on.
+
+Two things have to be on for the notes to fit: **Listen to the music** and **Auto sync**, both under Settings, Sound. The first time a song plays, Lyrics listens along and makes the notes while you play. The next time all of them are there from the start. The same song always gets the same notes.
+
+| Game | What you do | Needs music |
+|---|---|---|
+| [Hit the beat](#hit-the-beat) | press five lanes in time, alone or with up to four people | yes |
+| [Cut the words](#cut-the-words) | cut every word when it is sung | yes |
+| [Night ride](#night-ride) | ride a motorbike through the words | yes |
+| [Fill the gaps](#fill-the-gaps) | put missing words back | yes |
+| [Name that song](#name-that-song) | say which song it is | no |
+| [Finish the lyric](#finish-the-lyric) | shout the missing word, at a party | yes |
+
+**Effects** on the same page decides how calm it is while you play. *Calm* leaves out what shakes, flashes or turns the picture.
+
+### Hit the beat
+
+Notes roll towards you on a road with five lanes. Press the key of a lane when its note crosses the line. Hold the long ones until they end.
+
+![Hit the beat](pictures/beat.jpg)
+
+#### Learn it
+
+1. Open **Hit the beat** and press **New here? Learn to play**.
+2. Do the lessons from top to bottom. They have a beat of their own and take a minute each: the first notes, all the lanes, hold it, two at once, overdrive, twice as fast, off the beat, bursts.
+3. Do the last one, **Set my timing**: tap along with the clicks. It finds out how late your screen, your ears and your keys are.
+4. Play a song on **Easy**. When you hit nearly everything, go one level up.
+
+Still too much? On the page **Learn** you can play with three or four lanes, let any key count, or let the app hold the long notes.
+
+#### Controls
+
+| | Keyboard | Controller |
+|---|---|---|
+| The five lanes | `D` `F` `J` `K` `L` | `←` `→` and the left, top and right button |
+| Overdrive | `Space` | the right trigger |
+| Pause | `P` | the menu button |
+| Start over | hold `R` | hold the view button |
+| Notes faster or slower | `+` `-` | |
+| Level, before the start | `↑` `↓` | |
+
+To change them:
+
+1. Open **Settings, skins and more**, **Controls**.
+2. Press the box of the lane you want to change.
+3. Press the key or the button it should be. If that was taken, the two swap.
+
+There are ready-made keys (`D F J K L`, `A S D F G`, `1 2 3 4 5`) and three layouts for controllers: *Buttons*, *Shoulders* and *Guitar*, for a plastic guitar from another game. With **Guitar strum** you hold the lanes and strum to play them.
+
+#### Levels and parts
+
+| Level | How it feels |
+|---|---|
+| Easy | the main beats, one at a time |
+| Medium | twice as fast, now and then two at once |
+| Hard | quick notes and many doubles |
+| Expert | bursts of fast notes, with room to breathe in between |
+| Expert+ | everything the song has |
+| My level | your own, made with five sliders under **Challenge** |
+
+**Follows me** (Learn, Level) goes up when you hit nearly everything, and down when you don't.
+
+You can play the whole mix, or only the vocals, the drums, the bass or the lead.
+
+#### Points
+
+| Hit | Points |
+|---|---|
+| Perfect | 100 |
+| Great | 75 |
+| Good | 50 |
+
+- **Streaks** multiply: 2× after 10 notes in a row, 3× after 20, 4× after 30.
+- **Overdrive** doubles everything. Hit every note of a glowing stretch and a quarter of the bar fills up. From a quarter on you can start it.
+- **Stars** come from your points, up to five. Above that they are gold.
+- **Medals**: 32 of them, from the first song to a full combo on Expert+. They are on the page **You**.
+
+#### Harder, and more points
+
+| Setting under Challenge | What it does | Points |
+|---|---|---|
+| Judging | how close to the beat a hit has to be: relaxed, normal, strict, razor | -15%, 0, +8%, +20% |
+| Wrong presses | break the streak, so no more mashing | +10% |
+| Notes | fade out early, or appear late | +6% |
+| Cover the road | hides the far end, from 30% on | +4% |
+| Lanes | mirrored, or shuffled every time | |
+| The song ends | never, when the crowd leaves, or on the first miss | |
+| Goal | beat my best, 90%, 95%, full combo, five stars. When it is missed, the song can start over by itself | |
+
+#### Practice
+
+1. Open **Challenge** and set **Practice** to 4, 8 or 16 bars. The bars you just heard play over and over, without a score.
+2. Or press a part of the **Song map** at the right edge.
+3. Are the notes too close together to read? Raise **Speed**, or press `+` while you play. The song stays as fast as it is, only the notes are further apart.
+4. After a song, **Practise the hardest part** jumps to where most went wrong.
+
+**Watch how it is played** lets the app play.
+
+#### Looks
+
+**Skins** has 16 finished ones and every part by itself: 12 shapes of notes, 10 roads, 16 sets of colors and your own, 8 kinds of hits, 9 letterings, and the size, slope and width of the road. Four looks can be saved, and **Copy this look** turns yours into a short text for a friend. A [mod](#skins-for-hit-the-beat) can add more.
+
+#### Together
+
+![Four players side by side](pictures/together.jpg)
+
+1. Press **Play together**.
+2. Everybody presses a button on a controller of their own, or a key. Up to four can play.
+3. Pick a name, a level, a part and a look with the arrows, and press the button for *ready*.
+4. Pick the way to play, and start.
+
+| | |
+|---|---|
+| Versus | everybody for themselves. The highest score wins |
+| Together | one band, one score. Overdrives that start at the same moment count more |
+| Battle | overdrive throws something at the others: fog on their road, tiny notes, a shaking stage |
+
+Two people can share a keyboard: the left one has `A` `S` `D` `F` `G`, the right one `H` `J` `K` `L` and the key next to it. Everybody has a level of their own, so a child and a pro can play the same song. The computer fills in when somebody is missing.
+
+#### Several people, one after the other
+
+Under **You** up to six people can have a name each, with their own keys, skins, scores and medals. **Take turns** hands over after every song.
+
+### Cut the words
+
+![A word is cut in two](pictures/cut-the-words.jpg)
+
+Every word flies up right when it is sung and hangs in the air for a moment.
+
+1. Cut it with the mouse, a finger, the arrow keys or a stick, right when it is sung.
+2. Leave the bombs alone. There are none on Easy.
+3. Cut several in one move for *Triple cut* and more.
+
+| | |
+|---|---|
+| Right on time | 160 points, less when it is early or late |
+| Important words | count double |
+| In the chorus | everything counts double |
+| Eight in a row | one more on the multiplier, up to 8× |
+
+Missed words and bombs cost energy, hits bring it back. On Easy it never runs out.
+
+### Night ride
+
+![Night ride](pictures/night-ride.jpg)
+
+A fast bike, three lanes, and the words stand on the road exactly where they are sung.
+
+| | Keyboard | Controller |
+|---|---|---|
+| Change the lane | `←` `→` | stick or cross |
+| Jump over a barrier | `↑` | up |
+| Duck under a beam | `↓` | down |
+
+The mouse and swipes on a touch screen work as well. A word is worth 100 points, a note 25, a barrier that you got past 60. Important words and the chorus count double. Riding into something costs a fifth of your energy and the combo.
+
+### Fill the gaps
+
+Words go missing from the song that plays. Put them back before they are sung.
+
+1. Choose **Pick the word** (one of four) or **Type it** (more points).
+2. Answer with `1` `2` `3` `4`, with `D` `F` `J` `K`, the mouse, or the four buttons of a controller.
+3. Stuck? `H` takes two answers away, `Tab` shows the first letter. The word then counts half.
+
+The faster, the more points. Four in a row add one to the multiplier, up to 4×. After five in a row it gets harder, up to level 6.
+
+### Name that song
+
+Lines of a song appear one by one, and you say which song it is. It needs no music.
+
+1. Pick a mix, or type one or more artists with commas between them. There is also a round with the songs that you have heard lately.
+2. Answer as soon as you know it: a round begins at 1,000 points and loses some every second.
+3. After ten rounds you see your score, and can look the songs up.
+
+### Finish the lyric
+
+For parties: now and then a word is missing, and the room shouts it. No points, no keys. Switch it on under **Just for fun**.
+
+### Notes of your own
+
+The notes of every song can be made by hand, and sent to friends in one file, with your score to beat. [Step by step](#make-your-own-notes)
+
+### Your own game
+
+A mod can add a whole game with about 40 lines of code. Score, combo, best scores, keys and controllers are taken care of. [How that works](#a-game)
+
+### When something is not right
+
+| | |
+|---|---|
+| All hits say *late* or *early* | do the lesson **Set my timing**, or move **Timing** under **Feel** |
+| The notes don't fit the song | let it play once from the start to the end, with **Listen to the music** on |
+| The controller does nothing | press one of its buttons first. [More](#a-controller-does-not-react) |
+| It stutters | Settings, Graphics, one level lower, or **Game road** on *Simple* |
+
+---
+
+## Songs and mods for others: .lyrpack
+
+A `.lyrpack` is one file with everything that belongs to a song, a mod, a skin or a look. Whoever opens it gets exactly the same.
+
+### Make your own notes
+
+Hit the beat makes its notes from what it hears. You can make better ones by hand.
+
+![Making notes for a song](pictures/maker.jpg)
+
+1. Play the song once from the start to the end, so that Lyrics knows its beat.
+2. Open **Menu**, **Songs**, and press **Make my own notes**.
+3. Pick a level at the top. Each level has notes of its own. A level without any is made from the next harder one.
+4. Begin in one of three ways:
+   - **Suggest notes** puts in the ones that the app would make. Then change what you don't like.
+   - **Record**: play along on `D` `F` `J` `K` `L` while the song runs. Hold a key for a long note.
+   - Click on the road to put a note. Pull it up to make it long. Click it again to take it away.
+5. Do they sit beside the beat? Pick **Beats**, **Halves**, **Quarters**, **Eighths** or **Triplets**, and they snap to it. **Tap it** and **Beat 1 is here** put the beat itself right.
+6. **Copy to** takes the notes over to another level. Leave a few out for an easier one.
+7. Press **Try it**, and play them.
+8. Press **Save**. From now on they count whenever this song plays.
+
+`Space` plays and stops, `Ctrl Z` takes a step back. **Edit my notes** on the page Songs opens them again. When you would rather have the ones of the app: **Notes made by people**, **Use the ones of the app**.
+
+### Keep a look for a song
+
+1. Pick everything the way it should be: background, lettering, theme, colors.
+2. Open **Songs** and press **Keep this look**.
+
+The song looks like this from now on, and goes back to Auto when it is over.
+
+### Send one
+
+1. **A song**: play it, open **Songs** and press **Share this song**. **A mod**: open **Mods** and press **Share** on its card.
+2. For a song, tick what goes along: the notes, the look, the words with their timing, your score to beat, and the sound if it is a file of your own.
+3. Press **Make the file**. It lands in your downloads.
+4. Send it the way you send any file.
+
+### Open one
+
+1. Double-click the file. Or drop it onto the window, or press **Add a song from a friend** on the page Songs. On an Android phone with the browser version it is **Share**, then Lyrics.
+2. Look at what is in it. If there is code in it, the app asks whether you trust the person who made it.
+3. Press **Add and play**.
+4. Lyrics opens the song in your player, when it knows where it is. Otherwise pick the song there yourself. Its notes are ready.
+
+A song from a pack plays exactly as it was made. When the pack has the sound in it, the app plays that. Otherwise it opens the song in your player: the pack knows its name, its artist, how long it is, and a link if there was one.
+
+Another store or a video can have a version that starts a little earlier or later. The app hears that: it compares the notes with the sound and moves them to where they belong, usually after half a minute, or right away when it knows the song. **Notes of this song** on the page Songs shows how far they moved, and you can move them yourself.
+
+### What is in the file
+
+It is an ordinary zip file. Rename it to `.zip` and you can look inside:
+
+```
+pack.json              what it is and who made it
+mod.json               the same file every mod has
+songs/my-song/
+  song.json            title, artist, links, look
+  map.txt              the notes, one per line
+  words.lrc            the words and when they are sung
+  cover.jpg
+  song.mp3             only when the sound travels along
+```
+
+`pack.json`:
+
+```
+{
+  "format": 1,
+  "kind": "song",            // "song", "mod" or "look"
+  "name": "Paper Rocket",
+  "by": "Kim",
+  "app": "Lyrics 7.4",
+  "made": "2026-12-26"
+}
+```
+
+`song.json` and `map.txt` are explained in [MODDING.md](#songs-with-your-own-notes-and-look). A song can also carry a score to beat:
+
+```
+"best": { "by": "Kim", "score": 184200, "level": "Expert", "part": "Song" }
+```
+
+### Words of your own
+
+When no library has the words of a song, or when you wrote it yourself:
+
+1. Play the song, open **Songs**, and press **Keep this look**. That makes a folder for the song.
+2. Open **Mods**, **Open the folder**, and find the one with the name of the song.
+3. Put a text file named `words.lrc` into it. One line for each line of the song. Times are welcome, but not needed: Auto sync finds them.
+4. Write `"words": "words.lrc"` into its `song.json`.
+
+```
+[00:12.50]The first line
+[00:16.20]The second line
+```
+
+### Make one by hand
+
+1. Zip the folder of a mod, so that `mod.json` is at the top or in one folder.
+2. Name the file something that ends in `.lyrpack`.
+
+`pack.json` may be missing.
+
+### For programs
+
+- Text files are UTF-8. JSON may have notes behind `//`, commas at the end of a list, and names without quotes.
+- Files are stored or packed with the normal zip method (deflate).
+- Only files that a mod can have are taken over: pictures, films, sounds, fonts, texts, `js`, `css` and `glsl`. Names with `..` in them, hidden files and everything else are left out.
+- Newer versions may add names. A program that reads packs should skip what it does not know.
+
+Songs belong to the people who made them. Send the sound of a song only when it is yours to give.
+
+---
+
+## Make your own mod
+
+A mod changes how Lyrics looks, sounds or plays. It is a folder with a few files in it, and you can make one inside the app.
+
+### Your first mod in two minutes
+
+1. Open the menu and go to **Mods**, then press **Make a mod**.
+2. Pick what it should change and press **Make it**. You get a small working example of each thing, with every step explained.
+3. Change something and press **Save and run**. The show changes right away.
+4. **See it** closes the menu so that you can look. A button at the top brings you back.
+5. When you like it, press **Share**. Your friend gets one file and opens it with a double click.
+
+![The editor for mods](pictures/mods.jpg)
+
+### The same with your own editor
+
+1. Open **Mods** and press **Open the folder**. On Linux it is `~/.local/share/lyrics/Mods`, on Windows `%LOCALAPPDATA%\Lyrics\Mods`, on a Mac `~/Library/Application Support/LyricsApp/Mods`.
+2. Make a folder in it, for example `pizza-night`.
+3. Make a file `mod.json` in that folder, with the text from the next part.
+4. Put a picture named `pizza.png` next to it.
+5. Go back to Lyrics. The mod is on the page **Mods**. If it is off, switch it on.
+6. Play a song about pizza. Or press `Enter` in the show, type *pizza*, and press `Enter` again.
+
+From now on the app notices whenever you save one of the files. A mistake is shown on the page Mods, with its file and its line.
+
+### What is in the folder
+
+Only `mod.json` has to be there. It says what the mod adds:
+
+```
+{
+  "name": "Pizza night",
+  "author": "Me",
+  "version": "1",
+  "about": "Pizza rains when somebody sings about it",
+
+  "words": [
+    { "words": "pizza pizzas", "picture": "pizza.png", "move": "rain" }
+  ]
+}
+```
+
+This is a complete mod. You may write notes behind `//`, leave a comma at the end of a list, and leave the quotes away around names like `name:`. A mistake is shown on the page Mods, with its file and its line.
+
+Pictures can be `png`, `jpg`, `webp`, `gif` or `svg`. Films can be `mp4`, `webm` or `mov`, sounds `mp3`, `m4a`, `wav` or `ogg`, and fonts `woff2`, `ttf` or `otf`.
+
+#### Where something fits
+
+Backgrounds, letterings, entrances, transitions and themes are used by the show itself when they fit the song. You can say when that is:
+
+| Name | What it means |
+|---|---|
+| `moods` | `"hyper party"`, `"melancholy dreamy"` and so on. The names are the ones under Settings, Mood |
+| `genres` | `"pop hiphop kpop edm rock metal rnb country jazz classical latin indie"` |
+| `energy` | `[0.5, 1]` means only when a lot is going on. 0 is quiet, 1 is wild |
+| `how` | `"always"`, `"often"`, `"sometimes"`, or `"never"`: then it only shows up when somebody picks it |
+| `only` | Like moods, but it never shows up anywhere else |
+
+### Backgrounds
+
+```
+"backgrounds": [
+  { "name": "My beach", "file": "beach.jpg", "move": "drift" },
+  { "name": "Waves", "file": "waves.mp4" },
+  { "name": "Candy", "file": "candy.glsl" },
+  { "name": "Bubbles", "file": "bubbles.js" }
+]
+```
+
+- **A picture**: `move` is `"zoom"`, `"pan"`, `"beat"`, `"drift"` or `"still"`. `dark` from 0 to 0.9 makes it darker, so that words are easy to read.
+- **A film** plays in a loop without its sound.
+- **A shader** (`.glsl`) works out the color of every point on the graphics card. It needs the function `vec3 S(vec2 u)`. The template explains all names it can use.
+- **A drawing** (`.js`) is a function that draws on a canvas many times a second.
+
+```
+// bubbles.js
+return {
+  draw(g, t) {
+    g.fillStyle = "#12071f";
+    g.fillRect(0, 0, t.W, t.H);
+    g.fillStyle = t.colors[0];
+    g.beginPath();
+    g.arc(t.W / 2, t.H / 2, (20 + 8 * t.beat) * t.u, 0, 7);
+    g.fill();
+  },
+};
+```
+
+What `t` knows: `W` and `H` (the size), `u` (a hundredth of the height), `time` (the second of the song), `dt` (the time since the last picture), `beat` (1 on the beat, then falling to 0), `bpm`, `bass`, `level`, `spectrum`, `energy`, `chorus`, `mood`, `genre`, `colors`, `line`, `song`, `playing`, and `memory`, an empty box for whatever you want to remember.
+
+### Letters and colors
+
+```
+"colors": [{ "name": "Mango soda", "colors": ["#ffb347", "#ff5e7a", "#fff3b0"] }],
+"letterings": [{ "name": "Gummy", "style": "gummy.css", "font": "MyFont.woff2", "size": 0.9 }]
+```
+
+The style is ordinary CSS with simple names:
+
+| Name | What it stands for |
+|---|---|
+| `.line` | the whole line |
+| `.word` | each word |
+| `.letters` | each letter |
+| `.now` | the word that is sung right now |
+| `.sung` and `.waiting` | the words before it and after it |
+| `var(--a)`, `var(--b)`, `var(--c)` | the three colors of the song |
+| `var(--long)` | how many letters the word has, so that a long word can grow less |
+| `1u` | a hundredth of the height of the window |
+
+`entrances`, `exits` and `motions` work the same way: how letters come in, how a line leaves, and how letters move in between.
+
+### Words that set something off
+
+```
+"words": [
+  { "words": "rocket rockets", "picture": "rocket.svg", "move": "fly" },
+  { "words": "pop", "sound": "pop.wav", "volume": 0.6 },
+  { "words": "gold money", "color": "#ffd700" },
+  { "words": "monday", "effect": "Rain" }
+]
+```
+
+`move` can be `"pop"`, `"rain"`, `"rise"`, `"fly"`, `"spin"`, `"grow"`, `"peek"` or `"burst"`. `effect` is any of the scenes and effects of the app, by the name you see under Styles. One entry can have a color, a sound and a picture at the same time.
+
+`"with": "sky night"` waits for company: the effect only comes when one of these words is sung in the same line, too.
+
+### Effects with a name
+
+```
+"effects": [
+  { "name": "Paper stars", "file": "effects/paper-stars.js", "words": "star wish", "genres": "pop indie" },
+  { "name": "Ducks", "picture": "duck.png", "move": "rain", "words": "duck pond" }
+]
+```
+
+An effect shows up under **Styles, Scenes**, and every other mod and all code can set it off by its name. `genres` play it on big moments of that music. The file hands back a function that draws:
+
+```
+return {
+  seconds: 3,
+  draw(g, e) {
+    g.fillStyle = e.colors[0];
+    g.fillRect(e.x, e.y - e.t * 20 * e.u, 6 * e.u, 6 * e.u);
+  },
+};
+```
+
+What `e` knows: `t` (seconds since it began), `left` (seconds until it is over), `x` and `y` (where the word stands), `W`, `H`, `u`, `colors`, and `random(i)`, which stays the same for the same `i` while the effect runs.
+
+### Rides
+
+A ride carries the words past, the way the cars and the dragon do.
+
+```
+"rides": [
+  { "name": "Snail", "picture": "snail.svg", "path": "hills", "width": 4.2, "height": 2.5, "genres": "folk lofi", "line": "#3f7d5a" }
+]
+```
+
+| Name | What it means |
+|---|---|
+| `path` | `"road"`, `"flat"`, `"hills"`, `"air"` or `"sea"`. In the air there is no ground |
+| `width`, `height` | how big the picture is, measured in letters |
+| `above` | how far it stands above the line, about 0.7 |
+| `line`, `dashes` | the colors of the ground and of the lines on it |
+| `boxes` | `true` puts every word into a box, like the wagons of a train |
+| `landscape` | one of the landscapes of the app behind it |
+
+### A picture of the sound
+
+```
+"visualizers": [{ "name": "City lights", "file": "city-lights.js", "genres": "edm synth", "how": "often" }]
+```
+
+The file hands back `{ draw(g, t) { ... } }`. `t.bands` has 28 numbers from 0 to 1, from the bass to the cymbals. Everything else is the same as for a background. It comes in choruses that it fits, or always when somebody picks it under Settings, Graphics.
+
+### Somebody for the band
+
+```
+"musicians": [
+  { "name": "Triangle", "file": "triangle.js", "genres": "classic kids" },
+  { "name": "Robot at the piano", "instead": "piano", "picture": "robot.png" }
+]
+```
+
+With `instead` somebody who is there already gets another look. Without it a new instrument joins the music in `genres`. Everything is measured in people: somebody who stands on the stage is 1 high, the feet are at 0, 0, and up is minus. A picture bounces with the beat by itself. A file with code can do more: `play(e)` says how the person stands and draws what is `behind`, `between` and in `front`, and `draw(g, e)` draws all of it without a person. The template has an example with every name.
+
+### Kinds of music and moods
+
+```
+"genres": [{
+  "name": "Sea shanty", "stores": ["shanty", "maritime"], "like": "folk",
+  "moods": "anthem party", "colors": ["#2ea6c9", "#ffb703", "#f4ead2"],
+  "rides": "Surf", "effects": "Ship", "moves": "sway", "meanings": { "rum": "Bubbles" }
+}],
+"moods": [{
+  "name": "Homesick", "like": "Nostalgic", "energy": 0.25, "brightness": 0.45,
+  "words": "home mama porch kitchen", "colors": ["#e0a06a", "#6a7fb0", "#fff0d8"]
+}]
+```
+
+`stores` are the names that music stores use for it. What you leave out is taken from the one in `like`. `meanings` tells which effect a word has in this music only. The `words` of a mood speak for it, and `energy` and `brightness` from 0 to 1 say how the music sounds that it goes with.
+
+### Another language
+
+```
+"languages": [{ "name": "Deutsch", "file": "deutsch.json" }]
+```
+
+**Make a mod**, **A language** gives you a file with every text of the app. Write yours behind each one:
+
+```
+{
+  "Now playing": "Läuft gerade",
+  "{} moves. Some wait for a word.": "{} Bewegungen. Manche warten auf ein Wort."
+}
+```
+
+`{}` is a number or a name that the app fills in. What stays empty stays English, so you can begin with the menu and go on from there. The words of songs are never touched. For a language that is written from right to left add `"direction": "right to left"`.
+
+### Leave something out
+
+```
+"without": { "backgrounds": "Tunnel, Lava", "themes": "Receipt", "rides": "Surf", "words": "gold money" }
+```
+
+These things do not show up by themselves while the mod is on. `words` in this list set nothing off. The other names are `letterings`, `entrances` and `exits`.
+
+### How one line turns into the next
+
+```
+"transitions": [{ "name": "Curtain", "style": "curtain.css", "ms": 600, "how": "often" }]
+```
+
+```
+.old { animation: lift .4s ease-in forwards; }
+.new { animation: reveal .6s ease-out both; }
+@keyframes lift { to { transform: translateY(-60u); opacity: 0; } }
+@keyframes reveal { from { clip-path: inset(0 50%); } to { clip-path: inset(0 -10%); } }
+```
+
+`.old` is the line that goes and `.new` the one that comes. `.picture` is what is behind them, `.stage` both lines together. `var(--dir)` is 1 for one line and -1 for the next, so that things can go left and right in turn. The mod **Reel lyrics** that comes with the app has fourteen of them. Press **Look inside** to get a copy.
+
+### A world for the words
+
+A theme draws the words in its own way: a chat, a newspaper, a video. It is a file with code:
+
+```
+return {
+  name: "Notebook",
+  about: "Somebody writes the song down",
+  make(stage) {
+    const page = Lyrics.element("div.page");
+    stage.box.append(page);
+    return {
+      line(i) { page.textContent = ""; stage.write(page, i); },
+      word(i, j) { /* word j of line i is sung */ },
+      frame(t) { /* many times a second */ },
+    };
+  },
+};
+```
+
+```
+"themes": [{ "file": "notebook.js", "style": "notebook.css" }]
+```
+
+`soon(i, seconds)` comes a moment before a line, `over(i)` after it, `end()` when the theme leaves. The template explains everything `stage` can do.
+
+### Songs with your own notes and look
+
+The quick way: play the song, open the menu, go to **Songs** and press **Make my own notes**. Play along with the keys of the game while it records, then move the notes around until they feel right.
+
+A song is a folder with a `song.json`:
+
+```
+{
+  "title": "Paper Rocket",
+  "artist": "The Template Band",
+  "links": { "spotify": "https://open.spotify.com/track/..." },
+  "map": "map.txt",
+  "words": "words.lrc",
+  "look": { "mood": "Uplifting", "background": "Galaxy" },
+  "sections": [
+    { "at": 41.5, "background": "Star warp", "size": 120 }
+  ]
+}
+```
+
+`look` counts for the whole song and `sections` from that second on. The names are the ones you see in the menu.
+
+The notes are a text that is easy to read:
+
+```
+bpm: 120
+first beat: 0.4
+
+level: Hard
+b8     2
+b9     3   b2
+b12    1+4
+14.50  5
+14.75  3   1.5   *
+```
+
+- `b8  2` is a note on beat 8 in lane 2. `14.50  5` is one at second 14.5 in lane 5. Use whichever you like.
+- A length holds the note: `b2` for two beats, `1.5` for one and a half seconds.
+- `1+4` are two notes at once. A `*` makes a note glow for the overdrive.
+- Levels are Easy, Medium, Hard, Expert and Expert+. A level that is missing is made from the next harder one.
+
+### Skins for Hit the beat
+
+```
+"skins": [{
+  "name": "Jelly",
+  "colors": ["#ff5d8f", "#ffb13d", "#6be675", "#4cc9ff", "#b48bff"],
+  "notePicture": "jelly.svg",
+  "roadPicture": "road.png",
+  "hits": "Confetti",
+  "font": "Bubble"
+}]
+```
+
+Five colors, one for each lane. In a note picture the color of its lane shines through wherever the picture is clear.
+
+### Settings that come with the mod
+
+```
+"settings": { "lettering": "Gummy", "transitions": "Curtain", "size": 110 }
+```
+
+They count while the mod is on, as long as nobody has picked something else.
+
+### Code
+
+`"code": "mod.js"` runs a file. In it, `Lyrics` is all you need.
+
+**Hear what happens**
+
+```
+Lyrics.on("line", (line) => { if (/hello/i.test(line.text)) Lyrics.say("Hello to you, too"); });
+```
+
+| Event | What you get |
+|---|---|
+| `song` | `title`, `artist`, `cover`, `length` |
+| `section` | `kind`, `chorus`, `mood`, `energy` |
+| `line` | `text`, `words`, `start`, `number`, `element` |
+| `word` | `text`, `start`, `end`, `element` |
+| `beat` | `number`, `bar`, `first` (true on the first beat of a bar) |
+| `mood` and `genre` | its name, when it turns |
+| `drop` | the second at which it came |
+| `instruments` | a list like `["piano", "drums"]`, when somebody joins or leaves |
+| `play`, `pause` and `seek` | the song, or the second it went to |
+| `game` | the name of the game that began, or an empty text when it is over |
+| `setting` | all settings by their names, when one has changed |
+| `frame` | the same `t` as for a background |
+| `hit` and `miss` | a note in Hit the beat |
+
+**Do things**
+
+| Name | What it does |
+|---|---|
+| `Lyrics.now` | the song, the line, the beat, the mood and everything else about this moment |
+| `Lyrics.say("Hi")` | shows a short message |
+| `Lyrics.fire("Confetti")` | sets off an effect |
+| `Lyrics.shake(0.5)`, `Lyrics.flash(0.5)` | shakes the picture, or lights it up |
+| `Lyrics.play("pop.wav")` | plays a sound of the mod |
+| `Lyrics.set({ mood: "Party" })` | changes a setting. `Lyrics.choices("mood")` lists what there is |
+| `Lyrics.player.toggle()` | play and pause. Also `next()`, `previous()` and `seek(seconds)` |
+| `Lyrics.save("x", 1)`, `Lyrics.load("x", 0)` | remembers something for the next time |
+| `Lyrics.every(2, f)`, `Lyrics.after(2, f)` | calls f every two seconds, or once in two seconds |
+| `Lyrics.element("div.box", {}, "text")` | makes an element for the page |
+| `Lyrics.file("a.png")`, `Lyrics.text("a.txt")` | the address or the text of a file in the mod |
+| `Lyrics.random("seed")` | a number from 0 to 1 that is always the same for the same seed |
+
+**Add things**: everything that can stand in `mod.json` can also be added with code: `addBackground`, `addColors`, `addLettering`, `addFont`, `addEntrance`, `addExit`, `addMotion`, `addTransition`, `addWords`, `addEffect`, `addRide`, `addVisualizer`, `addMusician`, `addGenre`, `addMood`, `addTheme`, `addSkin`, `addSong`, `addLanguage`, `addStyle` and `without`. Each of them hands back a function that takes the thing away again. And some things only code can add:
+
+| Name | What it does |
+|---|---|
+| `Lyrics.addLayer(draw)` | draws over the picture and behind the words. With `{ front: true, draw }` in front of them |
+| `Lyrics.addMove({ name, words, run })` | makes the word itself move. `run(element, ms)` |
+| `Lyrics.addOption({ key, name, choices })` | a choice on the page of your mod. `Lyrics.option(key)` reads it |
+| `Lyrics.addPage({ name, draw })` | a page in the menu |
+| `Lyrics.addGame({ name, start, frame, press, move })` | a whole game made from the words and the beat |
+| `Lyrics.addShow({ title, artist, sections })` | a show of its own for one song |
+| `Lyrics.addKey({ key, name, run })` | a key. It is listed in the help. With `games: true` it also works in games |
+| `Lyrics.addButton({ name, run })` | a button in the bar at the bottom |
+| `Lyrics.addPlayer({ name, now, control })` | follows music from somewhere else |
+| `Lyrics.addLyrics({ name, find })` | another place to look for the words of a song |
+
+You never have to clean up. When the mod is switched off, everything it added is taken away again.
+
+#### A game
+
+```
+Lyrics.addGame({
+  name: "Word basket",
+  about: "Catch the words",
+  start(G) { G.x = 0.5; },
+  notes(G) { /* G.words is there: text, start, end, line */ },
+  frame(g, G) { /* draw. G.t is the second of the song */ },
+  press(key, G) { /* "left", "right", "up", "down", "ok", "alt" */ },
+  move(p, G) { G.x = p.x / G.W; },
+});
+```
+
+`G.gain(100)` gives points, `G.lose()` costs energy, `G.say("Nice")` shows a word, `G.stick` has the sticks of the controller, `G.colors` the colors of the song. Score, combo, result, best scores, keys and controllers are taken care of. The game shows up on the page Games by itself.
+
+#### A show for one song
+
+```
+Lyrics.addShow({
+  title: "Paper Rocket",
+  artist: "The Template Band",
+  sections: [
+    { at: 0, draw(g, t) { /* the night before the start */ } },
+    { at: 12, draw(g, t) { /* the countdown. t.since: seconds in this section, t.progress: 0 to 1 */ } },
+  ],
+  word(w) { if (w.text === "pop") Lyrics.flash(0.4); },
+});
+```
+
+#### A player
+
+`now` is asked once a second and says what is playing, or nothing. `control` gets `"toggle"`, `"next"`, `"previous"` or `"seek"` with a second.
+
+```
+Lyrics.addPlayer({
+  name: "The server at home",
+  async now() {
+    const r = await (await fetch("http://192.168.0.10:8096/now")).json();
+    return r && { title: r.title, artist: r.artist, position: r.seconds, length: r.length, playing: r.on, cover: r.picture };
+  },
+  control: (what, second) => fetch(`http://192.168.0.10:8096/${what}?to=${second || 0}`),
+});
+```
+
+The players of the computer go first. With `first: true` yours does. A page may only talk to servers that allow it (CORS), so a server of your own has to send `Access-Control-Allow-Origin: *`.
+
+#### A place for words
+
+```
+Lyrics.addLyrics({
+  name: "My library",
+  first: true,
+  async find(song) {
+    const r = await fetch(`https://words.example/${encodeURIComponent(song.artist)}/${encodeURIComponent(song.title)}`);
+    return r.ok ? r.text() : "";
+  },
+});
+```
+
+`find` hands back a text with times like `[00:12.50]First line`, a plain text (Auto sync finds the times), a list of `{ text, start }`, or nothing. With `first: true` it is asked before the open library, otherwise when that does not know the song. Only use sources that allow it.
+
+#### Change anything
+
+Every part of the app can be reached by the name it has in the source code:
+
+```
+Lyrics.change("Stage.confettigun.d", (seconds) => seconds * 2);
+Lyrics.change("Arcade.LV", ["Relaxed", "Normal", "Mean"]);
+Lyrics.parts.Moods.hyper.speed;
+```
+
+Is it a function, then `wrap` puts something around it. Your function gets the old one first, and then everything that it was called with:
+
+```
+Lyrics.wrap("moodText", (old, mood) => old(mood) + "!");
+```
+
+`change` and `wrap` put the old value back when the mod goes off, and a mistake in a wrapped function never stops the app: the old one is used. To find the names, look into `src/` in the source code: whatever stands there as `var Something = ` is `Lyrics.parts.Something`. The website has a list of all of them, with the file each one lives in, and `docs/ARCHITECTURE.md` says which file does what. `Lyrics.show` is the show that is running, with everything it knows at this moment.
+
+Such changes can break when a new version of the app moves things around. The other ways above stay the same.
+
+### Share it
+
+**Share** makes one file that ends in `.lyrpack`. Others open it with a double click, drop it onto the window, or press **Add a mod**. Before anything is added they see what is in it.
+
+A `.lyrpack` is an ordinary zip file. If you rename it to `.zip` you can look inside, and if you zip the folder of a mod and rename it, that works as well.
+
+### When something does not work
+
+- Look at the page **Mods**. Mistakes are listed there with file and line, and **Show me** jumps to the place.
+- Nothing happens and there is no mistake? Set `"how": "always"`, or pick the thing yourself under Styles.
+- A background is black: a shader has a mistake in it. The message says in which line.
+- Code that fails again and again is left out until you save the mod the next time. The show goes on in any case.
+
+### What is safe
+
+A mod without code can only add pictures, styles, sounds, words and songs. A mod **with** code can change everything inside of Lyrics and can use the internet, so the app asks before it runs code from somebody else, and asks again when that code has changed. Code of a mod is kept away from your files and programs, and from the part of the app that talks to the computer. Still, only add code from people you trust.
+
+---
+
+## Everything a mod can use
+
+This is the complete list. [Make your own mod](#make-your-own-mod) explains the same things one after the other, with examples. All names of backgrounds, letterings, effects and so on are in [the lists of names](#lists-of-names), and all parts of the app that `Lyrics.change` can reach are in [the list of parts](#parts-of-the-app).
+
+### mod.json
+
+| Name | What it holds |
+|---|---|
+| `name`, `author` (or `by`), `version`, `about` | what the page Mods shows |
+| `needs` | the oldest version of Lyrics that it works with, such as `"7.1"` |
+| `settings` | settings that count while the mod is on: `{ "mood": "Party", "size": 110 }` |
+| `options` | choices on the page of the mod: `key`, `name`, `choices` or `min` and `max`, `value`, `about` |
+| `without` | things that the app leaves out: `backgrounds`, `letterings`, `entrances`, `exits`, `themes`, `rides`, `words` |
+| `style` | a `.css` file for the whole app |
+| `code` | a `.js` file, or a list of them |
+
+These hold a list of things. Fields that nearly all of them know: `name`, `genres`, `moods`, `energy`, `how` and `only` ([where something fits](#where-something-fits)).
+
+| Name | Fields |
+|---|---|
+| `backgrounds` | `file` (picture, film, `.glsl` or `.js`), `move`, `dark`, `light` |
+| `colors` | `name`, `colors` |
+| `fonts` | `name`, `file` |
+| `letterings` | `name`, `style`, `font`, `size` |
+| `entrances`, `exits`, `motions` | `name`, `style` |
+| `transitions` | `name`, `style`, `ms`, `hit` (when the new line lands, from 0 to 1) |
+| `words` | `words`, `with`, `color`, `sound`, `volume`, `picture`, `move`, `effect`, `size`, `seconds`, `front` |
+| `effects` | `name`, `file`, or `picture` with `move`; `words`, `seconds`, `front` |
+| `rides` | `name`, `picture`, `path`, `width`, `height`, `above`, `line`, `dashes`, `boxes`, `landscape`, `wobble` |
+| `visualizers` | `name`, `file` |
+| `musicians` | `name`, `file` or `picture`, `instead`, `width`, `height`, `seat` |
+| `genres` | `name`, `stores`, `like`, `moods`, `colors`, `rides`, `effects`, `moves`, `meanings` |
+| `moods` | `name`, `like`, `energy`, `brightness`, `speed`, `words`, `colors`, `hue` |
+| `themes` | `file`, `style`, `words` that call for it, `come` (how it appears), `tall` |
+| `skins` | `name`, `colors`, `shape`, `notePicture`, `road`, `roadPicture`, `hits`, `font`, `glow` |
+| `songs` | the folder of a song, or its fields: `title`, `artist`, `links`, `map`, `words`, `look`, `sections`, `sound`, `cover`, `score` |
+| `languages` | `name`, `file`, `direction` |
+
+### Lyrics
+
+In a mod, `Lyrics` is all you need. In the tools of the browser it is not there: it belongs to one mod, and everything it adds goes away with the mod.
+
+#### Know
+
+| Name | What it is |
+|---|---|
+| `Lyrics.now` | this moment, see below |
+| `Lyrics.version` | the version of the app |
+| `Lyrics.mod` | what stands in your `mod.json` |
+| `Lyrics.show` | the show itself, with everything it knows. This can change with new versions |
+| `Lyrics.choices("mood")` | all names for a setting |
+
+`Lyrics.now` has `song` (`title`, `artist`, `cover`, `length`), `time`, `playing`, `bpm`, `beat`, `line`, `lines` (all lines with `text`, `start` and `words`), `mood`, `genre`, `energy`, `chorus`, `colors`, `instruments`, `game` and `settings`.
+
+#### Hear
+
+| Name | What it does |
+|---|---|
+| `Lyrics.on(event, f)` | calls `f` when something happens |
+| `Lyrics.every(seconds, f)` | calls `f` again and again |
+| `Lyrics.after(seconds, f)` | calls `f` once, later |
+
+Events: `song`, `section`, `line`, `word`, `beat`, `drop`, `mood`, `genre`, `instruments`, `play`, `pause`, `seek`, `setting`, `game`, `hit`, `miss` and `frame`. [What each one brings along](#code).
+
+#### Do
+
+| Name | What it does |
+|---|---|
+| `Lyrics.say(text, seconds)` | shows a short message |
+| `Lyrics.set({ name: value })` | changes settings |
+| `Lyrics.fire(name, element)` | sets off an effect, at a word if you give one |
+| `Lyrics.shake(strength)` | shakes the picture, from 0 to 1 |
+| `Lyrics.flash(strength)` | lights it up |
+| `Lyrics.play(file, { volume })` | plays a sound of the mod |
+| `Lyrics.player` | `toggle()`, `next()`, `previous()`, `seek(second)` |
+
+#### Add
+
+Each of these gives back a function that takes the thing away again. You only need it when something should go while the mod stays on.
+
+| Name | What it adds |
+|---|---|
+| `Lyrics.addBackground(o)` | a moving picture: `{ name, draw(g, t) }`, `{ name, shader }` or `{ name, file }` |
+| `Lyrics.addColors(o)` | a set of colors |
+| `Lyrics.addFont(o)` | a typeface |
+| `Lyrics.addLettering(o)` | a look for the letters |
+| `Lyrics.addEntrance(o)`, `Lyrics.addExit(o)`, `Lyrics.addMotion(o)` | how words come, leave, and move while they stand |
+| `Lyrics.addTransition(o)` | how one line turns into the next |
+| `Lyrics.addWords(o)` | what words set off. With `run(element, info)` it can be anything |
+| `Lyrics.addEffect(o)` | an effect with a name: `{ name, draw(g, e), seconds, words }` |
+| `Lyrics.addMove(o)` | a move of the word itself: `{ name, words, run(element, ms), big, pause }` |
+| `Lyrics.addRide(o)` | something that carries the words: `{ name, picture or draw, path }` |
+| `Lyrics.addVisualizer(o)` | a picture of the sound: `{ name, draw(g, t) }` |
+| `Lyrics.addMusician(o)` | somebody for the band |
+| `Lyrics.addGenre(o)`, `Lyrics.addMood(o)` | a kind of music, a mood |
+| `Lyrics.addTheme(o)` | a world for the words: `{ name, make(stage) }` |
+| `Lyrics.addSkin(o)` | a look for Hit the beat |
+| `Lyrics.addSong(o)` | a song with notes, words and a look |
+| `Lyrics.addShow(o)` | a show for one song |
+| `Lyrics.addGame(o)` | a game |
+| `Lyrics.addPlayer(o)` | a source of music: `{ name, now(), control(what, second), every, first }` |
+| `Lyrics.addLyrics(o)` | a source of words: `{ name, find(song), first }` |
+| `Lyrics.addLanguage(o)` | a language: `{ name, texts, direction }` |
+| `Lyrics.addLayer(o)` | draws on top: `{ draw(g, t), front, always }` |
+| `Lyrics.addPage(o)` | a page in the menu: `{ name, draw(box) }` |
+| `Lyrics.addOption(o)` | a choice on the page of the mod |
+| `Lyrics.addKey(o)` | a key: `{ key, name, run, games }` |
+| `Lyrics.addButton(o)` | a button in the bar: `{ name, run }` |
+| `Lyrics.addStyle(css)` | a style for the whole app |
+| `Lyrics.without(o)` | leaves things out |
+
+#### Keep
+
+| Name | What it does |
+|---|---|
+| `Lyrics.save(name, value)`, `Lyrics.load(name, otherwise)` | remembers something for the next time |
+| `Lyrics.option(key)` | what somebody has chosen on the page of the mod |
+| `Lyrics.file(name)` | the address of a file in the mod |
+| `Lyrics.text(name)` | the text of a file in the mod |
+
+#### Help with drawing
+
+| Name | What it does |
+|---|---|
+| `Lyrics.element("div.box", { title: "Hi" }, "text")` | an element for the page |
+| `Lyrics.random(seed)` | a number from 0 to 1, always the same for the same seed |
+| `Lyrics.mix(a, b, k)` | from `a` to `b` |
+| `Lyrics.clamp(v, a, b)` | keeps `v` between `a` and `b` |
+| `Lyrics.ease.in(k)`, `Lyrics.ease.out(k)`, `Lyrics.ease.back(k)` | softer ways from 0 to 1 |
+
+#### Change
+
+| Name | What it does |
+|---|---|
+| `Lyrics.parts` | every part of the app, by its name in the source |
+| `Lyrics.change("Name.field", value or f(old))` | puts something else in its place |
+| `Lyrics.wrap("name", f(old, ...))` | puts something around a function |
+
+### t: what drawings know
+
+Backgrounds, visualizers, layers and `frame` get `(g, t)`. `g` is an ordinary [canvas](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D).
+
+| Name | What it is |
+|---|---|
+| `t.W`, `t.H` | the size of the picture |
+| `t.u` | one hundredth of its height. Multiply sizes with it, and they fit every window |
+| `t.time` | the second of the song |
+| `t.now` | seconds since the drawing began |
+| `t.dt` | seconds since the last picture |
+| `t.beat` | 1 on the beat, then falling to 0 |
+| `t.phase` | from 0 to 1 between two beats |
+| `t.bpm`, `t.bass`, `t.level` | tempo, bass and loudness |
+| `t.spectrum` | 28 numbers from the bass to the cymbals. In a visualizer they are called `t.bands`, and are smoother |
+| `t.colors` | three colors of the song |
+| `t.energy`, `t.chorus`, `t.mood`, `t.genre`, `t.playing` | what goes on in the song |
+
+An effect gets `e` instead: `t`, `left`, `x`, `y`, `W`, `H`, `u`, `colors` and `random(i)`.
+
+### Shaders
+
+A `.glsl` file has a function `vec3 S(vec2 u)` that gives the color of a point. `u.y` goes from -1 to 1, and `u.x` as far as the window is wide.
+
+| Name | What it is |
+|---|---|
+| `T` | seconds, for everything that moves |
+| `B` | 1 on the beat, then falling to 0 |
+| `L`, `E` | how loud the bass is, and how much is going on, from 0 to 1 |
+| `a`, `b`, `c` | the three colors of the song |
+| `pal(x)` | any color between them, `x` from 0 to 1 |
+| `eq(x)` | how loud the sound is at `x`, from 0 (low) to 1 (high) |
+| `ns(p)`, `fb(p)` | soft noise from 0 to 1, and the same with more detail, like clouds |
+| `rt(x)` | turns: `rt(.5) * u` |
+| `R` | the size of the window |
+
+Every number needs a point: `2.` and not `2`.
+
+### stage: what themes work with
+
+Sizes are in units: a hundred of them are as high as the picture.
+
+| Name | What it is |
+|---|---|
+| `stage.box` | the element that everything goes into |
+| `stage.song`, `stage.artist`, `stage.cover` | what plays |
+| `stage.lines` | the lines of this part, with `text`, `start` and `words` |
+| `stage.write(element, i)` | puts line `i` into an element, one span for every word. A word has the class `on` when it is sung and `was` afterwards |
+| `stage.type(element, i)` | writes line `i` letter by letter |
+| `stage.fit(element, width, height, max)` | makes the text as large as it fits |
+| `stage.animate(element, frames, ms)`, `stage.later(f, seconds)` | movement, and something for later |
+| `stage.canvas(width, height)` | a canvas in the right sharpness |
+| `stage.width`, `stage.height`, `stage.unit`, `stage.upright` | the space there is |
+| `stage.quality`, `stage.still`, `stage.quick` | how much the computer can do, whether it stands still, whether lines are only put back |
+| `stage.random()`, `stage.pick(list)` | chance that is the same every time this song plays |
+| `stage.paper(element, kind, size)` | paper, wood, cloth and other surfaces |
+
+`make(stage)` gives back `soon(i, seconds)`, `line(i)`, `word(i, j)`, `letter(i, j)`, `over(i)`, `frame(t)` and `end()`, as many of them as you need.
+
+### G: what games work with
+
+A game has `start(G)`, `notes(G)`, `frame(g, G)`, `press(key, G)`, `move(point, G)`, `name`, `about` and `picture`, a file for the page Games.
+
+| Name | What it is |
+|---|---|
+| `G.t`, `G.dt`, `G.dur`, `G.playing`, `G.jump` | the second of the song, the time since the last picture, the length, whether it plays, whether somebody jumped |
+| `G.W`, `G.H`, `G.u` | the size, and one hundredth of the height |
+| `G.words` | all words with `text`, `start`, `end` and `line` |
+| `G.beats` | the beats where nobody sings |
+| `G.beat`, `G.phase` | as in `t` |
+| `G.colors` | the colors of the song |
+| `G.level` | 0 easy, 1 normal, 2 hard |
+| `G.gain(points)`, `G.lose(energy)` | the score with its combo, and a mistake |
+| `G.score`, `G.combo`, `G.best`, `G.energy` | where things stand |
+| `G.say(text, color)` | a word in the middle |
+| `G.rumble(strength, ms)` | shakes the controller |
+| `G.stick` | the two sticks as four numbers from -1 to 1 |
+| `G.dev` | `"keys"`, `"mouse"`, `"touch"` or `"pad"` |
+
+`press` gets `"left"`, `"right"`, `"up"`, `"down"`, `"ok"` and `"alt"`, whatever somebody plays with.
+
+---
+
+## Lists of names
+
+These are the names that settings, mods and songs use. They are the same ones that you see in the menu, and it does not matter how you write them: `Lava lamp`, `lava lamp` and `lavalamp` are the same. Mods can add more.
+
+The lists are taken from the app by `tools/names.py`.
+
+### Backgrounds
+
+`background` in settings, songs and `without`.
+
+Auto, Tunnel, Liquid, Sunset, Warp, Kaleido, Galaxy, Lava lamp, City, Rainy, Clouds, Neon road, Laser hall, Hex tunnel, Circuit, Spectrum wall, Light leaks, Liquid chrome, Broken signal, Old screen, Hologram foil, Toxic slime, Strobe room, Brick wall, Night city, Smoke and lights, Black and gold, Flashbulbs, Fast lane, Neon signs, Embers, Molten rock, Thunderhead, Halftone poster, Scratched film, Stage lights, Speaker stack, Comic burst, Confetti, Mirror ball, Candy waves, Kaleido bloom, Glass bubbles, Glitter, 8-bit sky, Fiesta lights, Golden hour, Cabin light, Open sky, Rain on glass, Spinning vinyl, Velvet curtain, Noir blinds, Lantern night, Silk lines, Northern lights, Deep water, Nebula, Paper cut, Watercolor, Ink in water, Newsprint, Pencil sketch, Blueprint, Chalkboard, Stained glass, Contour lines, Tile mosaic, Palm shade, Folded paper, Harp strings, Cherry blossom, Snowy night, Desert dunes, Cathedral light, Misty peaks, Clockwork, Night jungle, Heart lights, Star warp, Low fog, Soft bokeh, Sun rays, Comeback stage, Light stick ocean, Neon alley, Hanok night, Dancheong, Rainbow bridge, Photocard foil, Glitter rush, Color set, Light frames, Chrome hearts, Y2K stars, Cotton sky, Black roses, Butterflies, Laser cage, Pool party, Finale, Rainbow sleeves, City hill, Halftone pop, Checker dream, Color smoke, Crystal hall, Moon gate, Sticker wall
+
+### Letterings
+
+`lettering`.
+
+Auto, Neon, Chrome, Fire, Rainbow, 3D, Holo, Clean, Gold, Ice, Ink, Outline, Pastel, Elegant, Marker, Western, Blackletter, Stencil, Graffiti, Disco, Deco, Script, Typewriter, Sci-fi, Groovy, Cinema, Poster, Folk hand, Modern, Luxe, Terminal, Comic, Bubblegum, Pixel, Classic, Handwritten, Broken, Member colors, Photocard foil, Jelly, Sticker, LED wall, Glitter, Comeback, Liquid chrome, Soft light, Reel captions, Boxed captions, Yellow pop
+
+### How words come in
+
+`entrance`.
+
+Auto, Slam, Flip, Scatter, Stretch, Spin, Drop, Glitch, Swing, Blur, Type, Rise, Fold, Unfold, Swipe, Ink, Snap, Drift, Bubble, Tumble, Flicker, Tracking, Typer, Zoom in, Skate, Stamp, Orbit, Smoke, Wave
+
+### How they move while they stand
+
+`motion`.
+
+Auto, Still, Wave, Bounce, Jitter, Float, Breathe, Sway, Pulse, Shiver, Buzz, Tide
+
+### How they leave
+
+`exit`.
+
+Auto, Zoom, Explode, Fall, Melt, Rise away, Sink, Swipe left, Swipe right, Blur out, Fold away, Shrink, Cut, Dust, Curtain, Drift apart, Stomp
+
+### One line into the next
+
+`transitions`. The first ones say how often.
+
+Often, Now and then, Every line, Off, Swipe up, Whip pan, Punch in, Snap back, Spin cut, Flash cut, Shake cut, Slice, Smear, Glitch cut, Card flip, Photo stack, Soft swipe, Cross blur
+
+### Themes for the words
+
+`theme`.
+
+Auto, Texting, Code, Letter, Breaking news, Adventure game, Movie, Cork board, Livestream, Typewriter, Departure board, Front page, Comic book, Neon sign, Karaoke room, End credits, Scrapbook, Home video, Posts, Search, Receipt, Chalkboard, Graffiti wall, Poster wall, Old computer, Jump and run, Metro map, Foggy window, Card section, Reels
+
+### Rides
+
+`ride`.
+
+Auto, Stairs, Road trip, Skywriter, Night train, Balloons, Comet, Sleigh, Witch, Rollercoaster, Surf, Street race, Night rider, Lowrider, Graffiti train, Helicopter, Pickup truck, On horseback, Night sail, Starship, Dragon flight, Skateboard, Sky whale, Paper boat, Scooter for two, Fighter jet, Tour bus, Scooter
+
+### Colors
+
+`colors`.
+
+Auto, Vapor, Toxic, Dusk, Ice, Mono, My hue, Album only, Candy, Gold, Forest, Ocean, Ember, Noir
+
+### Moods
+
+`mood`, and `moods` when something should fit a mood.
+
+Auto, Hyper, Melancholy, Dreamy, Romantic, Fierce, Chill, Nostalgic, Uplifting, Christmas, Halloween, Euphoric, Party, Anthem, Summer, Heartbreak, Lonely, Rainy Day, Ethereal, Cosmic, Sweet, Sensual, Dark, Storm, Lo-fi, Retro, Cozy Christmas, Eerie, Midnight Drive, Moody, Flex, Rage, Groove, Serene
+
+### Kinds of music
+
+`genre`.
+
+Auto, Off, Hip-hop, R&B, Electronic, Bass music, Synthwave, Rock, Metal, Punk, Indie, Country, Folk, Jazz & blues, Soul & funk, Latin, Reggae & Afro, K-pop & J-pop, Pop, Classical & film, Lo-fi & ambient, Gospel & worship, Holiday, Kids
+
+### Pictures of the sound
+
+`visualizer`.
+
+Auto, Off, Ring, Ridges, Ribbons, Orb
+
+### Typefaces
+
+`font`.
+
+Auto, Condensed, Futura, System, Didot, Marker
+
+For `genres` in a mod there are short names:
+
+`hiphop` (Hip-hop), `rnb` (R&B), `edm` (Electronic), `bass` (Bass music), `synth` (Synthwave), `rock` (Rock), `metal` (Metal), `punk` (Punk), `indie` (Indie), `country` (Country), `folk` (Folk), `jazz` (Jazz & blues), `soul` (Soul & funk), `latin` (Latin), `reggae` (Reggae & Afro), `kpop` (K-pop & J-pop), `pop` (Pop), `classic` (Classical & film), `lofi` (Lo-fi & ambient), `gospel` (Gospel & worship), `holiday` (Holiday), `kids` (Kids)
+
+### Other settings
+
+| Name | Choices |
+|---|---|
+| `themes` | Often, Now and then, All the time, When the words ask for it, Never |
+| `rides` | Mix, Lines only, Rides only |
+| `band` | In breaks, Always, Off |
+| `crowd` | Auto, Off, Always |
+| `lights` | Auto, Off, Lasers, Equalizer, Spotlights, Orbit, Everything |
+| `particles` | Auto, Off, Confetti, Hearts, Snow, Embers, Bubbles |
+| `bars` | On, Off |
+| `tape` | Off, VHS |
+| `effects` | On, Off |
+| `moves` | On, Off |
+| `drops` | On, Off |
+| `landscapes` | Auto, Styles, Landscapes |
+| `graphics` | Auto, Ultra, Medium, Low, Potato, High, Extreme, Custom |
+| `size` | a number from 50 to 170 |
+| `impact` | a number from 0 to 200 |
+| `speed` | a number from 10 to 300 |
+
+### Effects
+
+`effect` in the words of a mod, `effects` of a kind of music, and `Lyrics.fire("Confetti")`. The words next to an effect set it off in the show.
+
+| Effect | Words |
+|---|---|
+| Amp | amp, amps, distortion, feedback, guitar, guitarra, guitars, loudest, riff, riffs |
+| Anchor | anchor, anchors, barco, captain, harbor, marinero, pirate, pirates, sail, sailing, sailor, sailors, sails, ship, ships |
+| Angel | angel, angels, halo, heaven, wings |
+| Anvil | acero, anvil, blacksmith, forge, forged, hammer, hammers, hierro, iron, metal, steel |
+| Arcade | arcade, joystick, nintendo, pixel, pixels, retro, videogame |
+| Arm heart | saranghae, saranghaeyo |
+| Balloon | balloon, balloons, carnival, circus, fair |
+| Balloon animals | clown, clowns, juguete, juguetes, payaso, playtime, poodle, toy, toys |
+| Banjo | acoustic, banjo, bluegrass, fiddle, jamboree, mandolin, porch, serenade, serenata, ukulele |
+| Bass drop | bassline, basslines, dubstep, subwoofer, wobble, woofer |
+| Bees | bee, bees, buzz, buzzing, hive, sting, stung |
+| Bells | bell, bells, christmas, jingle, merry, mistletoe, reindeer, santa, sleigh, xmas |
+| Bicycle | bicicleta, bicycle, bike, bikes, childhood, cycling, pedal, playground, skateboard |
+| Big drum | janggu |
+| Big wave |  |
+| Bills | bank, bill, bills, broke, bucks, cheque, dollar, dollars, paid, pay, paycheck, payday, treasure, wealth, wealthy |
+| Black hole | abyss, blackhole, gravity, nothingness, singularity, void, vortex, wormhole |
+| Blocks | abc, alphabet, blocks, classroom, counting, escuela, homework, numbers, school, teacher |
+| Blood | bite, bled, bleed, bleeding, blood, bloody, scar, scars, vampire, vampires, wound, wounds |
+| Bloom |  |
+| Boat | boat, boats, cruise, sail, sailing, ship, ships, yacht, yachts |
+| Bolts | electric, electricity, electrify, shock, shocked, shocking, spark, sparks, static, volt, voltage, volts |
+| Boom | bam, bang, boom, hit, kill, killing, pow, shot |
+| Boombox | blasting, boombox, breakdance, funk, ghettoblaster, hiphop, mixtapes |
+| Boots | boot, boots, botas, hoedown, honkytonk, linedance, spurs, stomp, stomping |
+| Bright | bright, glow, light, lights, sun, sunshine |
+| Bubble tea | americano, boba, espresso, latte, smoothie |
+| Bubbles | bubble, bubbles, champagne, fizzy, pop, soda |
+| Bullets | bullet, bullets, gangster, gun, guns, gunshot, pistol, shoot, shooting, shots, trigger |
+| Burning heart |  |
+| Butterflies |  |
+| Butterfly | butterflies, butterfly |
+| Buzzing phone |  |
+| Cake | birth, birthday, cake, candle, candles |
+| Camera | camera, cameras, flash, paparazzi, photo, photos, picture, pictures, pose, selfie |
+| Campfire | bonfire, campfire, camping, firelight, fogata, hoguera, marshmallow, marshmallows, tent |
+| Candles | candle, candlelight, flicker, flickering, romance, shrine, vela, velas |
+| Candy | candy, cherry, lollipop, strawberry, sugar, sweetie |
+| Candy cane | cookie, cookies, eggnog, gingerbread, peppermint, stocking, stockings |
+| Car | audi, benz, bmw, car, cars, chevy, drive, driving, drove, ford, highway, honda, jeep, lexus, mercedes, nissan, ride, riding, tesla, toyota, wheels, whip |
+| Cards | ace, bluff, card, cards, jack, joker, king, poker, queen, solitaire |
+| Cassette | cassette, cassettes, mixtape, radio, stereo, tape, tapes, walkman |
+| Cat nap | afternoon, catnap, cozycat, gato, lazily, lazy, purr, purring, siesta |
+| Center stage | center, iconic, leader, legend, spotlight |
+| Chain | bling, cuban, drip, dripping, iced, icy, medallion, necklace, pendant |
+| Cheers | beer, bottle, bottles, cheers, drinks, drunk, liquor, tequila, tipsy, toast, vodka, whiskey, wine |
+| Chess | bishop, checkmate, chess, jaque, knight, knights, opponent, pawn, pawns, rival, rivals, rook, strategy |
+| Choir | aleluya, alleluia, amen, choir, chorale, gospel, hallelujah, hosanna, hymn, hymns |
+| Cinema | action, director, film, hollywood, movie, movies, scene, screen, starring |
+| Clapper | director, oscar, oscars, scene, scenes, screenplay, script |
+| Classroom | class, classroom, diploma, graduation, homework, school, student, students, teacher |
+| Claw machine | claw, doll, dolls, plushie, teddy |
+| Clock | clock, clocks, countdown, hour, hourglass, hours, minute, minutes, tick, ticking, tock |
+| Code | algorithm, bug, code, coder, coding, computer, error, hack, hacker, hacking, laptop, matrix, program, programmer, system, terminal |
+| Coffee | cafe, caffeine, coffee, espresso, latte, mug, tea |
+| Conductor | aria, conductor, crescendo, harmonies, harmony, maestro, overture |
+| Confetti | confetti, congrats, congratulations, hooray, hurray, popper, woohoo, yay |
+| Constellation | constellation, constellations, horoscope, stargazing, starlight, zodiac |
+| Countdown | comeback, countdown |
+| Crowd | applause, audience, clap, clapping, concert, crowd, crowds, everybody, fans, hands |
+| Crown | crown, king, prince, princess, queen, royal, throne |
+| Cupid | arrow, arrows, cupid, soulmate, valentine, valentines |
+| Curtain | broadway, curtain, curtains, drama, opera, showtime, stage, telon, theater, theatre |
+| Dance | body, dance, dancing, groove, move, party |
+| Dance crew | choreo, choreography, dancer, dancers, performance |
+| Dancers |  |
+| Dice | bet, bets, betting, casino, chance, dice, gamble, gambler, gambling, jackpot, luck, lucky, vegas |
+| Disco | boogie, club, clubs, dancefloor, disco, discoball, funky, groovy, mirrorball, nightclub |
+| DNA | chemistry, dna, evolution, experiment, formula-x, genetics, molecule, science, scientist |
+| Doom | annihilation, doom, endgame, extinction, ragnarok |
+| Door | door, doors, gate, gates, key, keys, open, opened, opening, unlock, unlocked |
+| Doves | bird, birds, dove, doves, free, freedom, libertad, paloma, palomas, peace, seagull, seagulls, sparrow, swallow |
+| Downpour |  |
+| Dragon | beast, demon, demons, devil, dragon, dragons, godzilla, hell, hellfire, inferno, satan |
+| Dream | dream, dreaming, dreams, fantasy, sleep |
+| Drift | burnout, dashboard, racecar, rims, skrt, tire, tires, wheels |
+| Drum kit | bateria, beats, cymbal, drum, drummer, drumming, drums, drumstick, drumsticks, percussion, snare, tambor, tambores |
+| Dumbbell | gym, heavy, lift, lifting, muscle, muscles, strength, stronger, sweat, workout |
+| Echo | echo, echoes, echoing, reverb, voices |
+| Equalizer | amplifier, decibel, decibels, rhythm, ritmo, sound, sounds, soundwave, soundwaves, treble |
+| Error windows | bug, bugs, corrupt, corrupted, crash404, error, errors, hack, hacked, hacker, malfunction, virus |
+| Explode | blast, blow-up, bomb, bombs, detonate, dynamite, explode, explodes, exploding, explosion, explosions, grenade, tnt |
+| Eyes | blink, eye, eyes, stare, stares, staring, vision, watching |
+| Falling code |  |
+| Falling stars |  |
+| Fan banner | fandom, together |
+| Fan dance | elegance, hanbok, tradition, traditional |
+| Finger heart | adorable, aegyo, cute, cutie, fingerheart |
+| Fire | burn, burnin, burning, fire, flame, flames, heat, hot, lit |
+| Fire and ice |  |
+| Fireflies | fireflies, firefly, glowing, lantern, lanterns, twinkle, twinkling |
+| Fireworks | celebrate, celebrating, celebration, festejo, fourth, fuegos, holiday, july, newyear |
+| Fish | aquarium, dolphin, fish, fishes, mermaid, reef, swim, swimming |
+| Flag | checkered, drift, drifting, finish, formula, nascar, nitro, race, raced, racer, turbo |
+| Flame jets | blaze, blazing, burner, fireball, flamethrower, fuego, incendio, pyro |
+| Flames |  |
+| Flashes | celebrities, celebrity, fame, famous, flash, flashes, flashing, glam, glamour, paparazzi |
+| Floating hearts |  |
+| Flowers | bloom, blooming, blossom, flower, flowers, garden, petal, petals, rose, roses, spring |
+| Flying notes |  |
+| Fruit rain | apple, apples, banana, bananas, coconut, coconuts, fresa, fruit, fruits, grape, grapes, lemon, lemons, limon, mango, mangoes, orange, oranges, peach, peaches, pineapple, sandia, watermelon |
+| Funny car | beep, beetle, bumper, clunker, golfcart, honk, honking, jalopy, minivan, scooter, tractor, van |
+| Gemstone | carat, emerald, flawless, gem, karat, priceless, ruby, sapphire |
+| Ghost | boo, ghost, ghosts, haunted, scary, spooky |
+| Ghosts |  |
+| Gift | gift, gifts, present, presents, wish, wishes |
+| Glass | crack, cracked, cracks, crash, crashed, crashing, crystal, fragile, glass, smash, smashed |
+| Glow sticks | fan, fandom, fluorescent, glowstick, glowsticks, lightstick, lightsticks, neon |
+| Gold rain | fortune, gems, jewelry, jewels, loot, platinum |
+| Guitar solo | cuerdas, fender, gibson, hendrix, shred, shredding, solo, string, strings, strum, strumming |
+| Hair bow | ballerina, bow, bows, coquette, ribbon, ribbons |
+| Handwriting | book, books, chapter, escribir, libro, novel, page, pages, pen, pencil, poem, poems, poet, poetry, stories, story, word, words, write, writes, writing, written, wrote |
+| Hats | cowboy, cowboys, cowgirl, cowgirls, fedora, gentleman, hat, hats, rodeo, sombrero |
+| Heart hands | abrazo, adore, adored, adoring, affection, beso, besos, cuddle, cuddles, hug, hugging, hugs, kissing, smooch, xoxo |
+| Heartbeat | adrenaline, alive, ekg, heartbeat, heartbeats, latido, latidos, pulse, pulses, vein, veins |
+| Heartbreak | broken, heartbreak, heartbreaker, heartbroken, shatter, shattered |
+| Hearts | babe, baby, crush, darling, heart, hearts, honey, kiss, kissed, kisses, love, loved, lovely, lover, lovers, lovin, loving |
+| Heli | chopper, heli, helicopter |
+| High water | drown, drowned, drowning, flood, flooding, sank, sink, sinking, submarine, underwater |
+| Hoops | baller, ballin, basketball, court, curry, dunk, dunking, hoop, hoops, jordan, kobe, lebron, swish |
+| Hourglass | hourglasses, patience, patiently, sand, wait, waiting |
+| Hypno | addict, addicted, addiction, hypnotic, hypnotize, hypnotized, mesmerize, mesmerized, mesmerizing, obsessed, obsession, trance |
+| Ice cream | cupcake, dessert, donut, donuts, helado, icecream, milkshake, popsicle, soda, sundae, vanilla |
+| Idea | brain, brains, genius, idea, ideas, lightbulb, realize, smart, think, thinking |
+| Infinity | destino, destiny, endless, eternal, eternity, eterno, fate, forevermore, infinite, infinito, infinity |
+| Jail | arrested, cage, caged, cell, chain, chained, chains, handcuffs, jail, prison, prisoner |
+| Jet | airport, flight, flights, jet, jets, pilot, plane, planes, takeoff |
+| Karaoke | karaoke, singalong |
+| Kite | breeze, brisk, cometa, kite, kites, meadow, soaring, spring, viento |
+| Lantern | beacon, faro, guiding, lamp, lamplight, lamps, linterna |
+| Laser | beam, beams, laser, lasers, lazer |
+| Laser show | edm, festival, hardstyle, lightshow, rave, raving, techno |
+| Leaves | autumn, forest, leaf, leaves, november, october, tree, trees, woods |
+| Letter | dear, diary, ink, letter, letters, paper, pen, sincerely, write, writing, written, wrote |
+| Letters | carta, cartas, envelope, envelopes, mailbox, postcard, stamp |
+| Level up | arcade, boss, game, games, gaming, hero, level, pixel, play, player, quest, respawn |
+| Levelup | boss, gamer, levels, player, quest, upgrade, upgraded |
+| Light speed | hyperspace, interstellar, lightspeed, rocketship, warp, warpspeed |
+| Light stick | concert, concerts, encore, lightstick, lightsticks |
+| Lipstick | labios, lips, lipstick, makeup, mouth, perfume, tongue |
+| Live hearts | chat, comments, followers, likes, live, online, stream, streaming, viral |
+| Lotus lanterns | lanterns, prayer, wishes |
+| Magic | abracadabra, enchant, enchanted, magic, magical, mystic, sorcery, spell, spells, wand, wizard |
+| Maracas | bongo, bongos, carnaval, conga, cumbia, mambo, maracas, merengue, rumba, salsa, samba |
+| Mask | disguise, facade, fake, mascara, mask, masks, masquerade, pretend, pretending |
+| Meteor | asteroid, asteroids, comet, comets, falling-star, impact, meteor, meteors |
+| Mic | encore, freestyle, karaoke, mic, microphone, perform, rapper, singer, spotlight |
+| Moon rabbit | bunnies, bunny, rabbit, rabbits |
+| Moto | ducati, harley, kawasaki, motorbike, motorcycle, motorcycles, wheelie, yamaha |
+| Mountain | climb, climbing, everest, hill, hills, mountain, mountains, peak, summit |
+| News | breaking, famous, gossip, headline, headlines, news, rumor, rumors, television, tv |
+| Noise | antenna, broadcast, disconnected, frequency, glitching, interference, noise, offline, signal |
+| Notes | beat, melody, music, sing, singing, song |
+| Nuke | apocalypse, armageddon, atom, atomic, doomsday, nuclear, nuke, nukes, radioactive, warhead |
+| Ocean | beach, ocean, sea, surf, tide, wave, waves |
+| Ornaments | carol, carols, eve, mistletoe, navidad, noel, ornament, ornaments, tinsel |
+| Palm trees | california, caribbean, havana, hawaii, isla, island, islands, miami, palm, palms, paradise, playa, tropical |
+| Paper plane | airplane, airplanes, avion, flight, flights, journey, plane, planes, travel, traveling, viaje, wanderlust |
+| Papers | gossip, headline, headlines, newspaper, newspapers, scandal |
+| Paws | bark, cat, cats, dog, dogs, kitten, kitty, meow, paw, paws, puppy, woof |
+| Petals | bouquet, daisy, lily, orchid, petals, rosebud, sunflower, sunflowers, tulip, tulips, violets |
+| Phone | call, called, calling, dm, facetime, message, messages, phone, phones, ring, ringing, text, texted, texting, texts, voicemail |
+| Photo booth | photobooth, selca, selfies |
+| Photocards | bias, collect, collecting, photocard, photocards |
+| Piano keys | chopin, keyboard, keys, melodia, pianist, piano, sonata |
+| Pinned photos | forget, forgot, memories, memory, note, notes, remember, reminder |
+| Pins and badges | anarchy, badge, badges, leather, mohawk, patch, patches, pins, riot |
+| Planet | astronaut, cosmic, cosmos, earth, globe, jupiter, planet, planets, saturn, solar, space, world |
+| Polaroids | fotos, memories, photograph, photographs, photos, polaroid, polaroids, recuerdos, snapshot, snapshots |
+| Police | cop, cops, police, sheriff, siren, sirens |
+| Portal | another-world, dimension, dimensions, multiverse, portal, portals, teleport |
+| Presents | package, surprise, surprises, unwrap, unwrapping |
+| Puzzle | maze, piece, pieces, puzzle, puzzles, riddle, solve |
+| Quake | earthquake, quake, quakes, rumble, rumbling, shaking, shook, tremble, trembling |
+| Rain | cried, cry, crying, rain, raining, tear, tears |
+| Rainbow | colorful, colors, colour, colours, prism, rainbow, rainbows, spectrum |
+| Raindrops | drizzle, lluvia, puddle, puddles, raindrop, raindrops, umbrella, umbrellas, ventana, window, windows |
+| Ramyeon | hungry, noodle, noodles, ramen, ramyeon, ramyun, spicy |
+| Ravens | bat, bats, crow, crows, cuervo, curse, cursed, omen, raven, ravens, vulture, vultures |
+| Red thread | destiny, fate, fated, promise, promises, soulmate |
+| Ring | bride, engaged, groom, husband, marriage, married, marry, proposal, propose, vows, wedding, wife |
+| Ring light | beautiful, glam, glamour, gorgeous, makeup, pretty |
+| River | agua, creek, lake, rio, river, rivers, stream, streams, water, waterfall |
+| Rock hands | headbang, mosh, moshpit, punks, rebel, rebels, rocknroll, rockstar, rockstars, roquero |
+| Rocket | astronaut, launch, liftoff, nasa, rocket, rockets, spaceship |
+| Roller skates | patinar, patines, rollerskate, rollerskates, rollin, rolling, skate, skates, skating |
+| Rooftop | rooftop, rooftops |
+| Saxophone | blues, brass, horn, horns, jazz, sax, saxofon, saxophone, trombone, trompeta, trumpet |
+| Shark | bait, jaws, predator, shark, sharks |
+| Signpost | camino, caminos, crossroads, detour, direction, directions, sign, signs |
+| Silk | lace, robe, satin, seda, sheets, silk, smooth, velvet |
+| Skull | bone, bones, dead, death, die, died, dying, grave, graveyard, reaper, skeleton, skull, skulls, zombie, zombies |
+| Skyline | angeles, brooklyn, cities, city, downtown, london, miami, seoul, skyline, skyscraper, streets, tokyo, york |
+| Slash | blade, blades, cut, cuts, cutting, katana, ninja, razor, samurai, sharp, slash, slice, sliced, sword, swords |
+| Smile | giggle, grin, haha, happiness, happy, joy, laugh, laughing, laughter, smile, smiles, smiling |
+| Smoke rings | blunt, cigar, cigarette, cigarettes, fumes, hookah, humo, smoke, smoked, smoking, vape |
+| Snake | poison, poisonous, python, serpent, snake, snakes, toxic, venom, venomous, viper |
+| Sneakers | jays, kicks, laces, nikes, shoe, shoes, sneaker, sneakers, zapatos |
+| Snow | cold, freeze, frozen, ice, snow, winter |
+| Snowfall |  |
+| Snowman | frosty, mittens, sled, snowball, snowballs, snowman, snowmen |
+| Sparks | ember, embers, flare, friction, grind, grinding, ignite, ignited, welding |
+| Speakers and records | album, bass, dj, headphones, playlist, record, records, remix, speaker, speakers, turntable, vinyl, volume |
+| Sports car | aston, bentley, bugatti, ferrari, ferraris, koenigsegg, lambo, lamborghini, lambos, maserati, maybach, mclaren, pagani, porsche, rolls, royce, supercar, supercars |
+| Spray | graffiti, paint, painted, painting, spray, spraypaint, tag, tagged |
+| Stars | galaxy, moon, night, shine, shining, sky, star, stars, universe |
+| Steam | boil, boiling, sauna, steam, steamy |
+| Steps | footprints, footstep, footsteps, step, steps, walk, walked, walking, wander, wandering |
+| Storm |  |
+| Street food | bbq, bibimbap, dumpling, dumplings, kimbap, kimchi, snack, tteokbokki |
+| Streetlight | alley, barrio, block, calle, corner, ghetto, hood, neighborhood, pavement, sidewalk, street |
+| Subway door | commute, subway |
+| Sunburst | halo, radiance, radiant, rays, sol, soleil, sonne, sunbeam, sunbeams, sunburst |
+| Sunglasses | attitude, cool, coolest, gafas, lentes, shades, sunglasses, swag, swagger |
+| Sunrise | dawn, dusk, horizon, morning, sunrise, sunset |
+| Target | aim, aiming, android, cyborg, hunt, hunter, hunting, locked, machine, robot, robots, scan, scanner, sniper, target |
+| Teacup | brew, cafecito, chocolate, cocoa, cozy, kettle, matcha, te, teatime |
+| Thunder | electric, lightning, shock, storm, thunder |
+| Tiger eyes | fearless, savage, tiger, tigers |
+| Time | clock, forever, minute, second, time, tomorrow, tonight, yesterday |
+| Tornado | cyclone, hurricane, tornado, twister, typhoon, whirlwind |
+| Train | locomotive, railroad, railway, station, train, trains |
+| Trophy | champion, champions, first-place, legend, legendary, medal, trophy, victorious, victory, win, winner, winners, winning, wins |
+| Tumbleweed | desert, desierto, dust, dusty, ghosttown, nowhere, outlaw, outlaws, polvo, prairie, wasteland |
+| Ufo | abduct, abducted, alien, aliens, mars, martian, spaceship, ufo |
+| Umbrella | drizzle, umbrella, umbrellas |
+| Up | fly, flying, high, higher, jump, rise, up |
+| Violin | ballet, cello, orchestra, symphony, vals, violin, violins, waltz |
+| Volcano | erupt, erupting, eruption, lava, magma, volcanic, volcano |
+| Web | spider, spiderman, spiders, tangled, trap, trapped, web, webs |
+| Whiskey | barrel, barrels, barstool, bartender, bourbon, gin, moonshine, ron, rum, saloon |
+| Wine glass | cabernet, chardonnay, cocktail, cocktails, copa, copas, martini, merlot, vino |
+| Wings |  |
+| Wolf | howl, howling, werewolf, wolf, wolves |
+| Zzz | asleep, bed, bedtime, exhausted, insomnia, nap, pillow, sleepy, tired, yawn |
+
+### Moves of a single word
+
+Those without words come on the beat when they suit the music.
+
+| Move | Words |
+|---|---|
+| Alone | alone, lonely, lonesome, loneliness, solo, lone, isolated, abandoned, orphan, 혼자, 외로 |
+| Apart | apart, separate, separated, separation, divided, divide, split, splitting, torn, rip, ripped, 멀어 |
+| Blur | blur, blurry, blurred, blind, blinded, blinding, focus, hazy, haze, foggy, fog, unclear, numb, 흐릿 |
+| Bounce | bounce, bounces, bouncing, bouncin, hop, hopping, hoppin, bunny, jumping, jumpin, jumped, trampoline, 뛰어 |
+| Breathe | breathe, breath, breathing, breaths, inhale, exhale, oxygen |
+| Circle | special, chosen, exactly, perfect, perfection, perfectly, unique, precious |
+| Climb | stairs, stairway, staircase, ladder, steps-up, elevator, lift, lifted, uphill, ascend, 계단 |
+| Closer | close, closer, closest, near, nearer, intimate, lean-in, 가까이 |
+| Crane | above, overhead, heights, rooftop, rooftops, balcony |
+| Crush | crush, crushed, crushing, squeeze, squeezed, squeezing, pressure, pressing, pressed, compress |
+| Dark | dark, darker, darkest, darkness, blackout, dim, nightfall, lightless, pitch-black, 어둠 |
+| Domino | domino, dominoes, collapse, collapsed, collapsing, topple, toppled, crumble, crumbling, crumbled |
+| Drift | drifted, adrift, distance, distant, faraway, farther, further |
+| Elastic | stretch, stretched, stretching, elastic, longer, wider, taller, extend |
+| Fade | fade, fades, faded, fading, grey, gray, colorless, washed, pale, lifeless, hollow, empty, emptiness, 텅빈 |
+| Far | far, faraway, distance, distant, farther, further, miles, horizon-x, leaving, leave, 멀리 |
+| Flip | upside, upsidedown, flip, flipped, flipping, backflip, inverted, headstand, topsy, 거꾸로 |
+| Float | weightless, hover, hovering, levitate, levitating, lighter, feather, feathers |
+| Freefall | freefall, plummet, plunge, plunged, dive, dives, diving, parachute |
+| Freeze | stop, stops, stopped, stopping, pause, paused, halt, motionless, statue, standstill, 멈춰 |
+| Glowup | shiny, gleam, gleaming, polished, spotless, brilliant |
+| Groove | grooving, grooves, vibe, vibes, vibing, vibin |
+| Headbang | headbanging, thrash, thrashing, moshing |
+| Headnod | nod, nodding, yes, yep, yessir, agree, agreed |
+| Hips | hips, hip, waist, cintura, cadera, caderas, perreo, booty, twerk |
+| Hit | punch, punched, punches, slam, slammed, slamming, hits |
+| Hug | hug, hugs, hugging, embrace, embraced, cuddle, squeeze, tight, tighter, together, hold, held, 안아 |
+| Huge | big, bigger, biggest, huge, giant, giants, massive, enormous, gigantic, titanic, colossal, grow, growing, 거대 |
+| Jab | knockout, uppercut, boxing, boxer, jab, tyson, fists, fist, fighter |
+| Jingle | jingling, ringing, rings, rang, ding, dong, chime, chimes |
+| Jumpup | hop, hops, hopping, skip, skipping, leap, leaps, leaping, jumpin |
+| Kcard | flip, flipping, 뒤집어, 뒤집, 반전 |
+| Kfour | attack, 공격, 돌격, 집중 |
+| Kglance | glance, wink, winking, 윙크, 힐끔, 눈짓 |
+| Knock | knock, knocks, knocking, knockin, knocked, pound, pounding, thump, hammer, nail, stomp, stomping |
+| Kpoint | point, pose, posing, 포즈, 포인트 |
+| Kshutter | snapshot, fancam, 직캠, 찰칵찰칵 |
+| Kwave | everybody, 물결처럼, 다함께, 떼창해 |
+| Lasso | lasso, rope, ropes, tie, tied, ties, knot, knots, bound |
+| Left | left, 왼쪽 |
+| Letterwave | ripple, ripples, rippling, ola, olas |
+| Longshadow | silhouette, silhouettes, shade, shaded, eclipse |
+| Magnet | magnet, magnets, magnetic, attract, attracted, attraction, pull, pulls, pulling, pulled |
+| Melt | melt, melts, melting, melted, drip, drips, dripping, drippin, honeydew, liquid, wax, 녹아 |
+| Mono | grey, gray, greyscale, colorless, colorless, monochrome |
+| Negative | opposite, opposites, negative, invert, inverted, inverse |
+| Neonflick |  |
+| Panorama | panorama, landscape |
+| Peek | peek, peekaboo, hide, hides, hiding, hid, hidden, secret, secrets, seek |
+| Pendulum | pendulum, metronome |
+| Pile | stack, stacked, stacking, pile, piled, piles, piling, heap, towering |
+| Pop | popping, popped, popcorn |
+| Pump | pump, pumping, pumped, pumpin |
+| Pushin | focus, focused, focusing, concentrate, zoom, zoomed, closeup |
+| Retype | type, typing, typed, text, texting, message, messages, rewrite, rewritten, restart, reset |
+| Rewind | rewind, rewinding, backwards, backward, reverse, reversed, undo, undone, unsaid, regret, regrets, 되돌려 |
+| Right | right, 오른쪽 |
+| Ring | revolve, revolving, circles, circling, cycle, cycles |
+| Rise | rise, risen, rising, arise, arisen, ascending |
+| Roll | roll, rolling, rollin, rolled, rolls, barrel, somersault, cartwheel, tumbling, 굴러 |
+| Scatter | scatter, scattered, scattering, spread, spreading, spreads, split, splits, splitting, divide, divided, shattering |
+| Scribble | scribble, scribbled, messy, mess, chaos, chaotic, disorder |
+| Shake | nervous, shiver, shivers, shivering, shaken, anxious, anxiety, panic, paranoid |
+| Shimmy | shake, shakes, shakin, shaker, shimmy, wiggle, twerk, jiggle, booty, hips, shiver, shivering, shivers |
+| Silk | flowing, flows, fluid, graceful, elegant, elegance |
+| Slide | slid, slides, glide, gliding, glides, smoothly, effortless |
+| Slow | slow, slowly, slower, slowing, slowmotion, slowmo, patient, linger, lingering, 천천히 |
+| Sparkle | sparkle, sparkles, sparkling, sparkly, glitter, glittering, glitters, shimmer, shimmering, shimmers, brillar, brilla |
+| Spinword | spin, spinning, spins, spun, turnaround, carousel, dizzying |
+| Sprint | sprint, sprinting, chase, chases, chasing, chased, escape, escaped, escaping, runaway, outrun, hurry, rushing |
+| Stomp | stomp, stomping, march, marching, soldier, soldiers, army |
+| Strike | wrong, mistake, mistakes, cancel, canceled, cancelled, deny, denied, false, delete, deleted, erase, erased |
+| Strobe | strobe, strobes, strobelight, blinking, blinks |
+| Swap | swap, swapped, switch, switched, switches, switching, change, changed, changes, changing, exchange, trade, traded, replace, replaced |
+| Sway | sway, swaying, swayed, lullaby, cradle, hammock |
+| Swayhands | handsup, reach, reaching, reached |
+| Swing | swing, swings, swinging, sway, sways, swaying, pendulum, rock, rocking, rockin, lullaby, cradle, hammock, 흔들 |
+| Swinglean | swinging, swung, jazzy, bebop, snazzy |
+| Thump | throb, throbbing, thump, thumping, beating, thud |
+| Tilt | sideways, tilt, tilted, lean, leaning, leans, slanted, crooked, slippery, slope |
+| Tiltrow | uneven, bumpy, offbeat, quirky |
+| Tiny | small, smaller, smallest, little, tiny, mini, microscopic, shrink, shrinking, ant, ants, bug, 작은 |
+| Tiptoe | tiptoe, tiptoes, sneak, sneaking, sneaky, creep, creeping, creeps |
+| Trip | psychedelic, trippy, acid, trip, tripping, hallucinate, hallucination, hallucinations, kaleidoscope |
+| Tvoff | shutdown, powerdown, unplug, unplugged, blackout, outage, logout |
+| Twirl | twirl, twirling, twirls, pirouette, ballerina, swirl, swirling, swirls, whirl, girar, vuelta, vueltas |
+| Underline | truth, promise, promised, promises, swear, swore, important, serious, seriously, honest, honestly, verdad, promesa |
+| Vanish | gone, disappear, disappeared, disappearing, vanish, vanished, vanishing, invisible, nowhere, evaporate, dust, ashes, ash, smoke, smoking, dissolve, 사라져 |
+| Vertigo | vertigo, dizzy, woozy, tipping, nausea |
+| Wake | wake, wakes, waking, woke, awake, awaken, awakened, woken, 깨어 |
+| Warpjump |  |
+| Widescreen | movie, movies, film, films, hollywood, cinematic, blockbuster, pelicula |
+| Wobble | wobbly, jelly, jello, wiggle, wiggles, wiggling, wiggly, jiggle, bouncy |
+| Zigzag | zigzag, dodge, dodging, twist, twisted, twisting, twists, curve, curves, bend, bending, bent, wavy |
+
+---
+
+## Parts of the app
+
+Every name below is a part of the app that a mod can look at with `Lyrics.parts.Name` and change with `Lyrics.change("Name.field", value)` or `Lyrics.wrap("name", f)`. [Change anything](#change-anything) shows how. The file next to it is in `src/`.
+
+These parts are the inside of the app, so a new version can move them. What is in [the reference](#everything-a-mod-can-use) stays.
+
+The list is taken from the source by `tools/names.py`.
+
+### src/app
+
+| File | What it is | Names |
+|---|---|---|
+| `kit.js` | Building blocks for the screens: buttons, covers, thumbnails, short messages | `H`, `ICONS`, `setPref`, `nowInfo`, `fillBar`, `coverBox`, `moodText`, `button`, `toast`, `Thumbs`, `Skips` |
+| `menu.js` | The menu and its rows | `Menu`, `OPTION_NAMES`, `settingRow`, `segments`, `dropdown`, `PrefRow`, `SliderRow` |
+| `tongue.js` | The app in another language: exchanges the texts of menus and games, never the words of a song | `Tongue` |
+| `gallery.js` | Page: Styles | `smallHead`, `wordTile`, `lookCss`, `modsHere`, `galleryItem`, `liveScene`, `sceneTile`, `sceneName`, `niceName` |
+| `players.js` | Page: Players | `playerState`, `linkButton`, `webState`, `pastRow` |
+| `help.js` | Page: Help | `HelpTabs`, `tabRow` |
+| `bar.js` | The bar at the bottom | `Bar` |
+| `generator-card.js` | The card that says what is being made while a song starts | `GeneratorCard` |
+| `home.js` | The home screen | `Home` |
+| `settings.js` | Page: Settings | `hereName`, `LEVEL_INFO`, `levelName`, `chipInfo`, `SettingsTabs`, `News`, `playerNames` |
+| `updates.js` | Is there a newer version? And the way to the project: the guide, and where problems are reported. | `Updates` |
+| `speed-meter.js` | The small meter that shows pictures per second | `SpeedMeter` |
+| `frame-report.js` | How fast the show runs on this computer, as a text to send along with a question | `FrameReport` |
+| `engine.js` | Which program draws the page on Linux, whether it uses the graphics card, and what helps when it does not | `Engine` |
+| `first-run.js` | The first start | `FirstRun` |
+| `browser-pages.js` | Pages of the browser version: add music, listen, playlists | `Browser` |
+| `start.js` | What happens once at the start | `startUp` |
+| `pad.js` | Controllers outside of the games: they walk through the menu, the home screen and every question | `PadName`, `Pad` |
+| `fonts-elsewhere.js` | Letters for computers that do not have the first choice | `AppleMusic` |
+| `gate.js` | Opens and closes the show | `landCache`, `landCopies`, `Landscape`, `ShowGate`, `Root` |
+| `styles.js` | Puts the styles on the page | `baseRules`, `baseFrames`, `baseStyle`, `polishCss`, `screenCss`, `extraFonts` |
+| `sync-bar.js` | The small bar for the timing of the words | `syncBar`, `syncOffset`, `syncOffsetText`, `syncAuto`, `syncBarSay`, `STRIP_SPAN`, `STRIP_NOW`, `syncStrip`, `stripGrab` |
+| `end.js` | Wakes the controls when the mouse moves, and the opening title | `awakeTimer`, `wakeUp`, `barStyle`, `splash`, `seekStyle` |
+
+### src/band
+
+| File | What it is | Names |
+|---|---|---|
+| `ear-data.js` | How instruments sound (data) | `EAR_DATA` |
+| `ears.js` | Hears which instruments are playing | `Ears` |
+| `figures.js` | The people on stage | `Figures` |
+| `instruments.js` | Every instrument, drawn and played | `Instruments` |
+| `dancers.js` | Dancers | `Dancers` |
+| `band.js` | The band on stage: who stands where and what they do | `Band`, `KpopDemo` |
+
+### src/games
+
+| File | What it is | Names |
+|---|---|---|
+| `hit-the-beat.js` | Game: Hit the beat. Five lanes, holds, chords, overdrive, skins | `Fest`, `makeFest` |
+| `players.js` | Hit the beat with up to four players: who plays with what, everybody's own road, and one pause and one result for all | `PlayModes`, `makeRoom` |
+| `quiz.js` | What Fill the gaps and Name that song share | `Quiz` |
+| `fill-the-gaps.js` | Game: Fill the gaps | `Gaps` |
+| `name-that-song.js` | Game: Name that song | `NameSong` |
+| `arcade.js` | What the action games share: a canvas, the clock of the song, its words, keys, mouse, fingers and controllers, the score and the result. | `Arcade`, `clockPlaying` |
+
+### src/landscapes
+
+| File | What it is | Names |
+|---|---|---|
+| `parts.js` | Parts for landscapes: hills, trees, houses, water | `seeded`, `hillHeight`, `hillPath`, `rangePath`, `starField`, `cloudRow`, `houseRow`, `palmTree` |
+| `moods-a.js` | A landscape for every mood | `landA` |
+| `parts-2.js` | More parts for landscapes | `flowerRow`, `smallBoat`, `lampRow`, `cityBlock`, `bridge`, `peak`, `sunRays`, `forestLine`, `bareBranch`, `hotBalloon`, `waterGlints` |
+| `moods-b.js` | A second landscape for every mood | `landB` |
+| `season-words.js` | Words that say it is Christmas or Halloween | `SeasonText`, `SeasonWords` |
+| `lands.js` | Landscapes that belong to a ride or a genre | `gx`, `svgPath`, `skylineArt`, `starsArt`, `glowArt`, `cloudArt`, `treeArt`, `Lands` |
+| `seasons.js` | Winter and Halloween landscapes | `seasonOf`, `snowfall`, `stringLights`, `batFlock`, `pumpkin`, `gravestone`, `spookyTree`, `seasonLand` |
+
+### src/lyrics
+
+| File | What it is | Names |
+|---|---|---|
+| `rows.js` | From a lyric file to lines, words and moments | `buildRows` |
+| `line-parts.js` | Keeps a line on screen when the next one is the same | `sameLine`, `stayLine` |
+
+### src/mods
+
+| File | What it is | Names |
+|---|---|---|
+| `names.js` | Names instead of numbers: how mods and song packs talk about the settings, and the numbers behind them | `Names` |
+| `add.js` | What a mod can add, one function each. mod.json and mod.js both end up here. Every function hands back how to undo it | `AddMod`, `PictureShader`, `PictureMoves`, `Turns` |
+| `more.js` | More things a mod can add: effects, rides, visualizers, musicians, genres, moods, players, places for words, languages, keys and buttons | `ModShelf`, `FineOrBase` |
+| `songs.js` | Songs that came with a mod or a pack: their notes for Hit the beat, their words, their look, and how to play exactly this song | `Songs`, `MapText` |
+| `show.js` | A show of its own for one song, made by a mod: sections that begin at a second, each with something to draw | `ModShow` |
+| `api.js` | The word "Lyrics" inside of a mod: everything a mod can use. Written down for people in docs/MODDING.md | `LyricsFor` |
+| `packs.js` | One file for everything that goes to a friend: a song with its notes and its look, a mod, a skin, a score to beat | `Packs` |
+| `editor.js` | The editor for mods: the files on the left, the text on the right. Saving runs the mod right away | `Editor` |
+| `maker.js` | The note maker: your own notes for Hit the beat, on top of the song that plays. | `Maker` |
+
+### src/pictures
+
+| File | What it is | Names |
+|---|---|---|
+| `engine.js` | The library every moving picture uses, and how one picture turns into the next | `GenLib`, `GenEnd`, `GenMix`, `PictureLift`, `GenFx`, `makeGen`, `Styles`, `Sty` |
+| `classics.js` | The ten first pictures | `classic` |
+| `cost.js` | How heavy each picture is for the computer (measured) | `StyleCost` |
+| `draw.js` | Draws the moving pictures on the graphics card | `GenDown`, `GenBlur`, `GenFog`, `GenPost` |
+
+### src/rides
+
+| File | What it is | Names |
+|---|---|---|
+| `vehicles.js` | Drawn vehicles and their wheels | `artId`, `wheelArt`, `paint`, `shell`, `Art` |
+| `letters.js` | How letters ride on things: tow bars, carriages, wings | `Rigs`, `measure`, `legible`, `splitRows`, `wholeLine`, `outQuint`, `outBack`, `makeTow`, `Keep` |
+| `coaster.js` | The roller coaster and the wave | `coasterY`, `surfY`, `coasterBuddy`, `surfBuddy`, `pieceDeco` |
+| `path.js` | Where a ride goes and where its words sit | `RideOrder`, `AIR_RIDES`, `planRide`, `RidePath`, `buddyOf`, `RideBuddies` |
+| `rides.js` | More rides: cars, boats, bikes, rockets | `inkMix`, `wire`, `RideArt`, `roadArt`, `waterArt`, `Rides`, `RideTag`, `RideLand` |
+
+### src/scenes
+
+| File | What it is | Names |
+|---|---|---|
+| `brushes.js` | Brushes: small drawing helpers that every scene uses | `TAU`, `clamp`, `seg`, `eOut`, `eIn`, `eBack`, `softs`, `soft`, `puffs`, `puff`, `dot`, `hoop`, `trace`, `at`, `paths`, `shape`, `box`, `zapLine`, `bolt`, `blast`, `cracks`, `HEART` |
+| `words-1.js` | What single words can set off, first set | `Stage` |
+| `particles.js` | Bursts, falling things and small shapes | `many`, `blip`, `glow`, `csv`, `downs`, `ups`, `bursts`, `prop`, `sparkle`, `STAR`, `NOTE`, `gradient` |
+| `metals.js` | Metal and neon colors for things that are drawn | `steel`, `gold`, `pairOf` |
+| `kpop.js` | What words set off in K-pop songs | `KF`, `ktext`, `lampPost`, `HEART_TALL`, `starShape`, `crowdOf` |
+| `stage.js` | Runs the scenes: which word starts which, and how many at once | `StageWords`, `StageFx`, `Quiet`, `makeStage` |
+
+### src/show
+
+| File | What it is | Names |
+|---|---|---|
+| `base.js` | Small helpers for words, and the oldest styles of the show | `showCss`, `toNumber`, `HOLD_WORDS`, `endSound`, `MOOD_NUMBER`, `CAR_COLORS`, `BALLOON_COLORS`, `Props`, `PROP_TIME`, `propsCss` |
+| `calm.js` | While a game is played, whatever would get in its way waits: shakes, flashes, turns, slow motion, things in front | `Calm` |
+| `moves.js` | Word moves: how a single word can jump, melt, burn or fly | `spin`, `letters`, `Moves`, `MoveOf`, `NUM` |
+| `combos.js` | Two words that meet in a line and make something bigger | `Combos`, `Finds` |
+| `director.js` | The show director: moves, combos, crowd, drops, party games | `makeExtra` |
+| `moves-2.js` | Word moves, second set | `WM`, `CM`, `OM`, `offCanvas`, `drawOn`, `placeAt` |
+| `recap.js` | End card, what to draw in instrumental breaks, and small helpers | `RIDE_KINDS`, `PAINT_COLORS`, `recap`, `grade`, `NICE`, `BREAK_KINDS`, `BreakVisual`, `HOLD_STYLES`, `bareWord`, `playerCommand`, `songBefore`, `readPrefs` |
+| `options.js` | Every choice in the settings | `Options`, `Visualizers`, `SLIDERS`, `PALETTES`, `hueToRgb`, `optionName`, `OPTION_TITLES` |
+| `triggers.js` | Which words set off which effect | `EffectWords`, `EffectOf`, `NewWords` |
+| `korean.js` | Trigger words and reading help for Korean | `KoreanWords`, `KoreanColors`, `WordColors`, `ASIAN`, `ModWords`, `effectForWord` |
+| `words.js` | Letters, word classes and what rides and grades fit a mood | `EffectParts`, `HANGUL_FIRST`, `HANGUL_MIDDLE`, `HANGUL_LAST`, `HANGUL_LINK`, `hangulIndex`, `romanize`, `glyphs`, `wordLetters`, `wordClass`, `wordColor` |
+| `moods.js` | Moods: colors, looks and pace | `MoodRides`, `CAMERA_MOVES`, `MoodGrades`, `BASE_MOODS`, `Moods`, `FeelingText`, `FeelingWords`, `FineMoods`, `FineMoodWords`, `moodFamily` |
+| `genres.js` | Genres and what fits them | `Genres`, `GenreList`, `GenreRe`, `MoodAt`, `MoodInk`, `Feel`, `FeelSet` |
+| `casting.js` | Which lettering, entrance, exit and motion fits which mood and genre | `LookTag`, `EnterTag`, `LeaveTag`, `MotionTag`, `castHash`, `hasKey`, `fits`, `castFrom` |
+| `guess.js` | Guesses the mood and finds the sections of a song | `SOFT_MOODS`, `seasonMood`, `refineMood`, `guessMood`, `pick`, `mixRgb`, `tintForBase`, `tintForMood`, `findSections`, `RunnerBuddy` |
+| `show.js` | The show itself: one component that brings everything on screen | `LINE_LAYOUTS`, `SHOW_FONTS`, `rgbText`, `DEFAULT_INKS`, `coverColors`, `guessBeat`, `Show` |
+| `chapters.js` | Chapters: how the mood changes inside a song | `clamp01`, `MoodSets`, `moodSets`, `inSet`, `Arc`, `Ear` |
+| `colors.js` | Colors that fit the cover, the mood and each other | `hexRgb`, `toLab`, `fromLab`, `hueMix`, `Inks` |
+| `genre-finder.js` | Finds out which genre a song has | `GenreOrder`, `genreOf`, `songId`, `plainName`, `Store`, `listedGenre`, `GenreFind` |
+| `kpop.js` | K-pop concepts, rides and landscapes | `KpopConcepts`, `Kpop` |
+| `plan.js` | The plan of a song: which picture, lettering, colors and rides when | `OldScenes`, `StyleIds`, `capital`, `LookW`, `NiceNames`, `indexOfOption`, `MoodFx`, `Plan4`, `rideFor`, `castE`, `InkLooks`, `CastSong`, `SongMood`, `nameMood`, `autoMove`, `fitLine`, `chorusLines`, `spec16` |
+| `extras.js` | Palettes, combos and small shapes that came later | `litGlow`, `coinArt` |
+| `quality.js` | Graphics levels, and Auto, which finds the right one | `Gfx` |
+| `soft-box.js` | A soft shadow or glow that costs nothing | `softBox` |
+
+### src/songs
+
+| File | What it is | Names |
+|---|---|---|
+| `grunk.js` | The show for GRUNK | `isGrunk`, `stayOn`, `GFONT`, `JFONT`, `GP`, `GSEC`, `GHITS`, `GWORD`, `GSFX`, `eIO`, `makeGrunk` |
+| `videos.js` | Songs with a music video of their own, and the engine that plays them | `D2`, `D2WHO`, `showOf`, `makeShows` |
+
+### src/sync
+
+| File | What it is | Names |
+|---|---|---|
+| `pronunciation.js` | How words sound in many languages (data) | `SAY` |
+| `beat.js` | Finds the beat and the notes in the sound | `BEAT` |
+| `reader.js` | Hears which word is being sung | `reader` |
+| `sync.js` | Auto sync: puts every word at the moment it is sung | `SYNC` |
+| `chart.js` | Turns the heard sound into notes for the games | `CHART` |
+
+### src/themes
+
+| File | What it is | Names |
+|---|---|---|
+| `engine.js` | Themes for the words: a chat, a newspaper, a karaoke room. This is the engine | `uu`, `cssUnits`, `wordTimes`, `longPause`, `Textures`, `Ways` |
+| `letters.js` | Small pictures the themes share | `personSvg`, `svgBox`, `clockText`, `HEART_SVG` |
+| `pixels.js` | Pixel figures for the two old video games | `Pixels` |
+| `plan.js` | Which theme fits which song and which line | `WayTag`, `WaySay` |
+| `gallery.js` | The themes in the settings and in the styles page | `rollUp`, `Hint`, `themeDemo`, `themePicture`, `themesTab` |
+
+---
+
+## How it all fits together
+
+Lyrics is one web page. `src/` holds it in about 160 small parts, `build.py` joins them into `web/app.js`, and everything else in `web/` is fonts and listeners. Around the page there is a small native window: Swift on a Mac, Rust on Windows and Linux, nothing in a browser. The windows are in `ports/`, and [How it sits on a system](#how-the-app-sits-on-a-system) explains them.
+
+```mermaid
+flowchart LR
+  P[Player: an app, a tab, a file] --> S[system/]
+  M[Sound that plays] --> S
+  S --> L[lyrics/ finds the words]
+  L --> Y[sync/ puts them in time]
+  M --> Y
+  M --> B[band/ hears instruments]
+  L --> D[show/ guesses mood and genre, makes a plan]
+  D --> V[show/show.js draws it]
+  Y --> V
+  B --> V
+  Y --> G[games/ turn beat and words into notes]
+  X[mods/] -.-> D & V & G
+```
+
+### Building
+
+`src/parts.txt` lists the parts in the order they run. They share one scope: whatever one part defines with `var Name = ` can be used by all others under that name. A part that uses another one **while it loads** has to come after it. What is only used later may stand anywhere.
+
+Two things are filled in on the way: `include("styles/show.css")` becomes the text of a style file, and `//@ include "songs/videos/*.js"` becomes the code of those files. `python3 build.py --check` tells whether something is missing.
+
+There is no package manager, no bundler and nothing to install. React is in `src/vendor` as it came.
+
+### From a song to a show
+
+1. **What is playing?** `system/system.js` answers that about once a second, whatever stands behind it: the window around the page, or the page itself. Links to players are in `system/sources.js`.
+2. **The words.** `lyrics/finder.js` finds them, `lyrics/rows.js` makes lines, words and the time of each out of them.
+3. **What kind of song is it?** `show/guess.js` reads the mood out of the words and finds verses and choruses. `show/genre-finder.js` asks for the genre, `show/chapters.js` notices when a song turns.
+4. **The plan.** `show/plan.js` and `show/casting.js` pick a picture, lettering, colors, rides and moves for every section. The same song always gets the same plan. `themes/plan.js` decides which part of the song gets a theme.
+5. **The show.** `show/show.js` is one React component. It has everything on screen, from back to front:
+
+   | Layer | What it shows |
+   |---|---|
+   | the first canvas | a moving picture, drawn on the graphics card (`pictures/`) |
+   | `.land-bg` | a landscape (`landscapes/`) |
+   | `.viz`, `.bnd5` | the visualizer and the band |
+   | `.fxb`, `.fxf` | scenes (`scenes/`). There are two, so that one can fade while the next one starts, and some of them step in front of the words |
+   | `.w6s` | a theme (`themes/`) |
+   | `.lb` | film bars |
+   | `.cam` | the lines: `.shot` is a line, `.w` a word, `.l` a letter |
+   | `.fl` | flashes |
+   | `.crowd`, `.xcv` | the crowd, and bursts in front of everything |
+
+6. **The director.** `show/director.js` runs along with every picture: drops, combinations of words, moves, the camera. `show/calm.js` holds all of that back while a game is on.
+
+### Time
+
+Players only say now and then where they are, and they are late. `sync/sync.js` measures how late, and keeps one clock that never jumps. With the sound at hand Auto sync goes further: `sync/reader.js` turns the words into sounds, the listener in C (`listeners/lyricsync.c`) finds them in the singing, and the result is kept for the next time.
+
+`sync/beat.js` finds the beat. `sync/chart.js` makes the notes for the games out of beat, drums and melody.
+
+### Graphics levels
+
+`show/quality.js` has six levels and a test that picks one. Everything that costs time asks `Gfx.v`: how fine the picture is drawn, how many scenes may run, whether there is glow. The weight of every moving picture was measured, and stands in `pictures/cost.js`.
+
+Three rules keep it fast on every screen:
+
+- **Dots have a limit.** A canvas over the whole window takes its size from `Gfx.dots(want)`: what it wants, but never more than the level allows. All of them get the same size, so the browser can use the same memory to smooth their edges. `Gfx.size` and `Gfx.film` do the same for the background.
+- **A picture lasts for whole changes of the screen.** `Gfx.due(now, last, cap)` says whether it is time. Never compare times yourself: 60 per second does not exist on a screen with 144 Hz, but 72 does.
+- **What moves is not painted.** Code that moves something in every frame only sets `transform` or `opacity`, on an element with `will-change: transform`. Otherwise the browser paints it again for every step of a zoom.
+
+When pictures come too slowly, `Gfx.tick` first takes every second change of a fast screen, then softer pictures, and with Auto a lower level. What did not help is taken back. `Gfx.trouble()` knows the reasons that are not the fault of the show, and `app/frame-report.js` makes a text out of the last minutes.
+
+### Games
+
+`games/hit-the-beat.js` holds the road. Every player gets a road of their own, and `games/players.js` puts up to four of them side by side with one lobby, one pause and one result.
+
+`games/arcade.js` is the base of the other action games: a canvas, the clock of the song, its words, keys, mouse, fingers, controllers, score and result. A game on top of it only draws and reacts, see `games/night-ride.js`. Games in mods use the same base.
+
+`games/quiz.js` carries the two word games.
+
+### Mods
+
+`mods/host.js` finds mods and switches them on and off. `mods/add.js` has one function for everything a mod can add, and each hands back how to undo it. `mods/api.js` is the word `Lyrics` that code in a mod sees, `mods/show.js` runs shows for single songs, and `mods/packs.js` handles `.lyrpack` files.
+
+What a mod draws or decides runs behind a guard: when it fails, the mistake lands on the page Mods with file and line, and after a few times the function rests.
+
+#### What a mod can reach, and what not
+
+The window can do things that a page cannot: control players, hear the computer, keep files. On a Mac it even runs small scripts, because that is how a Mac asks other apps what they play. Three things keep that away from mods:
+
+- The window gives a key to the page once, before anything else runs. `system/lock.js`, the very first part, takes it and wipes it off the page. Messages without the key are ignored.
+- Before the first code of a mod runs, the building blocks of the language are frozen, so nobody can swap a function that commands are made with.
+- `system/system.js` checks everything that it passes on: file names, links, numbers. The windows for Windows and Linux check it once more, and know no commands at all. `Lyrics.parts` leaves this part out, and with it the player links and the finder.
+
+A mod without code cannot run anything. Code from somebody else runs only after a yes, and once more after every change.
+
+### What is remembered
+
+Everything is in the local storage of the page. `hud_stage` has the settings, `lyr_fest` the scores of Hit the beat, `lyr_arcade`, `lyr_gaps` and `lyr_name` those of the other games, `lyrics_sync` the timing of each song, `lyr_gfx` the graphics test, `lyr_mods` which mods are on.
+
+Mods and songs are files, in a folder `Mods`: under `~/Library/Application Support/LyricsApp` on a Mac, `%LOCALAPPDATA%\Lyrics` on Windows, `~/.local/share/lyrics` on Linux, and in the storage of the browser elsewhere.
+
+Settings are kept as numbers, the place in a list of `show/options.js`. That is why those lists only grow at the end. Choices that belong to a mod are kept by name.
+
+### Around the page
+
+| Folder | What is in it |
+|---|---|
+| `ports/shared/` | What the windows for Windows and Linux have in common, in Rust: `window.rs` (window, symbol, keys, commands), `bridge.rs` (the questions of the page), `page.rs` (hands out `web/`), `store.rs` (folders and settings), `heard.rs` and `clock.rs` (sound with its time), `beat.rs`, `ears.rs`, `listen.rs` (the two listeners) |
+| `ports/windows/`, `ports/linux/` | What is different there: players, sound, desktop, and `package.py`, which makes the files of a release |
+| `ports/macos/` | The window for the Mac in one Swift file, and what builds the app and the disk image |
+| `listeners/` | The two listeners in C. `web/listen/` has the same for browsers, and what they have learned |
+| `site/`, `tools/site.py` | The website. It is made from these guides |
+| `tools/` | `private.py` looks for private things, `names.py` collects all names for the guide, `notes.py` writes the text of a release, `publish.py` puts the project on GitHub, `licenses.py` collects the licenses of what is inside the windows |
+| `.github/` | What GitHub does by itself: tests, releases, the website |
+
+### All parts
+
+#### `src/system/`
+
+The computer: players, sound, files, storage.
+
+| File | |
+|---|---|
+| `lock.js` | Keeps the way to the computer to the app itself. This has to stay the first part of the app |
+| `browser-player.js` | The browser version: plays files and playlists, or listens to another tab or the microphone, when there is no app window around the page |
+| `ears-worker.js` | Runs in a worker: turns sound into the numbers that the instrument and beat listeners need |
+| `system.js` | Everything that talks to the computer goes through here: what is playing, play and pause, files, window, translation |
+| `offsets.js` | How early or late the words come, per song |
+| `sources.js` | Where the music comes from: players on this computer, players in the browser, the demo |
+
+#### `src/sync/`
+
+Words and notes in time.
+
+| File | |
+|---|---|
+| `pronunciation.js` | How words sound in many languages (data) |
+| `beat.js` | Finds the beat and the notes in the sound |
+| `reader.js` | Hears which word is being sung |
+| `sync.js` | Auto sync: puts every word at the moment it is sung |
+| `chart.js` | Turns the heard sound into notes for the games |
+
+#### `src/lyrics/`
+
+The words.
+
+| File | |
+|---|---|
+| `rows.js` | From a lyric file to lines, words and moments |
+| `finder.js` | Finds the words of a song |
+| `line-parts.js` | Keeps a line on screen when the next one is the same |
+
+#### `src/show/`
+
+Mood, genre, plan and the show itself.
+
+| File | |
+|---|---|
+| `base.js` | Small helpers for words, and the oldest styles of the show |
+| `calm.js` | While a game is played, whatever would get in its way waits: shakes, flashes, turns, slow motion, things in front |
+| `moves.js` | Word moves: how a single word can jump, melt, burn or fly |
+| `combos.js` | Two words that meet in a line and make something bigger |
+| `director.js` | The show director: moves, combos, crowd, drops, party games |
+| `moves-2.js` | Word moves, second set |
+| `recap.js` | End card, what to draw in instrumental breaks, and small helpers |
+| `options.js` | Every choice in the settings |
+| `triggers.js` | Which words set off which effect |
+| `korean.js` | Trigger words and reading help for Korean |
+| `words.js` | Letters, word classes and what rides and grades fit a mood |
+| `moods.js` | Moods: colors, looks and pace |
+| `genres.js` | Genres and what fits them |
+| `casting.js` | Which lettering, entrance, exit and motion fits which mood and genre |
+| `guess.js` | Guesses the mood and finds the sections of a song |
+| `show.js` | The show itself: one component that brings everything on screen |
+| `chapters.js` | Chapters: how the mood changes inside a song |
+| `colors.js` | Colors that fit the cover, the mood and each other |
+| `genre-finder.js` | Finds out which genre a song has |
+| `kpop.js` | K-pop concepts, rides and landscapes |
+| `plan.js` | The plan of a song: which picture, lettering, colors and rides when |
+| `extras.js` | Palettes, combos and small shapes that came later |
+| `quality.js` | Graphics levels, and Auto, which finds the right one |
+| `soft-box.js` | A soft shadow or glow that costs nothing |
+
+#### `src/pictures/`
+
+Moving pictures behind the words.
+
+| File | |
+|---|---|
+| `engine.js` | The library every moving picture uses, and how one picture turns into the next |
+| `pictures.js` | Moving pictures behind the words. One entry each |
+| `classics.js` | The ten first pictures |
+| `kpop.js` | Pictures for K-pop |
+| `cost.js` | How heavy each picture is for the computer (measured) |
+| `draw.js` | Draws the moving pictures on the graphics card |
+
+#### `src/landscapes/`
+
+Landscapes.
+
+| File | |
+|---|---|
+| `parts.js` | Parts for landscapes: hills, trees, houses, water |
+| `moods-a.js` | A landscape for every mood |
+| `parts-2.js` | More parts for landscapes |
+| `moods-b.js` | A second landscape for every mood |
+| `season-words.js` | Words that say it is Christmas or Halloween |
+| `lands.js` | Landscapes that belong to a ride or a genre |
+| `seasons.js` | Winter and Halloween landscapes |
+
+#### `src/rides/`
+
+Rides: words that travel in cars, trains and dragons.
+
+| File | |
+|---|---|
+| `vehicles.js` | Drawn vehicles and their wheels |
+| `letters.js` | How letters ride on things: tow bars, carriages, wings |
+| `coaster.js` | The roller coaster and the wave |
+| `path.js` | Where a ride goes and where its words sit |
+| `rides.js` | More rides: cars, boats, bikes, rockets |
+
+#### `src/scenes/`
+
+What single words set off.
+
+| File | |
+|---|---|
+| `brushes.js` | Brushes: small drawing helpers that every scene uses |
+| `words-1.js` | What single words can set off, first set |
+| `particles.js` | Bursts, falling things and small shapes |
+| `words-2.js` | What single words can set off, second set |
+| `metals.js` | Metal and neon colors for things that are drawn |
+| `words-3.js` | What single words can set off, third set |
+| `words-4.js` | What single words can set off, fourth set |
+| `kpop.js` | What words set off in K-pop songs |
+| `stage.js` | Runs the scenes: which word starts which, and how many at once |
+
+#### `src/band/`
+
+The band and the dance group.
+
+| File | |
+|---|---|
+| `ear-data.js` | How instruments sound (data) |
+| `ears.js` | Hears which instruments are playing |
+| `figures.js` | The people on stage |
+| `instruments.js` | Every instrument, drawn and played |
+| `dancers.js` | Dancers |
+| `band.js` | The band on stage: who stands where and what they do |
+
+#### `src/themes/`
+
+Themes for the words.
+
+| File | |
+|---|---|
+| `engine.js` | Themes for the words: a chat, a newspaper, a karaoke room. This is the engine |
+| `letters.js` | Small pictures the themes share |
+| `phone.js` | Theme: Texting. A chat that is typed and sent while the words are sung |
+| `code.js` | Theme: Code. Typed into an editor, letter by letter, and run line by line |
+| `letter.js` | Theme: Letter. Written by hand with a fountain pen, by candlelight |
+| `news.js` | Theme: Breaking news. Live from the studio, with the line as the headline |
+| `pixels.js` | Pixel figures for the two old video games |
+| `rpg.js` | Theme: Adventure game. The song talks to you in the box of an old adventure |
+| `cinema.js` | Theme: Movie. Big titles over a landscape, like the opening of a film |
+| `board.js` | Theme: Cork board. Notes, photos and red thread, one pin after the other |
+| `stream.js` | Theme: Livestream. Live captions, a singer in the corner and a chat that loses it |
+| `typer.js` | Theme: Typewriter. An old typewriter hammers the line onto the paper |
+| `flap.js` | Theme: Departure board. Little flaps rattle until the line stands there |
+| `paper.js` | Theme: Front page. Extra, extra: every line is the headline of a new edition |
+| `comic.js` | Theme: Comic book. Panel after panel, with speech bubbles and big sounds |
+| `neon.js` | Theme: Neon sign. Glass tubes on a brick wall that flicker and light up |
+| `karaoke.js` | Theme: Karaoke room. Two lines on the big screen and a ball that bounces along |
+| `credits.js` | Theme: End credits. The lines roll by like the names after a great film |
+| `album.js` | Theme: Scrapbook. Instant photos of the show, with the line written underneath |
+| `camcorder.js` | Theme: Home video. An old tape with blocky captions, a date and a shaky hand |
+| `feed.js` | Theme: Posts. Every line is a new post, and the likes climb with the beat |
+| `search.js` | Theme: Search. The line is typed into a search box, and the answers show up below |
+| `receipt.js` | Theme: Receipt. The line is printed, with a price for every feeling |
+| `chalk.js` | Theme: Chalkboard. Written in chalk, with doodles, until the sponge comes |
+| `graffiti.js` | Theme: Graffiti wall. Sprayed onto concrete, then painted over by the next line |
+| `posters.js` | Theme: Poster wall. Every line is a poster, pasted next to the last one |
+| `desktop.js` | Theme: Old computer. Windows pop up one after the other, and somebody clicks OK |
+| `platform.js` | Theme: Jump and run. A little hero hops from word to word and collects coins |
+| `metro.js` | Theme: Metro map. Every word is a stop, and the train runs right through the line |
+| `fog.js` | Theme: Foggy window. A finger writes on the cold glass, and the city shines through |
+| `cards.js` | Theme: Card section. A whole stadium turns its cards over to spell the words |
+| `plan.js` | Which theme fits which song and which line |
+| `gallery.js` | The themes in the settings and in the styles page |
+| `styles.js` | The styles of the themes |
+
+#### `src/songs/`
+
+Songs with a show of their own.
+
+| File | |
+|---|---|
+| `grunk.js` | The show for GRUNK |
+| `videos.js` | Songs with a music video of their own, and the engine that plays them |
+
+#### `src/games/`
+
+Games.
+
+| File | |
+|---|---|
+| `hit-the-beat.js` | Game: Hit the beat. Five lanes, holds, chords, overdrive, skins |
+| `players.js` | Hit the beat with up to four players: who plays with what, everybody's own road, and one pause and one result for all |
+| `quiz.js` | What Fill the gaps and Name that song share |
+| `fill-the-gaps.js` | Game: Fill the gaps |
+| `name-that-song.js` | Game: Name that song |
+| `arcade.js` | What the action games share: a canvas, the clock of the song, its words, keys, mouse, fingers and controllers, the score and the result. |
+| `arcade-art.js` | Small drawings the action games share: a word made of solid letters, a note, a bomb, paint, a blast, the line that is sung |
+| `cut-the-words.js` | Game: Cut the words. They fly up, hang in the air at the moment they are sung, and want to be cut in two |
+| `night-ride.js` | Game: Night ride. A road at night, three lanes, and the words of the song stand on it exactly where they are sung |
+
+#### `src/mods/`
+
+Mods, packs and songs.
+
+| File | |
+|---|---|
+| `files.js` | Files of mods and song packs: reading easy JSON, packing and unpacking, and the place where they are kept |
+| `names.js` | Names instead of numbers: how mods and song packs talk about the settings, and the numbers behind them |
+| `host.js` | Mods: finds them, switches them on and off, tells them what happens, and keeps their mistakes away from the show |
+| `add.js` | What a mod can add, one function each. mod.json and mod.js both end up here. Every function hands back how to undo it |
+| `more.js` | More things a mod can add: effects, rides, visualizers, musicians, genres, moods, players, places for words, languages, keys and buttons |
+| `songs.js` | Songs that came with a mod or a pack: their notes for Hit the beat, their words, their look, and how to play exactly this song |
+| `show.js` | A show of its own for one song, made by a mod: sections that begin at a second, each with something to draw |
+| `api.js` | The word "Lyrics" inside of a mod: everything a mod can use. Written down for people in docs/MODDING.md |
+| `parts.js` | Every part of the app by the name it has in the source, for Lyrics.parts and Lyrics.change in mods. build.py fills in the list |
+| `packs.js` | One file for everything that goes to a friend: a song with its notes and its look, a mod, a skin, a score to beat |
+| `page.js` | Page: Mods. What is there, on and off, options, mistakes in plain words, and the way to make one |
+| `editor.js` | The editor for mods: the files on the left, the text on the right. Saving runs the mod right away |
+| `maker.js` | The note maker: your own notes for Hit the beat, on top of the song that plays. |
+| `songs-page.js` | Page: Songs. The song that plays, everything people made for songs, and how to hand a song to a friend |
+
+#### `src/app/`
+
+Menu, pages, home screen and start.
+
+| File | |
+|---|---|
+| `kit.js` | Building blocks for the screens: buttons, covers, thumbnails, short messages |
+| `menu.js` | The menu and its rows |
+| `gallery.js` | Page: Styles |
+| `now-playing.js` | Page: Now playing |
+| `players.js` | Page: Players |
+| `help.js` | Page: Help |
+| `bar.js` | The bar at the bottom |
+| `generator-card.js` | The card that says what is being made while a song starts |
+| `home.js` | The home screen |
+| `keys.js` | Keys of the show and the menu |
+| `settings.js` | Page: Settings |
+| `tongue.js` | The app in another language: exchanges the texts of menus and games, never the words of a song |
+| `updates.js` | Is there a newer version? And the way to the project: the guide, and where problems are reported. |
+| `speed-meter.js` | The small meter that shows pictures per second |
+| `engine.js` | Which program draws the page on Linux, whether it uses the graphics card, and what helps when it does not |
+| `frame-report.js` | How fast the show runs on this computer, as a text to send along with a question |
+| `first-run.js` | The first start |
+| `browser-pages.js` | Pages of the browser version: add music, listen, playlists |
+| `start.js` | What happens once at the start |
+| `games.js` | Page: Games, and the keys of the small games |
+| `pad.js` | Controllers outside of the games: they walk through the menu, the home screen and every question |
+| `fonts-elsewhere.js` | Letters for computers that do not have the first choice |
+| `fonts.js` | Loads the letters one after the other |
+| `gate.js` | Opens and closes the show |
+| `styles.js` | Puts the styles on the page |
+| `run.js` | Starts everything |
+| `sync-bar.js` | The small bar for the timing of the words |
+| `end.js` | Wakes the controls when the mouse moves, and the opening title |
+
+`src/songs/videos/` has one file for every song with a show of its own. `src/styles/` has the styles of the show, the menu and the games, and themes keep theirs next to the code.
+
+---
+
+## How the app sits on a system
+
+Lyrics is one web page (`web/`, after `python3 build.py`) and a small native window around it. The page draws everything, runs the games, finds the words and keeps the settings. It never talks to the system directly: every question goes through one object, `Sys` in `src/system/system.js`.
+
+| | Window | What plays | Sound | Size |
+|---|---|---|---|---|
+| `ports/macos` | Swift, WKWebView | Spotify and Music, music sites in the browser | Core Audio | about 20 MB with everything |
+| `ports/windows` | Rust, WebView2 | the media controls of Windows: every player | WASAPI | about 16 MB |
+| `ports/linux` | Rust, a Chromium browser that is installed, or WebKitGTK | MPRIS: every player | PulseAudio or PipeWire | about 16 MB |
+| none | any browser | its own player, another tab, the room | the page listens by itself | |
+
+None of them brings a browser along, the way Electron does. They use what is part of the system or installed anyway, so they are small, start quickly, and need little memory. What costs time runs as native code: finding the beat, hearing the singing and the instruments.
+
+### A new port with Rust
+
+Windows and Linux share nearly everything: `ports/shared` has the window, the keys that work everywhere, the symbol next to the clock, the bridge to the page, folders, settings, the beat, and the two listeners. A port for another system only fills in one trait, `Platform` in `ports/shared/src/lib.rs`:
+
+| Function | What it does |
+|---|---|
+| `players` | gives something that says what plays (`now`) and controls it (`control`) |
+| `hear` | hands over the sound of the computer until it is told to stop |
+| `latency` | seconds from the sound clock to the ear |
+| `open`, `reveal` | opens an address or a folder, shows a file in its folder |
+| `power` | is it plugged in? |
+| `login`, `set_login` | start together with the computer |
+| `view` | builds the web view inside of the window |
+| `picture` | saves what the page shows |
+| `has` | which of the extras work here: symbol, keys, staying on top |
+| `tell` | a message without the window |
+| `stage` | another kind of window, if there is a better one than a web view. Linux has one: `browser.rs` |
+
+`shared/src/stage.rs` is the line between the app and its window: show, hide, place, picture, screens, and what happens in it. `own.rs` is the window with the web view of the system.
+
+**Linux has two engines.** `browser.rs` starts an installed Chromium browser with `--app` and a profile of its own, talks to it through a pipe (`--remote-debugging-pipe`, so no other program can get in), and hands it the page from a server that only listens on this computer and only answers to its own name. It asks the browser whether the graphics card does the work, and tries X11 when it does not on Wayland. `graphics.rs` does the same for WebKitGTK: the fast way first, a second process that looks after it, and the next way when nothing is drawn. `storage.rs` carries what the page has stored from one engine to the other.
+
+`ports/linux/src/desktop.rs`, `players.rs` and `sound.rs` are a good place to look. FreeBSD should need only a new `sound.rs`.
+
+The pieces: [wry](https://github.com/tauri-apps/wry) for the web view, [tao](https://github.com/tauri-apps/tao) for the window. With a web view the page is served from the program itself, without a server.
+
+```
+cd ports
+cargo test                      # the clock, the beat, the folders, the bridge
+cargo run -p lyrics             # Linux, after python3 build.py
+cargo run -p lyrics -- --check
+```
+
+`LYRICS_LOG=1` prints what happens, `LYRICS_DATA` puts settings and mods into another folder, `LYRICS_HOME` takes the page from another folder. On Linux `LYRICS_ENGINE` picks the engine for one start, `LYRICS_BROWSER` is the path of another browser, and `LYRICS_BROWSER_ARGS` are switches for it.
+
+### A window of your own: three answers
+
+Any web view with a current Chromium, WebKit or Gecko will do. Before the page loads, set this:
+
+```js
+window.LyricsHost = {
+  name: "Lyrics for my system",
+  // what this shell answers itself; the page takes care of the rest
+  ops: ["now", "player", "get"],
+  can: {},
+  // the graphics cards with their memory in megabytes, and how often the screen changes. Leave it out if you don't know
+  graphics: { cards: [["Some card", 8192]], hz: 144 },
+  async ask(op, d) {
+    if (op === "now") return myNowPlaying();         // see below, or null when nothing plays
+    if (op === "player") return myPlayer(d);         // d.do: "playpause", "next", "previous" or "seek" with d.to in seconds
+    if (op === "get") return myDownload(d.url, d.wait); // the text behind an address, at most d.wait seconds
+  },
+};
+```
+
+`now` is asked about once a second and answers
+
+```js
+{ state: "playing", title: "Song", artist: "Artist", cover: "https://…", pos: 12.345, dur: 214, app: "some player" }
+```
+
+`state` is `playing` or `paused`, `pos` and `dur` are seconds. Most systems have one place that knows this for all players. On Android it is the media session.
+
+`get` is only needed when the web view does not allow requests to other sites. Leave it out of `ops` otherwise. The app asks `lrclib.net` for lyrics, `itunes.apple.com` for genre and cover, and `api.github.com` for new versions.
+
+For beats, the band and Auto sync the page has to hear the computer. Call `LyricsSound()` once, after a click or with a simulated one. It opens the shared sound of the system (`getDisplayMedia`), so the web view has to answer that request with the loopback device. `LyricsSound("mic")` uses the default input instead. It gives a promise.
+
+The page takes `LyricsHost` when it starts and removes it from the window right away, so code of a mod cannot reach your shell. Set it before the page loads, for example in a script that the web view runs at the start of every document. That is a complete port. `web/listen` holds the two listeners as WebAssembly and what they have learned.
+
+### The full way: the shell listens
+
+A native listener is about three times faster than the one in the page, and the page then needs no sound at all. List these in `ops` as well.
+
+| op | gets | gives |
+|---|---|---|
+| `clock` | | `{ t, lat, on, from }`: the time of the sound clock in seconds, how long a sound still takes from there to the ear, whether sound is coming in, and the time of the oldest sound that is still in memory |
+| `forget` | `before` | nothing. Drops sound older than that time |
+| `heard` | `from`, `to`, `name` | writes that piece of sound to the file `name` (16 bit, interleaved) and gives `{ rate, ch, n, marks }`. `marks` is a list of `[frame, time]`, one for the start and one after every gap |
+| `listen` | `tool`, `id`, `job`, `fresh`, `trim` | writes `job` to `id.job`, deletes the file `fresh` if there is one, runs the listener on the job in the folder of the sound files and gives what it prints. Then it deletes the job and the sound. `trim` is `[pattern, n]`: keep the newest `n` files of that kind |
+| `drop` | `files` | nothing. Deletes files |
+
+`tool` is `sync` for `lyricsync model.bin job` or `ears` for `ears ears.bin job`. Both are single C files that need no library:
+
+```
+cc -O3 -ffast-math -o ears listeners/ears.c -lm
+cc -O3 -o lyricsync listeners/lyricsync.c -lm -lpthread
+```
+
+`python3 listeners/unpack.py` writes `model.bin` and `ears.bin` next to them.
+
+For the beat the shell calls `window.__audioIn({ on, bpm, bass, level, beatAge, drop, spec, raw })` about 30 times a second: beats per minute, bass and loudness from 0 to 1, milliseconds since the last beat, a counter of drops, and 28 bands of the spectrum, scaled and unscaled. `ports/shared/src/beat.rs` and `src/system/browser-player.js` have the whole calculation.
+
+### Everything else a shell can answer
+
+| op | gets | gives |
+|---|---|---|
+| `open` | `url` | opens an address in the browser |
+| `search` | `title`, `artist` | shows a song in the player |
+| `engine` | `pick`: `auto`, `browser`, `own` | starts again with another engine. Only asked when `__shell` told the page about `engine` |
+| `copy`, `paste` | `text` | the clipboard |
+| `window` | `do` | `full`, `windowed`, `mini`, `ontop`, `hide`, `display`, `snapshot`, `record`, `clips`, `privacy`, `audio`, `autoshow`, `login`, `state` |
+| `ownLyrics` | `artist`, `track` | lyrics from somewhere else in LRC form, or an empty text |
+| `files` | `do`: `list`, `read`, `write`, `remove`, `reveal`; `path`, `data` (base64) | mods in a folder that people can open. `list` gives `[{ path, size, at }]`. The page checks every path, and the shell has to check it once more |
+| `give` | `name`, `data` (base64) | takes a finished `.lyrpack` file and puts it where people find it, or opens a window for sending things. Gives the name of the place, such as `Downloads` |
+| `playSong`, `playLink`, `songLink`, `playlists`, `playlist` | see `Host` in `src/system/system.js` | only useful with one certain player |
+
+The page tells nobody about its window. A shell with a window of its own calls `window.__shell({ full, mini, onTop, autoShow, login, audio, displays, recording, pictures, audioTrouble })` after start and after every change, and the settings show a switch for every one of these that is there. `audioTrouble` is a sentence that says why nothing can be heard. A shell with more than one engine adds `engine: { kind, name, way, used, chip, pick, browser, get }`, and the page about graphics shows it. `window.__power(true)` means the computer is plugged in, `false` that it runs on battery, and the automatic graphics level stays lower then.
+
+### Files that people open
+
+A `.lyrpack` is a song or a mod that somebody has sent ([Songs for others](#songs-and-mods-for-others-lyrpack)). When your system hands one to your shell, keep it for a moment and tell the page:
+
+```js
+window.__inbox();                                    // something has arrived
+// the page then asks: inbox
+[{ name: "Paper Rocket.lyrpack", data: "UEsDB…" }]   // data: base64. Hand out every file only once
+```
+
+List `inbox` in `ops` for that. The page also asks once at the start, so nothing gets lost when a double click opens the app. It shows what is in the file and asks before it adds anything.
+
+Without `files`, mods and songs are kept in the storage of the web view. It has to be a storage that stays: a profile folder in Chromium based views, a data directory elsewhere.
+
+### Keep mods away from the system
+
+Code of mods runs in the page. So whatever your shell can do has to be out of its reach:
+
+- Give the page a secret once, before anything else runs, and ask for it with every message. `ports/shared/src/bridge.rs` does it that way.
+- Answer questions as data. Never put a text from the page into a command.
+- Check names and paths again, even though the page has done it.
+
+### The Mac
+
+`ports/macos/main.swift` is one file. Its page asks it to run small scripts, because that is how a Mac asks other apps what they play. The same key keeps mods away from it, and `src/system/system.js` checks everything that goes into a script.
+
+**Scripts of your own** (Mac only): when there is an executable file `lyrics.sh` in `~/Library/Application Support/LyricsApp/Scripts`, it is asked first for the words of a song. It gets the artist and the title and prints lines like `[00:12.50]First line`. `translate.sh` works the same way and prints a translation, line for line.
+
+### As an app from a web server
+
+Put `web/` on any server with https. Browsers then offer to install it: Chrome and Edge on Windows, Linux, Chromebooks and Android, Safari on iPhone and iPad through Add to Home Screen. It starts without a connection after the first visit. Installed like that it also opens `.lyrpack` files with a double click (Chrome and Edge on computers) and takes them from other apps through Share (Android).
+
+### Letters
+
+The letterings of the show are font files in `web/fonts/lx`, so the web view has to let the page read the files next to it. Opening `index.html` as a file, from a web server or through a scheme of your own all work. Fonts that some systems lack come along in `web/fonts/any`. If they are installed, the installed ones are used.
+
+---
+
+## Working on Lyrics
+
+### Change something and look at it
+
+1. Get the code: `git clone` this project, or **Code**, **Download ZIP**.
+2. Get Python 3.8 or newer. Nothing else is needed.
+3. Open a terminal in the folder and type `python3 build.py --serve`. The app opens in the browser.
+4. Press **Play the demo**. It needs no music.
+5. Change a file in `src/`, for example a word in `src/app/home.js`, and save it. The app is built again.
+6. Reload the page and look at it.
+
+A small change often does not need the source at all: [a mod](#make-your-own-mod) can change every part of the app and is easier to hand to somebody.
+
+### Try everything once
+
+```
+pip install playwright && playwright install chromium
+python3 build.py && python3 tests/check.py
+```
+
+The checks start the app with a pretend player and a song that was made up for them. They open every page, run every game, draw every picture and switch every mod on and off. Any mistake on the page makes them fail. `python3 tests/check.py games` runs only one of them, and `--show` lets you watch.
+
+`python3 tests/pictures.py` takes the pictures for the README again. After new names were added (a lettering, a scene ...), `python3 tools/names.py` writes the lists for the guide again.
+
+For the windows of Windows and Linux: `cd ports && cargo test && cargo fmt`. `python3 install.py` builds and installs the app for your system, and `python3 tools/site.py --serve` shows the website.
+
+### Send it
+
+1. Press **Fork** on the front page of the project, and clone your copy.
+2. Make a branch for one thing: `git switch -c better-rain`.
+3. Change it, and try everything once (see above).
+4. Commit and push: `git add -A`, `git commit -m "Rain falls slower"`, `git push -u origin better-rain`.
+5. Open the page that git shows you and press **Create pull request**. Say what is different now, and how you have tried it. A picture says a lot.
+6. GitHub tries everything, and the result is right there.
+
+Texts and guides that become wrong through your change belong to the change.
+
+By sending something you agree that it is published under the [MIT license](../LICENSE) of this project.
+
+### How the code is written
+
+- One file for one thing, with a first line that says what it is. A new file has to be listed in `src/parts.txt`, after everything it needs while it loads.
+- All parts share one scope, so every name at the top of a file exists only once. Mods can reach these names, so a changed name can break somebody's mod.
+- Lists of choices in `src/show/options.js` only grow at the end. Settings remember numbers.
+- What people read in the app is in plain English: short, in sentence case, and it says what happens.
+- Styles for the show use `u` as unit: `12u` is twelve hundredths of the height.
+- Whatever goes to the computer goes through `src/system/system.js`, and is checked there. Never build a command from text without that.
+- No words of songs, no logos, no likeness of real people. Scenes react to single words, and what they show is drawn for this project.
+- Keep it light. A picture needs its time in `src/pictures/cost.js`, so that slow computers can leave it out.
+
+### Common jobs
+
+| To add | Do this |
+|---|---|
+| a moving picture | `Sty("id", "Name", { g, m, e, fx }, shader)` in `src/pictures/pictures.js` |
+| something that a word sets off | an entry in `src/scenes/words-4.js`: its words, how long it takes, and how it is drawn |
+| a theme for the words | a file in `src/themes/`, with `Ways.put("id", { … })`, and its styles next to it |
+| a lettering | a rule in `src/styles/letterings.css`, and where it fits in `src/show/casting.js` |
+| a show for one song | a file in `src/songs/videos/` and a row in `src/songs/videos.js` |
+| a game | `Arcade.put("id", { … })`, see `src/games/night-ride.js` |
+| something new for mods | a function in `src/mods/more.js`, its line in `src/mods/api.js`, a row in `docs/REFERENCE.md`, an example in `mods/template/everything` |
+| a page in the menu | `Menu.pages.Name = () => […]`, see `src/app/help.js` |
+
+Most of these can be done in a mod as well, with fewer steps.
+
+---
+
+## Put this project on GitHub
+
+Afterwards the page **Releases** has the app for macOS, Windows and Linux, and there is a website with all guides. From then on GitHub does it by itself: with every new version it tries the app, builds it for all systems, and puts the files online. All of it is free for a public project.
+
+There are two ways. Both end in the same place.
+
+| | |
+|---|---|
+| [One command](#one-command) | for Linux, macOS and Windows. It does everything, and repairs a project that does not work |
+| [By hand](#by-hand-with-github-desktop) | with GitHub Desktop and a few clicks on the website |
+
+### One command
+
+#### 1. Open a terminal in the folder of the project
+
+The right folder is the one with `README.md` and `publish.py` in it.
+
+| System | How |
+|---|---|
+| Linux | right click into the folder, **Open terminal here**. Or `cd ~/Downloads/Lyrics` |
+| macOS | open **Terminal**, type `cd` and a space, drag the folder onto the window, press Enter |
+| Windows | open the folder, click into the address bar, type `cmd`, press Enter |
+
+#### 2. Start it
+
+```
+python3 publish.py
+```
+
+On Windows it is `python publish.py`.
+
+#### 3. Get the tools, if they are missing
+
+It needs `git` and `gh`, the command line tool of GitHub. When `gh` is missing, press Enter: it gets the tool from github.com and keeps it in this folder. Nothing else is installed.
+
+`git` is part of Apple's free developer tools (`xcode-select --install`). On the other systems, or when you would rather have both the usual way:
+
+| System | Command |
+|---|---|
+| Arch, Manjaro, EndeavourOS, CachyOS | `sudo pacman -S --needed git github-cli` |
+| Ubuntu, Debian, Mint | `sudo apt install git gh` |
+| Fedora | `sudo dnf install git gh` |
+| macOS with Homebrew | `brew install git gh` |
+| Windows | `winget install Git.Git GitHub.cli` |
+
+#### 4. Sign in, the first time
+
+1. Press Enter at each question. The usual answer is the right one.
+2. A code with eight characters appears. Copy it.
+3. Press Enter. GitHub opens in your browser. Sign in, or make a free account.
+4. Paste the code, press **Continue**, then **Authorize**.
+5. Go back to the terminal.
+
+The password goes to GitHub alone. The command never sees it.
+
+#### 5. Choose the project
+
+- **Nothing on GitHub yet?** Type a name, or press Enter for `lyrics`.
+- **Already there, but it does not work?** It shows the projects that have to do with lyrics. Type the number. That project becomes exactly this folder, and everything around it is repaired: the folder that was one level too deep, the website that was switched off, the main branch with another name. What was in it before stays in its history.
+
+#### 6. Read what it is going to do, and say yes
+
+It shows the number of files and what changes. Type `y` and press Enter. Until then nothing has happened on GitHub.
+
+#### 7. Wait
+
+It tells you when each part is ready:
+
+| After about | What is there |
+|---|---|
+| 2 minutes | the code, and the finished versions for Windows and Linux on the page Releases |
+| 5 minutes | the website, at `https://your-name.github.io/lyrics/`. On a Mac also the version for macOS, which is built on the spot |
+| 30 minutes | the same files once more, built and tried by GitHub, and a few for other systems |
+
+It says when all three versions are online. From then on you can close the window. GitHub goes on without you.
+
+The finished versions for Windows and Linux are in the folder `dist` when the project came as a download with everything in it. A copy from GitHub does not have them. Then GitHub builds them.
+
+#### 8. Look whether everything works
+
+```
+python3 publish.py --status
+```
+
+goes through all of it and says `ok` or `MISSING` for each part, and what to do.
+
+### By hand, with GitHub Desktop
+
+1. Get [GitHub Desktop](https://desktop.github.com) for macOS or Windows and sign in. On Arch it is `github-desktop-bin` in the AUR.
+2. Press **File**, **Add Local Repository**, and choose the folder with `README.md` in it. Not the one around it.
+3. It says that this is not a repository yet. Press **create a repository**, leave everything as it is, and press **Create Repository**.
+4. Is there a list of files on the left? Write *First version* into the field below it, and press **Commit to main**.
+5. Press **Publish repository**. Pick a name such as `lyrics`, and take the check mark away from **Keep this code private**. Press **Publish**.
+6. Open the project on github.com: **Repository**, **View on GitHub**.
+7. Press **Settings**, **Pages**. Under **Source** choose **GitHub Actions**.
+8. Press **Actions**, **Website**, **Run workflow**, and the green button. After about two minutes the website is there.
+9. Under **Actions**, **Release** has been at work since step 5. After about half an hour the files are on the page **Releases**.
+
+#### Put the files into Releases by hand
+
+When GitHub cannot build one of them, or when you don't want to wait:
+
+1. The finished files are in the folder `dist`. `python3 install.py --package` builds the one for the system you are on: `Lyrics-macOS.dmg`, `Lyrics-Windows-setup.exe` or the ones for Linux.
+2. Open your project on github.com and press **Releases** on the right, then **Draft a new release**. Is there one with this number already? Press the pencil next to it instead.
+3. Press **Choose a tag**, type `v` and the number in the file `VERSION`, for example `v7.4`, and press **Create new tag**.
+4. Type the title, for example *Lyrics 7.4*.
+5. Drag the files onto the field **Attach binaries by dropping them here**, and wait until all of them are there.
+6. Press **Publish release**.
+
+#### Two things that do not work
+
+- **Dropping the folder onto the website of GitHub.** It takes only 100 files at a time, and leaves out folders that begin with a dot. The part that builds the app is in one of those.
+- **Choosing the folder around it.** Then `README.md` and `.github` lie one level too deep, and GitHub shows and builds nothing.
+
+### What GitHub does
+
+| On the page Actions | What it does |
+|---|---|
+| **Release** | tries the page, all games and all mods in a browser, builds the app for all systems, installs it on real ones (Windows, Ubuntu, Debian, Fedora, Arch) and lets it check itself. Then it puts the files online |
+| **Website** | builds the website out of the guides and puts it online |
+| **Check** | the same tests for every other branch and every pull request |
+
+When one system fails, the others get their files all the same. **Re-run failed jobs** adds the rest.
+
+### When something is red
+
+| What you see | What to do |
+|---|---|
+| A part has failed | `python3 publish.py --again` starts only the failed parts once more. Machines have bad days |
+| *It could not be built on this Mac* | nothing to do, GitHub builds it. The reason is in `mac-build-report.txt`. Often it is an old version of Apple's tools: **System Settings**, **General**, **Software Update** |
+| It fails again | the file `github-report.txt` in the folder has the reason. Read its last lines, or send it to somebody who helps |
+| *GitHub has not started anything* | open the page **Actions** of your project. If there is a green button, press it. Then **Release**, **Run workflow** |
+| The website says 404 | it needs a few minutes the first time. After that: **Settings**, **Pages**, **Source** has to be **GitHub Actions**, and the project has to be public |
+| *refusing to allow an OAuth App to create or update workflow* | `gh auth refresh --hostname github.com --scopes repo,workflow`, then start again |
+| *Support for password authentication was removed* | you used `git push` with your password. Use `python3 publish.py`, which signs in the right way |
+| The page **Releases** has no file for one system | that part has failed: `python3 publish.py --status` |
+| Downloads on the front page lead nowhere | there is no release yet. Wait until **Release** is green |
+
+### A new version
+
+1. Change what you want. `python3 build.py --serve` shows it.
+2. Write what is new into `CHANGELOG.md`, under a heading with the new number.
+3. Put the same number into the file `VERSION`, for example `7.5`.
+4. Type `python3 publish.py` once more. In GitHub Desktop: **Commit to main**, then **Push origin**.
+
+A number without a release makes a release. Everybody who has the app sees that there is a new version. Without a new number, everything is tried and the website is brought up to date, and nothing else.
+
+When something was changed on the website of GitHub in the meantime, `publish.py` brings it into your folder first.
+
+### Make it yours
+
+1. **A line about it**: the gear next to *About* on the front page. Tick **Use your GitHub Pages website**. `publish.py` has filled in both.
+2. **A picture for links**: Settings, General, **Social preview**. `docs/pictures/show.jpg` fits.
+3. **Discussions**: Settings, General, Features. A good place for mods that people have made.
+4. **Protect the main branch**: Settings, Rules, when more people work on it.
+
+### Without the warnings of macOS and Windows
+
+The app is built without a certificate, so macOS and Windows ask once whether you trust it. [Install](#install-lyrics) tells people where to click. A certificate takes the question away.
+
+**macOS** needs a membership in the [Apple Developer Program](https://developer.apple.com/programs/), which costs money every year.
+
+1. Create a *Developer ID Application* certificate, and export it from Keychain Access as a `.p12` file.
+2. Open **Settings**, **Secrets and variables**, **Actions** of your project.
+3. Press **New repository secret** and add these, one after the other:
+
+| Secret | What goes in |
+|---|---|
+| `APPLE_CERTIFICATE` | the `.p12` file as text: `base64 -i certificate.p12` |
+| `APPLE_CERTIFICATE_PASSWORD` | the password you gave the file |
+| `APPLE_SIGN_IDENTITY` | the name of the certificate, `Developer ID Application: Your Name (ABCDE12345)` |
+| `APPLE_ID` | the address of your Apple account |
+| `APPLE_TEAM_ID` | the ten letters and numbers of your team |
+| `APPLE_APP_PASSWORD` | an [app-specific password](https://support.apple.com/102654), not the one of your account |
+
+The next release is signed and checked by Apple. Nothing else has to be changed. These values are only in the settings of GitHub. Never put them into a file.
+
+**Windows** stops asking by itself when enough people have installed a file. For a signature from the start, look at [Azure Trusted Signing](https://learn.microsoft.com/azure/trusted-signing/) or, for open projects, at [SignPath](https://signpath.org).
+
+### Nothing private
+
+`python3 tools/private.py` looks through all files for keys, tokens, passwords, addresses of people and names of private folders. `publish.py` runs it first, and GitHub runs it before every release and stops when it finds something. Your commits carry an address of GitHub instead of your own.
+
+When a real key was in a file that you have pushed, deleting it is not enough: make a new key.
+
+### Your own version of the app
+
+You may change it, give it another name and publish it ([LICENSE](../LICENSE)). Then please:
+
+1. Change `ID` in `ports/common.py`, so that both apps can live on one computer.
+2. Keep `LICENSE` and both `NOTICES.txt`. The parts that others have made ask for it.
+3. Replace the icon: `ports/icon.png`, `ports/windows/lyrics.ico`, `ports/linux/icons/`, `web/icon-*.png`.
+
+---
+
+## What is new
+
+### 7.4
+
+**The project on GitHub**
+- `python3 publish.py` puts the project on GitHub with one command, or repairs one that does not work there: folders that are one level too deep, a website that is switched off, a release with files missing. `--status` says what works.
+- On a Mac it builds the version for macOS on the spot. Together with the finished ones for Windows and Linux, all three are on the page Releases after a few minutes.
+- When one system fails, the others get their files all the same.
+- All guides have numbered steps now. New ones: *First steps*, *Every setting*, *Questions and answers*, and everything on one page.
+- `python3 install.py` uses the finished package that comes with the download, so nothing has to be built.
+
+**Fixed**
+- Words of a song pack without times are used, too, and Auto sync finds the times.
+- The word *false* no longer shows up in the note maker and in Fill the gaps.
+
+### 7.3
+
+**Linux on the graphics card**
+- With the closed NVIDIA driver, Lyrics told its web view to draw with the processor, so the show crawled on the fastest card. That is gone. It now draws on the card, on Wayland as well, and watches itself: when the window stays empty, stands still or falls over, the next way gets its turn, and what works is remembered.
+- **A second engine.** When Chromium, Chrome, Brave, Edge or Vivaldi is installed, the show opens in a window of it, without tabs and with a profile of its own. In our tests that was two to four times as fast as the engine of the desktop. Nothing is bundled or downloaded. Settings, scores and timings move along by themselves, in both directions.
+- *Settings, Graphics, Engine* shows what draws the show and whether the card is used, and switches between the two. In a terminal: `lyrics --engine auto`, `browser` or `own`.
+- When the card is not used, the same page says why and what to install. `lyrics --check` names cards, drivers, desktop and engine.
+
+**Arch, Manjaro, EndeavourOS, CachyOS** get a package of their own: `sudo pacman -U Lyrics-Linux-x86_64.pkg.tar.zst`
+
+**Fixed**
+- Linux: a text copied in Lyrics stays on the clipboard, also on Wayland.
+- Windows: the name of the graphics card has no stray characters behind it any more.
+
+### 7.2
+
+**Made for big screens**
+- *Ultra* in 4K takes a third to two thirds of the work it took. Every drawing on top of the others had as many dots as the screen, and their memory was given back and asked for again all the time. Now each level has a limit for the dots, and the drawings share their memory. Words, notes and buttons are as sharp as before.
+- The words are painted once and then only moved, also while the camera zooms.
+- The menu takes half of the work. What shines through it is made from a few dots of the picture itself.
+- Landscapes are a third smaller, and empty drawings are not laid over the window any more.
+- Hit the beat draws its road with as many dots as it needs, and in step with the show.
+
+**A steady frame rate on every screen**
+- Screens with 75, 100, 144 or 165 Hz got an uneven 37 to 55 pictures per second on *High* and below. Now a picture lasts for one, two or three changes of the screen, so 144 Hz gives 72 or 144.
+- When it is too much, first the number of pictures goes from 144 to 72, then the picture gets softer, and only then the level goes down. It no longer takes a slow computer for a slow screen, or a fast screen for a slow computer.
+- When softer pictures don't help, they stay sharp, and the app says that something else keeps the computer busy.
+
+**What slows this computer down?**
+- *Settings, Graphics* shows how the last minutes of the show went, and says what is wrong when the graphics card is not used, when Windows picked the small one of two, or when the screen only gets 30 pictures per second.
+- *Copy these numbers* puts everything somebody needs to help you into one text.
+- Windows: Lyrics asks for the fast graphics card when there are two. `Lyrics.exe --check` names them.
+
+### 7.1
+
+**Windows and Linux**
+- Lyrics is a real app on Windows and Linux now: a native window, every player of the computer, the sound of the computer for the beat and Auto sync, keys that work everywhere, a small window in a corner, pictures of the show, files that open with a double click.
+- No browser comes along. The programs are 4 to 7 MB, and the rest is fonts and what the listeners have learned.
+- Commands such as `lyrics --toggle` for scripts and for keys of your desktop.
+
+**Mods for everything**
+- New things to add: effects with a name, rides, pictures of the sound, people for the band, kinds of music, moods, players, places for words, languages, keys, buttons.
+- Leave things out, react to words that come together, and put your own code around any part of the app.
+- A template and an example for each of them, and the menu in another language with one file.
+
+**The project**
+- One folder for all systems. GitHub builds, tests and publishes it by itself.
+- A website with all guides, a reference, lists of all names, and the app to try.
+- The app says when there is a new version, and has a button to report a problem.
+
+### 7.0
+
+**Games**
+- Hit the beat for up to four players side by side: versus, together or as a battle. Every controller is a player of its own, two people can share a keyboard, and the computer fills in.
+- Cut the words: every word flies up and wants to be cut when it is sung.
+- Night ride: a fast bike on a road where the words stand exactly where they are sung.
+- While a game runs, everything that shakes, flashes, turns the picture or gets in front of it is left out.
+- The result leaves a few seconds after the next song has started.
+
+**Mods**
+- Mods can change or add anything: backgrounds, letters, entrances, line transitions, words, themes, skins, sounds, songs, games, pages and code.
+- A page to switch them on and off, an editor with mistakes in plain words, and a template that has one of everything.
+- Reel lyrics, the first mod, is on from the start: 14 ways for one line to cut into the next, the way short videos do it, three caption styles and a theme.
+
+**Songs**
+- Notes of your own for any song: play along to record them, or put them one by one.
+- Songs, mods, looks and scores travel as one `.lyrpack` file. The score of a friend runs along in the game until it is beaten.
+- When somebody has another version of the song that starts earlier or later, the notes find their place by ear.
+- SaWaDiKa by LISA has a show of its own.
+
+**The app**
+- Controllers work in every menu.
+- The bar with the controls stays away while the mouse steers a game.
+- A real menu bar, files that open with a double click, and a page that says what is new.
+- Every lettering keeps its look while the words are sung, a long word stays clear of its neighbors, and Rainy, Clouds and Neon signs are drawn anew.
+- The heaviest letterings run two to three times as fast on small computers.
+- Mods cannot reach files or programs: only the app itself has the key to the window around it.
+- The source is split into about 150 small parts, one script puts them together, and the installer leaves a copy that is ready for GitHub.
+
+### 6.0
+
+- 28 themes for the words: texting, code, letter and breaking news are back, and 20 are new.
+- A new opening with cover and title, 13 pictures drawn anew, accents in every lettering.
+- The 16 slowest pictures need less than half of the work.
+
+### 5.0
+
+- The band moved onto a stage behind the words, and the app hears far better which instruments play.
+- Six graphics levels, and a test that picks one.
+- A big K-pop pack: concepts, a dance group, light sticks, fan chants, Korean with reading help.
+- A version for every browser, and a guide for bringing the app to other systems.
+
+### 4.0
+
+- Fill the gaps and Name that song.
+- A menu, settings, a home screen, and links to music players.
+- More than 350 new pictures, scenes, moves and letterings, a look for every genre, and shows that turn when the mood of a song turns.
+
+### 3.0
+
+- Auto sync is faster, and more accurate with odd lyrics.
+- Skins, lessons, practice, medals and much more for Hit the beat.
+
+### 2.0
+
+- Expert became Expert+, and there is a new Expert between it and Hard.
+- Keys that can be changed, and controllers.
+
+---
+
+## Security
+
+Please do not write about a security problem in a public issue. Open the page **Security** of this project on GitHub and choose **Report a vulnerability**. Only the people who make the app can read it. They answer within a week, and you are named in the notes of the version that fixes it, if you like.
+
+The newest version is the one that gets fixes.
+
+### What the app does to protect you
+
+- **Code in mods** runs in the page, not on your computer. It cannot read files, start programs or see the key that the page uses to talk to the window around it. The app asks before it adds a mod with code in it.
+- **The window** of the Windows and the Linux port answers a short list of questions as data. It runs no commands. Paths and names are checked twice, in the page and in the window.
+- **On Linux** the show may be drawn by a browser that you have installed. It gets a profile of its own, so it sees nothing of your tabs, passwords or history. Only Lyrics can talk to it, and the small server that gives it the page answers this computer alone and has nothing but the files of the app. A browser may also contact its maker when it starts, the way it always does.
+- **The sound** of your computer is worked on in memory and on your own disk, and deleted right after. Nothing of it leaves the computer.
+- **From the internet** the app asks for the words of the song ([LRCLIB](https://lrclib.net)), its cover and genre (the search of the iTunes Store), and once a day whether there is a new version (GitHub). The last one can be switched off under Settings, About.
+- **Releases** are built by GitHub from the code that everybody can see. `gh attestation verify <file> --repo <owner>/<project>` proves it, and `SHA256SUMS.txt` has a checksum for every file.
+- `tools/private.py` looks for keys, passwords and private data in the project after every push.

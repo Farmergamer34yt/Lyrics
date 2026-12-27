@@ -1,0 +1,9 @@
+/* Every word on its own white label, like a caption that was typed on the phone. */
+.line { font-family: Fredoka, "LK Round", system-ui, sans-serif !important; font-weight: 600; text-transform: none; line-height: 1.2; gap: .12em .06em; }
+.word { padding: .05em .26em .1em; border-radius: .22em; opacity: 0; }
+.now, .sung { background: #fff; opacity: 1; filter: none; text-shadow: none; animation: put .2s cubic-bezier(.2, 1.5, .4, 1) both; }
+.letters { color: #15101c; text-shadow: none; }
+.now { background: var(--a); scale: 1; }
+.now .letters { color: #fff; }
+
+@keyframes put { from { transform: scale(.8); } }

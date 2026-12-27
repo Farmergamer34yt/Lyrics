@@ -1,0 +1,10 @@
+/* How one line turns into the next. Both move at the same time.
+     .old       the line that goes      .new       the line that comes
+     .picture   what is behind them     .stage     both lines together
+   var(--dir) is 1 for one line and -1 for the next, so that things can take turns.
+   How long it takes stands in mod.json ("ms"). */
+.old { animation: lift .4s cubic-bezier(.6, 0, .8, .3) forwards; }
+.new { animation: reveal .6s cubic-bezier(.3, .9, .3, 1) both; }
+
+@keyframes lift { to { transform: translateY(-60u); opacity: 0; } }
+@keyframes reveal { from { clip-path: inset(0 50% 0 50%); transform: scale(1.1); } to { clip-path: inset(-20% -10% -20% -10%); } }

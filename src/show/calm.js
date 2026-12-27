@@ -1,0 +1,15 @@
+// While a game is played, whatever would get in its way waits: shakes, flashes, turns, slow motion, things in front
+// The pictures, the colors, the crowd and the way the letters look go on as always. Settings, Games, "Effects while playing" can switch it off.
+var Calm = {
+  on: !1,
+  // games that need your eyes: hit the beat, fill the gaps, name that song, cut the words, night ride (and any game a mod adds)
+  needs: (p) => (p.party || 0) >= 2 && p.calm !== 1,
+  tick(root, p) {
+    let on = Calm.needs(p);
+    if (on === Calm.on && root.classList.contains("calm7") === on) return;
+    Calm.on = on;
+    root.classList.toggle("calm7", on);
+  },
+  // moves that stay inside the line of words are fine
+  move: (k) => Moves[k].big === !1 && !/^(huge|zigzag|climb|hug)$/.test(k),
+};

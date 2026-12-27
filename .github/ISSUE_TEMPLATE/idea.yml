@@ -1,0 +1,21 @@
+name: An idea
+description: Something that Lyrics should be able to do
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What should it do?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: When would you use it?
+  - type: checkboxes
+    id: mod
+    attributes:
+      label: Could it be a mod?
+      description: Mods can change every part of the app. The guide shows how.
+      options:
+        - label: I had a look, and a mod cannot do it (or I need help with one)

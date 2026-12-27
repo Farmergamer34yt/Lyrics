@@ -1,0 +1,15 @@
+/* The old line is cut in two and slides apart, the new one opens from the gap. */
+.old { animation: end .4s linear forwards; }
+.old .word:nth-child(odd) { animation: up .4s cubic-bezier(.3, .2, .5, 1) forwards; }
+.old .word:nth-child(even) { animation: down .4s cubic-bezier(.3, .2, .5, 1) forwards; }
+.new { animation: open .5s cubic-bezier(.65, 0, .2, 1) both; }
+.picture { animation: lean .52s cubic-bezier(.15, .9, .2, 1) both; }
+
+@keyframes end { 45% { opacity: 1; } to { opacity: 0; } }
+@keyframes up { to { transform: translate(-26u, -40u) rotate(-13deg); } }
+@keyframes down { to { transform: translate(26u, 40u) rotate(13deg); } }
+@keyframes open {
+  from { clip-path: polygon(0 53%, 100% 47%, 100% 47%, 0 53%); transform: scale(1.14); }
+  to { clip-path: polygon(0 -20%, 100% -26%, 100% 120%, 0 126%); transform: none; }
+}
+@keyframes lean { from { transform: rotate(-2.4deg) scale(1.14); } to { transform: none; } }

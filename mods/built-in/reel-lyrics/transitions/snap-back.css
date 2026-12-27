@@ -1,0 +1,8 @@
+/* The other way round: the old line shrinks into the distance, the new one falls from close up into its place. */
+.old { animation: shrink .24s cubic-bezier(.5, 0, .9, .5) forwards; }
+.new { animation: snap .46s cubic-bezier(.12, 1.12, .25, 1) both; }
+.picture { animation: pull .46s cubic-bezier(.1, .8, .2, 1) both; }
+
+@keyframes shrink { to { transform: scale(.2); filter: blur(.9u); opacity: 0; } }
+@keyframes snap { from { transform: scale(2.7); filter: blur(1.7u); opacity: .2; } 50% { filter: blur(0); opacity: 1; } }
+@keyframes pull { from { transform: scale(1.3); filter: blur(.7u); } 60% { filter: blur(0); } to { transform: none; } }

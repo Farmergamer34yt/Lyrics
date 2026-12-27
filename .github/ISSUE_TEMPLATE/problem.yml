@@ -1,0 +1,50 @@
+name: Something does not work
+description: Tell us what went wrong
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: And what did you expect instead? A picture or a clip helps a lot.
+    validations:
+      required: true
+  - type: textarea
+    id: how
+    attributes:
+      label: How can somebody else see it, too?
+      placeholder: |
+        1. Play a song in ...
+        2. Open the page ...
+        3. ...
+  - type: input
+    id: version
+    attributes:
+      label: Version of Lyrics
+      description: You find it under Settings, About.
+    validations:
+      required: true
+  - type: dropdown
+    id: system
+    attributes:
+      label: Where does it run?
+      options: [macOS, Windows, Linux, Browser, Something else]
+    validations:
+      required: true
+  - type: input
+    id: player
+    attributes:
+      label: What plays the music?
+      placeholder: Spotify, a tab in Firefox, a file ...
+  - type: textarea
+    id: check
+    attributes:
+      label: What the app says about itself
+      description: On Windows and Linux start it with --check in a terminal and paste what it prints. On other systems leave this empty.
+      render: text
+  - type: checkboxes
+    id: mods
+    attributes:
+      label: Mods
+      options:
+        - label: It also happens when all mods are off

@@ -1,0 +1,17 @@
+* text=auto eol=lf
+*.command text eol=lf
+*.woff2 binary
+*.png binary
+*.jpg binary
+*.mp3 binary
+*.wav binary
+*.webm binary
+src/vendor/** linguist-vendored
+web/listen/** linguist-vendored
+src/sync/pronunciation.js linguist-generated
+src/band/ear-data.js linguist-generated
+*.bmp binary
+*.ico binary
+*.wasm binary
+*.nsi text eol=lf
+*.sh text eol=lf

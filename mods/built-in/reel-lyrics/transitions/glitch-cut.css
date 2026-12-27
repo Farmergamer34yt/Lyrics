@@ -1,0 +1,14 @@
+/* The signal breaks for a moment. steps() makes the movement jump instead of glide. */
+.old { animation: break .16s steps(3) forwards; }
+.new { animation: catch .42s steps(6) both; }
+.picture { animation: signal .42s steps(6) both; }
+
+@keyframes break { to { transform: translateX(-7u) skewX(28deg); clip-path: inset(30% 0 34% 0); opacity: 0; } }
+@keyframes catch {
+  0% { transform: translateX(9u) skewX(-34deg); clip-path: inset(58% 0 12% 0); filter: drop-shadow(1.2u 0 0 #ff2d6f) drop-shadow(-1.2u 0 0 #26d9ff); }
+  25% { transform: translateX(-6u); clip-path: inset(12% 0 52% 0); filter: drop-shadow(-1.4u 0 0 #ff2d6f) drop-shadow(1.4u 0 0 #26d9ff); }
+  50% { transform: translateX(3u) skewX(10deg); clip-path: inset(0 0 24% 0); filter: drop-shadow(.8u 0 0 #ff2d6f) drop-shadow(-.8u 0 0 #26d9ff); }
+  75% { transform: translateX(-1u); clip-path: inset(-20% 0 -20% 0); filter: drop-shadow(.4u 0 0 #ff2d6f) drop-shadow(-.4u 0 0 #26d9ff); }
+  100% { transform: none; clip-path: inset(-20% 0 -20% 0); }
+}
+@keyframes signal { 0% { transform: translateX(-3u) scale(1.08); filter: hue-rotate(70deg); } 40% { transform: translateX(2u) scale(1.05); filter: hue-rotate(-40deg); } 100% { transform: none; } }

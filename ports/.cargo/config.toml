@@ -1,0 +1,3 @@
+# The Windows port is built with the GNU tools: they understand the listeners, and they also run on Linux.
+[target.x86_64-pc-windows-gnu]
+linker = "x86_64-w64-mingw32-gcc"

@@ -1,0 +1,70 @@
+<main id="text">
+<section class="screen">
+<h1 class="sing" aria-label="Play a song and watch the words">
+<span aria-hidden="true"><b data-t="Play">Play</b> <b data-t="a">a</b> <b data-t="song">song</b></span>
+<span aria-hidden="true"><b data-t="and">and</b> <b data-t="watch">watch</b> <b data-t="the">the</b> <b data-t="words">words</b></span>
+</h1>
+<div class="say">
+<p>Lyrics follows the music on your computer, finds the words, and turns them into a show that nobody has drawn before. Then it makes games out of the same song.</p>
+<div class="get">
+<a class="go" id="get" href="{{mac}}" data-mac="{{mac}}" data-windows="{{windows}}" data-deb="{{deb}}" data-rpm="{{rpm}}" data-other="install/">Download</a>
+<a class="quiet" href="play/">Try it in the browser</a>
+</div>
+<p class="small">Version {{version}}, free. <a href="#get-it">Other systems</a>. New here? <a href="first-steps/">First steps</a></p>
+</div>
+</section>
+
+<figure class="stage">
+<button type="button" id="demo"><img src="pictures/show.jpg" alt="A line of a song in front of northern lights" width="1280" height="720"><span>Play the demo</span></button>
+<figcaption>The real app, right here. The demo has no sound: its words were written for it.</figcaption>
+</figure>
+
+<section class="reel">
+<h2>Every song gets its own show</h2>
+<p class="lead">Lyrics reads the words, listens to the sound, and decides on pictures, letters and moves. When a song turns dark, so does the show. The same song always looks the same, until you ask for another one.</p>
+<figure class="a"><img src="pictures/theme.jpg" alt="A line in the speech bubble of a comic book" loading="lazy" width="1280" height="720"><figcaption>28 little worlds for the words: a comic, a chat, a newspaper, a karaoke room</figcaption></figure>
+<figure class="b"><img src="pictures/song.jpg" alt="A tuk-tuk in Bangkok at night" loading="lazy" width="1280" height="720"><figcaption>Some songs have a show that was drawn just for them</figcaption></figure>
+<figure class="c"><img src="pictures/styles.jpg" alt="The page with all styles" loading="lazy" width="1280" height="720"><figcaption>Everything can be picked, and what you do not like stays out</figcaption></figure>
+</section>
+
+<section class="reel two">
+<h2>And then you play it</h2>
+<p class="lead">Six games, made from whatever is on. No list of songs, because every song works. Any controller works, too, and up to four people play side by side.</p>
+<figure class="a"><img src="pictures/together.jpg" alt="Four players side by side in Hit the beat" loading="lazy" width="1280" height="720"><figcaption>Hit the beat, for one to four players, each with a level of their own</figcaption></figure>
+<figure class="b"><img src="pictures/night-ride.jpg" alt="A motorbike on a road at night, the words stand on it" loading="lazy" width="1280" height="720"><figcaption>Night ride: the words stand on the road where they are sung</figcaption></figure>
+<figure class="c"><img src="pictures/cut-the-words.jpg" alt="A word is cut in two" loading="lazy" width="1280" height="720"><figcaption>Cut the words, right on time</figcaption></figure>
+</section>
+
+<section class="mod">
+<div>
+<h2>Do it your way</h2>
+<p>This is a whole mod. Whenever somebody sings about pizza, it rains.</p>
+<p>Backgrounds, letters, effects, musicians, games, a menu in your language: everything can be added, changed or left out. The app has a template for each of them, an editor, and tells you in plain words when something is wrong. A friend gets it as one file.</p>
+<p><a class="go" href="mods/">Make your own mod</a></p>
+</div>
+<div class="code"><pre><code>{
+  <i class="s">"name"</i>: <i class="s">"Pizza night"</i>,
+  <i class="s">"words"</i>: [{
+    <i class="s">"words"</i>: <i class="s">"pizza pizzas"</i>,
+    <i class="s">"picture"</i>: <i class="s">"pizza.png"</i>,
+    <i class="s">"move"</i>: <i class="s">"rain"</i>
+  }]
+}</code></pre></div>
+</section>
+
+<section class="files" id="get-it">
+<h2>Get it</h2>
+<dl>
+<div><dt>macOS</dt><dd><a href="{{mac}}">Disk image</a><p>macOS 15 or newer, Apple chip or Intel</p></dd></div>
+<div><dt>Windows</dt><dd><a href="{{windows}}">Installer</a> <a href="{{portable}}">Without installing</a><p>Windows 10 or 11</p></dd></div>
+<div><dt>Linux</dt><dd><a href="{{deb}}">deb</a> <a href="{{rpm}}">rpm</a> <a href="{{arch}}">Arch</a> <a href="{{tar}}">tar.gz</a><p>Ubuntu 22.04, Debian 12, Fedora, Arch, or newer. For ARM: <a href="{{deb_arm}}">deb</a>, <a href="{{rpm_arm}}">rpm</a>, <a href="{{tar_arm}}">tar.gz</a></p></dd></div>
+<div><dt>Browser</dt><dd><a href="play/">Open it</a><p>On anything else, and on phones</p></dd></div>
+</dl>
+<p>macOS and Windows ask once whether you trust the app. <a href="install/">Where to click</a>. <a href="{{releases}}">All versions</a>. On Linux, <a href="install/#get-it-fast">this makes it fast</a></p>
+</section>
+
+<section class="guides">
+<h2>Guides</h2>
+<div class="all">{{guides}}</div>
+</section>
+</main>

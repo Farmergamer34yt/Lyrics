@@ -1,0 +1,161 @@
+//! Everything around the window on Windows.
+use crate::{players::Controls, sound};
+use lyrics_shared::tao::window::Window;
+use lyrics_shared::wry::{self, Result as Wry, WebView, WebViewBuilder, WebViewBuilderExtWindows, WebViewExtWindows};
+use lyrics_shared::{log, Can, Platform, Players, Sink};
+use std::path::{Path, PathBuf};
+use std::sync::Arc;
+use webview2_com::CapturePreviewCompletedHandler;
+use webview2_com::Microsoft::Web::WebView2::Win32::COREWEBVIEW2_CAPTURE_PREVIEW_IMAGE_FORMAT_PNG;
+use windows::core::{w, HSTRING, PCWSTR};
+use windows::Win32::Foundation::ERROR_SUCCESS;
+use windows::Win32::Graphics::Dxgi::{CreateDXGIFactory1, IDXGIFactory1, DXGI_ADAPTER_FLAG_SOFTWARE};
+use windows::Win32::Graphics::Gdi::{EnumDisplaySettingsW, DEVMODEW, ENUM_CURRENT_SETTINGS};
+use windows::Win32::System::Com::{STGM_CREATE, STGM_READWRITE};
+use windows::Win32::System::Console::{AttachConsole, ATTACH_PARENT_PROCESS};
+use windows::Win32::System::Power::{GetSystemPowerStatus, SYSTEM_POWER_STATUS};
+use windows::Win32::System::Registry::{RegDeleteKeyValueW, RegGetValueW, RegSetKeyValueW, HKEY_CURRENT_USER, REG_SZ, RRF_RT_REG_SZ};
+use windows::Win32::UI::Shell::{SHCreateStreamOnFileEx, ShellExecuteW};
+use windows::Win32::UI::WindowsAndMessaging::{MessageBoxW, IDOK, MB_ICONERROR, MB_OK, MB_OKCANCEL, SW_SHOWNORMAL};
+
+const RUN: PCWSTR = w!(r"Software\Microsoft\Windows\CurrentVersion\Run");
+
+#[derive(Default)]
+pub struct Windows {
+    speakers: Arc<sound::Speakers>,
+}
+
+/// Things that have to be decided before the window opens.
+pub fn prepare() {
+    let talks = std::env::args().any(|a| matches!(a.as_str(), "--help" | "--version" | "--check" | "--quit"));
+    if talks {
+        // a program with a window has no console of its own, so it writes into the one it was started from
+        // SAFETY: a plain call
+        unsafe {
+            let _ = AttachConsole(ATTACH_PARENT_PROCESS);
+        }
+    }
+    if wry::webview_version().is_err() && !talks {
+        Windows::default().tell(
+            "Lyrics needs one more thing",
+            "Lyrics draws with WebView2, a part of Windows that is missing on this computer. It is free and comes from Microsoft.\n\nPress OK to download it, install it, and start Lyrics again.",
+            "https://go.microsoft.com/fwlink/p/?LinkId=2124703",
+        );
+        std::process::exit(1);
+    }
+}
+
+fn shell(what: &str, args: &str) {
+    // SAFETY: the texts live until the call is over
+    let r = unsafe { ShellExecuteW(None, w!("open"), &HSTRING::from(what), &HSTRING::from(args), None, SW_SHOWNORMAL) };
+    if r.0 as isize <= 32 {
+        log(&format!("{what} could not be opened"));
+    }
+}
+
+impl Platform for Windows {
+    fn name(&self) -> &'static str {
+        "windows"
+    }
+    fn players(&self) -> Box<dyn Players> {
+        Box::<Controls>::default()
+    }
+    fn hear(&self, sink: Sink, go: &dyn Fn() -> bool) -> Result<(), String> {
+        sound::hear(&self.speakers, sink, go)
+    }
+    fn latency(&self) -> f64 {
+        self.speakers.latency()
+    }
+    fn open(&self, what: &str) {
+        shell(what, "");
+    }
+    fn reveal(&self, file: &Path) {
+        shell("explorer.exe", &format!("/select,\"{}\"", file.display()));
+    }
+    fn power(&self) -> bool {
+        let mut s = SYSTEM_POWER_STATUS::default();
+        // SAFETY: only fills in the struct
+        unsafe { GetSystemPowerStatus(&mut s).is_err() || s.ACLineStatus != 0 }
+    }
+    fn login(&self) -> bool {
+        // SAFETY: only asks if the value is there
+        unsafe { RegGetValueW(HKEY_CURRENT_USER, RUN, w!("Lyrics"), RRF_RT_REG_SZ, None, None, None) == ERROR_SUCCESS }
+    }
+    fn set_login(&self, on: bool) -> Result<(), String> {
+        // SAFETY: the texts live until the calls are over, and the size counts the zero at the end
+        let r = unsafe {
+            if on {
+                let me = std::env::current_exe().map_err(|e| e.to_string())?;
+                let v: Vec<u16> = format!("\"{}\" --quiet", me.display()).encode_utf16().chain([0]).collect();
+                RegSetKeyValueW(HKEY_CURRENT_USER, RUN, w!("Lyrics"), REG_SZ.0, Some(v.as_ptr() as *const _), v.len() as u32 * 2)
+            } else {
+                RegDeleteKeyValueW(HKEY_CURRENT_USER, RUN, w!("Lyrics"))
+            }
+        };
+        r.ok().map_err(|e| e.message())
+    }
+    fn view(&self, b: WebViewBuilder, w: &Window) -> Wry<WebView> {
+        b.with_https_scheme(true)
+            .with_browser_accelerator_keys(false)
+            .with_default_context_menus(false)
+            // (the first ones are what the library sets by itself; the others let the show start its music without a click
+            // and keep it running while something else is in front. The keys for music belong to the players, not to the show:
+            // without that part the show would turn up in the list of players itself. CalculateNativeWinOcclusion slows a window
+            // down that Windows takes for hidden, also when it is not.)
+            // force_high_performance_gpu: a computer with two graphics chips would use the small one
+            .with_additional_browser_args(
+                "--disable-features=msWebOOUI,msPdfOOUI,msSmartScreenProtection,HardwareMediaKeyHandling,CalculateNativeWinOcclusion \
+                 --autoplay-policy=no-user-gesture-required --disable-backgrounding-occluded-windows \
+                 --force_high_performance_gpu --enable-gpu-rasterization",
+            )
+            .build(w)
+    }
+    fn picture(&self, v: &WebView, to: PathBuf, done: lyrics_shared::stage::Done) {
+        // SAFETY: called on the thread of the window, as WebView2 wants it
+        let r = unsafe {
+            (|| {
+                let s = SHCreateStreamOnFileEx(&HSTRING::from(to.as_path()), (STGM_CREATE | STGM_READWRITE).0, 0, true, None)?;
+                let keep = s.clone();
+                let done = CapturePreviewCompletedHandler::create(Box::new(move |r| {
+                    drop(keep);
+                    done(r.is_ok().then_some(to));
+                    Ok(())
+                }));
+                v.controller().CoreWebView2()?.CapturePreview(COREWEBVIEW2_CAPTURE_PREVIEW_IMAGE_FORMAT_PNG, &s, &done)
+            })()
+        };
+        if let Err(e) = r {
+            log(&format!("picture: {e}"));
+        }
+    }
+    fn has(&self, _: Can) -> bool {
+        true
+    }
+    fn graphics(&self) -> lyrics_shared::serde_json::Value {
+        let mut cards = Vec::new();
+        // SAFETY: plain questions; the list ends with the first error
+        unsafe {
+            if let Ok(f) = CreateDXGIFactory1::<IDXGIFactory1>() {
+                for i in 0..8 {
+                    let Ok(d) = f.EnumAdapters1(i).and_then(|a| a.GetDesc1()) else { break };
+                    if d.Flags & DXGI_ADAPTER_FLAG_SOFTWARE.0 as u32 == 0 {
+                        // (the name ends with the first zero, and what comes after it can be anything)
+                        let n = String::from_utf16_lossy(d.Description.split(|c| *c == 0).next().unwrap_or_default());
+                        cards.push(lyrics_shared::serde_json::json!([n.trim(), d.DedicatedVideoMemory >> 20]));
+                    }
+                }
+            }
+            let mut m = DEVMODEW { dmSize: size_of::<DEVMODEW>() as u16, ..Default::default() };
+            let hz = if EnumDisplaySettingsW(None, ENUM_CURRENT_SETTINGS, &mut m).as_bool() { m.dmDisplayFrequency } else { 0 };
+            lyrics_shared::serde_json::json!({ "cards": cards, "hz": if hz > 20 { Some(hz) } else { None } })
+        }
+    }
+    fn tell(&self, title: &str, text: &str, link: &str) {
+        let kind = MB_ICONERROR | if link.is_empty() { MB_OK } else { MB_OKCANCEL };
+        // SAFETY: the texts live until the box is closed
+        let r = unsafe { MessageBoxW(None, &HSTRING::from(text), &HSTRING::from(title), kind) };
+        if r == IDOK && !link.is_empty() {
+            self.open(link);
+        }
+    }
+}

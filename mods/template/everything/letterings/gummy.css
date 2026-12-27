@@ -1,0 +1,12 @@
+/* The style of a line. These names are all you need:
+     .line      the whole line            .word      each word         .letters   each letter
+     .now       the word that is sung     .sung      words before it   .waiting   words after it
+   var(--a), var(--b) and var(--c) are the three colors of the song.
+   var(--long) is how many letters a word has. Long words grow less here, so that they stay clear of the next word.
+   Sizes in em go with the size of the letters, 1u is a hundredth of the height of the window. */
+.line { font-family: "Bagel Fat One", "LK Fat", system-ui, sans-serif !important; font-weight: 400; text-transform: none; gap: .05em .26em; }
+.letters { color: #fff; -webkit-text-stroke: .16em var(--b); paint-order: stroke fill; text-shadow: 0 .09em 0 rgba(0, 0, 0, .35); }
+.word:nth-child(odd) { rotate: -3deg; }
+.word:nth-child(even) { rotate: 2deg; }
+.now { scale: calc(1 + min(.14, .6 / var(--long, 4))); text-shadow: none; filter: none; }
+.now .letters { -webkit-text-stroke-color: var(--a); }

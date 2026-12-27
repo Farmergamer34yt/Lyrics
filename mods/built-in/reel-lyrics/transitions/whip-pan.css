@@ -1,0 +1,17 @@
+/* The camera whips to the side. --dir is 1 for one line and -1 for the next, so it goes back and forth. */
+.old { animation: gone .22s cubic-bezier(.6, 0, .95, .4) forwards; }
+.new { animation: land .46s cubic-bezier(.08, .9, .2, 1.03) both; }
+.picture { animation: pan .46s cubic-bezier(.1, .85, .2, 1) both; }
+
+@keyframes gone {
+  to { transform: translateX(calc(var(--dir) * -120vw)) skewX(calc(var(--dir) * 14deg)) scaleX(1.5); filter: blur(2.6u); opacity: 0; }
+}
+@keyframes land {
+  from { transform: translateX(calc(var(--dir) * 110vw)) skewX(calc(var(--dir) * -12deg)) scaleX(1.45); filter: blur(2.6u); }
+  60% { filter: blur(0); }
+}
+@keyframes pan {
+  from { transform: translateX(calc(var(--dir) * 9vw)) scale(1.24); filter: blur(1.6u); }
+  70% { filter: blur(0); }
+  to { transform: none; }
+}

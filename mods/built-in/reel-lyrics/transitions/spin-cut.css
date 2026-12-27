@@ -1,0 +1,8 @@
+/* Half a turn with a blur in the middle, where nobody sees the cut. */
+.old { animation: turn-away .26s cubic-bezier(.55, 0, .9, .45) forwards; }
+.new { animation: turn-in .52s cubic-bezier(.1, .95, .2, 1.04) both; }
+.picture { animation: tilt .52s cubic-bezier(.1, .85, .2, 1) both; }
+
+@keyframes turn-away { to { transform: rotate(calc(var(--dir) * 115deg)) scale(1.7); filter: blur(2u); opacity: 0; } }
+@keyframes turn-in { from { transform: rotate(calc(var(--dir) * -115deg)) scale(1.6); filter: blur(2u); opacity: .3; } 55% { filter: blur(0); opacity: 1; } }
+@keyframes tilt { from { transform: rotate(calc(var(--dir) * -9deg)) scale(1.38); filter: blur(1u); } 60% { filter: blur(0); } to { transform: none; } }

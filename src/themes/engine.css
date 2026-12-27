@@ -1,0 +1,24 @@
+.w6s { position: absolute; inset: 0; pointer-events: none; }
+.w6 { position: absolute; inset: 0; overflow: hidden; --u: min(1vh, calc(100vw / var(--need, 177.78))); --ui: -apple-system, "SF Pro Text", "Segoe UI", system-ui, Roboto, "Noto Sans KR", sans-serif; --mono: "SF Mono", Menlo, ui-monospace, monospace; color: #fff; font-family: var(--ui); contain: strict; animation: w6in .8s cubic-bezier(.16,.9,.25,1) both; }
+.w6.bye { animation: w6out .6s cubic-bezier(.5,0,.75,.3) both; }
+@keyframes w6in { from { opacity: 0; transform: scale(1.07); } }
+.w6.in-drop { animation-name: w6drop; animation-duration: .7s; } .w6.in-side { animation-name: w6side; animation-duration: .75s; } .w6.in-iris { animation-name: w6iris; animation-duration: .8s; animation-timing-function: cubic-bezier(.5,0,.2,1); } .w6.in-cut { animation-name: w6cut; animation-duration: .5s; animation-timing-function: linear; } .w6.in-up { animation-name: w6rise; animation-duration: .75s; }
+@keyframes w6drop { from { transform: translateY(-101%); } 72% { transform: translateY(0); } 84% { transform: translateY(-1.4%); } } @keyframes w6rise { from { transform: translateY(101%); } } @keyframes w6side { from { transform: translateX(101%); } } @keyframes w6iris { from { clip-path: circle(0 at 50% 50%); } to { clip-path: circle(76% at 50% 50%); } } @keyframes w6cut { 0% { opacity: 0; } 12% { opacity: 1; } 24% { opacity: .15; } 42% { opacity: 1; } 56% { opacity: .5; } 70% { opacity: 1; } }
+#w .ls .cam { transition: opacity .3s, filter .4s; } #w .ls.way-soon .cam { opacity: 0; }
+@keyframes w6out { to { opacity: 0; transform: scale(.95); } }
+.w6.here { animation: none; }
+.w6.still, .w6.still * { animation: none !important; transition: none !important; }
+/* (a square, opaque box that moves makes Chrome drop the picture behind it before it is covered) */
+.w6 { border-radius: 1px; }
+.w6 i { font-style: normal; } .w6 .gh { visibility: hidden; }
+.w6 .caret { display: inline-block; width: .09em; height: 1.05em; margin: 0 .04em; vertical-align: -.16em; background: var(--a); animation: w6bl 1s steps(1) infinite; }
+@keyframes w6bl { 50% { opacity: 0; } }
+@keyframes w6pop { from { transform: scale(.6); opacity: 0; } }
+@keyframes w6up { from { transform: translateY(.5em); opacity: 0; } }
+#w .ls.way-on.readable .cam::before { display: none; }
+#w .ls.way-full .xcv { visibility: hidden; } #w .ls.way-on .fxf, #w .ls.way-on .fxb { opacity: 0 !important; transition: opacity .3s; }
+#w .ls.way-on > .sub { top: auto; bottom: 1.8vh; left: 50%; right: auto; transform: translateX(-50%); width: max-content; max-width: 88vw; box-sizing: border-box; padding: .7vh 2.2vh .8vh; border-radius: 3vh; background: rgba(8,5,16,.74); font-size: 2.3vh; line-height: 1.3; }
+#w .ls.way-on .marquee, #w .ls.way-on .titleseq { visibility: hidden; }
+#w .ls.way-on .lb { transform: scaleY(0); transition: transform .6s cubic-bezier(.4,0,.2,1); }
+#w .ls .lb { transition: transform .8s cubic-bezier(.2,.9,.3,1); } #w .ls .lb:nth-of-type(1) { transform-origin: 50% 0; }
+#w .ls.way-full > canvas:first-child, #w .ls.way-full .viz, #w .ls.way-full .vg, #w .ls.way-full .grade, #w .ls.way-full .bnd5, #w .ls.way-full .land, #w .ls.way-full .sgb { visibility: hidden !important; }

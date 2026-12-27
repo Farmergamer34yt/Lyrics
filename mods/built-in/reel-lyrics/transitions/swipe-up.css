@@ -1,0 +1,10 @@
+/* The finger flicks the old line away, the next one follows from below. The picture moves a little, too. */
+.old { animation: away .3s cubic-bezier(.55, 0, .85, .35) forwards; }
+.new { animation: follow .48s cubic-bezier(.12, .95, .22, 1.06) both; }
+.picture { animation: along .48s cubic-bezier(.15, .85, .25, 1) both; }
+.new .now .letters { animation: tap .26s cubic-bezier(.2, 1.6, .4, 1) both; }
+
+@keyframes away { 60% { opacity: 1; } to { transform: translateY(-88u); filter: blur(1u); opacity: 0; } }
+@keyframes follow { from { transform: translateY(78u) scaleY(1.12); filter: blur(1.2u); } 55% { filter: blur(0); } }
+@keyframes along { from { transform: translateY(7u) scale(1.16); } to { transform: none; } }
+@keyframes tap { from { transform: scale(.7); } }

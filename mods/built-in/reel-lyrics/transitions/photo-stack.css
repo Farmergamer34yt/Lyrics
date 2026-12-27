@@ -1,0 +1,6 @@
+/* Like taking the top photo off a pile. */
+.old { animation: take .46s cubic-bezier(.45, 0, .8, .5) forwards; }
+.new { animation: under .64s cubic-bezier(.2, .9, .25, 1) both; }
+
+@keyframes take { to { transform: translate(calc(var(--dir) * 70vw), -14u) rotate(calc(var(--dir) * 17deg)); opacity: 0; } }
+@keyframes under { from { transform: scale(.84) rotate(calc(var(--dir) * -2.6deg)) translateY(3u); opacity: 0; } 40% { opacity: 1; } }

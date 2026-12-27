@@ -1,0 +1,14 @@
+<svg class="flow" viewBox="0 0 760 330" role="img" aria-label="Players and the sound go into system. The words are found, put in time and planned into a show. The same words and the beat become games. Mods reach the plan, the show and the games.">
+<path d="M150 42H200M150 112H200M330 60H380M330 100H380M510 42H560M625 66V130M445 136V190M510 112C540 112 530 154 560 154M330 112C350 160 350 214 380 214M510 214H560M445 66V88M625 178V190"/>
+<path d="M150 290C420 290 640 290 690 240M690 178V240" stroke-dasharray="5 6"/>
+<rect x="10" y="18" width="140" height="48" rx="4"/><text x="80" y="38" text-anchor="middle">Player</text><text class="s" x="80" y="56" text-anchor="middle">app, tab or file</text>
+<rect x="10" y="88" width="140" height="48" rx="4"/><text x="80" y="108" text-anchor="middle">Sound</text><text class="s" x="80" y="126" text-anchor="middle">that is playing</text>
+<rect x="200" y="18" width="130" height="118" rx="4"/><text x="265" y="72" text-anchor="middle">system/</text><text class="s" x="265" y="92" text-anchor="middle">asks the window</text>
+<rect x="380" y="18" width="130" height="48" rx="4"/><text x="445" y="38" text-anchor="middle">lyrics/</text><text class="s" x="445" y="56" text-anchor="middle">finds the words</text>
+<rect x="380" y="88" width="130" height="48" rx="4"/><text x="445" y="108" text-anchor="middle">sync/</text><text class="s" x="445" y="126" text-anchor="middle">puts them in time</text>
+<rect x="560" y="18" width="190" height="48" rx="4"/><text x="655" y="38" text-anchor="middle">show/plan.js</text><text class="s" x="655" y="56" text-anchor="middle">mood, music, a plan</text>
+<rect class="hot" x="560" y="130" width="190" height="48" rx="4"/><text x="655" y="150" text-anchor="middle">show/show.js</text><text class="s" x="655" y="168" text-anchor="middle">draws it all</text>
+<rect x="380" y="190" width="130" height="48" rx="4"/><text x="445" y="210" text-anchor="middle">band/</text><text class="s" x="445" y="228" text-anchor="middle">hears instruments</text>
+<rect class="hot" x="560" y="190" width="190" height="48" rx="4"/><text x="655" y="210" text-anchor="middle">games/</text><text class="s" x="655" y="228" text-anchor="middle">words and beat to notes</text>
+<rect x="10" y="266" width="140" height="48" rx="4"/><text x="80" y="286" text-anchor="middle">mods/</text><text class="s" x="80" y="304" text-anchor="middle">change any of it</text>
+</svg>

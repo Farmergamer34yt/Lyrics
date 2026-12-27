@@ -1,0 +1,143 @@
+// This is the heart of your mod. It says what is in it.
+// Two slashes begin a note like this one. Notes are for people, the app skips them.
+// Change something, save, and the show changes right away. A mistake is shown with its line.
+{
+  "name": "My first mod",
+  "author": "Me",
+  "version": "1",
+  "about": "What it does, in one sentence",
+
+  // [background]
+  // ---- Pictures behind the words ---------------------------------------------------------------
+  // They show up under Styles, and the show uses them by itself when moods and genres fit.
+  // moods, genres: leave them out and it fits everywhere. how: "always", "often", "sometimes" or "never" (only when you pick it).
+  "backgrounds": [
+    // a picture or a film. move: "zoom", "pan", "beat", "drift" or "still"
+    { "name": "Paper hills", "file": "backgrounds/hills.jpg", "move": "drift", "moods": "dreamy chill", "how": "sometimes" },
+    // a moving pattern, written as a shader (it runs on the graphics card)
+    { "name": "Soda waves", "file": "backgrounds/waves.glsl", "moods": "hyper uplifting", "how": "sometimes" },
+    // drawn with JavaScript, a new picture many times a second
+    { "name": "Bubbles", "file": "backgrounds/bubbles.js", "how": "sometimes" },
+  ],
+
+  // [/background]
+  // [lettering]
+  // ---- How the words look ----------------------------------------------------------------------
+  // three colors: the main one, the second one, and one for small things
+  "colors": [
+    { "name": "Mango soda", "colors": ["#ffb347", "#ff5e7a", "#fff3b0"] },
+  ],
+  "letterings": [
+    { "name": "Gummy", "style": "letterings/gummy.css", "moods": "hyper uplifting party", "how": "sometimes" },
+  ],
+  // how a line comes in, goes out, and moves in between. The styles can stand right here
+  "entrances": [
+    { "name": "Hop in", "style": ".letters { --in: hop-in; } @keyframes hop-in { from { transform: translateY(1em) scale(.4, 1.6); opacity: 0; } }" },
+  ],
+
+  // [/lettering]
+  // [words]
+  // ---- What happens when a word is sung --------------------------------------------------------
+  "words": [
+    // a picture. move: "pop", "rain", "rise", "fly", "spin", "grow", "peek" or "burst"
+    { "words": "rocket rockets", "picture": "pictures/rocket.svg", "move": "fly", "color": "#ff7a59" },
+    // a sound
+    { "words": "pop bubble bubbles", "sound": "sounds/pop.wav", "volume": 0.6 },
+    // one of the effects of the app. All of them are under Styles, Scenes
+    { "words": "homework monday", "effect": "Rain" },
+  ],
+
+  // [/words]
+  // [effect]
+  // ---- Effects with a name -----------------------------------------------------------------------
+  // They show up under Styles, Scenes. words set them off, and genres get them on big moments.
+  "effects": [
+    { "name": "Paper stars", "file": "effects/paper-stars.js", "words": "star stars wish", "genres": "pop indie" },
+    // only when two words meet in one line
+    { "name": "Star storm", "file": "effects/paper-stars.js", "words": "fire flame", "with": "sky night" },
+  ],
+
+  // [/effect]
+  // [ride]
+  // ---- Rides that carry the words past --------------------------------------------------------------
+  // path: "road", "flat", "hills", "air" or "sea". width and height are in letters.
+  "rides": [
+    { "name": "Snail", "picture": "rides/snail.svg", "path": "hills", "width": 4.2, "height": 2.5, "above": 0.86, "line": "#3f7d5a", "genres": "folk indie lofi kids", "moods": "chill serene sweet", "how": "sometimes" },
+  ],
+
+  // [/ride]
+  // [visualizer]
+  // ---- Pictures of the sound -------------------------------------------------------------------------
+  "visualizers": [
+    { "name": "City lights", "file": "visualizers/city-lights.js", "genres": "edm synth hiphop", "how": "often" },
+  ],
+
+  // [/visualizer]
+  // [musician]
+  // ---- Somebody for the band ----------------------------------------------------------------------------
+  // genres: who usually has this instrument. "instead": "piano" gives the one who plays the piano another look.
+  "musicians": [
+    { "name": "Triangle", "file": "musicians/triangle.js", "genres": "classic kids holiday" },
+  ],
+
+  // [/musician]
+  // [genre]
+  // ---- Kinds of music and feelings ---------------------------------------------------------------------
+  // stores: what music stores call it. like: everything you leave out is taken from there.
+  "genres": [
+    {
+      "name": "Sea shanty", "stores": ["shanty", "maritime"], "like": "folk", "moods": "anthem party",
+      "colors": ["#2ea6c9", "#ffb703", "#f4ead2"], "rides": "Surf", "effects": "Paper stars", "meanings": { "rum": "Bubbles" },
+    },
+  ],
+  // energy: 0 is asleep, 1 is wild. brightness: 0 is dark, 1 is sunny.
+  "moods": [
+    { "name": "Homesick", "like": "Nostalgic", "energy": 0.25, "brightness": 0.45, "words": "home homesick mama porch kitchen", "colors": ["#e0a06a", "#6a7fb0", "#fff0d8"] },
+  ],
+
+  // [/genre]
+  // [language]
+  // ---- The menus and games in another language -------------------------------------------------------------
+  // The file has every text of the app. Write yours behind it. What you leave empty stays English. {} is a number or a name.
+  "languages": [
+    { "name": "My language", "file": "languages/my-language.json", "direction": "left to right" },
+  ],
+
+  // [/language]
+  // [transition]
+  // ---- How one line turns into the next --------------------------------------------------------
+  "transitions": [
+    { "name": "Curtain", "style": "transitions/curtain.css", "ms": 600, "how": "often" },
+  ],
+
+  // [/transition]
+  // [theme]
+  // ---- A world for the words, like the chat or the newspaper -------------------------------------
+  "themes": [
+    { "file": "themes/notebook.js", "style": "themes/notebook.css" },
+  ],
+
+  // [/theme]
+  // [skin]
+  // ---- How Hit the beat looks ------------------------------------------------------------------
+  // colors: one for each of the five lanes. shape, road, hits and font can be any name from the settings of the game
+  "skins": [
+    { "name": "Jelly", "colors": ["#ff5d8f", "#ffb13d", "#6be675", "#4cc9ff", "#b48bff"], "notePicture": "skins/jelly.svg", "road": "Candy stripes", "hits": "Confetti", "font": "Bubble" },
+  ],
+
+  // [/skin]
+  // [song]
+  // ---- Songs with their own notes, look and words --------------------------------------------------
+  // each one is a folder with a song.json. The page Songs has a note maker that writes these files for you
+  "songs": ["songs/paper-rocket"],
+
+  // [/song]
+  // ---- Things of the app that should stay away while the mod is on ---------------------------------------
+  // "without": { "backgrounds": "Tunnel, Lava", "themes": "Receipt", "words": "gold" },
+
+  // ---- Settings while the mod is on. Take the slashes away to try them -------------------------------
+  // "settings": { "lettering": "Gummy", "transitions": "Curtain", "size": 110, "band": "Always" },
+
+  // ---- Code that can do everything else ------------------------------------------------------------
+  "code": "mod.js",
+}

@@ -1,0 +1,8 @@
+/* Thick and white with a black edge. The word that is sung sits in a colored box. */
+.line { font-family: Fredoka, "LK Round", system-ui, sans-serif !important; font-weight: 700; text-transform: none; line-height: 1.24; gap: .1em .2em; }
+.word { padding: .02em .17em .06em; border-radius: .24em; transition: background-color .08s; }
+.letters { color: #fff; -webkit-text-stroke: .13em #0c0812; paint-order: stroke fill; text-shadow: 0 .07em .1em rgba(0, 0, 0, .35); }
+.now { background-color: var(--a); scale: calc(1 + min(.08, .4 / var(--long, 4))); text-shadow: none; filter: none; }
+.now .letters { -webkit-text-stroke-color: transparent; text-shadow: none; animation: pop .22s cubic-bezier(.2, 1.7, .4, 1) both; }
+
+@keyframes pop { from { transform: scale(.72); } }

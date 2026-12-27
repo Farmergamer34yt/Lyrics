@@ -1,0 +1,62 @@
+/* ---- DONNA 2 videos ---- */
+#w .ls.show .titleseq, #w .ls.show .marquee, #w .ls.show .grade, #w .ls.show .vg, #w .ls.show .disc, #w .ls.show .tiles, #w .ls.show .cam::before { display: none; }
+#w .ls.shpx .sgb, #w .ls.shpx .sgf { image-rendering: pixelated; }
+#w .ls.show .cam .shot { font-family: var(--sf) !important; font-weight: 400 !important; font-style: normal; text-transform: uppercase !important; letter-spacing: .02em !important; }
+#w .ls.show .cam .shot .w { color: #fff !important; background: none !important; -webkit-text-stroke: 0 !important; text-shadow: none !important; filter: none; transition: color .16s, scale .18s cubic-bezier(.2,1.7,.4,1), rotate .2s; margin-inline: .1em; }
+#w .ls.show .cam .shot .w .l, #w .ls.show .cam .shot .w .ext { color: inherit !important; background: none !important; -webkit-text-fill-color: currentColor; -webkit-text-stroke: .12em var(--gk) !important; paint-order: stroke fill; text-shadow: .05em .07em 0 var(--g1), .09em .13em 0 var(--gk) !important; }
+#w .ls.show .cam .shot .w[data-s="now"] { color: var(--g2) !important; scale: 1.1; }
+#w .ls.show .cam .shot .w.kw { margin-inline: .24em; }
+#w .ls.show .cam { transition: opacity .5s; } #w .ls.show:has(.endcard) .cam { opacity: 0; } #w .ls.show.gslam .cam { opacity: 0 !important; transition: opacity .1s; }
+#w .ls.show .cam .shot.out { transition-duration: .1s; } #w .ls.show .cam .shot.left.mega { left: 12vw; } #w .ls.show .cam .shot.stack.mega { scale: .87; }
+#w .ls.show .rep { font-family: var(--sf); -webkit-text-stroke-color: var(--g1); }
+#w .ls.show .w.wgold { color: #ffd23a !important; } #w .ls.show .w.wred { color: #ff2f3f !important; }
+#w .ls.show .w.wshake { animation: wshake .12s linear 9; } @keyframes wshake { 25% { transform: translate(.05em, -.03em) rotate(2deg); } 75% { transform: translate(-.05em, .03em) rotate(-2deg); } }
+#w .ls.show .w.wjump { animation: wjump .9s cubic-bezier(.3,.6,.4,1); } @keyframes wjump { 0% { transform: none; } 12% { transform: scale(1.18, .7); } 38% { transform: translateY(-.7em) scale(.92, 1.16) rotate(-5deg); } 62% { transform: scale(1.14, .82); } 78% { transform: translateY(-.16em); } 100% { transform: none; } }
+#w .ls.show .w.wspin { animation: wspin 1s cubic-bezier(.3,1.3,.5,1); } @keyframes wspin { from { transform: perspective(6em) rotateY(-540deg); } }
+#w .ls.show .w.wfall { animation: gfall 2.2s cubic-bezier(.4,0,.3,1); color: #a49db0 !important; }
+#w .ls.show .w.wdash { animation: gdash .8s cubic-bezier(.2,.9,.3,1); } #w .ls.show .w.wcut { animation: gcut 1.2s cubic-bezier(.2,.9,.3,1); }
+#w .ls.show .adlib { font: 400 5vh var(--sf); text-transform: uppercase; color: var(--gk); background: var(--g2); padding: .7vh 1.8vh; border: .5vh solid var(--gk); border-radius: 1vh; text-shadow: none; box-shadow: .6vh .8vh 0 var(--gk); rotate: -7deg; animation: gstick 2.4s cubic-bezier(.2,1.6,.4,1) both; }
+/* the closing card: a poster in the song's own colours */
+#w .ls.show .endcard { font: 400 2.4vh var(--sf); color: #fff; gap: .8vh; background: color-mix(in srgb, var(--gk) 72%, transparent); isolation: isolate; text-transform: uppercase; }
+#w .ls.show .endcard > * { position: relative; }
+#w .ls.show .endcard::after { content: ""; position: absolute; z-index: -1; left: 50%; top: 50%; width: 78vh; height: 86vh; translate: -50% -50%; rotate: -1.4deg; background: linear-gradient(160deg, var(--g1), color-mix(in srgb, var(--g1) 45%, var(--gk))); border: 1.1vh solid #fff; box-shadow: 0 4vh 9vh #000; }
+#w .ls.show .endcard::before { content: "DONNA 2"; font: 400 3vh var(--sf); letter-spacing: .5em; margin-right: -.5em; opacity: .85; }
+#w .ls.show .endcard img { width: 32vh; height: 32vh; border-radius: 0; border: .8vh solid #fff; box-shadow: 1vh 1.2vh 0 rgba(0,0,0,.35); }
+#w .ls.show .endcard > b { font: 400 7vh/1.05 var(--sf); max-width: 70vh; text-align: center; color: #fff; text-shadow: .05em .06em 0 var(--gk); }
+#w .ls.show .endcard .stats { gap: 1vh; margin-top: 1vh; flex-wrap: wrap; justify-content: center; max-width: 72vh; }
+#w .ls.show .endcard .stats div { background: rgba(0,0,0,.28); border: 0; border-radius: .6vh; color: #fff; min-width: 9vh; padding: .8vh 1.3vh; font: 400 1.6vh var(--sf); } #w .ls.show .endcard .stats b { color: var(--g2); font: 400 3.2vh/1.1 var(--sf); }
+/* 1 */
+#w .ls.sh-surprised .cam .shot .w:nth-child(3n+1) { rotate: -2.4deg; } #w .ls.sh-surprised .cam .shot .w:nth-child(3n+2) { rotate: 1.6deg; }
+/* 2: ink on paper, the sung word in red */
+#w .ls.sh-onepiece .cam .shot .w .l { -webkit-text-stroke: .16em #fffdf6 !important; text-shadow: .05em .08em 0 #fffdf6, .1em .15em 0 rgba(20,16,24,.9) !important; } #w .ls.sh-onepiece .cam .shot .w { color: #14101a !important; } #w .ls.sh-onepiece .cam .shot .w[data-s="now"] { color: #e0202c !important; } #w .ls.sh-onepiece .w.wgold { color: #d98a00 !important; }
+/* 3: chunky pixels */
+#w .ls.sh-wassup .cam .shot .w .l { -webkit-text-stroke: .14em #10131f !important; text-shadow: .08em .08em 0 #10131f !important; } #w .ls.sh-wassup .cam .shot .w[data-s="now"] { scale: 1.06; animation: pxhop .24s steps(3); } @keyframes pxhop { 40% { transform: translateY(-.16em); } }
+/* 4: a marker tag with a sticker edge */
+#w .ls.sh-jerkk .cam .shot { letter-spacing: .04em !important; } #w .ls.sh-jerkk .cam .shot .w .l { -webkit-text-stroke: .2em #fff !important; text-shadow: .07em .09em 0 rgba(0,0,0,.9) !important; } #w .ls.sh-jerkk .cam .shot .w { color: #101010 !important; } #w .ls.sh-jerkk .cam .shot .w[data-s="now"] { color: var(--g1) !important; animation: tagit .2s steps(2); } @keyframes tagit { 0% { transform: rotate(-7deg) scale(1.2); } } #w .ls.sh-jerkk .cam .shot .w:nth-child(2n) { rotate: 2.6deg; } #w .ls.sh-jerkk .cam .shot .w:nth-child(3n) { rotate: -3.4deg; }
+/* 5: airbrushed chrome sign */
+#w .ls.sh-traa .cam .shot { text-transform: none !important; } #w .ls.sh-traa .cam .shot .w .l { -webkit-text-stroke: .06em #3a0f3a !important; text-shadow: 0 .04em 0 #ff9ad0, 0 .08em 0 #c04a9a, 0 .12em 0 #5a1a5a, 0 0 .5em rgba(255,150,210,.55) !important; } #w .ls.sh-traa .cam .shot .w[data-s="now"] { color: #ffe9b8 !important; }
+/* 6: neon tubes */
+#w .ls.sh-partyy .cam .shot .w .l { -webkit-text-stroke: 0 !important; text-shadow: 0 0 .05em #fff, 0 0 .16em var(--g1), 0 0 .42em var(--g1), 0 .05em .1em #000 !important; } #w .ls.sh-partyy .cam .shot .w[data-s="now"] .l { text-shadow: 0 0 .05em #fff, 0 0 .18em var(--g2), 0 0 .6em var(--g2), 0 0 1em var(--g2) !important; } #w .ls.sh-partyy .cam .shot .w[data-s="now"] { color: #fff !important; }
+/* 7: one brush, white and red */
+#w .ls.sh-hooded .cam .shot .w .l { -webkit-text-stroke: .08em #060608 !important; text-shadow: .05em .08em 0 #060608 !important; } #w .ls.sh-hooded .cam .shot .w[data-s="now"] { color: #ff2436 !important; animation: brushin .18s cubic-bezier(.2,.9,.3,1); } @keyframes brushin { from { transform: skewX(-24deg) scaleX(1.35); clip-path: inset(0 70% 0 0); } to { clip-path: inset(-20% -10%); } }
+/* 8: street sign capitals */
+#w .ls.sh-runitup .cam .shot { letter-spacing: 0 !important; } #w .ls.sh-runitup .cam .shot .w .l { -webkit-text-stroke: .08em #0b0a1e !important; text-shadow: .035em .045em 0 var(--g1), .07em .09em 0 var(--g1), .105em .135em 0 #0b0a1e !important; } #w .ls.sh-runitup .cam .shot .w[data-s="now"] { animation: runup .22s cubic-bezier(.2,1.4,.4,1); } @keyframes runup { from { transform: translateY(.4em); } }
+/* 9: Swiss poster */
+#w .ls.sh-ten .cam .shot { font-weight: 800 !important; text-transform: none !important; letter-spacing: -.045em !important; } #w .ls.sh-ten .cam .shot .w { color: #fff !important; background: #14110f !important; padding: .02em .13em .07em; margin: .05em .04em; } #w .ls.sh-ten .cam .shot .w .l { -webkit-text-stroke: 0 !important; text-shadow: none !important; } #w .ls.sh-ten .cam .shot .w[data-s="now"] { background: var(--now, #111) !important; color: var(--nowt, #fff) !important; scale: 1.05; }
+/* 10: cut paper */
+#w .ls.sh-pieces .cam .shot { text-transform: none !important; } #w .ls.sh-pieces .cam .shot .w .l { -webkit-text-stroke: 0 !important; text-shadow: 0 .03em 0 #d9cfe6, 0 .1em .12em rgba(30,10,50,.55) !important; } #w .ls.sh-pieces .cam .shot .w[data-s="now"] { color: #ffe6a8 !important; }
+/* 11: carved into the block */
+#w .ls.sh-maggots .cam .shot .w { color: #f3e9d2 !important; } #w .ls.sh-maggots .cam .shot .w .l { -webkit-text-stroke: .1em #0b0908 !important; text-shadow: .05em .07em 0 #8c0f16 !important; } #w .ls.sh-maggots .cam .shot .w[data-s="now"] { color: #ff2a2a !important; animation: gshiver .08s linear infinite alternate; }
+/* 12: typed on evidence tape */
+#w .ls.sh-fraud .cam .shot { text-transform: none !important; letter-spacing: -.02em !important; font-weight: 700 !important; } #w .ls.sh-fraud .cam .shot .w { color: #16281e !important; background: #f3f0dc !important; padding: .02em .16em .06em; margin: .06em .05em; box-shadow: .05em .07em 0 rgba(6,20,12,.6); } #w .ls.sh-fraud .cam .shot .w .l { -webkit-text-stroke: 0 !important; text-shadow: none !important; } #w .ls.sh-fraud .cam .shot .w[data-s="now"] { background: #c8182a !important; color: #fff !important; scale: 1.04; } #w .ls.sh-fraud .cam .shot .w:nth-child(2n) { rotate: -1deg; } #w .ls.sh-fraud .cam .shot .w:nth-child(3n) { rotate: 1.2deg; }
+/* 13: handwriting that glows */
+#w .ls.sh-perfect .cam .shot { text-transform: none !important; letter-spacing: 0 !important; font-weight: 700 !important; } #w .ls.sh-perfect .cam .shot .w .l { -webkit-text-stroke: 0 !important; text-shadow: 0 0 .22em rgba(255,214,150,.65), 0 .03em .12em rgba(10,4,30,.9) !important; } #w .ls.sh-perfect .cam .shot .w[data-s="now"] { color: #ffdf9e !important; scale: 1.07; }
+/* words on a label or a colour block move as one piece, never letter by letter out of their box */
+#w .ls:is(.sh-fraud,.sh-ten) .cam .shot .w .l { transform: none !important; animation: none !important; filter: none !important; opacity: 1 !important; }
+#w .ls:is(.sh-fraud,.sh-ten) .cam .shot .w { transition: opacity .1s, scale .16s cubic-bezier(.2,1.5,.4,1); } #w .ls:is(.sh-fraud,.sh-ten) .cam .shot .w:not([data-s="now"]):not([data-s="sung"]) { opacity: 0; scale: .86; }
+/* SaWaDiKa: heavy slanted letters; neon in the alley, stones in the shop window, chalk in the ring */
+#w .ls.sh-sawadika .cam .shot { letter-spacing: -.01em !important; font-weight: 800 !important; font-style: italic; text-transform: none !important; gap: .02em .26em !important; } #w .ls.sh-sawadika .cam .shot .w .l { color: #fff3df; -webkit-text-stroke: .05em #07050b !important; paint-order: stroke fill; text-shadow: .03em .05em 0 #07050b, 0 .04em .22em rgba(7,5,11,.75) !important; } #w .ls.sh-sawadika .cam .shot .w[data-s="now"] { scale: 1.12; animation: sawahit .2s cubic-bezier(.2,1.6,.4,1); } #w .ls.sh-sawadika .cam .shot .w[data-s="now"] .l { color: var(--g1); -webkit-text-stroke-color: #fff !important; } @keyframes sawahit { from { transform: scale(1.35) skewX(-9deg); } }
+#w .ls.sh-sawadika:is(.p-soi, .p-soi2) .cam .shot .w .l { -webkit-text-stroke: .02em #fff !important; text-shadow: 0 0 .06em #fff, 0 0 .22em var(--g1), 0 0 .6em var(--g1), 0 .03em .1em #07050b !important; } #w .ls.sh-sawadika:is(.p-soi, .p-soi2) .cam .shot .w[data-s="now"] .l { color: #fff; text-shadow: 0 0 .08em #fff, 0 0 .26em var(--g2), 0 0 .8em var(--g2) !important; }
+#w .ls.sh-sawadika.p-luxe .cam .shot .w .l { color: transparent !important; background: radial-gradient(circle at 30% 30%, #fff 0 14%, transparent 15%) 0 0 / .13em .13em, linear-gradient(170deg, #fffbe9, #ffd36b 38%, #b87b14 52%, #ffe9ae 66%, #c98a1c); -webkit-background-clip: text; background-clip: text; -webkit-text-stroke: 0 !important; text-shadow: none !important; filter: drop-shadow(0 .04em .02em #07050b) drop-shadow(0 0 .12em rgba(255,200,90,.55)); }
+#w .ls.sh-sawadika.p-greet .cam .shot { font-family: Chonburi, "Noto Serif Thai", Didot, serif !important; font-style: normal; font-weight: 400 !important; } #w .ls.sh-sawadika.p-greet .cam .shot .w .l { -webkit-text-stroke: 0 !important; color: #ffe9bf; text-shadow: 0 0 .3em rgba(255,200,110,.6), 0 .03em .12em #050308 !important; }
+#w .ls.sh-sawadika.p-greet .cam .shot { top: 52vh; bottom: 3vh; font-size: min(8.2vh, 6.6vw) !important; } @media (min-aspect-ratio: 1/1) { #w .ls.sh-sawadika.p-greet .cam .shot { left: 21vw; right: 21vw; width: auto; } } #w .ls.sh-sawadika.p-station .cam .shot { top: 20vh; }

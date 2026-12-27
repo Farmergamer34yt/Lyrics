@@ -1,0 +1,8 @@
+/* Slanted capitals. The word that is sung jumps out in yellow. A long word grows less, so that it stays clear of the next one. */
+.line { font-family: "LX Poster", "LK Poster", Impact, sans-serif !important; font-weight: 400; text-transform: uppercase; line-height: 1.12; gap: .06em .24em; transform-origin: 50% 50%; }
+.letters { color: #fff; -webkit-text-stroke: .085em #0a0710; paint-order: stroke fill; text-shadow: .035em .055em 0 #0a0710; }
+.word { transform: skewX(-7deg); }
+.now { scale: calc(1 + min(.2, .7 / var(--long, 4))); filter: none; text-shadow: none; z-index: 2; }
+.now .letters { color: #ffe11f; animation: jump .24s cubic-bezier(.2, 1.9, .35, 1) both; }
+
+@keyframes jump { from { transform: scale(.6) rotate(-6deg); } }

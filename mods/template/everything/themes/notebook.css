@@ -1,0 +1,9 @@
+/* .theme is the whole window. 1u is a hundredth of its height. */
+.theme { display: grid; place-items: center; background: #2c3e50; }
+.sheet { width: min(120u, 92%); height: 92%; box-sizing: border-box; padding: 5u 6u 5u 14u; border-radius: 1u; color: #1d3a8a; overflow: hidden;
+  background: linear-gradient(90deg, transparent 10.8u, #e8515144 10.8u 11.1u, transparent 11.1u), linear-gradient(#9db8d855 .18u, transparent .18u) 0 0 / 100% 4u, linear-gradient(90deg, #9db8d855 .18u, transparent .18u) 0 0 / 4u 100%, #fdfcf5;
+  box-shadow: 0 3u 9u rgba(0, 0, 0, .45); font-family: Caveat, "LK Hand", cursive; }
+.sheet h1 { font: 700 7u/8u Caveat, "LK Hand", cursive; margin: 0 0 4u; color: #d8343c; }
+.page { display: grid; gap: 0; }
+.row { font-size: 7.4u; line-height: 12u; font-weight: 600; }
+.row.wave { text-decoration: underline wavy #d8343c .35u; text-underline-offset: 1.4u; }

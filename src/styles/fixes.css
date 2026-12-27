@@ -1,0 +1,12 @@
+#w .tst { top: max(13vh, 100px); }
+#w .tst.long { max-width: min(62vw, 760px); white-space: normal; text-align: center; line-height: 1.35; border-radius: 2.4vh; }
+.syr { display: flex; align-items: center; gap: 10px; white-space: nowrap; } .syd { display: none; flex-direction: column; gap: 10px; } .open > .syd { display: flex; }
+.syr button { background: none; border: 1px solid #fff4; color: #fff; border-radius: 6px; padding: 3px 9px; cursor: pointer; font: inherit; } .syr button:hover { background: #fff2; }
+.syd canvas { width: 580px; height: 88px; border-radius: 9px; background: #0006; cursor: grab; touch-action: none; } .syd p { margin: 0; max-width: 580px; white-space: normal; opacity: .7; line-height: 1.4; }
+.syr button.au { display: flex; align-items: center; gap: 8px; min-width: 132px; border-radius: 99px; padding: 3px 12px 3px 5px; }
+.au i { position: relative; width: 26px; height: 16px; border-radius: 99px; background: #34c759; transition: background .2s; } .au i::after { content: ""; position: absolute; left: 12px; top: 2px; width: 12px; height: 12px; border-radius: 50%; background: #fff; transition: left .2s cubic-bezier(.3,1.5,.5,1); }
+.off .au i { background: #fff3; } .off .au i::after { left: 2px; }
+.wait .au i { animation: aulis 1s ease-in-out infinite alternate; } @keyframes aulis { to { background: #ff8fbf; } }
+/* ---- while a game is played: nothing flashes, nothing crosses the picture ---- */
+#w .ls.calm7 > .fl, #w .ls.calm7 > .fxf, #w .ls.calm7 > .sgf, #w .ls.calm7 > .xcv, #w .ls.calm7 > .bignum, #w .ls.calm7 > .combo, #w .ls.calm7 > .rep, #w .ls.calm7 > .spot, #w .ls.calm7 > .frz, #w .ls.calm7 > .slomo, #w .ls.calm7 > .pheart, #w .ls.calm7 > .lids, #w .ls.calm7 > .vrew, #w .ls.calm7 > .vhs, #w .ls.calm7 > .props, #w .ls.calm7 > .tow, #w .ls.calm7 > .marquee, #w .ls.calm7 > .adlib { display: none !important; }
+#w .ls.calm7 > .sgb { filter: brightness(.62) saturate(.85); }

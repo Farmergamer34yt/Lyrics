@@ -1,0 +1,54 @@
+.props { position: absolute; top: 0; left: 0; right: 0; bottom: 0; pointer-events: none; z-index: 6; overflow: hidden; }
+  .prop { position: absolute; top: 0; left: 0; right: 0; bottom: 0; }
+  .ls.taken .shot { opacity: 0 !important; }
+  .ls.ptint .shot .w { color: var(--pc) !important; }
+  .ls.fx-shatter .shot .w { animation: shatter 1s cubic-bezier(.5,0,.9,.5) forwards !important; }
+  .ls.fx-shatter .shot .w:nth-child(odd) { --sx: -1; }
+  @keyframes shatter { 0% { transform: none; } 18% { transform: translateX(calc(var(--sx, 1) * .06em)) rotate(calc(var(--sx, 1) * 5deg)); } 100% { transform: translate(calc(var(--sx, 1) * 1.6em), 55vh) rotate(calc(var(--sx, 1) * 55deg)); opacity: 0; } }
+  .ls.fx-police .shot .w { animation: polc .32s steps(1) infinite !important; }
+  @keyframes polc { 0% { color: #ff2d55; text-shadow: 0 0 .4em #ff2d55; } 50% { color: #3d8bff; text-shadow: 0 0 .4em #3d8bff; } }
+  .ls.fx-rainbow .shot .w { animation: rbw .7s linear infinite !important; }
+  @keyframes rbw { 0% { color: #ff2d55; } 25% { color: #ffd23f; } 50% { color: #2de2c8; } 75% { color: #9b7bff; } 100% { color: #ff2d55; } }
+  .ls.fx-snapw .shot .w { color: #fff !important; text-shadow: 0 0 .6em #fff !important; }
+  @keyframes peye { to { transform: translate(-6px, 2px); } }
+  @keyframes pflame { to { transform: scaleY(1.35) scaleX(.9); } }
+  .prop-police .pl { position: absolute; top: 0; bottom: 0; width: 55%; mix-blend-mode: screen; animation: ppol .32s steps(1) infinite, pfade 2.6s ease forwards; }
+  .prop-police .l { left: 0; background: radial-gradient(circle at 0 30%, rgba(255,30,60,.75), transparent 65%); }
+  .prop-police .r { right: 0; background: radial-gradient(circle at 100% 30%, rgba(40,110,255,.8), transparent 65%); animation-delay: .16s, 0s; }
+  @keyframes ppol { 0% { opacity: 1; } 50% { opacity: .1; } }
+  @keyframes pfade { 0%, 80% { visibility: visible; } 100% { visibility: hidden; } }
+  .prop-camera .snap { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: #fff; animation: psnap .6s ease-out forwards; }
+  @keyframes psnap { from { opacity: .85; } to { opacity: 0; } }
+  .prop-camera .pola { position: absolute; right: 9vw; top: 16vh; padding: 1.4vh 1.4vh 0; background: #fbfaf6; box-shadow: 0 2vh 5vh rgba(0,0,0,.5); animation: ppola 3.2s cubic-bezier(.2,1.2,.4,1) forwards; }
+  .prop-camera .ph { width: 26vh; height: 26vh; background: linear-gradient(135deg, var(--a), var(--b)); filter: saturate(1.2) contrast(1.05); animation: pdev 2s ease forwards; }
+  @keyframes pdev { from { filter: brightness(2.5) saturate(0); } to { filter: none; } }
+  .prop-camera .cap { display: block; max-width: 26vh; min-height: 7vh; line-height: 3.4vh; padding: 1.6vh 0; box-sizing: border-box; text-align: center; font: 3.2vh/7vh "Marker Felt", "Bradley Hand", cursive; color: #222; }
+  @keyframes ppola { 0% { transform: translateY(-60vh) rotate(-20deg); } 25% { transform: translateY(0) rotate(-6deg); } 85% { transform: translateY(0) rotate(-4deg); opacity: 1; } 100% { transform: translateY(8vh) rotate(4deg); opacity: 0; } }
+  .prop-heartbreak .hb { position: absolute; left: 50%; top: 50%; width: 30vh; margin: -15vh 0 0 -15vh; animation: phb 2.8s ease forwards; }
+  .prop-heartbreak path { transform-box: view-box; transform-origin: 100px 100px; }
+  .prop-heartbreak .h1 { animation: phl 2.8s ease-in forwards; } .prop-heartbreak .h2 { animation: phr 2.8s ease-in forwards; }
+  @keyframes phb { 0% { transform: scale(0); opacity: 0; } 15% { transform: scale(1.1); opacity: 1; } 20% { transform: scale(1); } 28% { transform: translateX(-1vh); } 32% { transform: translateX(1vh); } 36% { transform: none; } 100% { opacity: 1; } }
+  @keyframes phl { 0%, 40% { transform: none; opacity: 1; } 100% { transform: translate(-60px, 260px) rotate(-35deg); opacity: 0; } }
+  @keyframes phr { 0%, 40% { transform: none; opacity: 1; } 100% { transform: translate(60px, 260px) rotate(35deg); opacity: 0; } }
+  .prop-warm { position: absolute; width: 1px; height: 1px; overflow: hidden; visibility: hidden; }
+  .phone { position: absolute; left: 50%; top: 50%; width: 40vh; height: 80vh; margin: -40vh 0 0 -20vh; z-index: 5; border-radius: 6vh; background: #000; border: 1.1vh solid #1d1d22; box-shadow: 0 0 0 .3vh #3a3a44, 0 4vh 10vh rgba(0,0,0,.7), 0 0 8vh var(--a); display: flex; flex-direction: column; overflow: hidden; font-family: -apple-system, "SF Pro Text", system-ui, sans-serif; animation: phoneIn .8s cubic-bezier(.2,1.1,.3,1) both, phoneFloat 4s ease-in-out .8s infinite alternate; }
+  @keyframes phoneIn { from { transform: translateY(95vh) rotate(-10deg); } to { transform: none; } }
+  @keyframes phoneFloat { from { transform: rotate(-1.2deg) translateY(0); } to { transform: rotate(1.2deg) translateY(-1vh); } }
+  .phone .isl { position: absolute; top: 1.2vh; left: 50%; width: 11vh; height: 3.2vh; margin-left: -5.5vh; border-radius: 2vh; background: #000; z-index: 2; }
+  .phone .hd { padding: 5.6vh 2vh 1.4vh; display: flex; flex-direction: column; align-items: center; gap: .6vh; background: rgba(30,30,34,.9); border-bottom: 1px solid #2a2a30; }
+  .phone .hd img, .phone .hd .av { width: 6vh; height: 6vh; border-radius: 50%; object-fit: cover; background: linear-gradient(135deg, var(--a), var(--b)); }
+  .phone .hd b { color: #fff; font-size: 1.7vh; font-weight: 600; }
+  .phone .bd { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: .8vh; padding: 1.6vh 1.6vh 1vh; overflow: hidden; }
+  .phone .tm { align-self: center; color: #8e8e93; font-size: 1.3vh; margin-bottom: .4vh; }
+  .phone .bub { max-width: 78%; padding: 1vh 1.5vh; border-radius: 2.2vh; font-size: 2.1vh; line-height: 1.3; color: #fff; word-wrap: break-word; }
+  .phone .bub.them { align-self: flex-start; background: #262629; border-bottom-left-radius: .6vh; }
+  .phone .bub.me { align-self: flex-end; background: linear-gradient(180deg, #2f9bff, #0a7cff); border-bottom-right-radius: .6vh; }
+  .phone .bub.new { animation: bubIn .35s cubic-bezier(.2,1.4,.4,1) both; }
+  .phone .bub.me.new { transform-origin: 100% 100%; } .phone .bub.them.new { transform-origin: 0 100%; }
+  @keyframes bubIn { from { transform: scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
+  .phone .typing { display: flex; gap: .5vh; padding: 1.3vh 1.6vh; opacity: 0; animation: bubIn .3s ease 1.4s forwards; }
+  .phone .typing i { width: .9vh; height: .9vh; border-radius: 50%; background: #9a9aa0; animation: tdot 1s ease-in-out infinite; }
+  .phone .typing i:nth-child(2) { animation-delay: .15s; } .phone .typing i:nth-child(3) { animation-delay: .3s; }
+  @keyframes tdot { 0%, 60%, 100% { transform: none; opacity: .5; } 30% { transform: translateY(-.6vh); opacity: 1; } }
+  .phone .dl { align-self: flex-end; color: #8e8e93; font-size: 1.2vh; margin-top: -.4vh; }
+  .phone .in { margin: 0 1.6vh 2.4vh; padding: 1vh 1.8vh; border-radius: 2.4vh; border: 1px solid #3a3a40; color: #6e6e73; font-size: 1.7vh; }

@@ -1,0 +1,9 @@
+/* The picture turns over, and the next line stands on its back. */
+.stage { perspective: 130u; }
+.old { animation: front .3s cubic-bezier(.5, 0, .9, .6) forwards; }
+.new { animation: back .36s .26s cubic-bezier(.1, .8, .3, 1.2) both; }
+.picture { animation: breathe .62s cubic-bezier(.3, 0, .3, 1) both; }
+
+@keyframes front { to { transform: rotateY(calc(var(--dir) * -88deg)) scale(.86); filter: brightness(.6); opacity: 1; } }
+@keyframes back { from { transform: rotateY(calc(var(--dir) * 88deg)) scale(.86); filter: brightness(.6); } to { transform: none; } }
+@keyframes breathe { 45% { transform: scale(1.07); } }

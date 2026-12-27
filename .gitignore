@@ -1,0 +1,32 @@
+# made by build.py
+web/app.js
+web/mods.js
+web/sw.js
+listeners/*.bin
+
+# made by the ports and the website
+dist/
+ports/target/
+
+# only in the download, and only on this computer
+START HERE.txt
+Install on a Mac.command
+github-report.txt
+mac-build-report.txt
+
+# left behind by tools
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# never public
+.env
+.env.*
+*.pem
+*.p12
+*.pfx
+*.key

@@ -1,0 +1,316 @@
+// Everything that talks to the computer goes through here: what is playing, play and pause, files, window, translation
+// ---------- the system under the app ----------
+// Everything that depends on the computer goes through Sys, so the rest of the app is the same everywhere.
+// Three ways to answer: a shell around the page that sets window.LyricsHost (see docs/PORTING.md), the Mac shell, or the page itself in a browser.
+var Sys = (() => {
+  let quote = (s) => "'" + String(s == null ? "" : s).replace(/'/g, "'\\''") + "'",
+    // The window around the page runs commands, but only with the key it handed over at the very start (see system/lock.js).
+    // Both are taken before anything else runs, so that a mod can neither read the key nor get in between.
+    way = Object.fromEntries(
+      ["run", "ui"].map((n) => {
+        let h = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers[n];
+        if (!h) return [n, null];
+        let post = h.postMessage.bind(h);
+        return [n, { postMessage: (c) => post(KEY ? { k: KEY, c } : c) }];
+      }),
+    ),
+    pipe = (n) => way[n],
+    text = (r) => (r == null ? "" : String(r)),
+    sh = (c) => (way.run ? way.run.postMessage(c).then(text) : Promise.reject(Error("no shell"))),
+    home = "$HOME/Library/Application Support/LyricsApp/Scripts",
+    BASE = '"$HOME/Library/Application Support/LyricsApp"',
+    MODS = '"$HOME/Library/Application Support/LyricsApp/Mods"',
+    // writes a file in pieces that fit into a command, and only when all of it has arrived it takes the place of the old one
+    put = async (f, d) => {
+      let blob = d instanceof Blob ? d : new Blob([d]),
+        b = await Depot.b64(blob),
+        step = 96000,
+        n = Math.max(1, Math.ceil(b.length / step)),
+        o = "";
+      for (let i = 0; i < n; i++)
+        o = await sh(
+          (i ? "" : `mkdir -p "$(dirname ${f})" && `) +
+            `printf %s ${quote(b.slice(i * step, (i + 1) * step))} | base64 -D ${i ? ">>" : ">"} ${f}.part` +
+            (i < n - 1 ? "" : ` && [ "$(wc -c < ${f}.part | tr -d ' ')" = ${blob.size} ] && mv -f ${f}.part ${f} && echo ok`),
+        );
+      if (!/ok/.test(o)) throw Error("The file could not be saved. Is the disk full?");
+    },
+    // a path inside the folder for mods: a file of a kind that mods may have, or the folder of a mod
+    inside = (p, folder) => {
+      p = String(p);
+      let s = Depot.safe(p);
+      if (s || (folder && /^[\w-]+$/.test(p))) return s || p;
+      throw Error(p + " is not a file that a mod can have");
+    },
+    js = (code, ...a) => `osascript -l JavaScript -e ${quote(code)} ${a.map(quote).join(" ")}`,
+    BUNDLE = { spotify: ["com.spotify.client", "Spotify"], music: ["com.apple.Music", "Music"] },
+    dirs = null, // where the listener lives and where it keeps its notes
+    Mac = {
+      name: "mac",
+      can: { sound: 1, apps: 1, tabs: 1, window: 1, own: 1 },
+      now: () => sh("__NOWPLAYING__"),
+      // (Nothing goes into a command that was not checked here first. Code of mods runs in the same page, and it can call
+      // most parts of the app with whatever it likes. String(x) comes first, so that a thing cannot be one text now and another one later.)
+      player(e, app) {
+        let to = Number(e.to),
+          what =
+            e.do === "seek" && isFinite(to)
+              ? "set player position to " + to.toFixed(3)
+              : { playpause: "playpause", next: "next track", previous: "previous track" }[e.do];
+        if (!what) return Promise.resolve("");
+        return sh(`osascript -e 'tell application "${app === "music" ? "Music" : "Spotify"}" to ${what}'`);
+      },
+      get: (url, args = {}, wait = 9) =>
+        sh(
+          `curl -s -G --max-time ${Number(wait) || 9} -A "Lyrics" ${quote(url)} ${Object.keys(args)
+            .map((k) => "--data-urlencode " + quote(k + "=" + args[k]))
+            .join(" ")}`,
+        ),
+      open: (url) => ((url = String(url || "")), /^https?:\/\//.test(url) ? sh(`open ${quote(url)}`) : Promise.resolve("")),
+      search: (t, a) => sh(`open ${quote("spotify:search:" + encodeURIComponent(t + " " + a))}`),
+      // where the person says which apps may be read
+      allow: () => sh('open "x-apple.systempreferences:com.apple.preference.security?Privacy_Automation"'),
+      copy: (t) => sh(`printf %s ${quote(t)} | pbcopy`),
+      paste: () => sh("pbpaste | head -c 4000"),
+      // "missing", "closed", "ask" (nobody has said yes yet), "no", or what it does: "playing", "paused"
+      app(k, ask) {
+        let [id, n] = BUNDLE[k];
+        return sh(
+          `d=$(mdfind "kMDItemCFBundleIdentifier == '${id}'" 2>/dev/null | head -1); [ -z "$d" ] && for p in "/Applications/${n}.app" "/System/Applications/${n}.app" "$HOME/Applications/${n}.app"; do [ -d "$p" ] && d="$p"; done; [ -z "$d" ] && { echo missing; exit; }; pgrep -x "${n}" >/dev/null || { echo closed; exit; }; ${ask ? `osascript -e 'tell application "${n}" to player state as string' 2>&1` : "echo ask"}`,
+        ).then((o) => (/1743|not authori[sz]ed/i.test(o) ? "no" : o.trim()));
+      },
+      openApp: (k) => sh(`open -a "${BUNDLE[k][1]}"`),
+      playlists: () =>
+        sh(`pgrep -x Music >/dev/null && ${js('JSON.stringify(Application("Music").userPlaylists.name())')} 2>/dev/null`).then((o) =>
+          JSON.parse(o || "[]"),
+        ),
+      playlist: (n) => sh(js("function run(a){Application('Music').userPlaylists.byName(a[0]).play()}", n)),
+      playSong: (t, a) =>
+        sh(
+          js(
+            "function run(a){var m=Application('Music');m.libraryPlaylists[0].tracks.whose({_and:[{name:a[0]},{artist:a[1]}]})[0].play()}",
+            t,
+            a,
+          ),
+        ),
+      playLink: (uri) =>
+        // (links come from other people, too)
+        ((uri = String(uri)), 1) &&
+        /^spotify:(track|album|playlist|episode):[A-Za-z0-9]{10,40}$/.test(uri) &&
+        sh(
+          `open -g -a Spotify; for i in 1 2 3 4 5 6 7 8; do pgrep -x Spotify >/dev/null && break; sleep 0.5; done; osascript -e 'tell application "Spotify" to play track "${uri}"'`,
+        ),
+      songLink: () => sh(`osascript -e 'tell application "Spotify" to get spotify url of current track' 2>/dev/null`).then((o) => o.trim()),
+      tabs: (browsers, runner, code, sites, only) =>
+        sh(
+          `set --; for b in ${browsers.map(quote).join(" ")}; do pgrep -x "$b" >/dev/null && set -- "$@" "$b"; done; [ $# -gt 0 ] && osascript -l JavaScript -e ${quote(runner)} ${quote(code)} ${quote(sites)} ${quote(only || "")} "$@" 2>&1`,
+        ),
+      // the person's own scripts, if there are any (docs/PORTING.md, "Scripts of your own")
+      ownLyrics: (artist, track) => sh(`[ -x "${home}/lyrics.sh" ] && "${home}/lyrics.sh" ${quote(artist)} ${quote(track)}`),
+      ownRules: (key) =>
+        sh(`[ -x "${home}/rules.sh" ] && "${home}/rules.sh" ${quote(key)}`).then((o) => (o.trim() ? o : Promise.reject(Error("none")))),
+      canTranslate: () => sh(`[ -x "${home}/translate.sh" ] && echo 1`).then((o) => /1/.test(o)),
+      translate: (artist, track) => sh(`"${home}/translate.sh" ${quote(artist)} ${quote(track)}`),
+      // the sound that is playing, on the clock of the sound card
+      clock: () =>
+        sh("__CLOCK__").then((o) => {
+          let r = JSON.parse(o);
+          r && r.dir && (dirs = r);
+          return r;
+        }),
+      forget: (t) => sh("__FORGET__\t" + t.toFixed(3)),
+      heard: (from, to, name) =>
+        ((name = String(name)), !/^[\w.-]+$/.test(name))
+          ? Promise.reject(Error("name"))
+          : sh(`__HEARD__\t${from.toFixed(4)}\t${to.toFixed(4)}\t${name}`).then((o) => JSON.parse(o)),
+      // the listener: "sync" finds words and notes, "ears" knows instruments. trim: how many notes of a kind are kept
+      listen: (tool, id, job, o = {}) => {
+        // (what goes into this command was put together from words of a song)
+        let fresh = String(o.fresh || ""),
+          trim = o.trim ? [String(o.trim[0]), Number(o.trim[1]) || 80] : null;
+        id = String(id);
+        job = String(job);
+        if (!/^[\w.-]+$/.test(id) || ![fresh || "x", trim ? trim[0] : "x"].every((x) => /^[\w.* -]+$/.test(x)))
+          return Promise.reject(Error("name"));
+        return sh(
+          `cd "${dirs.dir}" && ${fresh ? `rm -f ${fresh}; ` : ""}cat > ${id}.job <<'E'\n${job.replace(/^E$/gm, "E.")}E\n${tool === "ears" ? `"${dirs.res}/sync/ears" "${dirs.res}/sync/ears.bin"` : `"${dirs.res}/sync/lyricsync" "${dirs.res}/sync/model.bin"`} ${id}.job; rm -f ${id}.job ${id}.pcm${trim ? `; ls -t ${trim[0]} 2>/dev/null | tail -n +${trim[1]} | while read f; do rm -f "$f"; done` : ""}`,
+        );
+      },
+      drop: (files) => {
+        let l = files.map(String).filter((x) => /^[\w.-]+$/.test(x));
+        return l.length ? sh(`cd "${dirs.dir}" && rm -f ${l.join(" ")}`) : Promise.resolve("");
+      },
+      window: (m) => pipe("ui") && pipe("ui").postMessage(m),
+      // mods and songs are kept in a folder that can be opened. No path leads out of it
+      files: {
+        kind: "folder",
+        list: () =>
+          sh(`mkdir -p ${MODS} && cd ${MODS} && find . -type f ! -path '*/.*' -exec stat -f '%z %m %N' {} + 2>/dev/null`).then((o) =>
+            o
+              .split("\n")
+              .map((l) => /^(\d+) (\d+) \.\/(.+)$/.exec(l))
+              .filter((m) => m && Depot.safe(m[3]))
+              .map((m) => ({ path: m[3], size: +m[1], at: +m[2] * 1000 })),
+          ),
+        read: async (p) => {
+          p = inside(p);
+          let o = await sh(`base64 < ${MODS}/${quote(p)}`);
+          return o ? new Blob([Depot.bytes(o)], { type: Depot.kind(p) }) : null;
+        },
+        write: async (p, d) => put(`${MODS}/${quote(inside(p))}`, d),
+        remove: async (p) => sh(`rm -rf -- ${MODS}/${quote(inside(p, !0))}`),
+        reveal: async (p) => sh(`mkdir -p ${MODS} && open ${MODS}${p ? "/" + quote(inside(p, !0)) : ""}`),
+      },
+      // a finished pack goes to the Downloads folder, and from there to a friend
+      async give(name, blob) {
+        name = String(name);
+        if (!/^[^.\/\x00-\x1f][^\/\x00-\x1f]*\.lyrpack$/.test(name)) throw Error("That is not a name for a pack");
+        let f = `"$HOME/Downloads"/${quote(name)}`;
+        await put(f, blob);
+        let at = (await sh(`printf %s ${f}`)).trim();
+        KEY ? pipe("ui").postMessage("share\t" + at) : sh(`open -R ${quote(at)}`);
+        return "Downloads";
+      },
+      // packs that were opened with a double click wait in this folder
+      inbox: () =>
+        sh(`cd ${BASE}/Inbox 2>/dev/null && ls -1 | head -20`).then(async (o) => {
+          let l = [];
+          for (let n of o.split("\n").filter((x) => /\.lyrpack$/i.test(x) && !/[\/\x00-\x1f]/.test(x))) {
+            let t = await sh(`base64 < ${BASE}/Inbox/${quote(n)} && rm -f -- ${BASE}/Inbox/${quote(n)}`);
+            t && l.push({ name: n.replace(/^\d+-/, ""), blob: new Blob([Depot.bytes(t)]) });
+          }
+          return l;
+        }),
+    },
+    // a shell made for another system answers questions as data: LyricsHost.ask(what, details) gives a promise.
+    // LyricsHost.ops lists the questions it answers itself. The page takes care of all others, the way it does in a browser.
+    Host = (h) => {
+      let ask = async (op, d) => h.ask(op, d || {}),
+        // (a shell that names nothing answers everything, except for what came later)
+        mine = (op) => (h.ops ? h.ops.includes(op) : !/^(give|inbox|files)$/.test(op)),
+        all = {
+          now: () =>
+            ask("now").then((n) =>
+              n ? [n.state, n.title, n.artist, n.cover || "", n.pos, n.dur].join("\t") + "\x01" + (n.app || "app") : "\x01",
+            ),
+          player: (e, app) => ask("player", Object.assign({ app }, e)),
+          get: (url, args = {}, wait = 9) =>
+            ask("get", {
+              url: url + (Object.keys(args).length ? (url.includes("?") ? "&" : "?") + new URLSearchParams(args) : ""),
+              wait,
+            }).then(text),
+          open: (url) => ask("open", { url }),
+          search: (t, a) => ask("search", { title: t, artist: a }),
+          allow: () => ask("allow"),
+          copy: (t) => ask("copy", { text: t }),
+          paste: () => ask("paste").then(text),
+          app: (k, a) => ask("app", { app: k, ask: !!a }).then(text),
+          openApp: (k) => ask("openApp", { app: k }),
+          playlists: () => ask("playlists").then((l) => l || []),
+          playlist: (n) => ask("playlist", { name: n }),
+          playSong: (t, a) => ask("playSong", { title: t, artist: a }),
+          playLink: (uri) => ask("playLink", { uri }),
+          songLink: () => ask("songLink").then(text),
+          tabs: () => ask("tabs").then((l) => (typeof l === "string" ? l : JSON.stringify(l || []))),
+          ownLyrics: (artist, track) => ask("ownLyrics", { artist, track }).then(text),
+          ownRules: () => Promise.reject(Error("none")),
+          canTranslate: () => Promise.resolve(false),
+          translate: () => Promise.reject(Error("none")),
+          clock: () => ask("clock"),
+          forget: (t) => ask("forget", { before: t }),
+          heard: (from, to, name) => ask("heard", { from, to, name }),
+          listen: (tool, id, job, o = {}) => ask("listen", { tool, id, job, fresh: o.fresh || "", trim: o.trim || null }).then(text),
+          drop: (files) => ask("drop", { files }),
+          window: (m) => ask("window", { do: m }),
+          // (paths were checked before they come here. data: base64)
+          give: async (name, blob) => ask("give", { name, data: await Depot.b64(blob) }),
+          inbox: () => ask("inbox").then((l) => (l || []).map((f) => ({ name: String(f.name), blob: new Blob([Depot.bytes(f.data)]) }))),
+        },
+        // mods in a folder that can be opened, instead of the storage of the page
+        folder = {
+          kind: "folder",
+          list: () => ask("files", { do: "list" }).then((l) => (l || []).filter((f) => Depot.safe(f.path))),
+          read: async (p) => {
+            let d = await ask("files", { do: "read", path: inside(p) });
+            return d ? new Blob([Depot.bytes(d)], { type: Depot.kind(p) }) : null;
+          },
+          write: async (p, d) => {
+            await ask("files", { do: "write", path: inside(p), data: await Depot.b64(d instanceof Blob ? d : new Blob([d])) });
+          },
+          remove: (p) => ask("files", { do: "remove", path: inside(p, !0) }),
+          reveal: (p) => ask("files", { do: "reveal", path: p ? inside(p, !0) : "" }),
+        },
+        api = {
+          name: h.name || "app",
+          graphics: h.graphics || null, // { cards: [[name, megabytes]], hz }, if the shell knows
+          engine: (pick) => ask("engine", { pick }),
+          can: Object.assign({ sound: 1, apps: 0, tabs: 0, window: mine("window") ? 1 : 0, own: 0, follow: 1 }, h.can),
+        };
+      Object.keys(all).forEach((k) => (api[k] = mine(k) ? all[k] : WebPlayer[k]));
+      if (mine("files")) api.files = folder;
+      // the page listens by itself: the shell only has to let it hear the computer
+      if (!mine("heard")) {
+        api.pageSound = WebPlayer.own;
+        window.LyricsSound = (kind) => WebPlayer.own.open(kind || "tab").then(() => true);
+      }
+      return api;
+    };
+  let shell = window.LyricsHost,
+    pick = () => (shell && shell.ask ? Host(shell) : pipe("run") ? Mac : WebPlayer);
+  // (from now on only this part of the app talks to the shell)
+  try {
+    delete window.LyricsHost;
+  } catch {}
+  let me = pick(),
+    had = null,
+    LOAN = ["player", "ownLyrics"];
+  // A song from a pack may bring its own sound. Then the page plays it, also inside of a window that otherwise only listens to other apps.
+  // As soon as another app plays again, everything goes back to normal.
+  me.borrow =
+    me === WebPlayer
+      ? () => {}
+      : (on) => {
+          if (on && !had) {
+            had = { now: me.now, own: me.own };
+            LOAN.forEach((k) => ((had[k] = me[k]), (me[k] = WebPlayer[k])));
+            let { now, player } = had;
+            Promise.resolve(now()).then(
+              (n) => /^playing/.test(n) && player({ do: "playpause" }, String(n).split("\x01")[1] || "spotify"),
+              () => {},
+            );
+            let since = performance.now();
+            ((me.own = WebPlayer.own), (me.lent = !0));
+            me.now = async () => {
+              let a = await WebPlayer.now();
+              if (/^playing/.test(a) || performance.now() - since < 6000) return a;
+              let b = await now().catch(() => "");
+              return /^playing/.test(b) ? (me.borrow(!1), b) : a;
+            };
+          } else if (!on && had) {
+            for (let k in had) me[k] = had[k];
+            had.own || delete me.own;
+            ((me.lent = !1), (had = null));
+          }
+        };
+  return me;
+})();
+// what plays, as [state, title, artist, cover, seconds, length]; looks at the apps, the browser and the demo
+var nowRow = () => {
+  let asked = performance.now();
+  return Sys.now().then((n) => {
+    let got = performance.now(),
+      [r, o] = String(n).split("\x01");
+    window.__player = o || "spotify";
+    let i = r.split("\t"),
+      alt = Source.pick(i, (asked + got) / 2);
+    alt && (i = alt);
+    if (!(i.length >= 6 && i[1])) return "";
+    let l = i[2] + " - " + i[1];
+    window.__np = { title: i[1], artist: i[2], art: i[3] };
+    l !== window.__syncKey && ((window.__syncKey = l), window.dispatchEvent(new CustomEvent("sync-song")));
+    SYNC.tick(l, i[0], +String(i[4]).replace(",", "."), asked, got);
+    i[4] = String(+String(i[4]).replace(",", ".") + offsetFor(l) - SYNC.lag(l));
+    return i.join("\t");
+  });
+};
+var setWindow = (e) => Sys.window(e);

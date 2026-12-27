@@ -1,0 +1,35 @@
+// One song: its notes, its words, its look, and how others can play exactly the same recording.
+{
+  "title": "Paper Rocket",
+  "artist": "The Template Band",
+  "length": 33,                    // in seconds, helps to find the right recording
+  "by": "Me",                      // who made this
+
+  // ---- which recording --------------------------------------------------------------------------
+  "sound": "song.mp3",             // only for music that is yours. For everything else use links:
+  "links": {
+    // "spotify": "https://open.spotify.com/track/...",
+    // "apple": "https://music.apple.com/...",
+    // "youtube": "https://www.youtube.com/watch?v=...",
+    // "soundcloud": "https://soundcloud.com/..."
+  },
+  "cover": "cover.svg",
+
+  // ---- the words and the notes ----------------------------------------------------------------------
+  "words": "words.lrc",            // leave it out and the app looks for the words by itself
+  "map": "map.txt",                // the notes for Hit the beat
+
+  // ---- the look, for the whole song ------------------------------------------------------------------
+  // the same names as in the menu: background, lettering, mood, theme, band, size, speed ...
+  "look": { "mood": "Uplifting", "colors": ["#ff7a59", "#3aa5ff", "#ffe27a"] },
+
+  // ---- and from a certain second on ------------------------------------------------------------------
+  "sections": [
+    { "at": 0, "background": "Galaxy" },
+    { "at": 12, "background": "Northern lights", "lettering": "Comic" },
+    { "at": 20, "background": "Star warp", "colors": ["#7a5cff", "#ff4f8b", "#ffd23f"], "size": 115 }
+  ],
+
+  // ---- a score to beat ---------------------------------------------------------------------------------
+  "best": { "score": 9000, "by": "The Template Band", "level": "Easy" }
+}

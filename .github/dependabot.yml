@@ -1,0 +1,10 @@
+# Looks once a month for new versions of the steps in .github/workflows, and opens a pull request for them
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]

@@ -1,0 +1,21 @@
+/* The beat hits the camera. */
+.old { animation: cut .05s steps(1) forwards; }
+.new { animation: jolt .46s linear both; }
+.picture { animation: jolt-far .46s linear both; }
+
+@keyframes cut { to { opacity: 0; visibility: hidden; } }
+@keyframes jolt {
+  0% { transform: translate(-3.4u, 2u) rotate(-3deg) scale(1.16); filter: blur(.7u); }
+  16% { transform: translate(3u, -1.8u) rotate(2.4deg) scale(1.12); filter: blur(.4u); }
+  32% { transform: translate(-2u, -1.4u) rotate(-1.6deg) scale(1.08); filter: blur(0); }
+  50% { transform: translate(1.4u, 1u) rotate(1deg) scale(1.05); }
+  70% { transform: translate(-.7u, .4u) rotate(-.4deg) scale(1.02); }
+  100% { transform: none; }
+}
+@keyframes jolt-far {
+  0% { transform: translate(2.4u, -1.6u) scale(1.14); }
+  20% { transform: translate(-2u, 1.3u) scale(1.11); }
+  40% { transform: translate(1.4u, .9u) scale(1.07); }
+  65% { transform: translate(-.7u, -.5u) scale(1.03); }
+  100% { transform: none; }
+}

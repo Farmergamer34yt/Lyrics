@@ -1,0 +1,122 @@
+# What is new
+
+## 7.4
+
+**The project on GitHub**
+- `python3 publish.py` puts the project on GitHub with one command, or repairs one that does not work there: folders that are one level too deep, a website that is switched off, a release with files missing. `--status` says what works.
+- On a Mac it builds the version for macOS on the spot. Together with the finished ones for Windows and Linux, all three are on the page Releases after a few minutes.
+- When one system fails, the others get their files all the same.
+- All guides have numbered steps now. New ones: *First steps*, *Every setting*, *Questions and answers*, and everything on one page.
+- `python3 install.py` uses the finished package that comes with the download, so nothing has to be built.
+
+**Fixed**
+- Words of a song pack without times are used, too, and Auto sync finds the times.
+- The word *false* no longer shows up in the note maker and in Fill the gaps.
+
+## 7.3
+
+**Linux on the graphics card**
+- With the closed NVIDIA driver, Lyrics told its web view to draw with the processor, so the show crawled on the fastest card. That is gone. It now draws on the card, on Wayland as well, and watches itself: when the window stays empty, stands still or falls over, the next way gets its turn, and what works is remembered.
+- **A second engine.** When Chromium, Chrome, Brave, Edge or Vivaldi is installed, the show opens in a window of it, without tabs and with a profile of its own. In our tests that was two to four times as fast as the engine of the desktop. Nothing is bundled or downloaded. Settings, scores and timings move along by themselves, in both directions.
+- *Settings, Graphics, Engine* shows what draws the show and whether the card is used, and switches between the two. In a terminal: `lyrics --engine auto`, `browser` or `own`.
+- When the card is not used, the same page says why and what to install. `lyrics --check` names cards, drivers, desktop and engine.
+
+**Arch, Manjaro, EndeavourOS, CachyOS** get a package of their own: `sudo pacman -U Lyrics-Linux-x86_64.pkg.tar.zst`
+
+**Fixed**
+- Linux: a text copied in Lyrics stays on the clipboard, also on Wayland.
+- Windows: the name of the graphics card has no stray characters behind it any more.
+
+## 7.2
+
+**Made for big screens**
+- *Ultra* in 4K takes a third to two thirds of the work it took. Every drawing on top of the others had as many dots as the screen, and their memory was given back and asked for again all the time. Now each level has a limit for the dots, and the drawings share their memory. Words, notes and buttons are as sharp as before.
+- The words are painted once and then only moved, also while the camera zooms.
+- The menu takes half of the work. What shines through it is made from a few dots of the picture itself.
+- Landscapes are a third smaller, and empty drawings are not laid over the window any more.
+- Hit the beat draws its road with as many dots as it needs, and in step with the show.
+
+**A steady frame rate on every screen**
+- Screens with 75, 100, 144 or 165 Hz got an uneven 37 to 55 pictures per second on *High* and below. Now a picture lasts for one, two or three changes of the screen, so 144 Hz gives 72 or 144.
+- When it is too much, first the number of pictures goes from 144 to 72, then the picture gets softer, and only then the level goes down. It no longer takes a slow computer for a slow screen, or a fast screen for a slow computer.
+- When softer pictures don't help, they stay sharp, and the app says that something else keeps the computer busy.
+
+**What slows this computer down?**
+- *Settings, Graphics* shows how the last minutes of the show went, and says what is wrong when the graphics card is not used, when Windows picked the small one of two, or when the screen only gets 30 pictures per second.
+- *Copy these numbers* puts everything somebody needs to help you into one text.
+- Windows: Lyrics asks for the fast graphics card when there are two. `Lyrics.exe --check` names them.
+
+## 7.1
+
+**Windows and Linux**
+- Lyrics is a real app on Windows and Linux now: a native window, every player of the computer, the sound of the computer for the beat and Auto sync, keys that work everywhere, a small window in a corner, pictures of the show, files that open with a double click.
+- No browser comes along. The programs are 4 to 7 MB, and the rest is fonts and what the listeners have learned.
+- Commands such as `lyrics --toggle` for scripts and for keys of your desktop.
+
+**Mods for everything**
+- New things to add: effects with a name, rides, pictures of the sound, people for the band, kinds of music, moods, players, places for words, languages, keys, buttons.
+- Leave things out, react to words that come together, and put your own code around any part of the app.
+- A template and an example for each of them, and the menu in another language with one file.
+
+**The project**
+- One folder for all systems. GitHub builds, tests and publishes it by itself.
+- A website with all guides, a reference, lists of all names, and the app to try.
+- The app says when there is a new version, and has a button to report a problem.
+
+## 7.0
+
+**Games**
+- Hit the beat for up to four players side by side: versus, together or as a battle. Every controller is a player of its own, two people can share a keyboard, and the computer fills in.
+- Cut the words: every word flies up and wants to be cut when it is sung.
+- Night ride: a fast bike on a road where the words stand exactly where they are sung.
+- While a game runs, everything that shakes, flashes, turns the picture or gets in front of it is left out.
+- The result leaves a few seconds after the next song has started.
+
+**Mods**
+- Mods can change or add anything: backgrounds, letters, entrances, line transitions, words, themes, skins, sounds, songs, games, pages and code.
+- A page to switch them on and off, an editor with mistakes in plain words, and a template that has one of everything.
+- Reel lyrics, the first mod, is on from the start: 14 ways for one line to cut into the next, the way short videos do it, three caption styles and a theme.
+
+**Songs**
+- Notes of your own for any song: play along to record them, or put them one by one.
+- Songs, mods, looks and scores travel as one `.lyrpack` file. The score of a friend runs along in the game until it is beaten.
+- When somebody has another version of the song that starts earlier or later, the notes find their place by ear.
+- SaWaDiKa by LISA has a show of its own.
+
+**The app**
+- Controllers work in every menu.
+- The bar with the controls stays away while the mouse steers a game.
+- A real menu bar, files that open with a double click, and a page that says what is new.
+- Every lettering keeps its look while the words are sung, a long word stays clear of its neighbors, and Rainy, Clouds and Neon signs are drawn anew.
+- The heaviest letterings run two to three times as fast on small computers.
+- Mods cannot reach files or programs: only the app itself has the key to the window around it.
+- The source is split into about 150 small parts, one script puts them together, and the installer leaves a copy that is ready for GitHub.
+
+## 6.0
+
+- 28 themes for the words: texting, code, letter and breaking news are back, and 20 are new.
+- A new opening with cover and title, 13 pictures drawn anew, accents in every lettering.
+- The 16 slowest pictures need less than half of the work.
+
+## 5.0
+
+- The band moved onto a stage behind the words, and the app hears far better which instruments play.
+- Six graphics levels, and a test that picks one.
+- A big K-pop pack: concepts, a dance group, light sticks, fan chants, Korean with reading help.
+- A version for every browser, and a guide for bringing the app to other systems.
+
+## 4.0
+
+- Fill the gaps and Name that song.
+- A menu, settings, a home screen, and links to music players.
+- More than 350 new pictures, scenes, moves and letterings, a look for every genre, and shows that turn when the mood of a song turns.
+
+## 3.0
+
+- Auto sync is faster, and more accurate with odd lyrics.
+- Skins, lessons, practice, medals and much more for Hit the beat.
+
+## 2.0
+
+- Expert became Expert+, and there is a new Expert between it and Hard.
+- Keys that can be changed, and controllers.

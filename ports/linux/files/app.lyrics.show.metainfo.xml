@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>app.lyrics.show</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <name>Lyrics</name>
+  <summary>Turns the music you play into a show of words</summary>
+  <description>
+    <p>Lyrics follows the music that plays on your computer, finds the words, puts them in time and makes a moving show out of them. It knows moods and kinds of music, has a band that plays along, and games for up to four people.</p>
+    <p>Everything can be changed with mods: pictures, letters, words, songs, games, languages.</p>
+  </description>
+  <launchable type="desktop-id">lyrics.desktop</launchable>
+  <provides>
+    <binary>lyrics</binary>
+    <mediatype>application/x-lyrpack</mediatype>
+  </provides>
+  <developer id="app.lyrics">
+    <name>The Lyrics authors</name>
+  </developer>
+  <categories>
+    <category>AudioVideo</category>
+    <category>Audio</category>
+  </categories>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="@VERSION@" date="@DATE@"/>
+  </releases>
+</component>

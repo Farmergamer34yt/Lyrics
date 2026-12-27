@@ -1,0 +1,20 @@
+[package]
+name = "lyrics"
+description = "Lyrics for Linux: a Chromium browser or WebKitGTK for the show, MPRIS for the players, PulseAudio or PipeWire for the sound"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[target.'cfg(target_os = "linux")'.dependencies]
+lyrics-shared = { path = "../shared" }
+base64.workspace = true
+dbus = "0.9"
+cairo-rs = { version = "0.22", features = ["png"] }
+gtk = "0.19"
+libc = "0.2"
+libpulse-binding = "2"
+libpulse-simple-binding = "2"
+x11rb = "0.13"
+webkit2gtk = { version = "3", features = ["v2_40"] }

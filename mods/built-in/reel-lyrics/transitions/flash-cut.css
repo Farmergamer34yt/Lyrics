@@ -1,0 +1,10 @@
+/* A hard cut under a flash. The new line stands right away, a bit too bright at first. */
+.old { animation: cut .05s steps(1) forwards; }
+.new { animation: burn .42s cubic-bezier(.2, .8, .3, 1) both; }
+.picture { animation: over .42s ease-out both; }
+.stage::after { content: ""; position: absolute; inset: -20vh 0; background: #fff; pointer-events: none; animation: flash .34s ease-out both; }
+
+@keyframes cut { to { opacity: 0; visibility: hidden; } }
+@keyframes burn { from { transform: scale(1.14); filter: brightness(2.4) blur(.4u); } 40% { filter: brightness(1.2) blur(0); } }
+@keyframes over { from { transform: scale(1.09); filter: brightness(2) saturate(.4); } to { transform: none; } }
+@keyframes flash { from { opacity: .72; } to { opacity: 0; } }

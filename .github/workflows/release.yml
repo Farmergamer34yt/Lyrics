@@ -1,0 +1,279 @@
+# Makes a release by itself: whenever the number in the file VERSION is one that has no release yet, or one with files missing.
+# It builds the app for every system, tries what it built on the real systems, and only then puts it online. When one system
+# does not work, the others get their files all the same.
+name: Release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: Check
+    uses: ./.github/workflows/check.yml
+
+  new:
+    name: Is it a new version?
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      version: ${{ steps.look.outputs.version }}
+      build: ${{ steps.look.outputs.build }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: look
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v=$(tr -d ' \r\n' < VERSION)
+          [[ $v =~ ^[0-9]+(\.[0-9]+)*$ ]] || { echo "::error file=VERSION::This is not a number like 7.1: $v"; exit 1; }
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+          # (SHA256SUMS.txt comes last, and only from here. publish.py may have put a few files online already)
+          files=$(gh release view "v$v" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' 2>/dev/null || true)
+          missing=
+          for f in SHA256SUMS.txt Lyrics-macOS.dmg Lyrics-Windows-setup.exe Lyrics-Linux-x86_64.tar.gz; do
+            grep -qx "$f" <<< "$files" || missing="$missing $f"
+          done
+          if [ -z "$missing" ]; then
+            echo "Lyrics $v is out already. A higher number in the file VERSION makes a new release." | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "build=no" >> "$GITHUB_OUTPUT"
+          else
+            echo "build=yes" >> "$GITHUB_OUTPUT"
+          fi
+
+  macos:
+    name: Build for macOS
+    needs: new
+    if: needs.new.outputs.build == 'yes'
+    runs-on: macos-15
+    timeout-minutes: 30
+    env:
+      APPLE_SIGN_IDENTITY: ${{ secrets.APPLE_SIGN_IDENTITY }}
+      APPLE_ID: ${{ secrets.APPLE_ID }}
+      APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      APPLE_APP_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v7
+      # (only for those who have an Apple developer account, see docs/PUBLISHING.md. Without it this step does nothing)
+      - name: Certificate
+        if: env.APPLE_SIGN_IDENTITY != ''
+        env:
+          CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+        run: |
+          chain="$RUNNER_TEMP/lyrics.keychain-db"
+          lock=$(uuidgen)
+          printf %s "$CERTIFICATE" | base64 -D > "$RUNNER_TEMP/certificate.p12"
+          security create-keychain -p "$lock" "$chain"
+          security set-keychain-settings -lut 7200 "$chain"
+          security unlock-keychain -p "$lock" "$chain"
+          security import "$RUNNER_TEMP/certificate.p12" -P "$PASSWORD" -A -t cert -f pkcs12 -k "$chain"
+          security set-key-partition-list -S apple-tool:,apple: -k "$lock" "$chain" >/dev/null
+          security list-keychain -d user -s "$chain" login.keychain-db
+          rm "$RUNNER_TEMP/certificate.p12"
+      - run: python3 ports/macos/package.py
+      - name: Is it whole?
+        run: |
+          hdiutil attach dist/Lyrics-macOS.dmg -nobrowse -mountpoint /tmp/lyrics
+          codesign --verify --deep --strict /tmp/lyrics/Lyrics.app
+          xcrun lipo /tmp/lyrics/Lyrics.app/Contents/MacOS/Lyrics -verify_arch arm64 x86_64
+          test -f /tmp/lyrics/Lyrics.app/Contents/Resources/web/app.js
+          hdiutil detach /tmp/lyrics
+      - uses: actions/upload-artifact@v7
+        with:
+          name: macos
+          path: dist/Lyrics-*
+          if-no-files-found: error
+
+  windows:
+    name: Build for Windows
+    needs: new
+    if: needs.new.outputs.build == 'yes'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - name: Tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends gcc-mingw-w64-x86-64 nsis
+          rustup target add x86_64-pc-windows-gnu
+      - run: python3 ports/windows/package.py
+      - uses: actions/upload-artifact@v7
+        with:
+          name: windows
+          path: dist/Lyrics-*
+          if-no-files-found: error
+
+  linux:
+    name: Build for Linux (${{ matrix.chip }})
+    needs: new
+    if: needs.new.outputs.build == 'yes'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { chip: x86_64, on: ubuntu-latest }
+          - { chip: arm64, on: ubuntu-24.04-arm }
+    runs-on: ${{ matrix.on }}
+    continue-on-error: ${{ matrix.chip == 'arm64' }}
+    # an older system on purpose: what is built here also runs on everything that is newer
+    container: ubuntu:22.04
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Tools
+        run: |
+          export DEBIAN_FRONTEND=noninteractive
+          apt-get update
+          apt-get install -y --no-install-recommends build-essential ca-certificates curl dpkg-dev file git libayatana-appindicator3-dev libdbus-1-dev libpulse-dev libwebkit2gtk-4.1-dev libarchive-tools pkg-config python3 rpm zstd
+          curl -fsSL https://sh.rustup.rs | sh -s -- -y --profile minimal
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+      - uses: actions/checkout@v7
+      - run: python3 ports/linux/package.py
+      - uses: actions/upload-artifact@v7
+        with:
+          name: linux-${{ matrix.chip }}
+          path: dist/Lyrics-*
+          if-no-files-found: error
+
+  try-windows:
+    name: Try it on Windows
+    needs: windows
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: windows
+      - name: Install it and let it check itself
+        shell: pwsh
+        run: |
+          Start-Process .\Lyrics-Windows-setup.exe -ArgumentList '/S' -Wait
+          $app = "$env:LOCALAPPDATA\Programs\Lyrics\Lyrics.exe"
+          Start-Process $app -ArgumentList '--check' -RedirectStandardOutput check.txt -Wait
+          Get-Content check.txt
+          foreach ($line in 'Page: +complete', 'Auto sync: +works', 'Band: +works') {
+            if (-not (Select-String -Path check.txt -Pattern $line -Quiet)) { throw "This is missing: $line" }
+          }
+      # a picture of the window, to look at. A machine without a screen of its own may not be able to do it, and that is fine
+      - name: Open the window
+        continue-on-error: true
+        timeout-minutes: 3
+        shell: pwsh
+        env:
+          LYRICS_LOG: "1"
+        run: |
+          $app = "$env:LOCALAPPDATA\Programs\Lyrics\Lyrics.exe"
+          Start-Process $app -RedirectStandardError window.log
+          Start-Sleep 25
+          Start-Process $app -ArgumentList '--snapshot' -Wait
+          Start-Sleep 5
+          Start-Process $app -ArgumentList '--quit' -Wait
+          Get-Content window.log -ErrorAction SilentlyContinue
+          Copy-Item "$([Environment]::GetFolderPath('MyPictures'))\Lyrics\*.png" window.png
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: picture-windows
+          path: window.*
+          if-no-files-found: ignore
+      - name: Take it away again
+        shell: pwsh
+        run: |
+          Start-Process "$env:LOCALAPPDATA\Programs\Lyrics\Uninstall.exe" -ArgumentList '/S' -Wait
+          Start-Sleep 10
+          if (Test-Path "$env:LOCALAPPDATA\Programs\Lyrics\Lyrics.exe") { throw 'It is still there' }
+
+  try-linux:
+    name: Try it on ${{ matrix.system }}
+    needs: linux
+    runs-on: ubuntu-latest
+    container: ${{ matrix.system }}
+    strategy:
+      fail-fast: false
+      matrix:
+        system: ["ubuntu:22.04", "ubuntu:24.04", "debian:12", "fedora:latest", "archlinux:latest"]
+    # (these two change every day, also in ways that have nothing to do with Lyrics)
+    continue-on-error: ${{ endsWith(matrix.system, 'latest') }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: linux-x86_64
+      - name: Install it and let it check itself
+        shell: bash
+        run: |
+          if command -v dnf; then dnf install -y ./Lyrics-Linux-x86_64.rpm xorg-x11-server-Xvfb dbus-daemon
+          elif command -v pacman; then
+            # (the cage that pacman downloads in cannot be built inside of a container)
+            grep -q '^DisableSandbox' /etc/pacman.conf || sed -i 's/^\[options\]/&\nDisableSandbox/' /etc/pacman.conf
+            pacman -Syu --noconfirm xorg-server-xvfb xorg-xauth dbus; pacman -U --noconfirm ./Lyrics-Linux-x86_64.pkg.tar.zst
+          else export DEBIAN_FRONTEND=noninteractive; apt-get update; apt-get install -y ./Lyrics-Linux-x86_64.deb xvfb xauth dbus; fi
+          dbus-run-session -- xvfb-run -a lyrics --check | tee check.txt
+          for line in 'Page: +complete' 'Auto sync: +works' 'Band: +works'; do grep -Eq "$line" check.txt; done
+
+  publish:
+    name: Put it online
+    needs: [new, check, macos, windows, linux, try-windows, try-linux]
+    # when one system has failed, the others go online all the same. "Re-run failed jobs" adds the rest later
+    if: >-
+      !cancelled() && needs.new.outputs.build == 'yes' && needs.check.result == 'success' &&
+      (needs.macos.result == 'success' || needs.try-windows.result == 'success' || needs.try-linux.result == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      VERSION: ${{ needs.new.outputs.version }}
+      MACOS: ${{ needs.macos.result }}
+      WINDOWS: ${{ needs.try-windows.result }}
+      LINUX: ${{ needs.try-linux.result }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: "{macos,windows,linux-*}"
+          merge-multiple: true
+          path: dist
+      - name: Only what has passed its tests
+        run: |
+          [ "$MACOS" = success ] || rm -f dist/Lyrics-macOS*
+          [ "$WINDOWS" = success ] || rm -f dist/Lyrics-Windows*
+          [ "$LINUX" = success ] || rm -f dist/Lyrics-Linux*
+          ls -l dist
+      # proves that the files were built here, from this code: gh attestation verify <file> --repo <project>
+      - uses: actions/attest-build-provenance@v4
+        if: ${{ !github.event.repository.private }}
+        continue-on-error: true
+        with:
+          subject-path: dist/Lyrics-*
+      - name: Put it online
+        run: |
+          python3 tools/notes.py > notes.md
+          if gh release view "v$VERSION" >/dev/null 2>&1; then
+            # files from the first minutes, and from a run that got stuck: they stay until there is a new one
+            gh release download "v$VERSION" --dir dist --pattern 'Lyrics-*' --skip-existing || true
+            (cd dist && sha256sum Lyrics-* > SHA256SUMS.txt)
+            gh api -X PATCH "repos/$GH_REPO/git/refs/tags/v$VERSION" -f sha="$GITHUB_SHA" -F force=true --silent || true
+            gh release upload "v$VERSION" dist/* --clobber
+            gh release edit "v$VERSION" --title "Lyrics $VERSION" --notes-file notes.md --latest
+          else
+            (cd dist && sha256sum Lyrics-* > SHA256SUMS.txt)
+            gh release create "v$VERSION" dist/* --target "$GITHUB_SHA" --title "Lyrics $VERSION" --notes-file notes.md
+          fi
+          { echo "### Lyrics $VERSION is online"; echo; sed 's/^[0-9a-f]*  /- /' dist/SHA256SUMS.txt; } >> "$GITHUB_STEP_SUMMARY"

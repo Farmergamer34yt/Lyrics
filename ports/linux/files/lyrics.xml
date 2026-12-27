@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="application/x-lyrpack">
+    <comment>Lyrics pack</comment>
+    <sub-class-of type="application/zip"/>
+    <icon name="lyrics"/>
+    <glob pattern="*.lyrpack" weight="80"/>
+  </mime-type>
+</mime-info>

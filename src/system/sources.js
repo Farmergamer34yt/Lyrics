@@ -1,0 +1,478 @@
+// Where the music comes from: players on this computer, players in the browser, the demo
+// ---------- where the music comes from: the Spotify and Music apps, a player in the browser, or the demo ----------
+// What runs inside the tab of a music site. It only reads what is playing and presses play, pause, next or a spot on the time line.
+// Chrome runs it beside the page and not in it: what the page shows can be read, the page's own variables cannot.
+var readPage = function (cmd, val) {
+  try {
+    var D = document,
+      q = function (s) {
+        return D.querySelector(s);
+      },
+      tx = function (s) {
+        var e = q(s);
+        return e ? (e.textContent || "").trim() : "";
+      },
+      at = function (s, a) {
+        var e = q(s);
+        return e ? e.getAttribute(a) || "" : "";
+      },
+      sec = function (s) {
+        var m = String(s).match(/(?:(\d+):)?(\d+):(\d+)/);
+        return m ? (m[1] ? m[1] * 3600 : 0) + m[2] * 60 + +m[3] : null;
+      },
+      tap = function (s) {
+        var e = q(s);
+        return e ? (e.click(), 1) : 0;
+      },
+      h = location.hostname,
+      M = [].slice
+        .call(D.querySelectorAll("video,audio"))
+        .filter(function (m) {
+          return m.duration > 20 && isFinite(m.duration);
+        })
+        .sort(function (a, b) {
+          return a.paused - b.paused || b.currentTime - a.currentTime;
+        })[0],
+      S = navigator.mediaSession,
+      I = S && S.metadata,
+      Z = window.dzPlayer,
+      K = null;
+    try {
+      K = window.MusicKit && window.MusicKit.getInstance();
+    } catch (e) {}
+    if (cmd) {
+      if (cmd === "seek") {
+        if (M && !/spotify/.test(h)) return ((M.currentTime = val), "ok");
+        if (K && K.seekToTime) return (K.seekToTime(val), "ok");
+        if (Z && Z.control) return (Z.control.seek(val / Z.getDuration()), "ok");
+        return "no";
+      }
+      if (cmd === "playpause") {
+        if (Z && Z.control) return (Z.control.togglePause(), "ok");
+        if (
+          tap(
+            '[data-testid="control-button-playpause"],.playControl,[data-test="pause"],[data-test="play"],[data-qa="pause_button"],[data-qa="play_button"]',
+          )
+        )
+          return "ok";
+        if (M) return (M.paused ? M.play() : M.pause(), "ok");
+        return "no";
+      }
+      if (cmd === "next") {
+        if (Z && Z.control) return (Z.control.nextSong(), "ok");
+        if (K && K.skipToNextItem) return (K.skipToNextItem(), "ok");
+        return tap(
+          'ytmusic-player-bar .next-button,.ytp-next-button,[data-testid="control-button-skip-forward"],.skipControl__next,[data-test="next"],[data-qa="skip_button"],.nextbutton',
+        )
+          ? "ok"
+          : "no";
+      }
+      if (K && K.skipToPreviousItem) return (K.skipToPreviousItem(), "ok");
+      if (Z && Z.control) return (Z.control.prevSong(), "ok");
+      return tap(
+        'ytmusic-player-bar .previous-button,[data-testid="control-button-skip-back"],.skipControl__previous,[data-test="previous"],.prevbutton',
+      )
+        ? "ok"
+        : "no";
+    }
+    var r = {
+      t: I ? I.title || "" : "",
+      a: I ? I.artist || "" : "",
+      c: I && I.artwork && I.artwork.length ? I.artwork[I.artwork.length - 1].src : "",
+      p: M ? M.currentTime : null,
+      d: M ? M.duration : null,
+      on: M ? !M.paused : !!S && S.playbackState === "playing",
+      x: 0, // 1: only whole seconds are known
+      n: Date.now(),
+    };
+    if (/music\.youtube/.test(h)) {
+      var v = +at("#progress-bar", "aria-valuenow"),
+        w = +at("#progress-bar", "aria-valuemax");
+      if (w > 0) ((r.d = w), (r.p == null || Math.abs(r.p - v) > 2.5) && ((r.p = v), (r.x = 1)));
+      r.t = tx("ytmusic-player-bar .title") || r.t;
+      r.a = r.a || tx("ytmusic-player-bar .byline a");
+    } else if (/open\.spotify/.test(h)) {
+      r.t = tx('[data-testid="context-item-link"]') || r.t;
+      r.a =
+        [].slice
+          .call(D.querySelectorAll('[data-testid="context-item-info-artist"]'))
+          .map(function (e) {
+            return e.textContent;
+          })
+          .join(", ") || r.a;
+      r.p = sec(tx('[data-testid="playback-position"]'));
+      r.d = sec(tx('[data-testid="playback-duration"]'));
+      r.on = (S && S.playbackState === "playing") || /paus/i.test(at('[data-testid="control-button-playpause"]', "aria-label"));
+      r.x = 1;
+    } else if (/soundcloud/.test(h)) {
+      r.t = at(".playbackSoundBadge__titleLink", "title") || r.t;
+      r.a = at(".playbackSoundBadge__lightLink", "title") || r.a;
+      if (r.p == null)
+        ((r.p = sec(tx(".playbackTimeline__timePassed"))),
+          (r.d = sec(tx(".playbackTimeline__duration"))),
+          (r.x = 1),
+          (r.on = !!q(".playControl.playing")));
+    } else if (/deezer/.test(h) && Z && Z.getCurrentSong) {
+      var z = Z.getCurrentSong() || {};
+      ((r.t = z.SNG_TITLE || r.t), (r.a = z.ART_NAME || r.a), (r.p = Z.getPosition()), (r.d = Z.getDuration()), (r.on = !!Z.isPlaying()));
+    } else if (/music\.apple/.test(h) && K && K.nowPlayingItem) {
+      ((r.t = K.nowPlayingItem.title || r.t), (r.a = K.nowPlayingItem.artistName || r.a));
+      if (r.p == null) ((r.p = K.currentPlaybackTime), (r.d = K.currentPlaybackDuration), (r.x = 1));
+      r.on = !!K.isPlaying;
+    } else if (/tidal/.test(h)) {
+      r.t = tx('[data-test="footer-track-title"]') || r.t;
+      r.a = tx('#footerPlayer [data-test="grid-item-detail-text-title-artist"]') || r.a;
+      if (r.p == null) r.on = !!q('[data-test="pause"]');
+    } else if (/bandcamp/.test(h)) {
+      r.t = r.t || tx(".track_info .title") || tx(".trackTitle");
+      r.a = r.a || tx("#band-name-location .title");
+    }
+    // the numbers beside the time line, for players that keep their sound to themselves
+    if (r.p == null) {
+      r.p = sec(tx('[data-test="current-time"],[data-testid="elapsed_time"],[data-qa="elapsed_time"],.slider-counter-current'));
+      r.d = sec(tx('[data-test="duration"],[data-testid="remaining_time"],[data-qa="remaining_time"],.slider-counter-max'));
+      r.x = 1;
+    }
+    return JSON.stringify(r);
+  } catch (e) {
+    return "";
+  }
+};
+var WEB_PLAYERS =
+  "music\\.youtube\\.com|(www|m)\\.youtube\\.com/watch|open\\.spotify\\.com|soundcloud\\.com|(www\\.)?deezer\\.com|(listen\\.)?tidal\\.com|music\\.apple\\.com|music\\.amazon\\.[a-z.]+|www\\.pandora\\.com|[^/]+\\.bandcamp\\.com|play\\.qobuz\\.com";
+// What osascript runs: goes through the open tabs of the browsers that are running, and only touches the music sites above.
+var browserScript =
+  'function run(a){var o=[],c=a[0],R=new RegExp("^https?://("+a[1]+")"),only=a[2],n=a.slice(3);n.forEach(function(b){try{var A=Application(b);if(!A.running())return;var s=b==="Safari";A.windows().forEach(function(w){var U=[];try{U=w.tabs.url()}catch(e){return}for(var i=0;i<U.length;i++){if(!U[i]||!R.test(U[i])||(only&&only!==b+"|"+U[i].split("/")[2]))continue;var t=w.tabs[i],r={b:b,u:U[i]};try{r.v=(s?A.doJavaScript(c,{in:t}):t.execute({javascript:c}))||""}catch(e){r.e=(e.errorNumber||"")+" "+(e.message||e)}o.push(r)}})}catch(e){o.push({b:b,e:(e.errorNumber||"")+" "+(e.message||e),x:1})}});return JSON.stringify(o)}';
+var BROWSERS = ["Google Chrome", "Safari", "Arc", "Microsoft Edge", "Brave Browser", "Vivaldi", "Opera"];
+var siteName = (u) => {
+  let h = (String(u).split("/")[2] || "").replace(/^(www|m)\./, "");
+  return /music\.youtube/.test(h)
+    ? "YouTube Music"
+    : /youtube/.test(h)
+      ? "YouTube"
+      : /spotify/.test(h)
+        ? "Spotify"
+        : /soundcloud/.test(h)
+          ? "SoundCloud"
+          : /deezer/.test(h)
+            ? "Deezer"
+            : /tidal/.test(h)
+              ? "TIDAL"
+              : /apple/.test(h)
+                ? "Apple Music"
+                : /amazon/.test(h)
+                  ? "Amazon Music"
+                  : /pandora/.test(h)
+                    ? "Pandora"
+                    : /bandcamp/.test(h)
+                      ? "Bandcamp"
+                      : /qobuz/.test(h)
+                        ? "Qobuz"
+                        : h;
+};
+// video titles carry more than the name of the song
+var tidyTitle = (t, a, u) => {
+  t = String(t || "").trim();
+  a = String(a || "").trim();
+  if (/youtube\.com\/watch/.test(u || "")) {
+    t = t.replace(/\s*[\[(][^\])]*(official|video|audio|lyric|visuali[sz]er|remaster|\bhd\b|\b4k\b|\bmv\b|m\/v)[^\])]*[\])]/gi, "").trim();
+    let m = /^(.{1,60}?)\s+[-\u2013\u2014|]\s+(.+)$/.exec(t);
+    m ? ((a = m[1]), (t = m[2])) : (a = a.replace(/\s*-\s*Topic$|VEVO$|\s+Official$/i, "").replace(/([a-z])([A-Z])/g, "$1 $2"));
+  }
+  return [t.trim(), a.trim()];
+};
+var Webs = {
+  state: null, // what the tab said last: { t, a, c, p, d, on, at, b, u }
+  status: {}, // per browser: "ok", "off" (its one switch is off), "no" (macOS said no), "idle" (no music tab)
+  quiet: 0,
+  get on() {
+    return !!Store("lyr_web");
+  },
+  set on(v) {
+    Store("lyr_web", v ? 1 : null);
+    v ? Webs.loop() : ((Webs.state = null), clearTimeout(Webs.timer));
+  },
+  shell: (code, only) => Sys.tabs(BROWSERS, browserScript, code, WEB_PLAYERS, only),
+  // tabs that show only whole seconds: every look narrows down where the song really is
+  clock(key, n, at, on) {
+    let c = Webs.ck;
+    if (!c || c.key !== key || !on || n + 1 - at <= c.lo + 0.02 || n - at >= c.hi - 0.02) c = Webs.ck = { key, lo: n - at, hi: n + 1 - at };
+    else ((c.lo = Math.max(c.lo, n - at)), (c.hi = Math.min(c.hi, n + 1 - at)));
+    return on ? at + (c.lo + c.hi) / 2 : n + 0.5;
+  },
+  read(list, at) {
+    let best = null;
+    Webs.status = {};
+    (list || []).forEach((r) => {
+      if (r.e) {
+        Webs.status[r.b] = /1743|[Nn]ot authori[sz]ed/.test(r.e)
+          ? "no"
+          : /^(8|12) |turned off|Allow JavaScript|enable.*JavaScript/i.test(r.e)
+            ? "off"
+            : Webs.status[r.b] || "idle";
+        return;
+      }
+      let v = null;
+      try {
+        v = JSON.parse(r.v);
+        typeof v === "string" && (v = JSON.parse(v));
+      } catch {}
+      Webs.status[r.b] = "ok";
+      if (!v || !v.t || v.p == null) return;
+      let [t, a] = tidyTitle(v.t, v.a, r.u),
+        key = a + " - " + t,
+        // the tab says when it looked, by the same clock as this page
+        then4 = v.n ? performance.now() - (Date.now() - v.n) : at,
+        s = {
+          t,
+          a,
+          c: /^https?:/.test(v.c || "") ? v.c : "",
+          d: v.d || 0,
+          on: !!v.on,
+          at: Math.abs(then4 - at) < 8e3 ? then4 : at,
+          b: r.b,
+          u: r.u,
+          key,
+        };
+      if (v.x) {
+        // some sites do not say whether they play, but their seconds move or stand still
+        let l = Webs.last;
+        if (l && l.key === key && s.at - l.at > 900) s.on = v.p !== l.p ? !0 : s.at - l.at > 1200 ? !1 : s.on;
+        (!l || l.key !== key || l.p !== v.p) && (Webs.last = { key, p: v.p, at: s.at });
+      }
+      s.p = v.x ? Webs.clock(key, v.p, s.at / 1e3, s.on) : v.p;
+      if (!best || (s.on && !best.on) || (s.on === best.on && Webs.state && Webs.state.u === s.u)) best = s;
+    });
+    return best;
+  },
+  async look() {
+    let t0 = performance.now(),
+      out = "";
+    try {
+      out = await Webs.shell(`(${readPage})()`);
+    } catch {}
+    let list = null;
+    try {
+      list = JSON.parse(
+        String(out || "")
+          .trim()
+          .split("\n")
+          .pop() || "[]",
+      );
+    } catch {
+      /1743|[Nn]ot authori[sz]ed/.test(out) && (Webs.status = { any: "no" });
+    }
+    let was = Webs.state;
+    Webs.state = Webs.read(list, (t0 + performance.now()) / 2) || (was && performance.now() - was.at < 6e3 ? was : null);
+    window.dispatchEvent(new CustomEvent("players"));
+    return Webs.state;
+  },
+  loop() {
+    clearTimeout(Webs.timer);
+    if (!Webs.on || !Sys.can.tabs) return;
+    // nothing to look for while the Spotify or Music app is playing
+    let busy = !window.__showing || (Source.native && Source.native.on);
+    (busy ? Promise.resolve() : Webs.look()).then(() => {
+      let s = Webs.state;
+      Webs.timer = setTimeout(Webs.loop, busy ? 4e3 : s && s.on ? 1500 : s ? 2200 : 4e3);
+    });
+  },
+  send(cmd, val) {
+    let s = Webs.state;
+    if (!s) return Promise.resolve("");
+    let c = cmd === "playpause" ? "playpause" : /next/.test(cmd) ? "next" : /prev/.test(cmd) ? "prev" : "seek";
+    if (c === "seek") val = +(/([\d.]+)/.exec(cmd) || [0, 0])[1];
+    // show it at once; the next look corrects it
+    if (c === "playpause") ((s.p += s.on ? (performance.now() - s.at) / 1e3 : 0), (s.at = performance.now()), (s.on = !s.on));
+    if (c === "seek") ((s.p = val), (s.at = performance.now()), (Webs.ck = null));
+    return Webs.shell(`(${readPage})(${JSON.stringify(c)},${+val || 0})`, s.b + "|" + s.u.split("/")[2]).then(
+      (r) => (setTimeout(Webs.loop, 250), r),
+    );
+  },
+};
+// a song without sound, written for this app, to see what it does before anything is linked
+var Demo = {
+  on: !1,
+  track: "Paper City Lights",
+  artist: "The demo",
+  dur: 92,
+  genre: "Synthwave",
+  moods: [
+    [0, "midnight"],
+    [18, "hyper"],
+    [33, "moody"],
+    [51, "euphoric"],
+    [67, "dreamy"],
+  ],
+  lrc: "[00:03.00]Turn on the paper city lights\n[00:06.40]Fold me a car and let it fly\n[00:09.80]Run through the rain on neon streets\n[00:13.20]Diamonds and thunder at our feet\n[00:16.60]\n[00:18.20]Hands up we're louder than the sky\n[00:21.60]Hearts on fire and stars in our eyes\n[00:25.00]Dance till the morning lets us go\n[00:28.40]Upside down in the afterglow\n[00:32.00]\n[00:35.00]Now it is quiet\n[00:38.60]Shadows on the wall\n[00:42.20]One little candle\n[00:45.80]Whispers down the hall\n[00:49.40]\n[00:52.00]Hands up we're louder than the sky\n[00:55.40]Hearts on fire and stars in our eyes\n[00:58.80]Dance till the morning lets us go\n[01:02.20]Upside down in the afterglow\n[01:06.00]\n[01:09.00]Butterflies over a paper sea\n[01:12.60]Wave after wave they carry me\n[01:16.20]Turn off the paper city lights\n[01:20.00]Goodnight goodnight goodnight",
+  list: {},
+  start(kind) {
+    // (the words of both demos were written for this app)
+    Demo.list.one = Demo.list.one || {
+      track: Demo.track,
+      artist: Demo.artist,
+      dur: Demo.dur,
+      genre: Demo.genre,
+      moods: Demo.moods,
+      lrc: Demo.lrc,
+      ways: Demo.ways,
+    };
+    Object.assign(Demo, kind === "kpop" ? KpopDemo : Demo.list.one);
+    Object.assign(Demo, { on: !0, pos: 0, at: performance.now(), play: !0 });
+    window.dispatchEvent(new CustomEvent("players"));
+  },
+  stop() {
+    Demo.on = !1;
+    window.dispatchEvent(new CustomEvent("players"));
+  },
+  now: () => Demo.pos + (Demo.play ? (performance.now() - Demo.at) / 1e3 : 0),
+  send(cmd) {
+    let p = Demo.now(),
+      m = /position to ([\d.]+)/.exec(cmd);
+    Object.assign(Demo, {
+      pos: m ? +m[1] : /next|prev/.test(cmd) ? 0 : p,
+      at: performance.now(),
+      play: cmd === "playpause" ? !Demo.play : Demo.play,
+    });
+    return Promise.resolve("");
+  },
+};
+// picks the one that plays; the apps come first, then the browser, then the demo
+var Source = {
+  native: null,
+  kind: "",
+  pick(row, mid) {
+    let ok = row.length >= 6 && row[1],
+      on = ok && row[0] === "playing";
+    Source.native = ok ? { on, t: row[1], a: row[2] } : null;
+    // an app that says what it plays is linked; Music sometimes plays without saying what (a fault of some macOS 26 versions)
+    let k = window.__player === "music" ? "music" : "spotify",
+      st = ok ? "ok" : row.length >= 6 && row[0] === "playing" ? "dumb" : "";
+    if (st && Apps[k].state !== st)
+      ((Apps[k].state = st), ok && Store("lyr_app_" + k, 1), window.dispatchEvent(new CustomEvent("players")));
+    let w = Webs.state;
+    if (on && Demo.on) Demo.stop();
+    if (Demo.on) {
+      if (Demo.now() >= Demo.dur) Demo.stop();
+      else
+        return (
+          (Source.kind = "demo"),
+          [
+            Demo.play ? "playing" : "paused",
+            Demo.track,
+            Demo.artist,
+            "",
+            String(Demo.pos + (Demo.play ? (mid - Demo.at) / 1e3 : 0)),
+            String(Demo.dur),
+          ]
+        );
+    }
+    // players that mods have added
+    let q = ModShelf.players.filter((x) => x.state),
+      p = q.find((x) => x.first && x.state.on) || (!on && !(w && w.on) && (q.find((x) => x.state.on) || (!ok && !w && q[0])));
+    if (p) {
+      let s = p.state;
+      ((Source.kind = "mod"), (Source.mod = p));
+      return [s.on ? "playing" : "paused", s.t, s.a, s.c, String(s.p + (s.on ? (mid - s.at) / 1e3 : 0)), String(s.d)];
+    }
+    if (!on && w && (w.on || !ok || Source.kind === "web"))
+      return (
+        (Source.kind = "web"),
+        [w.on ? "playing" : "paused", w.t, w.a, w.c, String(w.p + (w.on ? (mid - w.at) / 1e3 : 0)), String(w.d)]
+      );
+    return ((Source.kind = ok ? "app" : ""), null);
+  },
+  // commands go to whatever is playing
+  send(cmd) {
+    if (Source.kind === "mod" && Source.mod) {
+      let to = /seek|position/.test(cmd) ? +(/([\d.]+)\s*$/.exec(cmd) || [0, 0])[1] : 0,
+        s = Source.mod.state,
+        what = cmd === "playpause" ? "toggle" : /next/.test(cmd) ? "next" : /prev/.test(cmd) ? "previous" : "seek";
+      // shown at once; the next answer of the player corrects it
+      if (s && what === "toggle") ((s.p += s.on ? (performance.now() - s.at) / 1e3 : 0), (s.at = performance.now()), (s.on = !s.on));
+      if (s && what === "seek") ((s.p = to), (s.at = performance.now()));
+      return Promise.resolve(Source.mod.control && Source.mod.control(what, to));
+    }
+    return Source.kind === "web" ? Webs.send(cmd) : Source.kind === "demo" ? Demo.send(cmd) : null;
+  },
+};
+// the two apps on this Mac
+var Apps = {
+  spotify: { n: "Spotify", app: "Spotify", state: "" },
+  music: { n: "Apple Music", app: "Music", state: "" },
+  // "missing", "closed", "ask" (macOS has not been asked yet or said no), "ok"
+  async check(k, ask) {
+    let a = Apps[k],
+      out = await Sys.app(k, ask || !!Store("lyr_app_" + k));
+    out = String(out).trim();
+    a.asked = a.asked || ask;
+    a.state = /^(playing|paused|stopped|fast forwarding|rewinding)$/i.test(out)
+      ? a.state === "dumb"
+        ? "dumb"
+        : "ok"
+      : /1743|not authori[sz]ed/i.test(out)
+        ? "no"
+        : ["missing", "closed", "ask"].includes(out)
+          ? out
+          : out
+            ? "ask"
+            : "missing";
+    a.state === "ok" && Store("lyr_app_" + k, 1);
+    window.dispatchEvent(new CustomEvent("players"));
+    return a.state;
+  },
+  async open(k) {
+    let a = Apps[k];
+    await Sys.openApp(k);
+    for (let i = 0; i < 12; i++) {
+      await new Promise((r) => setTimeout(r, 700));
+      if ((await Apps.check(k, i > 1)) === "ok") break;
+    }
+    return a.state;
+  },
+  // the playlists of the Music library
+  async playlists() {
+    try {
+      return (await Sys.playlists()) || [];
+    } catch {
+      return [];
+    }
+  },
+  playlist: (n) => Sys.playlist(n),
+  // "https://open.spotify.com/playlist/ID?si=..." or "spotify:playlist:ID"
+  link(s) {
+    let m =
+      /open\.spotify\.com\/(?:intl-[a-z-]+\/)?(track|album|playlist|artist)\/([A-Za-z0-9]{8,40})/.exec(s) ||
+      /^spotify:(track|album|playlist|artist):([A-Za-z0-9]{8,40})$/.exec(String(s).trim());
+    return m ? { kind: m[1], uri: `spotify:${m[1]}:${m[2]}` } : null;
+  },
+  playLink: (uri) => (/^spotify:(track|album|playlist|artist):[A-Za-z0-9]+$/.test(uri) ? Sys.playLink(uri) : Promise.resolve("")),
+};
+// songs that were shown before, newest first
+var Past = {
+  list: () => Store("lyr_past") || [],
+  async add(np, dur) {
+    if (!np || !np.title || Source.kind === "demo") return;
+    let kind = Source.kind === "web" ? "web" : window.__player === "music" ? "music" : "spotify",
+      e = {
+        t: np.title,
+        a: np.artist,
+        c: /^https?:/.test(np.art || "") ? np.art : "",
+        k: kind,
+        u: kind === "web" ? (Webs.state || {}).u : "",
+        at: Date.now(),
+        d: Math.round(dur || 0),
+      };
+    if (kind === "spotify") {
+      let u = await Sys.songLink();
+      (window.__np || {}).title === e.t && /^spotify:track:/.test(u) && (e.u = u);
+    }
+    let l = Past.list().filter((x) => x.t !== e.t || x.a !== e.a);
+    (l.unshift(e), Store("lyr_past", l.slice(0, 60)), window.dispatchEvent(new CustomEvent("players")));
+  },
+  play(e) {
+    if (e.k === "web") return /^https:\/\//.test(e.u || "") && Sys.open(e.u);
+    if (e.k === "music") return Sys.playSong(e.t, e.a);
+    return Apps.playLink(e.u);
+  },
+};

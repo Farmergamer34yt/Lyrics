@@ -1,0 +1,71 @@
+# Tries everything after every push and for every pull request. A release starts it, too
+name: Check
+
+on:
+  push:
+    branches-ignore: [main] # (there it runs as a part of release.yml)
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  page:
+    name: The page, the games and the mods
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Nothing private in the project
+        run: python3 tools/private.py
+      - name: Put it together
+        run: python3 build.py --check && python3 build.py
+      - name: Build the website
+        run: python3 tools/site.py --check
+      - name: Get a browser
+        run: pip install playwright && playwright install --with-deps chromium
+      - name: Try everything once
+        run: python3 tests/check.py --again
+
+  rust:
+    name: Windows and Linux
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: Libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends gcc-mingw-w64-x86-64 libayatana-appindicator3-dev libdbus-1-dev libpulse-dev libwebkit2gtk-4.1-dev
+          rustup target add x86_64-pc-windows-gnu
+      - run: python3 build.py
+      # (a newer cargo may have other ideas about what is tidy. That is no reason to hold a release back)
+      - name: Tidy
+        run: cargo fmt --all --check || echo "::warning title=Tidy::cargo fmt in the folder ports would change something"
+        working-directory: ports
+      - name: Linux
+        run: cargo test --locked -p lyrics-shared -p lyrics
+        working-directory: ports
+      - name: Windows
+        run: cargo check --locked -p lyrics-windows --target x86_64-pc-windows-gnu
+        working-directory: ports
+
+  swift:
+    name: macOS
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: The window
+        run: |
+          for chip in arm64 x86_64; do
+            xcrun swiftc -typecheck -swift-version 5 -target $chip-apple-macos15.0 ports/macos/main.swift
+          done

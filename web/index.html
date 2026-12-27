@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lyrics</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Play a song and watch its words become a show.">
+<meta name="theme-color" content="#0d0714">
+<link rel="icon" href="icon-192.png">
+<style>html, body { margin: 0; height: 100%; background: #0d0714; } #wait { position: fixed; inset: 0; display: grid; place-items: center; margin: 0; color: #fff3e2; font: 600 20px system-ui, sans-serif; opacity: .6; }</style>
+</head>
+<body>
+<p id="wait">Lyrics</p>
+<script src="mods.js"></script>
+<script src="app.js"></script>
+<script>
+document.getElementById("wait").remove();
+// on a web server the page can be installed like an app and starts without a connection
+// (inside of the window of the app it is installed already)
+if (/^https?:$/.test(location.protocol) && location.hostname !== "lyrics.localhost") {
+  var m = document.createElement("link");
+  m.rel = "manifest";
+  m.href = "manifest.webmanifest";
+  document.head.appendChild(m);
+  if (navigator.serviceWorker) navigator.serviceWorker.register("sw.js").catch(function () {});
+}
+</script>
+</body>
+</html>

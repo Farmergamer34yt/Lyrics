@@ -1,0 +1,22 @@
+[Desktop Entry]
+Type=Application
+Name=Lyrics
+GenericName=Music Visualizer
+Comment=Turns the music you play into a show of words
+Exec=lyrics %F
+Icon=lyrics
+Terminal=false
+Categories=AudioVideo;Audio;Player;
+Keywords=lyrics;karaoke;music;visualizer;spotify;rhythm;
+MimeType=application/x-lyrpack;
+StartupNotify=true
+StartupWMClass=lyrics
+Actions=mini;playpause;
+
+[Desktop Action mini]
+Name=Mini Player
+Exec=lyrics --mini
+
+[Desktop Action playpause]
+Name=Play or Pause
+Exec=lyrics --playpause

@@ -1,0 +1,6 @@
+/* One line dissolves into the next. */
+.old { animation: melt .7s ease-in forwards; }
+.new { animation: gather .82s cubic-bezier(.2, .7, .2, 1) both; }
+
+@keyframes melt { to { transform: scale(1.09); filter: blur(2.4u); opacity: 0; } }
+@keyframes gather { from { transform: scale(.94); filter: blur(2.4u); opacity: 0; } }

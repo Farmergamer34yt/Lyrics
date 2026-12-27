@@ -1,0 +1,8 @@
+/* For quiet songs: the same swipe, slow and without a jump. */
+.old { animation: leave .62s cubic-bezier(.45, 0, .7, .3) forwards; }
+.new { animation: arrive .76s cubic-bezier(.2, .8, .2, 1) both; }
+.picture { animation: float-by .76s cubic-bezier(.3, .6, .2, 1) both; }
+
+@keyframes leave { to { transform: translateY(-30u); filter: blur(.7u); opacity: 0; } }
+@keyframes arrive { from { transform: translateY(24u); filter: blur(.8u); opacity: 0; } }
+@keyframes float-by { from { transform: translateY(2.4u) scale(1.06); } to { transform: none; } }

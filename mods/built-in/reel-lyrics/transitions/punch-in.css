@@ -1,0 +1,8 @@
+/* Straight through the old line: it flies past the camera, the new one lands with a punch. */
+.old { animation: past .26s cubic-bezier(.5, 0, .9, .5) forwards; }
+.new { animation: hit .44s cubic-bezier(.15, 1.5, .3, 1) both; }
+.picture { animation: push .44s cubic-bezier(.1, .8, .2, 1) both; }
+
+@keyframes past { to { transform: scale(3.4); filter: blur(1.8u); opacity: 0; } }
+@keyframes hit { from { transform: scale(.32); filter: blur(1u); } 45% { filter: blur(0); } }
+@keyframes push { from { transform: scale(1.26); filter: brightness(1.35); } to { transform: none; } }
