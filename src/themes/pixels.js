@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Pixel figures for the two old video games
 // ---------- themes: adventure game, movie, cork board, livestream ----------
 // little pixel people and things, one letter for each color

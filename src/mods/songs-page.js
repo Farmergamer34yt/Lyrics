@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Page: Songs. The song that plays, everything people made for songs, and how to hand a song to a friend
 Object.assign(Songs, {
   me: (v) =>

@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // The menu and its rows
 // the small pictures in front of the names, all drawn with the same line
 var MENU_ART = {

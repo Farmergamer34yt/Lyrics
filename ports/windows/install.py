@@ -1,3 +1,4 @@
+# Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 """Installs Lyrics. Started by install.py in the main folder.
 
 When the download brought a finished installer along, that one is used and nothing has to be built.

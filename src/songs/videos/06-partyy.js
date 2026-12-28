@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // 6. PARTYY: everything is bent out of neon tube. Departures, the party inside a head, the VIP room, two hands, sunrise on the roof
 Songs.partyy = () => {
   const NIGHT = "#07040f",

@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 //! Everything around the window on Windows.
 use crate::{apps, players::Controls, sound, store};
 use lyrics_shared::tao::window::Window;

@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Pages of the browser version: add music, listen, playlists
 // ---------- pages for the version that runs in any browser: where the music comes from ----------
 var Browser = {

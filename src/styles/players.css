@@ -1,3 +1,4 @@
+/* Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE. */
 /* ---- several players side by side: every player steps into a lane of light ---- */
 #w .rm7 { position: absolute; inset: 0; z-index: 24; color: #fff3e2; font-family: ui-rounded, "SF Pro Rounded", -apple-system, "Helvetica Neue", "Segoe UI", system-ui, sans-serif; pointer-events: none; }
 #w .rm7.lobby, #w .rm7.paused, #w .rm7.end { pointer-events: auto; }
@@ -68,3 +69,13 @@
 #w .f5.seat .f5-x { font-size: 13px; }
 #w .rm-tag { position: absolute; left: 50%; translate: -50% 0; top: calc(var(--y0) - 1.2em); padding: .25em .9em; border-radius: 99px; font-size: clamp(12px, 2vh, 19px); font-weight: 800; white-space: nowrap; background: var(--me); color: #120c1f; box-shadow: 0 .4vh 2.4vh color-mix(in srgb, var(--me) 45%, transparent); transition: scale .3s cubic-bezier(.2,1.6,.4,1); } #w .rm-tag b { margin-right: .5em; opacity: .65; } #w .rm-tag.lead { scale: 1.14; }
 #w .ls.room7 ~ .gen4, body:has(.rm7.lobby) .gen4 { display: none; }
+
+/* narrow windows: two by two, and the buttons get the room they need */
+@media (max-width: 760px) {
+  #w .rm-top { top: 2.4vh; gap: 1vh; } #w .rm-top p { display: none; }
+  #w .rm-lanes { top: 17vh; bottom: 122px; grid-template: 1fr 1fr / 1fr 1fr; gap: 10px; }
+  #w .rm-lane { padding: 1.2vh 8px 5vh; border-radius: 20px; min-height: 0; overflow: hidden; } #w .rm-lane p { display: none; } #w .rm-lane h3 { margin: .2vh 0 .8vh; font-size: 19px; }
+  #w .rm-pad { height: 4vh; } #w .rm-row { padding: .25vh 2px; grid-template-columns: 1fr 22px minmax(0, 1.75fr) 22px; } #w .rm7 .rm-ready { margin-top: .8vh; }
+  #w .rm-foot { bottom: 14px; padding: 0 10px; gap: 8px; } #w .rm-tip { display: none; }
+  #w .rm-tag { font-size: 11px; padding: .25em .5em; max-width: calc(var(--hw) * 2.1); overflow: hidden; text-overflow: ellipsis; box-sizing: border-box; }
+}

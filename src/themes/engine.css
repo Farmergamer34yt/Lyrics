@@ -1,3 +1,4 @@
+/* Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE. */
 .w6s { position: absolute; inset: 0; pointer-events: none; }
 .w6 { position: absolute; inset: 0; overflow: hidden; --u: min(1vh, calc(100vw / var(--need, 177.78))); --ui: -apple-system, "SF Pro Text", "Segoe UI", system-ui, Roboto, "Noto Sans KR", sans-serif; --mono: "SF Mono", Menlo, ui-monospace, monospace; color: #fff; font-family: var(--ui); contain: strict; animation: w6in .8s cubic-bezier(.16,.9,.25,1) both; }
 .w6.bye { animation: w6out .6s cubic-bezier(.5,0,.75,.3) both; }

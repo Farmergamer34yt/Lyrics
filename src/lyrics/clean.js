@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Lyrics come from many hands. This brings every file into the same simple form, before anything else looks at it
 var Lrc = (() => {
   let STAMP = /^\s*\[(\d{1,3})[:.](\d{1,2})(?:[.:](\d{1,3}))?\]/,

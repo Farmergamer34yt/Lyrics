@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 //! The last minutes of sound, in memory only. Auto sync asks for the part it needs, works it out on this computer and
 //! deletes it again.
 use std::collections::VecDeque;

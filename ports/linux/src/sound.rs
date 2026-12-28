@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 //! What the computer plays, taken from the monitor of the speakers. PipeWire answers to the same interface.
 use libpulse_binding as pulse;
 use libpulse_simple_binding::Simple;

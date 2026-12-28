@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Runs in a worker: turns sound into the numbers that the instrument and beat listeners need
 // runs a listener inside a worker: a tiny file system in memory and just enough of an operating system for a C program
 var earsWorker = `function () {

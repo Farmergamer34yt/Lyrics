@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Game: Hit the beat. Five lanes, holds, chords, overdrive, skins
 // ---------- Hit the beat: a five-lane highway for every song ----------
 // The notes come from the song itself: SYNC keeps what the Mac heard (drums, bass, lead, voice) and where the words are, BEAT finds the
@@ -225,6 +226,7 @@ var makeFest = (root, S, X, seat) => {
       slope: [0, 100, 5, (v) => (v < 20 ? "Flat" : v < 45 ? "Gentle" : v < 60 ? "Normal" : v < 85 ? "Steep" : "Very steep")],
       height: [64, 88, 1, (v) => (v < 72 ? "High" : v < 83 ? "Normal" : "Low")],
       dark: [0, 100, 5, pc],
+      bend: [20, 160, 10, pc],
       dim: [0, 90, 5, pc],
       cover: [0, 60, 5, (v) => (v ? v + "%" : "Off")],
       m0: [1, 10, 1, String],
@@ -316,6 +318,12 @@ var makeFest = (root, S, X, seat) => {
       m3: 3,
       m4: 5,
       mine: ["#ff4a8f", "#ffb02e", "#2ee6a6", "#3aa5ff", "#a86cff", "#ffc22e"],
+      ...Fest.EXTRA,
+      bend: 100,
+      glasses: 0,
+      fresh: 0,
+      twist: 0,
+      tick: 0,
     }),
     o = {};
   const HEX = /^#[0-9a-f]{6}$/i;
@@ -421,7 +429,7 @@ var makeFest = (root, S, X, seat) => {
     bonus = () =>
       les
         ? 1
-        : (1 + (o.strict ? 0.1 : 0) + (o.sight ? 0.06 : 0) + (o.cover > 29 ? 0.04 : 0)) *
+        : (1 + (o.strict ? 0.1 : 0) + (o.sight ? 0.06 : 0) + (o.cover > 29 ? 0.04 : 0) + (o.twist ? 0.05 : 0)) *
           JUDGE[o.judge][1] *
           (o.any ? 0.5 : 1) *
           (o.ease ? 0.85 : 1),
@@ -897,6 +905,27 @@ var makeFest = (root, S, X, seat) => {
     const t = performance.now();
     bursts.push({ lane, r, at: t });
     if (!Gfx.v.game || o.fxs === 2 || o.fxs === 6) return;
+    const h = Fest.HITS[o.fxs];
+    if (h) {
+      for (let i = 0; i < (r > 3 ? 7 : r === 3 ? 9 : 5) * h.many; i++)
+        sparks.push({
+          lane,
+          x: (Math.random() - 0.5) * 0.7,
+          y: 0,
+          vx: (Math.random() - 0.5) * h.spread,
+          vy: -(h.up[0] + Math.random() * h.up[1]),
+          g: h.fall,
+          life: h.life * (0.7 + Math.random() * 0.6),
+          s: 0.5 + Math.random(),
+          at: t,
+          k: o.fxs,
+          bit: h.bit,
+          a: Math.random() * 6.3,
+          c: r > 3 || run.hot > 0 ? NL : h.bit === "spark" ? Math.floor(Math.random() * NL) : lane,
+        });
+      sparks.length > 260 && sparks.splice(0, sparks.length - 260);
+      return;
+    }
     const f = o.fxs,
       many = (r > 3 ? 7 : r === 3 ? 9 : 5) * (f === 1 ? 2 : f === 4 ? 1.4 : f === 5 ? 0.4 : f === 7 ? 0.7 : 1);
     for (let i = 0; i < many; i++)
@@ -915,6 +944,41 @@ var makeFest = (root, S, X, seat) => {
         c: r > 3 || run.hot > 0 ? NL : f === 4 ? Math.floor(Math.random() * NL) : lane,
       });
     sparks.length > 260 && sparks.splice(0, sparks.length - 260);
+  };
+  // a sound for every hit, if somebody wants one: short, and quieter than the song
+  let hush = null;
+  const tick = (lane, r) => {
+    if (!o.tick) return;
+    try {
+      snd = snd || new (window.AudioContext || window.webkitAudioContext)();
+      snd.state !== "running" && snd.resume && snd.resume().catch(() => {});
+      const at = snd.currentTime,
+        v = snd.createGain(),
+        end = [0, 0.05, 0.12, 0.16, 0.5][o.tick];
+      v.gain.setValueAtTime([0, 0.16, 0.3, 0.5, 0.14][o.tick] * (r > 2 ? 1 : 0.7), at);
+      v.gain.exponentialRampToValueAtTime(0.0008, at + end);
+      v.connect(snd.destination);
+      let a;
+      if (o.tick === 2) {
+        if (!hush) {
+          hush = snd.createBuffer(1, snd.sampleRate * 0.15, snd.sampleRate);
+          const d = hush.getChannelData(0);
+          for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+        }
+        a = snd.createBufferSource();
+        a.buffer = hush;
+        const f = snd.createBiquadFilter();
+        ((f.type = "bandpass"), (f.frequency.value = 1500), (f.Q.value = 0.9), a.connect(f), f.connect(v));
+      } else {
+        a = snd.createOscillator();
+        a.type = ["", "square", "", "sine", "triangle"][o.tick];
+        const f = [0, 1900, 0, 170, [523.3, 587.3, 659.3, 784, 880][lane]][o.tick];
+        a.frequency.setValueAtTime(f, at);
+        o.tick === 3 && a.frequency.exponentialRampToValueAtTime(52, at + 0.12);
+        a.connect(v);
+      }
+      (a.start(at), a.stop(at + end));
+    } catch {}
   };
   const press = (lane, who, e) => {
     const was = from[lane];
@@ -975,7 +1039,7 @@ var makeFest = (root, S, X, seat) => {
     count(n, r);
     verdict(r, d);
     burst(n.ln, r);
-    les && les.play(n);
+    les ? les.play(n) : watch || tick(n.ln, r);
     if (watch) return;
     run.offs.push({ d, r, at: performance.now() });
     // everybody hits a little early or late, and headphones add to it: learn by how much
@@ -1250,11 +1314,13 @@ var makeFest = (root, S, X, seat) => {
     }
     changed(k);
   };
+  // a whole skin at once
+  const dressAs = (i) => (Fest.wear(o, i), changed("all"));
   // something was chosen: what has to be made anew
   const changed = (k) => {
     if (/^m\d$/.test(k)) (mine(), (o.level = 5));
     if (/^(look|mine|lanes|shape|all)$/.test(k)) color();
-    if (/^(look|mine|lanes|shape|road|font|wide|slope|height|dark|all)$/.test(k)) {
+    if (/^(look|mine|lanes|shape|road|font|wide|slope|height|dark|solid|view|path|stage|pads|all)$/.test(k)) {
       art = null;
       geo = {};
       lettering();
@@ -1366,8 +1432,102 @@ var makeFest = (root, S, X, seat) => {
     noteT = 0;
   const PAGES = ["Learn", "Skins", "Controls", "Challenge", "Feel", "You"];
   const opt = (k, name, more) => row(k, name, OPT[k][o[k]], more);
-  const tiles = (k, names, kind) =>
-    `<div class="f5-tiles" data-r>${names.map((n, i) => `<button data-k="set" data-v="${k}:${i}"${k !== "skin" && o[k] === i ? ' class="on"' : ""}><canvas width="132" height="76" data-pv="${kind}:${i}"></canvas>${n}</button>`).join("")}</div>`;
+  const tiles = (k, names, kind, from = 0) =>
+    `<div class="f5-tiles" data-r>${names.map((n, i) => (i < from ? "" : `<button data-k="set" data-v="${k}:${i}"${k !== "skin" && o[k] === i ? ' class="on"' : ""}><canvas width="132" height="76" data-pv="${kind}:${i}"></canvas>${n}</button>`)).join("")}</div>`;
+  // the page of the looks has parts of its own
+  let sec = 0;
+  const choose = (k, name, more) =>
+    `<h5>${name}</h5><div class="f5-set f5-pick78" data-r>${OPT[k].map((n, i) => `<button data-k="set" data-v="${k}:${i}"${o[k] === i ? ' class="on"' : ""}>${n}</button>`).join("")}</div>${more ? `<p>${more}</p>` : ""}`;
+  const SECS = [
+    [
+      "Skins",
+      () =>
+        `<div class="f5-set" data-r><button class="hot78" data-k="lucky">Surprise me</button><button data-k="mixup">Mix everything</button></div>` +
+        tiles(
+          "skin",
+          SKINS.map((q) => q[0]),
+          "skin",
+        ) +
+        opt("fresh", "Every song", "A new skin when the next song starts.").replace(
+          /<b>.*?<\/b>/,
+          `<b>${o.fresh ? "A new skin" : "Keeps this one"}</b>`,
+        ),
+    ],
+    [
+      "3D",
+      () =>
+        `<h5>Notes with a body</h5>${tiles("solid", OPT.solid, "solid")}` +
+        choose("spin", "They turn") +
+        choose("hop", "They hop with the beat") +
+        choose("path", "The road goes", "At the pads it always stays put, so the timing reads the same.") +
+        (o.path ? num_("bend", "How far") : "") +
+        choose("view", "You look from") +
+        choose("stage", "Beside the road") +
+        choose(
+          "glasses",
+          "3D glasses",
+          "For paper glasses with a red and a cyan side. The road and the notes come out of the screen, the show behind stays flat.",
+        ),
+    ],
+    [
+      "Notes",
+      () =>
+        `<h5>Flat shapes</h5>${tiles("shape", OPT.shape, "shape")}` +
+        choose("tail", "Long notes") +
+        num_("size", "Note size") +
+        opt("words", "Words on notes"),
+    ],
+    [
+      "Road",
+      () =>
+        tiles("road", OPT.road, "road") +
+        choose("pads", "Pads") +
+        num_("wide", "Road width") +
+        num_("slope", "Road slope") +
+        num_("height", "Pads sit") +
+        num_("dark", "Road darkness") +
+        opt("beats", "Beat lines"),
+    ],
+    [
+      "Colors",
+      () =>
+        tiles("look", OPT.look, "look") +
+        (o.look === 10 ? mixer() : `<div class="f5-set" data-r><button data-k="mix">Start my own from these</button></div>`),
+    ],
+    [
+      "Hits",
+      () =>
+        choose("fxs", "When you hit a note") +
+        choose("heat", "On a long streak", "It starts at 15 in a row and grows from there.") +
+        choose(
+          "tick",
+          "A sound for every hit",
+          "Quiet, over the song. Lyrics listens to what the computer plays, so a new song is learned best with this off.",
+        ) +
+        opt("verdict", "After a hit", "Words, or how many milliseconds early or late it was."),
+    ],
+    [
+      "Screen",
+      () =>
+        choose("font", "Lettering") +
+        num_("dim", "Darken the show") +
+        opt("numbers", "Score and stars") +
+        opt("crowd", "Crowd meter") +
+        opt("map", "Song map", "The whole song at the right edge once it is known. Click a part to practise it.") +
+        opt("lyrics", "Lyrics above") +
+        opt(
+          "themes",
+          "Themes for the words",
+          "A chat, a jukebox, a treasure map: for parts of the song the words show up on a screen above the road. T switches it while you play.",
+        ),
+    ],
+    [
+      "Saved",
+      () =>
+        `<h5>My saved looks</h5><div class="f5-set" data-r>${[0, 1, 2, 3, 4, 5, 6, 7].map((i) => `<button data-k="look${o.looks[i] ? "get" : "put"}" data-v="${i}">${o.looks[i] ? "Look " + (i + 1) : "Save as " + (i + 1)}</button>`).join("")}</div>` +
+        `<div class="f5-set" data-r><button data-k="copy">Copy this look</button><button data-k="paste">Paste a look</button>${o.looks.some(Boolean) ? `<button data-k="wipe">Clear saved looks</button>` : ""}</div><p class="tip">A copied look is a short text. Send it to somebody, or keep it.</p>`,
+    ],
+  ];
   const pages = {
     1: () =>
       `<p>Short lessons with their own beat. They work without a song, and the pads always show your own keys.</p><div class="f5-less">` +
@@ -1389,38 +1549,8 @@ var makeFest = (root, S, X, seat) => {
       ) +
       opt("judge", "Judging", "How close to the beat a hit has to be. Relaxed forgives a lot."),
     2: () =>
-      `<h5>Ready-made skins</h5>${tiles(
-        "skin",
-        SKINS.map((q) => q[0]),
-        "skin",
-      )}` +
-      `<h5>Notes</h5>${tiles("shape", OPT.shape, "shape")}` +
-      `<h5>Road</h5>${tiles("road", OPT.road, "road")}` +
-      `<h5>Colors</h5>${tiles("look", OPT.look, "look")}` +
-      (o.look === 10 ? mixer() : `<div class="f5-set" data-r><button data-k="mix">Start my own from these</button></div>`) +
-      `<h5>Details</h5>` +
-      opt("fxs", "Hits") +
-      opt("font", "Lettering") +
-      opt("verdict", "After a hit", "Words, or how many milliseconds early or late it was.") +
-      num_("size", "Note size") +
-      num_("wide", "Road width") +
-      num_("slope", "Road slope") +
-      num_("height", "Pads sit") +
-      num_("dark", "Road darkness") +
-      num_("dim", "Darken the show") +
-      opt("words", "Words on notes") +
-      opt("beats", "Beat lines") +
-      opt("numbers", "Score and stars") +
-      opt("crowd", "Crowd meter") +
-      opt("map", "Song map", "The whole song at the right edge once it is known. Click a part to practise it.") +
-      opt("lyrics", "Lyrics above") +
-      opt(
-        "themes",
-        "Themes for the words",
-        "A chat, a jukebox, a treasure map: for parts of the song the words show up on a screen above the road. T switches it while you play.",
-      ) +
-      `<h5>My saved looks</h5><div class="f5-set" data-r>${[0, 1, 2, 3].map((i) => `<button data-k="look${o.looks[i] ? "get" : "put"}" data-v="${i}">${o.looks[i] ? "Look " + (i + 1) : "Save as " + (i + 1)}</button>`).join("")}</div>` +
-      `<div class="f5-set" data-r><button data-k="copy">Copy this look</button><button data-k="paste">Paste a look</button>${o.looks.some(Boolean) ? `<button data-k="wipe">Clear saved looks</button>` : ""}</div><p class="tip">A copied look is a short text. Send it to somebody, or keep it.</p>`,
+      `<div class="f5-set f5-sec78" data-r>${SECS.map((q, i) => `<button data-k="sec" data-v="${i}"${sec === i ? ' class="on"' : ""}>${q[0]}</button>`).join("")}</div>` +
+      SECS[sec][1](),
     3: () => {
       const cap = (d, a) =>
         `<button data-k="ask" data-v="${d}:${a}"${ask && ask.d === d && ask.a === a ? ' class="ask"' : ""}>${ask && ask.d === d && ask.a === a ? (d === "kb" ? "Press a key" : "Press a button") : esc(d === "kb" ? keyName(o.kb[a]) : btnName(o.pad[a]))}</button>`;
@@ -1447,6 +1577,11 @@ var makeFest = (root, S, X, seat) => {
       opt("sight", "Notes", "Play part of the road from memory for 6% more points.") +
       num_("cover", "Cover the road", "Hides the far end, so notes show up later. From 30% on it gives 4% more points.") +
       opt("fail", "The song ends", "Misses drive the crowd away, streaks bring it back. Overdrive saves you when it is nearly gone.") +
+      opt(
+        "twist",
+        "On the way",
+        "Notes that wander, switch lanes, grow or blink before they arrive. They always end up in their lane. 5% more points.",
+      ) +
       opt("order", "Lanes", "The same rhythm with the lanes mirrored, or mixed up anew every time.") +
       row(
         "loop",
@@ -1567,8 +1702,9 @@ var makeFest = (root, S, X, seat) => {
       q = c.getContext("2d"),
       W = c.width,
       H = c.height,
-      z = { shape: o.shape, road: o.road, look: o.look };
-    k === "skin" ? Object.assign(z, SKINS[i][1]) : (z[k] = i);
+      z = { shape: o.shape, road: o.road, look: o.look, solid: o.solid, stage: 0 };
+    k === "skin" ? Fest.wear(z, i) : (z[k] = i);
+    k === "shape" && (z.solid = 0);
     const col = LOOKS[z.look][1] || o.mine,
       G = { W, H, cx: W / 2, ys: H * 0.86, yv: -H * 0.42, x0: 0, y0: 0, lw: W * 0.2, n: 5 };
     q.fillStyle = "#17122e";
@@ -1604,7 +1740,77 @@ var makeFest = (root, S, X, seat) => {
           q.globalAlpha = 1;
         }
       }
+    if (Fest.GROUND[z.road] && Fest.GROUND[z.road].run) {
+      const R = Fest.GROUND[z.road].run,
+        y = (v) => G.yv + (G.ys - G.yv) * v,
+        x = (l, v) => G.cx + l * G.lw * v;
+      q.strokeStyle = q.fillStyle = R.bars || R.dots || R.keys || R.waves || R.chevrons;
+      q.globalAlpha = R.al;
+      for (let j = 0; j < 5; j++) {
+        const s = 1.05 / (1 + j * 0.34),
+          e = 1.05 / (1 + (j + 0.5) * 0.34);
+        if (R.bars)
+          (poly(q, [
+            [x(-2.5, s), y(s)],
+            [x(2.5, s), y(s)],
+            [x(2.5, e), y(e)],
+            [x(-2.5, e), y(e)],
+          ]),
+            q.fill());
+        else if (R.keys)
+          for (let l = 1; l < 5; l++)
+            (l + j) % 4 &&
+              (poly(q, [
+                [x(l - 2.7, s), y(s)],
+                [x(l - 2.3, s), y(s)],
+                [x(l - 2.3, e), y(e)],
+                [x(l - 2.7, e), y(e)],
+              ]),
+              q.fill());
+        else if (R.dots) for (let l = 1; l < 5; l++) q.fillRect(x(l - 2.5, s) - 1, y(s) - 1, 2, 2);
+        else if (R.chevrons)
+          (q.beginPath(),
+            q.moveTo(x(-1.2, s), y(s)),
+            q.lineTo(x(0, s * 0.93), y(s * 0.93)),
+            q.lineTo(x(1.2, s), y(s)),
+            (q.lineWidth = 4 * s),
+            q.stroke());
+        else {
+          q.beginPath();
+          for (let i = 0; i <= 12; i++) q.lineTo(x(-2.5 + (i * 5) / 12, s), y(s) + Math.sin(i * 1.9 + j * 3) * 1.6 * s);
+          ((q.lineWidth = 1), q.stroke());
+        }
+      }
+      q.globalAlpha = 1;
+    }
     if (k === "road") return;
+    if (z.solid) {
+      (k === "solid"
+        ? [
+            [-1.05, 0.72, 0.1],
+            [1.05, 0.72, 0.6],
+            [0, 1, 0.35],
+          ]
+        : [
+            [-2, 0.92, 0.2],
+            [2, 0.86, 0.7],
+            [-1, 0.64, 0.5],
+            [1, 0.6, 0.9],
+            [0, 0.98, 0.35],
+          ]
+      ).forEach(([l, s, u]) => {
+        const w = G.lw * s * (k === "solid" ? 2.2 : 1.55),
+          y = G.yv + (G.ys - G.yv) * s;
+        q.drawImage(
+          Solid.get(z.solid - 1, u, col[l < -1.2 ? 0 : l > 1.2 ? 4 : Math.round(l) + 2]),
+          G.cx + l * G.lw * s * (k === "solid" ? 1.4 : 1) - w / 2,
+          y - w * 0.72,
+          w,
+          w,
+        );
+      });
+      return;
+    }
     const n =
       k === "shape"
         ? [
@@ -1703,12 +1909,14 @@ var makeFest = (root, S, X, seat) => {
       const m = String(t).match(/LYRICS-LOOK-([0-9a-z.]+)-((?:[0-9a-f]{6}\.){5}[0-9a-f]{6})/i);
       if (!m) return null;
       const v = m[1].split(".").map((x) => parseInt(x, 36));
-      if (v.length !== LOOK.length || v.some((x) => !isFinite(x))) return null;
+      if (v.length < 19 || v.length > LOOK.length || v.some((x) => !isFinite(x))) return null; // (19: what a look held before 7.8)
       return { v, mine: m[2].split(".").map((c) => "#" + c.toLowerCase()) };
     },
     wear = (l) => {
+      Object.assign(o, Fest.EXTRA);
       LOOK.forEach((k, i) => {
         const x = l.v[i];
+        if (x == null) return;
         if (OPT[k]) OPT[k][x] != null && (o[k] = x);
         else if (NUM[k]) o[k] = clamp(x, NUM[k][0], NUM[k][1]);
       });
@@ -2440,6 +2648,7 @@ var makeFest = (root, S, X, seat) => {
   // ----- the picture
   let geo = {},
     cv = null,
+    wv = null, // the picture of the world beside the road
     g = null,
     art = null;
   let K = 2.5; // how strongly the road runs into the distance
@@ -2593,7 +2802,8 @@ var makeFest = (root, S, X, seat) => {
         }
       });
   // The road, seen from a little above. G: W, H, cx, ys (the pads), yv (where it would end), x0, y0, lw, n lanes
-  const roadPaint = (c, G, kind, dark) => {
+  // whole: without any fading and nowhere see-through, for a road that is put together from strips
+  const roadPaint = (c, G, kind, dark, whole) => {
     const { W, H, cx, ys, yv, y0, lw, n } = G,
       pic = Fest.ROADS[kind],
       hf = n / 2,
@@ -2608,6 +2818,7 @@ var makeFest = (root, S, X, seat) => {
       ),
       // a color that comes out of the distance and fades below the pads
       fade = (col, al, far = 0) => {
+        if (whole) return `rgba(${rgbOf(col).join(",")},${Math.min(1, al)})`;
         const f = c.createLinearGradient(0, y0, 0, H),
           v = rgbOf(col).join(",");
         f.addColorStop(0, `rgba(${v},${al * far})`);
@@ -2618,8 +2829,11 @@ var makeFest = (root, S, X, seat) => {
         return f;
       },
       lane = (l, col, al) => ((c.fillStyle = fade(col, al)), shape(-hf + l, -hf + l + 1), c.fill()),
+      ground = Fest.GROUND[kind],
       base =
-        ["#0b0820", "#0b0820", "#17062f", "#3d2210", "#0c0b14", "#050507", "#123048", "#3a1030", "#090614", "#4a2438"][kind] || "#0b0820";
+        (ground && ground.base) ||
+        ["#0b0820", "#0b0820", "#17062f", "#3d2210", "#0c0b14", "#050507", "#123048", "#3a1030", "#090614", "#4a2438"][kind] ||
+        "#0b0820";
     if (pic && pic.width) {
       // a picture from a mod lies on the road: row by row, small in the distance
       const rows = Math.max(40, Math.round((H - y0) / 2));
@@ -2645,8 +2859,25 @@ var makeFest = (root, S, X, seat) => {
       c.restore();
       return;
     }
-    c.fillStyle = fade(base, kind === 1 ? dark * 0.32 : dark);
+    c.fillStyle = fade(base, whole ? 1 : ground && ground.thin ? ground.thin : kind === 1 ? dark * 0.32 : dark);
     (shape(-hf, hf), c.fill());
+    if (ground) {
+      ground.lanes && [...Array(n)].forEach((_, l) => lane(l, ...ground.lanes(l, n)));
+      if (ground.paint) {
+        // drawn by itself, so that it can fade out at both ends like the rest
+        const far = 1 / 3.4,
+          s = (z) => far + (1 - far) * z,
+          at = (l, z) => [cx + l * lw * s(z), yv + (ys - yv) * s(z)],
+          top = mk(W, H, (b) => {
+            ground.paint({ c: b, n, at, wide: (z) => lw * s(z) });
+            if (whole) return;
+            const f = b.createLinearGradient(0, y0, 0, H);
+            [0, 0.2, 0.75, 1].forEach((v, i) => f.addColorStop(v, `rgba(0,0,0,${i % 3 ? 1 : 0})`));
+            ((b.globalCompositeOperation = "destination-in"), (b.fillStyle = f), b.fillRect(0, 0, W, H));
+          });
+        (c.save(), shape(-hf, hf), c.clip(), c.drawImage(top, 0, 0), c.restore());
+      }
+    }
     if (kind === 0) for (let l = 0; l < n; l += 2) lane(l, "#9682ff", 0.1);
     if (kind === 2) for (let l = 0; l < n; l += 2) lane(l, "#ff2e97", 0.09);
     if (kind === 3) {
@@ -2698,15 +2929,80 @@ var makeFest = (root, S, X, seat) => {
     }
     // the lines between the lanes
     c.fillStyle = fade(
-      kind === 2 ? "#22d3ee" : kind === 3 ? "#1d0d03" : "#ffffff",
-      kind === 1 ? 0.42 : kind === 2 ? 0.6 : kind === 3 ? 0.7 : 0.2,
+      ground ? ground.lines[0] : kind === 2 ? "#22d3ee" : kind === 3 ? "#1d0d03" : "#ffffff",
+      ground ? ground.lines[1] : kind === 1 ? 0.42 : kind === 2 ? 0.6 : kind === 3 ? 0.7 : 0.2,
     );
     const w = kind === 2 ? 0.018 : 0.012;
     for (let l = 1; l < n; l++) (shape(-hf + l - w, -hf + l + w), c.fill());
   };
+  // other pads than rings
+  const pad3 = (c, col, lit) => {
+      const oval = (y, rx, ry) => (c.beginPath(), c.ellipse(120, y, rx, ry, 0, 0, 6.2832)),
+        fill = (f) => ((c.fillStyle = f), c.fill()),
+        line = (f, w) => ((c.strokeStyle = f), (c.lineWidth = w), c.stroke());
+      if (o.pads === 1) {
+        // a button that goes down
+        const y = lit ? 16 : 0;
+        for (const [a, f] of [
+          [34, "rgba(0,0,0,.5)"],
+          [26, mixed(col, "#0a0814", 0.72)],
+        ])
+          (c.beginPath(), c.roundRect(18, 8 + a, 204, 84, 40), fill(f));
+        (c.beginPath(), c.roundRect(18, 12 + y, 204, 100 - y - 6, 40), fill(mixed(col, "#0a0814", 0.5)));
+        const t = c.createLinearGradient(0, y, 0, 84 + y);
+        (t.addColorStop(0, mixed(col, "#ffffff", lit ? 0.75 : 0.42)), t.addColorStop(1, mixed(col, "#ffffff", lit ? 0.3 : 0)));
+        (c.beginPath(), c.roundRect(18, 4 + y, 204, 74, 37), fill(t), line(lit ? "#ffffff" : mixed(col, "#ffffff", 0.7), 4));
+        (c.beginPath(), c.roundRect(46, 11 + y, 148, 14, 7), fill("rgba(255,255,255,.35)"));
+      } else if (o.pads === 2) {
+        const y = lit ? 6 : 0;
+        (oval(70, 106, 44), fill(mixed(col, "#0a0814", 0.45)), oval(62, 106, 44), fill(mixed(col, "#0a0814", 0.25)));
+        (oval(50 + y, 106, 44),
+          fill(lit ? mixed(col, "#ffffff", 0.7) : "#f4efe6"),
+          line(col, 10),
+          oval(50 + y, 60, 24),
+          line("rgba(20,12,30,.16)", 4));
+      } else if (o.pads === 3) {
+        for (const [h, a] of [
+          [40, 0.18],
+          [26, 0.35],
+          [14, 1],
+        ])
+          (c.beginPath(),
+            c.roundRect(12, 58 - (h * (lit ? 1.5 : 1)) / 2, 216, h * (lit ? 1.5 : 1), h),
+            fill(mixed(col, "#ffffff", lit ? 0.6 : 0.1, a)));
+        (c.beginPath(), c.roundRect(24, 55, 192, 6, 3), fill("#ffffff"));
+      } else if (o.pads === 4)
+        [
+          [104, 43],
+          [74, 30],
+          [44, 17],
+        ].forEach(
+          ([a, b], i) => (
+            oval(56, a, b),
+            fill(i % 2 ? "rgba(255,255,255,.9)" : lit ? mixed(col, "#ffffff", 0.45) : mixed(col, "#0a0814", 0.2, 0.92)),
+            line(i ? "rgba(10,8,22,.35)" : "#ffffff", i ? 3 : 5)
+          ),
+        );
+      else lit && (oval(56, 100, 40), fill(mixed(col, "#ffffff", 0.4, 0.35)));
+    },
+    // where a body will touch the road
+    foot = (col) =>
+      mk(240, 124, (c) => {
+        const l = c.createRadialGradient(0, 0, 0, 0, 0, 1);
+        (l.addColorStop(0, "rgba(6,4,14,.8)"),
+          l.addColorStop(0.5, mixed(col, "#0a0814", 0.3, 0.6)),
+          l.addColorStop(1, mixed(col, "#ffffff", 0, 0)));
+        (c.save(), c.translate(120, 60), c.scale(114, 54), (c.fillStyle = l), c.fillRect(-1, -1, 2, 2), c.restore());
+        (c.beginPath(),
+          c.ellipse(120, 60, 78, 35, 0, 0, 6.2832),
+          (c.strokeStyle = mixed(col, "#ffffff", 0.45, 0.95)),
+          (c.lineWidth = 7),
+          c.stroke());
+      });
   const paintArt = () => {
     const pad = (col, lit) =>
         mk(240, 124, (c) => {
+          if (o.pads) return pad3(c, col, lit);
           const rr = (x, y, w, h, r) => (c.beginPath(), c.roundRect(x, y, w, h, r));
           const z = o.shape,
             ring = (k) =>
@@ -2755,6 +3051,7 @@ var makeFest = (root, S, X, seat) => {
     art = {
       gem: HUE.map((c) => gemOf(c, "", o.shape)),
       od: gemOf(GLOW, "od", o.shape),
+      foot: o.solid ? HUE.concat(GLOW, "#5b5b69").map(foot) : null,
       off: gemOf("#5b5b69", "off", o.shape),
       pad: HUE.map((c) => pad(c)),
       lit: HUE.map((c) => pad(c, !0)),
@@ -2794,21 +3091,29 @@ var makeFest = (root, S, X, seat) => {
       H = innerHeight,
       sharp = Gfx.dots(9);
     if (geo.W === W && geo.H === H && geo.sharp === sharp && geo.caps_ === capsOf()) return;
-    K = 1.3 + (o.slope / 100) * 2.4;
+    const V = Fest.VIEWS[o.view],
+      // what stands beside the road has a picture of its own behind the words. With several players or with 3D glasses all is one
+      own = !!(o.stage && !seat && !o.glasses),
+      all = !!o.stage && !own,
+      over = all && !!Fest.STAGES.list[o.stage].over;
+    K = (1.3 + (o.slope / 100) * 2.4) * V.k;
     const hw = seat
         ? Math.min(W * 0.43, H * 0.4) * [0, 0, 0, 0.72, 0.87, 1][NL]
         : Math.min(W * 0.47, (Math.min(W * 0.47, H * 0.84) / 2) * (o.wide / 100) * [0, 0, 0, 0.72, 0.87, 1][NL]),
       ys = (H * (seat ? 77 : o.height)) / 100,
-      yv = H * 0.1,
-      x0 = Math.floor(W / 2 - hw * 1.4),
-      y0 = Math.floor(yv + (ys - yv) / (1 + K)) - 4,
+      yv = H * V.v,
+      // the picture is as wide as what stands beside the road, and as high as it
+      half = all ? W / 2 : Math.min(W / 2, hw * (o.path || V.x || V.move ? 1.9 : 1.4)),
+      x0 = Math.floor(W / 2 - half),
+      top = Math.floor(yv + (ys - yv) / (1 + K)) - 4, // where the road ends
+      y0 = over ? 0 : Math.max(0, Math.floor(top - (all ? H * 0.2 : o.path > 2 || o.solid || o.hop ? H * 0.09 : 0))),
       // the road is only a part of the window, so it may be sharper than drawings that fill it. Several roads share their dots
       q = Math.min(
         Gfx.v.game ? Math.max(1, window.devicePixelRatio || 1) : 1,
         [0.6, 1, 1.5][Gfx.v.game],
-        sharp * Math.sqrt((0.88 * innerWidth * H) / Math.max(1, Math.ceil(hw * 2.8) * (H - y0) * Math.max(1, Math.round(innerWidth / W)))),
+        sharp * Math.sqrt((0.88 * innerWidth * H) / Math.max(1, Math.ceil(half * 2) * (H - y0) * Math.max(1, Math.round(innerWidth / W)))),
       );
-    geo = { W, H, q, sharp, hw, lw: (hw * 2) / NL, cx: W / 2, ys, yv, x0, y0, w: Math.ceil(hw * 2.8), h: H - y0, caps_: capsOf() };
+    geo = { W, H, q, sharp, hw, lw: (hw * 2) / NL, cx: W / 2, ys, yv, x0, y0, top, w: Math.ceil(half * 2), h: H - y0, caps_: capsOf() };
     cv.width = Math.round(geo.w * q);
     cv.height = Math.round(geo.h * q);
     cv.style.cssText = `left:${x0}px;top:${y0}px;width:${geo.w}px;height:${geo.h}px`;
@@ -2820,11 +3125,12 @@ var makeFest = (root, S, X, seat) => {
     geo.u = (hw * 2) / 5 / [0, 0, 0, 0.72, 0.87, 1][NL]; // a lane when there are five: what is written keeps its size
     box.style.setProperty("--lw", geo.u + "px");
     box.style.setProperty("--ys", ys + "px");
-    box.style.setProperty("--y0", y0 + "px");
-    // the road itself never changes: draw it once
-    geo.road = mk(cv.width, cv.height, (c) => {
-      c.setTransform(q, 0, 0, q, -x0 * q, -y0 * q);
-      roadPaint(c, Object.assign({}, geo, { n: NL }), o.road, o.dark / 100);
+    box.style.setProperty("--y0", top + "px");
+    // the road itself never changes: draw it once. rx, ry, rw: the part of the window it lies in
+    Object.assign(geo, { rx: Math.floor(W / 2 - hw * 1.4), ry: top, rw: Math.ceil(hw * 2.8), rolls: o.path > 3 });
+    geo.road = mk(geo.rw * q, (H - top) * q, (c) => {
+      c.setTransform(q, 0, 0, q, -geo.rx * q, -top * q);
+      roadPaint(c, Object.assign({}, geo, { y0: top, n: NL }), o.road, o.dark / 100, geo.rolls);
     });
     geo.far = {};
     geo.lit = HUE.map((col) => {
@@ -2833,6 +3139,13 @@ var makeFest = (root, S, X, seat) => {
       f.addColorStop(1, mixed(col, "#ffffff", 0.2, 0.9));
       return f;
     });
+    geo.eyes = null;
+    if (wv) {
+      geo.wq = Math.min(q, 1.25);
+      wv.width = own ? Math.round(W * geo.wq) : 1;
+      wv.height = own ? Math.round(H * geo.wq) : 1;
+      wv.style.display = own ? "" : "none";
+    }
     geo.caps = KEY5.map((l) =>
       mk(128, 64, (c) => {
         const s = seat && seat.bot ? "" : nameOf("l" + l); // (the computer needs no keys)
@@ -2886,20 +3199,326 @@ var makeFest = (root, S, X, seat) => {
     const real = gt; // (while a look is chosen, example notes run by)
     if (ghost) gt = (t - ghost.at) / 1000;
     try {
-      paintAll(t, dt, ghost ? Math.exp((-(((gt * 2) % 1) + 1) % 1) * 5) : beat);
+      const b = ghost ? Math.exp((-(((gt * 2) % 1) + 1) % 1) * 5) : beat;
+      if (!o.glasses || seat) return paintAll(t, dt, b, 0);
+      // red for the left eye, cyan for the right one
+      const E = (geo.eyes = geo.eyes || [0, 1].map(() => mk(cv.width, cv.height, () => {}))),
+        W = cv.width,
+        H = cv.height;
+      E.forEach((e, i) => {
+        paintAll(t, i ? 0 : dt, b, i ? 1 : -1);
+        const c = e.getContext("2d");
+        ((c.globalCompositeOperation = "copy"), c.drawImage(cv, 0, 0));
+        ((c.globalCompositeOperation = "multiply"), (c.fillStyle = i ? "#00ffff" : "#ff0000"), c.fillRect(0, 0, W, H));
+        ((c.globalCompositeOperation = "destination-in"), c.drawImage(cv, 0, 0));
+      });
+      g.setTransform(1, 0, 0, 1, 0, 0);
+      ((g.globalAlpha = 1), (g.globalCompositeOperation = "copy"), g.drawImage(E[0], 0, 0));
+      ((g.globalCompositeOperation = "lighter"), g.drawImage(E[1], 0, 0), (g.globalCompositeOperation = "source-over"));
     } finally {
       gt = real;
     }
   };
-  const paintAll = (t, dt, beat) => {
-    const { W, H, q, lw, ys, yv, x0, y0 } = geo,
+  // ----- what is drawn on the way
+  // what runs over the grounds of beat-skins.js
+  const runs = (R, k, s, s2, al, { strip, across, at, lw }) => {
+    g.globalAlpha = al * R.al;
+    if (R.bars) ((g.fillStyle = R.bars), strip(-HF, HF, s, s2));
+    else if (R.dots) {
+      g.fillStyle = R.dots;
+      for (let l = 1; l < NL; l++) {
+        const [x, y] = at(l - HF, s);
+        (g.beginPath(), g.ellipse(x, y, lw * s * 0.07, lw * s * 0.04, 0, 0, 6.2832), g.fill());
+      }
+    } else if (R.keys) {
+      g.fillStyle = R.keys;
+      for (let l = 1; l < NL; l++) (l + (((k * 2) % 7) + 7)) % 7 === 3 || strip(l - HF - 0.2, l - HF + 0.2, s, s2);
+    } else {
+      // a line with corners (an arrow) or with bows (a wave)
+      const n = R.waves ? NL * 4 : 2;
+      g.strokeStyle = R.waves || R.chevrons;
+      g.lineWidth = Math.max(0.8, lw * s * (R.waves ? 0.035 : 0.16));
+      g.lineJoin = "round";
+      g.beginPath();
+      for (let i = 0; i <= n; i++) {
+        const l = R.waves ? -HF + (NL * i) / n : (i - 1) * HF * 0.5,
+          z = R.waves ? 1 + 0.018 * Math.sin(i * 1.9 + k * 3 + gt * 2) : i === 1 ? 0.93 : 1,
+          p = at(l, s * z);
+        i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]);
+      }
+      g.stroke();
+    }
+  };
+  const world = (G_, { t, D, size, at, beat, set }) => {
+    let near = 1;
+    const S_ = Fest.STAGES.list[o.stage],
+      a = Math.ceil(G_.where(gt - 0.1 * D) / S_.each) * S_.each,
+      b = Math.min(a + 26, G_.where(gt + D)),
+      { lw, ys, yv } = geo,
+      line = (P, col, w, al) => {
+        g.globalAlpha = p.a * al;
+        g.strokeStyle = col;
+        g.lineWidth = Math.max(0.6, w);
+        (g.beginPath(), P.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))), g.stroke());
+      },
+      p = {
+        g,
+        t,
+        beat,
+        line,
+        u: lw,
+        half: HF,
+        hue: HUE,
+        fine: Gfx.v.game > 0,
+        cam: (ys - yv) / lw, // how high the eye is, in lanes
+        rnd: (i) => Math.abs(Math.sin(i * 127.1 + 311.7) * 43758.5453) % 1,
+        shade: (c, k) => mixed("#0b0818", c, k),
+        at: (l, h, s) => at(l, s, h * near),
+        quad(a, b, c, d, col, al = 1) {
+          g.globalAlpha = p.a * al;
+          g.fillStyle = col;
+          (g.beginPath(), g.moveTo(a[0], a[1]), g.lineTo(b[0], b[1]), g.lineTo(c[0], c[1]), g.lineTo(d[0], d[1]), g.fill());
+        },
+        disc(x, y, r, col) {
+          g.globalAlpha = p.a;
+          g.fillStyle = col;
+          (g.beginPath(), g.arc(x, y, Math.max(0.3, r), 0, 6.2832), g.fill());
+        },
+        body(i, turn, col, x, y, r) {
+          g.globalAlpha = p.a;
+          g.drawImage(Solid.get(i, turn, col), x - r / 2, y - r / 2, r, r);
+        },
+      };
+    set();
+    g.save();
+    if (o.glasses && root.classList.contains("fw1")) {
+      // the screen with the theme stands in front of the world
+      const { W, H } = geo,
+        tall = W <= H,
+        k = tall ? 0.62 : 0.35,
+        m = H * 0.015;
+      g.beginPath();
+      g.rect(geo.x0, geo.y0, geo.w, geo.h);
+      g.rect((W * (1 - k)) / 2 - m, 0, W * k + 2 * m, H * (tall ? 0.06 + 0.46 * k : 0.016 + k) + m);
+      g.clip("evenodd");
+    }
+    g.lineCap = "butt";
+    g.lineJoin = "round";
+    for (let k = Math.floor((b - a) / S_.each) * S_.each + a; k >= a; k -= S_.each) {
+      const d = G_.beat(k) - gt;
+      p.k = k;
+      p.s = size(d);
+      p.e = size(Math.min(D, G_.beat(k + S_.long) - gt));
+      // clear in the distance, thinner where it would come in front of everything
+      near = S_.over ? 1 : clamp((1.18 - p.s) / 0.16, 0, 1); // things sink into the ground before they are in the way
+      p.a = Math.min(1, (1 - d / D) * 3) * (S_.over ? clamp((0.95 - p.s) / 0.35, 0, 1) : Math.min(1, near * 4));
+      p.a > 0.01 && S_.draw(p);
+    }
+    g.restore();
+    g.globalAlpha = 1;
+  };
+  // the tails of long notes
+  const tails = (kind, L, a, b, w, al, col, { t, n, size, strip, at, lw, D }) => {
+    const step = D / 26,
+      line = (f, wide, c, alpha) => {
+        g.globalAlpha = al * alpha;
+        g.strokeStyle = c;
+        g.lineJoin = "round";
+        let last = null;
+        for (let d = a, i = 0; ; d = Math.min(b, d + step), i++) {
+          const s = size(d),
+            P = at(L + f(d, i) * (d === a || d >= b ? 0 : 1), s);
+          if (last) {
+            g.lineWidth = Math.max(0.8, lw * s * wide);
+            (g.beginPath(), g.moveTo(last[0], last[1]), g.lineTo(P[0], P[1]), g.stroke());
+          }
+          last = P;
+          if (d >= b) break;
+        }
+      },
+      lit = n.held ? 1.3 : 1;
+    if (kind === 1) {
+      line((d) => 0.17 * Math.sin((d + gt) * 11 + t / 160), w * 1.1 * lit, col, 0.85);
+      line((d) => 0.17 * Math.sin((d + gt) * 11 + t / 160), w * 0.3, "#ffffff", 0.95);
+    } else if (kind === 2) {
+      const f = (d, i) => (Math.abs(Math.sin((i + 1) * 78.2 + Math.floor(t / 70) * 12.9) * 43758.5) % 1) * 0.4 - 0.2;
+      (line(f, w * 1.5 * lit, col, 0.35), line(f, w * 0.55 * lit, col, 1), line(f, w * 0.2, "#ffffff", 1));
+    } else if (kind === 4) {
+      for (let d = a, i = 0; d < b; d += step, i++) {
+        g.globalAlpha = al * (n.held ? 1 : 0.8);
+        g.fillStyle = `hsl(${(i * 26 + t / 6) % 360} 95% ${n.held ? 72 : 62}%)`;
+        strip(L - w * lit, L + w * lit, size(d), size(Math.min(b, d + step)));
+      }
+    } else {
+      // links of a chain, or dots: they stay where they are on the road
+      const gap = kind === 3 ? D / 17 : D / 20,
+        first = Math.ceil((a + gt) / gap) * gap - gt;
+      g.strokeStyle = g.fillStyle = col;
+      for (let d = first + Math.floor((b - first) / gap) * gap, i = 0; d >= a; d -= gap, i++) {
+        const s = size(d),
+          [x, y] = at(L, s),
+          odd = Math.round((d + gt) / gap) & 1;
+        g.globalAlpha = al * (n.held ? 1 : 0.85);
+        g.beginPath();
+        if (kind === 3) {
+          g.lineWidth = Math.max(0.8, lw * s * 0.075 * lit);
+          (g.ellipse(x, y, lw * s * (odd ? 0.17 : 0.05), lw * s * 0.15, 0, 0, 6.2832), g.stroke());
+        } else (g.ellipse(x, y, lw * s * 0.13 * lit, lw * s * 0.085 * lit, 0, 0, 6.2832), g.fill());
+      }
+    }
+  };
+  // what a long streak does: flames on the rails, lights that rise, lines that rush by
+  const streaks = (k, { t, strip, at, lw }) => {
+    const rnd = (i) => Math.abs(Math.sin(i * 91.7 + 13.1) * 43758.5453) % 1;
+    g.globalCompositeOperation = "lighter";
+    if (o.heat === 1)
+      for (const e of [-1, 1])
+        for (let i = 0; i < 14; i++) {
+          const s = 0.36 + 0.05 * i,
+            h = (0.2 + 0.34 * rnd(i + (e > 0 ? 40 : 0) + Math.floor(t / 90))) * k + 0.05,
+            [x, y] = at(e * HF, s),
+            [x2, y2] = at(e * (HF + 0.05), s, h),
+            w = lw * s * 0.13;
+          for (const [z, c] of [
+            [1, "#ff5a1f"],
+            [0.55, "#ffd25a"],
+          ]) {
+            g.globalAlpha = 0.62 * k;
+            g.fillStyle = c;
+            (g.beginPath(),
+              g.moveTo(x - w * z, y),
+              g.quadraticCurveTo(x - w * z, y + (y2 - y) * 0.5 * z, x + (x2 - x) * z, y + (y2 - y) * z));
+            (g.quadraticCurveTo(x + w * z, y + (y2 - y) * 0.5 * z, x + w * z, y), g.fill());
+          }
+        }
+    else if (o.heat === 2)
+      for (let i = 0; i < 26; i++) {
+        const f = (t / (1500 + rnd(i) * 1300) + rnd(i + 9)) % 1,
+          e = i & 1 ? 1 : -1,
+          s = 0.4 + 0.65 * rnd(i + 3),
+          [x, y] = at(e * (HF + 0.1 + rnd(i + 5) * 0.35), s, f * 1.7),
+          r = lw * s * (0.1 + 0.1 * rnd(i + 7));
+        g.globalAlpha = Math.sin(f * Math.PI) * k;
+        g.drawImage(art.light[i % 5 ? i % NL : NL], x - r, y - r, r * 2, r * 2);
+      }
+    else
+      for (let i = 0; i < 22; i++) {
+        const f = (t / (420 + rnd(i) * 360) + rnd(i + 2)) % 1,
+          e = i & 1 ? 1 : -1,
+          l = e * (HF + 0.14 + rnd(i + 4) * 0.5),
+          s = 0.3 + 0.8 * f * f;
+        g.globalAlpha = 0.7 * k * f;
+        g.fillStyle = "#ffffff";
+        strip(l - 0.012, l + 0.012, s, s * 1.13);
+      }
+    g.globalCompositeOperation = "source-over";
+    g.globalAlpha = 1;
+  };
+  // what flies when a note is hit (Fest.HITS)
+  const bits = (p, x, y, r, lw, set) => {
+    const col = p.c === NL ? GLOW : HUE[p.c] || "#fff";
+    if (p.bit === "spark") return void g.drawImage(art.light[p.c], x - r * 0.8, y - r * 0.8, r * 1.6, r * 1.6);
+    g.globalCompositeOperation = "source-over";
+    if (p.bit === "solid") {
+      const R = lw * 0.34 * p.s;
+      g.drawImage(Solid.get(o.solid ? o.solid - 1 : 0, p.a + p.life * 2.2, col), x - R / 2, y - R / 2, R, R);
+    } else if (p.bit === "bolt") {
+      g.globalCompositeOperation = "lighter";
+      let X = x,
+        Y = y;
+      for (const [w, c] of [
+        [0.09, col],
+        [0.03, "#ffffff"],
+      ]) {
+        ((X = x), (Y = y), g.beginPath(), g.moveTo(X, Y));
+        for (let i = 0; i < 6; i++) ((X += Math.sin(p.a * 9 + i * 5.1) * lw * 0.2), (Y -= lw * (0.16 + 0.12 * p.s)), g.lineTo(X, Y));
+        ((g.lineWidth = lw * w), (g.strokeStyle = c), (g.lineJoin = "round"), g.stroke());
+      }
+    } else {
+      g.save();
+      g.translate(x, y);
+      g.rotate(p.bit === "pixel" ? 0 : p.a + p.life * 5);
+      g.fillStyle = g.strokeStyle = p.bit === "flake" ? "#ffffff" : col;
+      const R = lw * 0.12 * p.s;
+      g.beginPath();
+      if (p.bit === "star") Solid.star(5, R, R * 0.45).forEach(([a, b], i) => (i ? g.lineTo(a, b) : g.moveTo(a, b)));
+      if (p.bit === "star") (g.closePath(), g.fill());
+      else if (p.bit === "pixel") g.fillRect(-R * 0.6, -R * 0.6, R * 1.2, R * 1.2);
+      else if (p.bit === "bubble")
+        (g.arc(0, 0, R * 1.1, 0, 6.2832),
+          (g.lineWidth = R * 0.22),
+          g.stroke(),
+          g.beginPath(),
+          g.arc(-R * 0.4, -R * 0.4, R * 0.24, 0, 6.2832),
+          g.fill());
+      else {
+        for (let i = 0; i < 3; i++)
+          (g.moveTo(Math.cos(i * 1.047) * R, Math.sin(i * 1.047) * R), g.lineTo(-Math.cos(i * 1.047) * R, -Math.sin(i * 1.047) * R));
+        ((g.lineWidth = Math.max(1, R * 0.24)), g.stroke());
+      }
+      g.restore();
+    }
+    g.globalCompositeOperation = "lighter";
+  };
+  const paintAll = (t, dt, beat, eye) => {
+    const { W, H, q, lw, ys, yv, x0, y0, hw } = geo,
       // what the others have sent over (only in a battle)
       sent = (k) => !!seat && seat.fx[k] > t,
       cx = geo.cx + (sent("shake") ? Math.sin(t / 34) * lw * 0.13 + Math.sin(t / 21) * lw * 0.06 : 0),
       D = reach(),
-      size = (d) => 1 / (1 + K * (d / D)),
-      yOf = (s) => yv + (ys - yv) * s,
+      size = (d) => 1 / Math.max(0.5, 1 + K * (d / D)), // (behind the pads nothing gets larger than twice)
+      // where the road goes and where it is seen from
+      V = Fest.VIEWS[o.view],
+      way = Fest.PATHS[o.path],
+      far_ = 1 / (1 + K),
+      side = ((V.x + (V.move ? V.move(t) : 0)) * hw + eye * hw * 0.055) / (1 - far_),
+      bent = !!way || !!side,
+      // worked out once for a picture, at 33 places from the pads to the far end
+      bends = bent && [...Array(34)].map((_, i) => (way ? way(Math.min(1, i / 32), t) : [0, 0, 0])),
+      off = (s) => {
+        const z = clamp((1 / s - 1) / K, 0, 1) * 32,
+          i = z | 0,
+          f = z - i,
+          a = bends[i],
+          b = bends[i + 1],
+          k = o.bend / 100;
+        return [
+          (a[0] + (b[0] - a[0]) * f) * hw * k + side * (1 - s),
+          -(a[1] + (b[1] - a[1]) * f) * (ys - yv) * k,
+          (a[2] + (b[2] - a[2]) * f) * k,
+        ];
+      },
+      yOf = (s) => yv + (ys - yv) * s, // the height of the middle of the road while it runs straight
       xOf = (l, s) => cx + l * lw * s, // l: lanes from the middle of the road
+      // a spot on (or h lanes above) the road, wherever it goes
+      at = (l, s, h = 0) => {
+        if (!bent) return [cx + l * lw * s, yOf(s) - h * lw * s];
+        const [a, b, c] = off(s);
+        return [cx + (l + h * c) * lw * s + a, yOf(s) + b + (l * c - h) * lw * s];
+      },
+      // a part of the road, from l0 to l1 and from the size s0 to s1
+      strip = (l0, l1, s0, s1, m0 = l0, m1 = l1) => {
+        const n = bent ? clamp(Math.ceil(Math.abs(1 / s0 - 1 / s1) * 5), 1, 16) : 1,
+          a = 1 / s0,
+          b = 1 / s1;
+        g.beginPath();
+        for (let i = 0; i <= n; i++) {
+          const p = at(l0 + ((m0 - l0) * i) / n, 1 / (a + ((b - a) * i) / n));
+          i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]);
+        }
+        for (let i = n; i >= 0; i--) {
+          const p = at(l1 + ((m1 - l1) * i) / n, 1 / (a + ((b - a) * i) / n));
+          g.lineTo(p[0], p[1]);
+        }
+        g.fill();
+      },
+      // a line across it, h high
+      across = (l0, l1, s, h) => {
+        const [x1, y1] = at(l0, s),
+          [x2, y2] = at(l1, s);
+        if (y1 === y2) return g.fillRect(x1, y1 - h / 2, x2 - x1, h);
+        (g.beginPath(), g.moveTo(x1, y1 - h / 2), g.lineTo(x2, y2 - h / 2), g.lineTo(x2, y2 + h / 2), g.lineTo(x1, y1 + h / 2), g.fill());
+      },
       hot = run.hot > 0 && !ghost,
       m = mult(),
       solo = !ghost && run.solos.find((c) => !c.done && c.all > 11 && gt > c.a - 1.2 && gt < c.b + 0.4),
@@ -2915,7 +3534,7 @@ var makeFest = (root, S, X, seat) => {
       set = () => g.setTransform(q, 0, 0, q, -x0 * q, -y0 * q),
       far = (col) => {
         if (!geo.far[col]) {
-          const f = g.createLinearGradient(0, y0, 0, H);
+          const f = g.createLinearGradient(0, geo.top, 0, H);
           f.addColorStop(0, "rgba(0,0,0,0)");
           f.addColorStop(0.2, col);
           f.addColorStop(0.86, col);
@@ -2926,126 +3545,158 @@ var makeFest = (root, S, X, seat) => {
       },
       // a picture that lies on the road, leaning into the distance with it
       lay = (img, l, s, w, h, dy = 0) => {
-        const x = xOf(l, s),
-          y = yOf(s),
-          k = (x - cx) / Math.max(1, y - yv);
-        g.setTransform(q, 0, k * q, q, (x - x0) * q, (y - y0) * q);
+        const [x, y] = at(l, s);
+        let k = (x - cx) / Math.max(1, y - yv),
+          roll = 0;
+        if (bent) {
+          const [x2, y2] = at(l, s * 1.02);
+          k = clamp((x2 - x) / Math.max(0.5, y2 - y), -3, 3);
+          roll = off(s)[2];
+        }
+        g.setTransform(q, roll * q, k * q, q, (x - x0) * q, (y - y0) * q);
         g.drawImage(img, -w / 2, dy - h / 2, w, h);
       };
     g.setTransform(1, 0, 0, 1, 0, 0);
-    g.clearRect(0, 0, cv.width, cv.height);
     g.globalAlpha = 1;
-    g.drawImage(geo.road, 0, 0);
+    g.globalCompositeOperation = "source-over";
+    g.clearRect(0, 0, cv.width, cv.height);
+    if (!bent) g.drawImage(geo.road, (geo.rx - x0) * q, (geo.ry - y0) * q);
+    else {
+      // row by row, every one where the road is there. Whole dots, so that no gaps show between the rows
+      const n = Gfx.v.game ? 40 : 22,
+        end = Math.min(1.35, (H - yv) / (ys - yv)),
+        src = geo.road;
+      let sA = far_ * 0.985;
+      for (let i = 1; i <= n; i++) {
+        const sB = far_ * 0.985 + (end - far_ * 0.985) * (i / n) ** 1.15,
+          a = off(sA),
+          b = off(sB),
+          ya = yOf(sA),
+          yb = yOf(sB),
+          da = Math.round((ya + a[1] - y0) * q),
+          db = Math.round((yb + b[1] - y0) * q),
+          sy = (ya - geo.ry) * q,
+          sh = (yb - ya) * q,
+          h = db - da,
+          lean = h ? ((b[0] - a[0]) * q) / h : 0,
+          c = (cx - x0) * q,
+          roll = a[2];
+        if (h > 0 && sh > 0) {
+          g.setTransform(1, roll, lean, 1, (geo.rx - x0 + a[0]) * q + (cx - geo.cx) * q - lean * da, -roll * (c - (geo.rx - x0) * q));
+          const over = geo.rolls ? 1.2 : 0;
+          g.drawImage(src, 0, Math.max(0, sy), src.width, Math.max(0.5, Math.min(sh, src.height - sy)), 0, da, src.width, h + over);
+        }
+        sA = sB;
+      }
+      if (geo.rolls) {
+        // it was laid without gaps, now it gets as clear as it should be
+        const G_ = Fest.GROUND[o.road],
+          v = o.road === 1 ? 0.5 : G_ && G_.thin ? Math.max(0.5, G_.thin) : Math.max(0.12, o.dark / 100);
+        if (!geo.fade) {
+          geo.fade = g.createLinearGradient(0, geo.top, 0, H);
+          [0, 0.16, 0.6, 0.82, 1].forEach((x, i) => geo.fade.addColorStop(x, `rgba(0,0,0,${[0, 0.85, 1, 1, 0][i]})`));
+        }
+        set();
+        g.globalCompositeOperation = "destination-in";
+        g.globalAlpha = v;
+        g.fillStyle = geo.fade;
+        g.fillRect(x0, y0 - 9, W, H);
+        g.globalCompositeOperation = "source-over";
+        g.globalAlpha = 1;
+      }
+    }
     set();
     // overdrive: the road catches light
     if (hot) {
       g.globalCompositeOperation = "lighter";
       for (let i = 0; i < 7; i++) {
-        const z = 1 - ((t / 620 + i / 7) % 1),
-          s = size(z * D),
-          s2 = size(Math.min(1, z + 0.035) * D);
+        const z = 1 - ((t / 620 + i / 7) % 1);
         g.globalAlpha = 0.34 * Math.min(1, (1 - z) * 4);
         g.fillStyle = "#ffcf4a";
-        g.beginPath();
-        (g.moveTo(xOf(-HF, s), yOf(s)),
-          g.lineTo(xOf(HF, s), yOf(s)),
-          g.lineTo(xOf(HF, s2), yOf(s2)),
-          g.lineTo(xOf(-HF, s2), yOf(s2)),
-          g.fill());
+        strip(-HF, HF, size(z * D), size(Math.min(1, z + 0.035) * D));
       }
       g.globalCompositeOperation = "source-over";
     }
-    const G_ = ghost ? { beat: (k) => k / 2, where: (t) => t * 2 } : grid;
+    const G_ = ghost ? { beat: (k) => k / 2, where: (t) => t * 2 } : grid || { beat: (k) => k * 0.6, where: (t) => t / 0.6 }, // (until the beat of a new song is found)
+      run_ = (Fest.GROUND[o.road] || {}).run;
+    // how clear something is that far away: nothing jumps into the picture, and nothing stays below the pads
+    const clear = (d) => Math.max(0, Math.min(1, (1 - d / D) * 3) * (d < 0 ? Math.max(0, 1 + (d / D) * 8) : 1));
     // roads with a pattern that moves along
-    if (G_ && (o.road === 2 || o.road === 4 || o.road === 8)) {
-      const a = Math.floor(G_.where(gt - 0.12 * D)),
-        b = Math.min(a + 26, G_.where(gt + D)),
-        step = o.road === 4 ? 1 : 0.5;
+    if (o.road === 2 || o.road === 4 || o.road === 8 || run_) {
+      const step = run_ ? run_.step : o.road === 4 ? 1 : 0.5,
+        a = Math.floor(G_.where(gt - 0.12 * D) / step) * step,
+        b = Math.min(a + 26, G_.where(gt + D));
       g.globalAlpha = 1;
       for (let k = a; k <= b; k += step) {
         const d = G_.beat(k) - gt,
           s = size(Math.max(d, -0.12 * D)),
-          al = Math.min(1, (1 - d / D) * 3) * (d < 0 ? Math.max(0, 1 + (d / D) * 8) : 1);
-        if (o.road === 2) {
+          al = clear(d);
+        if (al <= 0) continue;
+        if (run_) runs(run_, k, s, size(Math.min(D, G_.beat(k + step * 0.5) - gt)), al, { strip, across, at, lw });
+        else if (o.road === 2) {
           g.globalAlpha = al * 0.38;
           g.fillStyle = "#22d3ee";
-          g.fillRect(xOf(-HF, s), yOf(s), NL * lw * s, Math.max(0.7, 1.5 * s));
+          across(-HF, HF, s, Math.max(0.7, 1.5 * s));
         } else if (o.road === 8) {
           // lamps under the floor, half a beat long; some are lit
           const s2 = size(Math.min(D, G_.beat(k + 0.44) - gt));
           for (let l = 0; l < NL; l++) {
             const q = Math.abs(Math.sin((k * 2 + 5) * 12.9 + l * 78.2) * 43758.5) % 1;
             if (q > 0.42) continue;
-            g.globalAlpha = Math.max(0, al) * (0.12 + 0.3 * q);
+            g.globalAlpha = al * (0.12 + 0.3 * q);
             g.fillStyle = HUE[(l + Math.floor(k)) % NL < 0 ? 0 : (l + Math.floor(Math.abs(k))) % NL] || "#fff";
-            g.beginPath();
-            (g.moveTo(xOf(l - HF + 0.06, s), yOf(s)),
-              g.lineTo(xOf(l - HF + 0.94, s), yOf(s)),
-              g.lineTo(xOf(l - HF + 0.94, s2), yOf(s2)),
-              g.lineTo(xOf(l - HF + 0.06, s2), yOf(s2)),
-              g.fill());
+            strip(l - HF + 0.06, l - HF + 0.94, s, s2);
           }
         } else {
           const s2 = size(Math.min(D, G_.beat(k + 1) - gt));
-          g.globalAlpha = Math.max(0, al) * 0.13;
+          g.globalAlpha = al * 0.13;
           g.fillStyle = "#fff";
-          for (let l = ((k % 2) + 2) % 2; l < NL; l += 2) {
-            g.beginPath();
-            (g.moveTo(xOf(l - HF, s), yOf(s)),
-              g.lineTo(xOf(l - HF + 1, s), yOf(s)),
-              g.lineTo(xOf(l - HF + 1, s2), yOf(s2)),
-              g.lineTo(xOf(l - HF, s2), yOf(s2)),
-              g.fill());
-          }
+          for (let l = ((k % 2) + 2) % 2; l < NL; l += 2) strip(l - HF, l - HF + 1, s, s2);
         }
       }
     }
+    // the world at both sides
+    if (o.stage && wv && geo.wq && !o.glasses) {
+      const road = g;
+      g = wv.getContext("2d");
+      g.setTransform(1, 0, 0, 1, 0, 0);
+      g.clearRect(0, 0, wv.width, wv.height);
+      world(G_, { t, D, size, at, beat, set: () => g.setTransform(geo.wq, 0, 0, geo.wq, 0, 0) });
+      g = road;
+    } else if (o.stage) world(G_, { t, D, size, at, beat, set });
     // the beats run towards you
-    if (G_ && o.beats) {
+    if ((ghost || grid) && o.beats) {
       const a = Math.ceil(G_.where(gt - 0.12 * D)),
         b = Math.min(a + 24, G_.where(gt + D));
       for (let k = a; k <= b; k++) {
         const d = G_.beat(k) - gt,
           s = size(d),
           bar = ((k % 4) + 4) % 4 === 0;
-        g.globalAlpha = Math.min(1, (1 - d / D) * 3) * (d < 0 ? Math.max(0, 1 + (d / D) * 8) : 1) * (bar ? 0.5 : 0.2);
+        g.globalAlpha = clear(d) * (bar ? 0.5 : 0.2);
         g.fillStyle = bar ? rail : "#fff";
-        const h = Math.max(0.6, (bar ? 3 : 1.6) * s);
-        g.fillRect(xOf(-HF, s), yOf(s) - h / 2, NL * lw * s, h);
+        across(-HF, HF, s, Math.max(0.6, (bar ? 3 : 1.6) * s));
       }
     }
     // the rails
-    for (const l of [-HF, HF]) {
-      const f = size(D * 0.93),
-        n = size(-0.12 * D);
+    for (const l of [-HF, HF])
       for (const [w, al] of [
         [0.16, 0.16 + beat * 0.16],
         [0.055, 0.95],
       ]) {
         g.globalAlpha = al;
         g.fillStyle = far(w < 0.1 && (hot || solo || m > 3) ? mixed(rail, "#ffffff", 0.45) : rail);
-        g.beginPath();
-        (g.moveTo(xOf(l - w / 2, f), yOf(f)),
-          g.lineTo(xOf(l + w / 2, f), yOf(f)),
-          g.lineTo(xOf(l + w / 2, n), yOf(n)),
-          g.lineTo(xOf(l - w / 2, n), yOf(n)),
-          g.fill());
+        strip(l - w / 2, l + w / 2, size(D * 0.93), size(-0.12 * D));
       }
-    }
+    // what a streak does to the road
+    const warm = ghost ? 0.8 : clamp((run.streak - 14) / 40, 0, 1);
+    if (o.heat && warm && Gfx.v.game) streaks(warm, { t, strip, at, lw });
     // a pressed lane lights up
     g.globalCompositeOperation = "lighter";
     for (let l = 0; l < NL; l++) {
       if (!down[l]) continue;
-      const s = size(D * 0.6),
-        y1 = yOf(s);
       g.globalAlpha = 0.45;
       g.fillStyle = geo.lit[l];
-      g.beginPath();
-      (g.moveTo(xOf(l - HF, s), y1),
-        g.lineTo(xOf(l - HF + 1, s), y1),
-        g.lineTo(xOf(l - HF + 1, 1), ys),
-        g.lineTo(xOf(l - HF, 1), ys),
-        g.fill());
+      strip(l - HF, l - HF + 1, size(D * 0.6), 1);
     }
     g.globalCompositeOperation = "source-over";
     // pads
@@ -3062,7 +3713,7 @@ var makeFest = (root, S, X, seat) => {
     // what the last hit was worth
     set(); // (the pads left the pen leaning, so these words landed outside the picture)
     if (said && (o.verdict !== 3 || said.r === 4)) {
-      const k = (t - said.at) / 520;
+      const k = Math.max(0, (t - said.at) / 520);
       if (k < 1) {
         const f = geo.u * 0.3 * (1 + 0.35 * Math.max(0, 1 - k * 6)),
           y1 = ys - Math.max(lw * 0.5 * big_ + geo.u * 0.32, geo.u * 0.82) - k * lw * 0.1;
@@ -3098,7 +3749,54 @@ var makeFest = (root, S, X, seat) => {
     g.globalAlpha = 1;
     // notes, the farthest first
     const N = ghost ? example(gt) : run.notes,
-      see = [];
+      see = [],
+      b_ = G_.where(gt),
+      fr = b_ - Math.floor(b_),
+      solid = o.solid - 1,
+      spin = [0.06, t / 5600, t / 1500, (Math.floor(b_) + (1 - (1 - Math.min(1, fr * 1.8)) ** 3)) * (solid < 0 ? 0 : Solid.LIST[solid][1])][
+        o.spin
+      ],
+      jump = o.hop ? Math.abs(Math.sin(b_ * Math.PI)) * 0.42 : 0,
+      twist = les || ghost ? 0 : o.twist,
+      // one note: what it is, its lane, how large its spot is, how clear
+      put = (n, s, al, missed) => {
+        const z = clamp((1 / s - 1) / K, 0, 1);
+        let L = n.ln - MID,
+          w = lw * s * big_ * (n.od && !missed ? 1 + 0.05 * Math.sin(t / 90) : 1);
+        if (twist && !missed) {
+          // they come in other ways, but always arrive in their lane
+          if (twist === 1) L += 0.55 * Math.sin(z * 8 + n.id) * Math.min(1, z * 1.6);
+          else if (twist === 2) L += ((((n.id * 7) | 0) % NL) - n.ln) * clamp((z - 0.34) / 0.22, 0, 1);
+          else if (twist === 3) w *= 1 - 0.75 * z ** 0.7;
+          else if (z > 0.2 && Math.floor(b_ * 2) & 1) al *= 0.12;
+        }
+        g.globalAlpha = al;
+        if (solid < 0) {
+          if (jump) {
+            g.globalAlpha = al * 0.4;
+            lay(art.off, L, s, w * 0.8, (w * 0.8 * 124) / 240);
+            g.globalAlpha = al;
+          }
+          return lay(missed ? art.off : n.od ? art.od : art.gem[n.ln], L, s, w * 1.08, (w * 1.08 * 124) / 240, -jump * lw * s);
+        }
+        // a body stands on its spot of the road
+        lay(art.foot[missed ? NL + 1 : n.od ? NL : n.ln], L, s, w, (w * 124) / 240);
+        const [x, y] = at(L, s, jump),
+          r = w * 1.2;
+        set();
+        g.drawImage(
+          Solid.get(
+            solid,
+            spin + ((n.id * 0.37) % 1) * (o.spin === 3 || !o.spin ? 0 : 1),
+            missed ? "#5b5b69" : n.od ? GLOW : HUE[n.ln],
+            missed ? "off" : n.od ? "od" : "",
+          ),
+          x - r / 2,
+          y - r * 0.78,
+          r,
+          r,
+        );
+      };
     for (let i = ghost ? 0 : run.i; i < N.length && N[i].t < gt + D; i++) see.push(N[i]);
     for (let i = see.length - 1; i >= 0; i--) {
       const n = see[i],
@@ -3111,56 +3809,42 @@ var makeFest = (root, S, X, seat) => {
         const a = n.held ? 0 : Math.max(d, -0.14 * D),
           b = Math.min(D, d + n.len);
         if (b > a) {
-          const s = size(a),
-            e = size(b),
-            w = n.held ? 0.17 + 0.03 * Math.sin(t / 45) : 0.14,
-            dead = n.r === -1 || n.lost;
+          const w = n.held ? 0.17 + 0.03 * Math.sin(t / 45) : 0.14,
+            dead = n.r === -1 || n.lost,
+            L = n.ln - MID;
+          set();
           g.globalAlpha = al * (dead ? 0.3 : n.held ? 0.95 : 0.6);
           g.fillStyle = dead ? "#77778a" : n.held ? mixed(col, "#ffffff", 0.45) : col;
-          const L = n.ln - MID;
-          set();
-          g.beginPath();
-          (g.moveTo(xOf(L - w, s), yOf(s)),
-            g.lineTo(xOf(L + w, s), yOf(s)),
-            g.lineTo(xOf(L + w, e), yOf(e)),
-            g.lineTo(xOf(L - w, e), yOf(e)),
-            g.fill());
-          if (!dead) {
-            g.globalAlpha = al * 0.9;
-            g.fillStyle = "#fff";
-            g.beginPath();
-            (g.moveTo(xOf(L - w * 0.16, s), yOf(s)),
-              g.lineTo(xOf(L + w * 0.16, s), yOf(s)),
-              g.lineTo(xOf(L + w * 0.16, e), yOf(e)),
-              g.lineTo(xOf(L - w * 0.16, e), yOf(e)),
-              g.fill());
-          }
+          if (dead || !o.tail) {
+            strip(L - w, L + w, size(a), size(b));
+            if (!dead) {
+              g.globalAlpha = al * 0.9;
+              g.fillStyle = "#fff";
+              strip(L - w * 0.16, L + w * 0.16, size(a), size(b));
+            }
+          } else tails(o.tail, L, a, b, w, al, col, { t, n, size, strip, at, lw, D });
         }
       }
       if (n.r > 0 || d < -0.16 * D) continue;
       const s = size(d),
-        fall = n.r === -1 ? Math.max(0, 1 + (d / D) * 7) : 1,
-        w = lw * s * 1.08 * big_ * (n.od ? 1 + 0.05 * Math.sin(t / 90) : 1);
+        fall = n.r === -1 ? Math.max(0, 1 + (d / D) * 7) : 1;
       // two at once belong together
       const p = see[i + 1];
       if (p && Math.abs(p.t - n.t) < 0.001 && !p.r) {
         set();
-        g.globalAlpha = al * 0.85;
+        g.globalAlpha = al * (twist && twist < 3 ? 0 : 0.85);
         g.fillStyle = "#fff";
-        const h = Math.max(1, lw * s * 0.045);
-        g.fillRect(xOf(Math.min(n.ln, p.ln) - MID, s), yOf(s) - h, Math.abs(p.ln - n.ln) * lw * s, h * 2);
-        g.globalAlpha = al;
-        lay(p.od ? art.od : art.gem[p.ln], p.ln - MID, s, w, (w * 124) / 240);
+        across(Math.min(n.ln, p.ln) - MID, Math.max(n.ln, p.ln) - MID, s, Math.max(2, lw * s * 0.09));
+        put(p, s, al);
       }
-      g.globalAlpha = al * fall;
-      lay(n.r === -1 ? art.off : n.od ? art.od : art.gem[n.ln], n.ln - MID, s, w, (w * 124) / 240);
+      put(n, s, al * fall, n.r === -1);
       if (n.s && o.words && s > 0.4 && !n.r) {
         const c = label(n.s),
           h = lw * s * 0.36,
-          y = yOf(s) - lw * s * 0.36;
+          [x, y] = at(n.ln - MID, s, (solid < 0 ? 0.36 : 0.36 + 0.62 * big_) + jump);
         set();
         g.globalAlpha = al * clamp((s - 0.4) * 5, 0, 1);
-        g.drawImage(c, xOf(n.ln - MID, s) - (c.width * h) / c.height / 2, y - h / 2, (c.width * h) / c.height, h);
+        g.drawImage(c, x - (c.width * h) / c.height / 2, y - h / 2, (c.width * h) / c.height, h);
       }
     }
     // fog from somebody else
@@ -3174,14 +3858,7 @@ var makeFest = (root, S, X, seat) => {
       set();
       g.globalAlpha = Math.min(1, (seat.fx.fog - t) / 500);
       g.fillStyle = f;
-      const s0 = size(D),
-        s1 = size(0.3 * D);
-      (g.beginPath(),
-        g.moveTo(xOf(-HF, s0), yOf(s0)),
-        g.lineTo(xOf(HF, s0), yOf(s0)),
-        g.lineTo(xOf(HF, s1), yOf(s1)),
-        g.lineTo(xOf(-HF, s1), yOf(s1)),
-        g.fill());
+      strip(-HF, HF, size(D), size(0.3 * D));
       g.globalAlpha = 1;
     }
     // hits
@@ -3189,10 +3866,16 @@ var makeFest = (root, S, X, seat) => {
     set();
     bursts = bursts.filter((b) => t - b.at < 420);
     bursts.forEach((b) => {
-      const k = (t - b.at) / 420,
+      const k = Math.max(0, (t - b.at) / 420), // (a slow computer hits before the picture it belongs to)
         x = xOf(b.lane - MID, 1),
         img = art.light[b.r > 3 || hot ? NL : b.lane],
         r = lw * (b.r > 2 ? 1.25 : 0.95) * (0.55 + 0.75 * Math.sqrt(k));
+      if (o.fxs === 15) {
+        // a wave that runs up the road
+        g.globalAlpha = (1 - k) * 0.7;
+        g.fillStyle = b.r > 3 || hot ? GLOW : HUE[b.lane];
+        strip(-HF, HF, size(k * D * 0.8), size(Math.min(1, k * 0.8 + 0.05) * D));
+      }
       if (o.fxs === 6) {
         // nothing but a short light on the pad
         g.globalAlpha = (1 - k) ** 2 * 0.5;
@@ -3268,6 +3951,7 @@ var makeFest = (root, S, X, seat) => {
         g.globalCompositeOperation = "lighter";
         return;
       }
+      if (p.bit) return bits(p, x, y, r, lw, set);
       if (p.k === 3) {
         // flames: from white over yellow to red, getting smaller
         const f = clamp(p.life / 0.6, 0, 1),
@@ -3348,7 +4032,7 @@ var makeFest = (root, S, X, seat) => {
       g.fillText(wait > 0.15 ? "RESTART" : big, cx, y1 + lw * 0.02);
     }
     if (banner && !ghost && !rew && wait <= 0.15) {
-      const k = (t - banner.at) / 1500;
+      const k = Math.max(0, (t - banner.at) / 1500);
       if (k < 1) {
         const e = k < 0.14 ? 1 - (1 - k / 0.14) ** 3 : 1,
           f = geo.u * 0.5,
@@ -3375,15 +4059,10 @@ var makeFest = (root, S, X, seat) => {
       f.addColorStop(0.3, "rgba(9,7,24,.8)");
       f.addColorStop(1, "rgba(9,7,24,.92)");
       g.fillStyle = f;
-      g.beginPath();
-      (g.moveTo(xOf(-HF, size(D)), a),
-        g.lineTo(xOf(HF, size(D)), a),
-        g.lineTo(xOf(HF, size(D * edge_)), b),
-        g.lineTo(xOf(-HF, size(D * edge_)), b),
-        g.fill());
+      strip(-HF, HF, size(D), size(D * edge_));
       g.fillStyle = rail;
       g.globalAlpha = 0.5;
-      g.fillRect(xOf(-HF, size(D * edge_)), b - 1, NL * lw * size(D * edge_), 2);
+      across(-HF, HF, size(D * edge_), 2);
       g.globalAlpha = 1;
     }
   };
@@ -3583,6 +4262,11 @@ var makeFest = (root, S, X, seat) => {
       if (run && run.key !== k) ((lp = null), (lpK = 0));
       k && !seat && handOver();
       o.recall && !seat && !les && k && recall();
+      if (o.fresh && !seat && !les && k && run) {
+        // another skin for another song
+        const i = Math.floor(Math.random() * SKINS.length);
+        (dressAs(i), say(SKINS[i][0].toUpperCase(), "#7fe0ff"));
+      }
       fresh(k);
       if (was && !lp && sheet) paint();
       if (les) {
@@ -3785,7 +4469,17 @@ var makeFest = (root, S, X, seat) => {
       else if (k === "school") school();
       else if (k === "set") {
         const [q, i] = b.dataset.v.split(":");
-        q === "skin" ? (Object.assign(o, SKINS[+i][1]), changed("all")) : ((o[q] = +i), changed(q));
+        q === "skin" ? dressAs(+i) : ((o[q] = +i), changed(q));
+      } else if (k === "sec") ((sec = +b.dataset.v), paint(), (ui.sheet.querySelector(".f5-in").scrollTop = 0));
+      else if (k === "lucky") dressAs(Math.floor(Math.random() * SKINS.length));
+      else if (k === "mixup") {
+        // one of everything
+        for (const q of ["shape", "road", "look", "fxs", "font", ...Object.keys(Fest.EXTRA)])
+          o[q] = Math.floor(Math.random() * OPT[q].length);
+        o.look === 10 && (o.look = 0);
+        o.pads === 5 && (o.pads = 1);
+        Math.random() < 0.4 && (o.solid = 0);
+        changed("all");
       } else if (k === "mix") {
         // start from the colors that are on now
         const [, c, d] = LOOKS[o.look];
@@ -3888,6 +4582,11 @@ var makeFest = (root, S, X, seat) => {
       drill(run.sec.find((c) => at_ >= c.a && at_ < c.b) || run.sec[run.sec.length - 1]);
     });
     cv = f(".f5 > canvas");
+    if (!seat) {
+      wv = document.createElement("canvas");
+      wv.className = "wd78";
+      root.insertBefore(wv, root.querySelector(":scope > .w6s, :scope > .cam"));
+    }
     g = cv.getContext("2d");
     geo = {};
     art || paintArt();
@@ -3957,7 +4656,8 @@ var makeFest = (root, S, X, seat) => {
     save();
     root.classList.remove("fest", "fend", "nolyr");
     box && box.remove();
-    box = cv = g = card = null;
+    wv && wv.remove();
+    box = cv = wv = g = card = null;
     ui = {};
     down.fill(0);
     from.fill(0);

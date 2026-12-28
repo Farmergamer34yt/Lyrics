@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // All the words of the song on one side: to read ahead, to go to a line, and to sing a part again and again
 var WholeText = {
   el: null,

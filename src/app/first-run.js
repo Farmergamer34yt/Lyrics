@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // The first start
 // ---------- the first start: test the graphics while the home screen comes up ----------
 var FirstRun = () => {

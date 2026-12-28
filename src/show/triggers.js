@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Which words set off which effect
 var EffectWords = {
   hearts:

@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // What the action games share: a canvas, the clock of the song, its words, keys, mouse, fingers and controllers, the score and the result.
 // A game is a plain object, see games/cut-the-words.js and games/night-ride.js. Mods add their own with Lyrics.addGame({...}).
 //   start(G)          a new song or a new try begins. G is an empty box for everything the game wants to remember
@@ -56,6 +57,17 @@ var Arcade = {
   },
   // what makes it harder, and is worth more
   MORE: { fast: ["Faster", "Everything comes quicker", 0.25], one: ["One life", "The first mistake ends it", 0.5] },
+  // the colors of all these games, and what there is to collect in them: what comes from the song, or something of your own
+  look: () => Store("lyr_arcade_look") || {},
+  setLook(k, v) {
+    Store("lyr_arcade_look", Object.assign({}, Arcade.look(), { [k]: v }));
+    Arcade.note_ = Arcade.look_ = null;
+  },
+  colors(own) {
+    let l = Arcade.look_ || (Arcade.look_ = Arcade.look()),
+      c = l.color && Fest.LOOKS.find((q) => q[0] === l.color);
+    return c && c[1] ? c[1] : own;
+  },
   more: (id) => (Store("lyr_arcade_more") || {})[id] || {},
   setMore(id, k, on) {
     let all = Store("lyr_arcade_more") || {};
@@ -362,7 +374,7 @@ var Arcade = {
     x.playing || Menu.isOpen || wakeUp();
     ((G.beat = x.beat || 0), (G.phase = x.phase || 0), (Arcade.bpm = x.bpm || 110));
     x.phase != null && (Arcade.off = x.re - (x.phase * 60) / Arcade.bpm);
-    G.cols = x.cols && x.cols.length > 2 ? x.cols : G.cols;
+    G.cols = Arcade.colors(x.cols && x.cols.length > 2 ? x.cols : G.cols);
     G.from == null && G.t > 0 && (G.from = G.t);
     let q = Gfx.dots(Math.min(Math.max(1, devicePixelRatio || 1), [1, 1, 1.75][Gfx.v.game] || 1)),
       W = innerWidth,

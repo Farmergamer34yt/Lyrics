@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Theme: Card section. A whole stadium turns its cards over to spell the words
 Ways.put("cards", {
   come: "iris",

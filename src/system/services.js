@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // The music services: what they are called, where their web players are, and which of them are linked
 // ---------- which players count ----------
 // Every system has its own way to say what plays. Here they all have the same names, so the page Players looks the same everywhere.

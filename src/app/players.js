@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Page: Players
 // ----- where the music comes from. The page is the same on every system; only the way to a player is another one
 var playerState = {

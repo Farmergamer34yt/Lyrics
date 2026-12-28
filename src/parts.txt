@@ -11,6 +11,8 @@ sync/reader.js
 sync/sync.js
 sync/chart.js
 games/hit-the-beat.js
+games/beat-3d.js
+games/beat-skins.js
 games/players.js
 show/base.js
 rides/vehicles.js
@@ -164,6 +166,7 @@ mods/maker.js
 mods/songs-page.js
 app/awake.js
 app/whole-text.js
+app/line-card.js
 app/backup.js
 app/find.js
 landscapes/seasons.js

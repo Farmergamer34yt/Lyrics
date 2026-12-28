@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 //! Everything around the window on a Linux desktop.
 use crate::{browser, graphics, players::Mpris, sound, storage};
 use gtk::prelude::*;

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>Lyrics</title>
+  <!-- An opening quotation mark: words. Its two dots are the heads of two notes: music. One is sung, one is to come. -->
+  <rect width="512" height="512" rx="116" fill="#ff4f7d"/>
+  <path fill="#fff6ea" transform="translate(170 322)" d="M-66 0A66 66 0 1 0 66 0A66 66 0 0 0 -8 -65C-2 -106 24 -138 66 -156L48 -204C-22 -176 -66 -104 -66 0Z"/>
+  <path fill="#1b1022" transform="translate(342 322)" d="M-66 0A66 66 0 1 0 66 0A66 66 0 0 0 -8 -65C-2 -106 24 -138 66 -156L48 -204C-22 -176 -66 -104 -66 0Z"/>
+</svg>

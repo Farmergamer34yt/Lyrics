@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Brushes: small drawing helpers that every scene uses
 // ---------- keyword animations, drawn live on canvas ----------
 // Each entry: w = words that trigger it, d = seconds, front = over the lyrics, cls/dur = what the words do,

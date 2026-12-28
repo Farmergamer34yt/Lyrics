@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // What Fill the gaps and Name that song share
 // ---------- two more games. Both answer with four buttons: keys 1 to 4 or D F J K, the mouse, or a controller ----------
 var Quiz = {

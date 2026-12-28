@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Finds the beat and the notes in the sound
 // ---- the beat and the notes of a song, from the rows the listener writes about it (tuneRows and voiceRows in lyricsync.c)
 const BEAT = (() => {

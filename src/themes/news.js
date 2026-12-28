@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Theme: Breaking news. Live from the studio, with the line as the headline
 Ways.put("news", {
   come: "side",

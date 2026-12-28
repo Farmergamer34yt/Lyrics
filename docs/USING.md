@@ -8,7 +8,7 @@ Play a song in any player. Lyrics finds out what is on, looks up the words, list
 
 1. Open **Menu**, **Players** once and press **Link** next to the service you use. [Link your players](PLAYERS.md) has the details for every system.
 2. Start a song. After a few seconds the title appears, and then the first line.
-3. Move the mouse: a bar with the controls comes up at the bottom. **Menu** has everything else.
+3. Move the mouse: a bar with the controls comes up at the bottom. **Menu** has everything else. In a game the bar is a small dock in a corner.
 4. Let it play to the end. The first time, Lyrics listens to all of it and learns when each word is sung. The next time every word sits exactly.
 
 ## Keys in the show
@@ -26,6 +26,7 @@ Play a song in any player. Lyrics finds out what is on, looks up the words, list
 | `T` | tap the beat, four times or more |
 | `V` | the next visualizer |
 | `C` | the crowd in front |
+| `P` | [a picture of the line](#pictures-and-clips) that is sung |
 | `A` | all the words on one side, [see below](#all-the-words) |
 | `←` `→` | five seconds back or on. With `Shift` the song before, or the next one |
 | `↑` `↓` | larger or smaller words |
@@ -165,6 +166,10 @@ If it stutters, look at the *frame rate* and the *sharpness of the picture* firs
 4. Wrong words? **Look for other lyrics** shows what else the library has.
 
 ## Pictures and clips
+
+`P` makes a small poster of the line that is sung. Choose the line, up to three of them, a lettering, colors and a shape: square, tall for a phone, or wide. **Save the picture** puts it into your *Downloads*. On a phone it opens the sheet for sending.
+
+![A line of a song as a small poster](pictures/line.jpg)
 
 **Save what you see** under Settings, Window takes a picture. On a Mac it also records clips with sound. They land in *Movies, Lyrics Clips* on a Mac and in *Pictures, Lyrics* on other systems.
 

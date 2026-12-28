@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Dancers
 // ---------- dancers: poses, moves and formations ----------
 var Dancers = (() => {

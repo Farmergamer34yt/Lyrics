@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 //! What the page has stored (settings, scores, timings) lies in the web view or in the browser, whichever shows it. A copy
 //! of all of it is kept next to them, so that it is there as well when the other one takes over.
 use lyrics_shared::{log, serde_json, tao, wry};

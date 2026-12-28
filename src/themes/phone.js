@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Theme: Texting. A chat that is typed and sent while the words are sung
 Ways.put("phone", {
   n: "Texting",

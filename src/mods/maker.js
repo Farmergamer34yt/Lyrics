@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // The note maker: your own notes for Hit the beat, on top of the song that plays.
 // Play along with the keys of the game, or click notes into the grid. Everything can be moved, stretched and taken back.
 var Maker = {

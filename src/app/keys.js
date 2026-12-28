@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Keys of the show and the menu
 // keys: M opens the menu; while it is open nothing else listens
 window.addEventListener(

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 """Builds the website out of the guides in docs/. Needs nothing but Python 3.
 
     python3 tools/site.py            into dist/site, with the app itself under play/
@@ -330,7 +331,7 @@ def make():
     shutil.copytree(os.path.join(ROOT, "docs", "pictures"), os.path.join(OUT, "pictures"))
     shutil.copytree(os.path.join(ROOT, "site", "videos"), os.path.join(OUT, "videos"))
     shutil.copytree(os.path.join(ROOT, "web"), os.path.join(OUT, "play"), ignore=shutil.ignore_patterns(".DS_Store"))
-    for n in ("icon-192.png", "icon-512.png"):
+    for n in ("icon-192.png", "icon-512.png", "icon-full.png"):
         shutil.copy2(os.path.join(ROOT, "web", n), OUT)
     for n in ("NOTICES.txt", "LICENSE"):
         shutil.copy2(os.path.join(ROOT, n), os.path.join(OUT, n if "." in n else n + ".txt"))

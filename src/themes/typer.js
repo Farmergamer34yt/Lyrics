@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Theme: Typewriter. An old typewriter hammers the line onto the paper
 Ways.put("typer", {
   come: "up",

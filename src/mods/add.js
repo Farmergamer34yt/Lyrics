@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // What a mod can add, one function each. mod.json and mod.js both end up here. Every function hands back how to undo it
 var AddMod = {
   // a place in a list of choices. The same name keeps its place, so that nothing else moves
@@ -555,6 +556,8 @@ var AddMod = {
     return () => (un(), delete WayTag[id], delete Ways.list[id], Ways.ids[n - 1] === id && delete Ways.ids[n - 1]);
   },
 
+  // what a skin may choose besides shape, road, colors, hits and font: the name of the setting, and its name in a mod
+  SKIN: { solid: "body", spin: "turns", hop: "hops", view: "view", path: "way", stage: "beside", pads: "pads", tail: "tails", heat: "streak" },
   // ----- how Hit the beat looks
   skin(m, o) {
     let name = Names.clean(o.name || "Skin"),
@@ -576,6 +579,8 @@ var AddMod = {
         fxs: find(Fest.OPT.fxs, o.hits, "hits"),
         font: find(Fest.OPT.font, o.font, "font"),
       };
+    // the third dimension, and the rest of the look
+    for (let [k, what] of Object.entries(AddMod.SKIN)) o[what] != null && (s[k] = find(Fest.OPT[k], o[what], what));
     if (o.colors) {
       if (o.colors.length < 5 || !o.colors.every(AddMod.isHex)) throw Error("A skin needs five colors, one for each lane");
       let i = at(Fest.LOOKS, name);

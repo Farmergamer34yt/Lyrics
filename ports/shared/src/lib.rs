@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 //! What the Windows and the Linux port have in common. A port only has to fill in `Platform`: which songs are playing,
 //! what the computer sounds like, and a few small things around the window.
 mod beat;

@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 //! The thread that hears what the computer plays, as long as somebody wants it to.
 use crate::beat::{Beat, SILENT};
 use crate::{clock, heard::Heard, Platform};

@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // 2. ONE PIECE: a black-and-white manga that prints itself, with one spot of red. Treasure hold, a page of panels, deck party, the map
 Songs.onepiece = () => {
   const INK = "#14101a",

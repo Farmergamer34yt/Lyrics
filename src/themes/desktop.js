@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Theme: Old computer. Windows pop up one after the other, and somebody clicks OK
 Ways.put("desktop", {
   come: "cut",

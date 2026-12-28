@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Theme: Adventure game. The song talks to you in the box of an old adventure
 Ways.put("rpg", {
   come: "iris",

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 """Takes the pictures for the README again: docs/pictures/*.jpg. The song in them is made up.
 
     python3 build.py && python3 tests/pictures.py            all of them
@@ -178,6 +179,29 @@ def beat(play):
     save(p, "beat")
 
 
+def beat_3d(play):
+    p = page(play, quality=2, party=2)
+    p.wait(1.5)
+    p.do("""() => { const all = (s) => [...document.querySelectorAll(s)], press = (l, f) => l.find(f).click();
+      all("[data-k=sheet]").pop().click(); all("[data-k=page]")[1].click();
+      press(all("[data-k=set]"), (b) => b.textContent === "Night city"); all("[data-k=sec]")[1].click();
+      press(all("[data-k=set]"), (b) => b.textContent === "Long bends"); press(all("[data-k=done]"), () => true);
+      press(all("button"), (b) => /Watch how/.test(b.textContent)); }""")
+    p.go(20)
+    p.wait(8)
+    save(p, "beat-3d")
+
+
+def picture(play):
+    p = page(play)
+    choose(p, theme="Paper lanterns")
+    p.go(9)
+    p.wait(1)
+    p.page.keyboard.press("p")
+    p.wait(1)
+    save(p, "line")
+
+
 def maker(play):
     p = page(play)
     p.go(3)
@@ -201,7 +225,7 @@ def players(play):
     save(p, "players")
 
 
-ALL = [show, theme, jukebox, together, ride, cut, tower, orbit, song, mods, styles, home, beat, maker, players, menu_page("menu", "Now playing"), menu_page("games", "Games"), menu_page("graphics", "Settings", "Graphics")]
+ALL = [show, theme, jukebox, together, ride, cut, tower, orbit, song, mods, styles, home, beat, beat_3d, picture, maker, players, menu_page("menu", "Now playing"), menu_page("games", "Games"), menu_page("graphics", "Settings", "Graphics")]
 if __name__ == "__main__":
     os.makedirs(FOLDER, exist_ok=True)
     want = sys.argv[1:]

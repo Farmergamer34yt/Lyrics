@@ -20,7 +20,7 @@ The list is taken from the source by `tools/names.py`.
 | `bar.js` | The bar at the bottom | `Bar` |
 | `generator-card.js` | The card that says what is being made while a song starts | `GeneratorCard` |
 | `home.js` | The home screen | `Home` |
-| `settings.js` | Page: Settings | `hereName`, `LEVEL_INFO`, `levelName`, `chipInfo`, `SettingsTabs`, `News`, `playerNames` |
+| `settings.js` | Page: Settings | `hereName`, `LEVEL_INFO`, `levelName`, `chipInfo`, `SettingsTabs`, `LOGO`, `News`, `playerNames` |
 | `updates.js` | Newer versions: is there one, and getting it without leaving the app. And the way to the project: the guide, and where problems | `Updates` |
 | `speed-meter.js` | The small meter that shows pictures per second | `SpeedMeter` |
 | `frame-report.js` | How fast the show runs on this computer, as a text to send along with a question | `FrameReport` |
@@ -33,6 +33,7 @@ The list is taken from the source by `tools/names.py`.
 | `fonts-elsewhere.js` | Letters for computers that do not have the first choice | `AppleMusic` |
 | `awake.js` | The screen stays on while the words move, and the music can stop by itself in the evening | `Awake`, `Nap`, `fullScreen` |
 | `whole-text.js` | All the words of the song on one side: to read ahead, to go to a line, and to sing a part again and again | `WholeText` |
+| `line-card.js` | A picture of a line: the words that were just sung as a small poster, to keep or to send | `LineCard` |
 | `backup.js` | Everything in one file: settings, scores, timings, songs and mods. For another computer, or for a rainy day | `Backup` |
 | `find.js` | Find anything: Ctrl K (or Command K), or the button in the menu. Pages, settings, games, themes, songs from before, and things to do | `Finder` |
 | `gate.js` | Opens and closes the show | `landCache`, `landCopies`, `Landscape`, `ShowGate`, `Root` |
@@ -56,6 +57,7 @@ The list is taken from the source by `tools/names.py`.
 | File | What it is | Names |
 |---|---|---|
 | `hit-the-beat.js` | Game: Hit the beat. Five lanes, holds, chords, overdrive, skins | `Fest`, `makeFest` |
+| `beat-3d.js` | Hit the beat in three dimensions: notes that are real bodies, roads that bend, and a world at both sides of the road | `Solid` |
 | `players.js` | Hit the beat with up to four players: who plays with what, everybody's own road, and one pause and one result for all | `PlayModes`, `makeRoom` |
 | `quiz.js` | What Fill the gaps and Name that song share | `Quiz` |
 | `fill-the-gaps.js` | Game: Fill the gaps | `Gaps` |

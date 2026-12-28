@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Theme: Poster wall. Every line is a poster, pasted next to the last one
 Ways.put("posters", {
   come: "side",

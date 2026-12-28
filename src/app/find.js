@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Find anything: Ctrl K (or Command K), or the button in the menu. Pages, settings, games, themes, songs from before, and things to do
 var Finder = {
   el: null,
@@ -59,6 +60,7 @@ var Finder = {
       act("Take a picture", () => setTimeout(() => setWindow("snapshot"), 350), "snapshot screenshot save");
     "recording" in sh &&
       act(sh.recording ? "Stop recording" : "Record a clip", () => setTimeout(() => setWindow("record"), 350), "video film");
+    act("Make a picture of this line", LineCard.open, "card quote share poster image lyrics");
     act("Play the demo", () => Demo.start(), "without music try");
     act("Play the K-pop demo", () => Demo.start("kpop"), "without music try");
     Nap.CHOICES.slice(1).forEach((c, i) =>
@@ -82,7 +84,7 @@ var Finder = {
             .map((n) => n.data)
             .join("");
         // (the list of what is new is no setting)
-        if (tab === "About" && News.list.some((n) => n[0] === name)) return;
+        if (tab === "About" && News.list.concat(News.past).some((n) => n[0] === name)) return;
         put(name, "Settings, " + tab, () => (page("Settings", tab)(), Finder.point(name)), small ? small.textContent : "");
       });
     }

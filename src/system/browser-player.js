@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // The browser version: plays files and playlists, or listens to another tab or the microphone, when there is no app window around the page
 // ---------- the app by itself in a browser: its own player and its own ears ----------
 // Used when no shell is around the page. Three places the music can come from:

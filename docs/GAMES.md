@@ -27,7 +27,7 @@ Two things have to be on for the notes to fit: **Listen to the music** and **Aut
 
 No music at hand? The demo song on the home screen has notes for every game.
 
-**Effects** on the same page decides how calm it is while you play. *Calm* leaves out what shakes, flashes or turns the picture.
+**Effects** on the same page decides how calm it is while you play. *Calm in games* leaves out what shakes, flashes or turns the picture. *Always calm* does that in the show, too. It is meant for everybody whom flashes bother.
 
 ## Levels, goals and the challenge of the day
 
@@ -119,6 +119,7 @@ You can play the whole mix, or only the vocals, the drums, the bass or the lead.
 | Wrong presses | break the streak, so no more mashing | +10% |
 | Notes | fade out early, or appear late | +6% |
 | Cover the road | hides the far end, from 30% on | +4% |
+| On the way | notes that drift, switch lanes, grow or blink before they arrive. They always end up in their lane | +5% |
 | Lanes | mirrored, or shuffled every time | |
 | The song ends | never, when the crowd leaves, or on the first miss | |
 | Goal | beat my best, 90%, 95%, full combo, five stars. When it is missed, the song can start over by itself | |
@@ -134,7 +135,30 @@ You can play the whole mix, or only the vocals, the drums, the bass or the lead.
 
 ### Looks
 
-**Skins** has 16 finished ones and every part by itself: 12 shapes of notes, 10 roads, 16 sets of colors and your own, 8 kinds of hits, 9 letterings, and the size, slope and width of the road. Four looks can be saved, and **Copy this look** turns yours into a short text for a friend. A [mod](MODDING.md#skins-for-hit-the-beat) can add more.
+![A 3D skin: cubes, a city and a road with neon lines](pictures/beat-3d.jpg)
+
+Open **Settings, skins and more**, **Skins**. The road next to it shows every choice right away.
+
+| Part | What is in it |
+|---|---|
+| Skins | 48 finished ones. **Surprise me** picks one, **Mix everything** throws the dice for every part. *Every song* gives you a new skin with every song |
+| 3D | notes with a body, how they turn, where the road goes, where you look from, what stands beside the road, and 3D glasses |
+| Notes | 25 flat shapes, 6 kinds of tails for long notes, the size, and words on the notes |
+| Road | 22 roads, 6 kinds of pads, width, slope, height and darkness |
+| Colors | 31 sets, and your own |
+| Hits | 16 kinds of hits, what a long streak does to the road, and a sound for every hit |
+| Screen | 17 letterings, and what else is on the screen |
+| Saved | eight looks of your own. **Copy this look** turns yours into a short text for a friend |
+
+**In three dimensions**
+
+- **Notes with a body:** cubes, dice, cut gems, crystals, pyramids, balls, donuts, stars, hearts, drums, coins, rockets, rubber ducks, cats, planets and speakers. The ring on the road shows where they stand, so they are as easy to time as flat ones.
+- **The road** can run in long bends, hairpins, hills, like a roller coaster or a corkscrew, or float. At the pads it always stays put. **How far** makes it gentle or wild.
+- **You look from** the usual place, low, from above, from the left or the right, or drift from side to side.
+- **Beside the road** there is room for a city, pillars of light, arches, a tunnel, speaker towers, crystals, dancing blocks, a forest, outer space or candy canes. They move with the beat.
+- **3D glasses:** with paper glasses that have a red and a cyan side, the road and the notes stand out of the screen. This draws everything twice.
+
+A [mod](MODDING.md#skins-for-hit-the-beat) can add more skins. On a slow computer straight roads with nothing beside them are the lightest.
 
 ### Themes for the words
 
@@ -220,6 +244,10 @@ A record turns in the middle, and the words fly at it from every side. Turn the 
 | Turn | the mouse, a finger, `←` `→`, or a stick |
 | On the beat | press `Space`, click or press a button in the moment a word arrives: more points |
 | Stones | let them pass. They cost energy when they hit the shield |
+
+## The look of these four games
+
+*Cut the words*, *Night ride*, *Word tower* and *Orbit* share two choices on their page: **Colors**, from the song or any set of Hit the beat, and **Things to collect**, golden notes or something with a body, like coins or ducks.
 
 ## Fill the gaps
 

@@ -1,3 +1,4 @@
+# Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 """Makes the packages for a release, for the kind of processor it runs on:
 
     dist/Lyrics-Linux-<chip>.deb      Debian, Ubuntu, Mint, Pop!_OS
@@ -89,7 +90,7 @@ def deb(files, work, out):
     common.put(root + "/DEBIAN/control", f"""Package: lyrics
 Version: {common.version()}
 Architecture: {DEB}
-Maintainer: The Lyrics authors <lyrics@users.noreply.github.com>
+Maintainer: Joriel Fairbanks <lyrics@users.noreply.github.com>
 Installed-Size: {size}
 Depends: libc6 (>= {oldest(root + "/usr/bin/lyrics")}), libwebkit2gtk-4.1-0 (>= 2.40), libgtk-3-0t64 | libgtk-3-0, libpulse0, libdbus-1-3
 Recommends: libayatana-appindicator3-1, gstreamer1.0-plugins-good, xdg-utils, curl | wget, chromium | google-chrome-stable | brave-browser | microsoft-edge-stable
@@ -163,7 +164,7 @@ def arch(files, work, out):
     ]
     info = [
         ("pkgname", "lyrics"), ("pkgbase", "lyrics"), ("pkgver", common.version() + "-1"), ("pkgdesc", common.ABOUT), ("url", WEB),
-        ("builddate", int(datetime.datetime.now().timestamp())), ("packager", "The Lyrics authors"), ("size", size), ("arch", RPM), ("license", "MIT"),
+        ("builddate", int(datetime.datetime.now().timestamp())), ("packager", "Joriel Fairbanks"), ("size", size), ("arch", RPM), ("license", "MIT"),
         *(("depend", n) for n in [f"glibc>={oldest(root + '/usr/bin/lyrics')}", *needs]), *(("optdepend", n) for n in more),
     ]
     common.put(root + "/.PKGINFO", "".join(f"{k} = {v}\n" for k, v in info).encode())

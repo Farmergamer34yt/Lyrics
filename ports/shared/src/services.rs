@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 //! The names of music services. Every system calls its players something else, and the page only wants to know: is this
 //! Spotify, is this Apple Music, or is it something it has no page for?
 

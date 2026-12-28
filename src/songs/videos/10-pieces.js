@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // 10. PIECES: layers of cut paper with real shadows. A jigsaw couple, a paper Halloween, a heart mended with gold, a pop-up war
 Songs.pieces = () => {
   const PLUM = "#2c1240",

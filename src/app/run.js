@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Starts everything
 var rootBox = document.createElement("div");
 rootBox.id = "w";

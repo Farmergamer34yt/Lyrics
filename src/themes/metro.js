@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Theme: Metro map. Every word is a stop, and the train runs right through the line
 Ways.put("metro", {
   come: "side",

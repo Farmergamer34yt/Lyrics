@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Game: Fill the gaps
 // ----- fill the gaps: words are missing from the song that plays; put them back before they are sung
 var Gaps = {

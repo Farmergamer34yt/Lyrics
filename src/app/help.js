@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Page: Help
 Menu.tab9 = "The show";
 var HelpTabs = (() => {
@@ -37,6 +38,7 @@ var HelpTabs = (() => {
         ["T", "Tap the beat, four times or more"],
         ["V", "Next visualizer"],
         ["C", "Crowd in front"],
+        ["P", "Make a picture of the line that is sung"],
         ["A", "All the words. Go to a line, or sing it again and again"],
         ["F", "Full screen"],
         [AppleMusic ? "\u2318 K" : "Ctrl K", "Find anything"],

@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // The themes in the settings and in the styles page
 // ---------- themes in the gallery, the settings and on the page of the song ----------
 Object.assign(Options, {

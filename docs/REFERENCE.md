@@ -32,7 +32,7 @@ These hold a list of things. Fields that nearly all of them know: `name`, `genre
 | `genres` | `name`, `stores`, `like`, `moods`, `colors`, `rides`, `effects`, `moves`, `meanings` |
 | `moods` | `name`, `like`, `energy`, `brightness`, `speed`, `words`, `colors`, `hue` |
 | `themes` | `file`, `style`, `words` that call for it, `come` (how it appears), `tall` |
-| `skins` | `name`, `colors`, `shape`, `notePicture`, `road`, `roadPicture`, `hits`, `font`, `glow` |
+| `skins` | `name`, `colors`, `shape`, `notePicture`, `road`, `roadPicture`, `hits`, `font`, `glow`, `body`, `turns`, `hops`, `view`, `way`, `beside`, `pads`, `tails`, `streak` |
 | `songs` | the folder of a song, or its fields: `title`, `artist`, `links`, `map`, `words`, `look`, `sections`, `sound`, `cover`, `score` |
 | `languages` | `name`, `file`, `direction` |
 

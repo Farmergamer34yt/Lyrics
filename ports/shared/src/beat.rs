@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 //! Finds the beat, the bass, the loudness, the spectrum and the drops in what is playing. The Mac port and the page do it
 //! the same way, so the show feels the same everywhere.
 use realfft::{num_complex::Complex, RealFftPlanner, RealToComplex};

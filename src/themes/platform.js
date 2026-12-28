@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Theme: Jump and run. A little hero hops from word to word and collects coins
 Ways.put("platform", {
   come: "iris",

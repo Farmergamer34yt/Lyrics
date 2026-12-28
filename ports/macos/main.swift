@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 import AppKit
 import WebKit
 import ScreenCaptureKit

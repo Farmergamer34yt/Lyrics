@@ -1,3 +1,4 @@
+# Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 # Puts the newest Lyrics on Windows. In the Terminal or in PowerShell:
 #   irm {{address}}install.ps1 | iex
 # It downloads the installer from the releases of the project, compares it with the published checksum, and starts it.

@@ -1,4 +1,5 @@
 [package]
+authors.workspace = true
 name = "lyrics-shared"
 description = "What the Windows and the Linux port of Lyrics have in common: the window, the page, the ears"
 version.workspace = true

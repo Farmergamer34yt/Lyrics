@@ -1,3 +1,4 @@
+/* Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE. */
 #w .tst { top: max(13vh, 100px); }
 #w .tst.long { max-width: min(62vw, 760px); white-space: normal; text-align: center; line-height: 1.35; border-radius: 2.4vh; }
 .syr { display: flex; align-items: center; gap: 10px; white-space: nowrap; } .syd { display: none; flex-direction: column; gap: 10px; } .open > .syd { display: flex; }
@@ -9,4 +10,4 @@
 .wait .au i { animation: aulis 1s ease-in-out infinite alternate; } @keyframes aulis { to { background: #ff8fbf; } }
 /* ---- while a game is played: nothing flashes, nothing crosses the picture ---- */
 #w .ls.calm7 > .fl, #w .ls.calm7 > .fxf, #w .ls.calm7 > .sgf, #w .ls.calm7 > .xcv, #w .ls.calm7 > .bignum, #w .ls.calm7 > .combo, #w .ls.calm7 > .rep, #w .ls.calm7 > .spot, #w .ls.calm7 > .frz, #w .ls.calm7 > .slomo, #w .ls.calm7 > .pheart, #w .ls.calm7 > .lids, #w .ls.calm7 > .vrew, #w .ls.calm7 > .vhs, #w .ls.calm7 > .props, #w .ls.calm7 > .tow, #w .ls.calm7 > .marquee, #w .ls.calm7 > .adlib { display: none !important; }
-#w .ls.calm7 > .sgb { filter: brightness(.62) saturate(.85); }
+#w .ls.calm7:not(.still78) > .sgb { filter: brightness(.62) saturate(.85); }

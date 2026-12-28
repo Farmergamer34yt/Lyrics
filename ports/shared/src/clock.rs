@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 //! One clock for everything: seconds since the program started.
 use std::sync::OnceLock;
 use std::time::Instant;

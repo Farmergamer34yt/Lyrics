@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Theme: Comic book. Panel after panel, with speech bubbles and big sounds
 Ways.put("comic", {
   come: "side",

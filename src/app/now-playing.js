@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Page: Now playing
 // a large button with a picture, a name and a line about it
 var quickTile = (icon, name, text, go, pk) =>
@@ -110,6 +111,7 @@ Menu.pages["Now playing"] = () => {
       "div.quick77",
       {},
       T.length > 0 && quickTile("Words", "All the words", "Read along, or go to a line", () => (Menu.close(), WholeText.open())),
+      T.length > 0 && quickTile("Styles", "Picture of a line", "A small poster to keep or send", LineCard.open),
       quickTile("Lucky", "Surprise me", "Another look, right away", () => (Menu.close(), L.surprise && L.surprise())),
       quickTile("Games", "Play a game", "With this song", () => ((Menu.page = "Games"), Menu.show())),
     ),

@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 //! How the page and this program talk to each other (docs/PORTING.md describes the same thing from the side of the page).
 //!
 //! The page sends `{ k, id, op, d }` and gets an answer with the same id. `k` is a key that is made up at every start.

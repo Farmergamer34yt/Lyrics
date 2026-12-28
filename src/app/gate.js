@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Opens and closes the show
 var landCache = {};
 // every layer glides past and starts again after the width of 16 by 9. So it has to be as wide as the window and once more

@@ -324,6 +324,19 @@ b12    1+4
 
 Five colors, one for each lane. In a note picture the color of its lane shines through wherever the picture is clear.
 
+The rest of the look can come along as well, with the names that the page *Skins* in the game shows:
+
+| Name | What it is | For example |
+|---|---|---|
+| `shape`, `road` | a flat shape and a road of the app, when you have no pictures | `"Crowns"`, `"Lava"` |
+| `body` | notes with a body | `"Rubber ducks"` |
+| `turns`, `hops` | how they move | `"On the beat"`, `"On"` |
+| `way`, `view` | where the road goes, and where you look from | `"Roller coaster"`, `"Low"` |
+| `beside` | what stands beside the road | `"City"` |
+| `pads`, `tails`, `streak` | the pads, long notes, and what a long streak does | `"3D buttons"`, `"Chain"`, `"Burning rails"` |
+
+A name that does not exist is told on the page *Mods*, together with all that do.
+
 ## Settings that come with the mod
 
 ```

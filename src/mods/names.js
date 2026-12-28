@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Names instead of numbers: how mods and song packs talk about the settings, and the numbers behind them
 var Names = {
   // what it is called in a mod: what it is called inside of the app

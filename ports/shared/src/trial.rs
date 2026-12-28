@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 //! `lyrics --try`: opens the real window, plays the demo for a few seconds, and says how well it goes. The machines that
 //! build the app run it before every release, and it helps when somebody reports that the picture stutters.
 use serde_json::Value;

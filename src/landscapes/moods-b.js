@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // A second landscape for every mood
 var landB = (e, t) => {
   if (e === "melancholy") {

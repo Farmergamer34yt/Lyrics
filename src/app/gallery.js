@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Page: Styles
 // ----- the gallery: everything the show can do, each with a live preview
 var smallHead = (html) => {

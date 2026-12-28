@@ -1,3 +1,4 @@
+; Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 ; The installer for Windows. package.py starts it with
 ;   makensis -DVERSION=7.1 -DFILES=<folder with the app> -DOUT=<setup.exe> setup.nsi
 ; It installs for one person, so it needs no administrator. /S installs without questions.
@@ -23,8 +24,8 @@ VIAddVersionKey "ProductName" "${NAME}"
 VIAddVersionKey "FileDescription" "Installs Lyrics"
 VIAddVersionKey "FileVersion" "${VERSION}"
 VIAddVersionKey "ProductVersion" "${VERSION}"
-VIAddVersionKey "LegalCopyright" "MIT License"
-VIAddVersionKey "CompanyName" "The Lyrics authors"
+VIAddVersionKey "LegalCopyright" "Copyright (c) 2026 Joriel Fairbanks. MIT License"
+VIAddVersionKey "CompanyName" "Joriel Fairbanks"
 VIAddVersionKey "OriginalFilename" "Lyrics-Windows-setup.exe"
 
 !define MUI_ICON "lyrics.ico"
@@ -113,7 +114,7 @@ Section "Lyrics" Main
   WriteRegStr HKCU "${GONE}" "DisplayName" "Lyrics"
   WriteRegStr HKCU "${GONE}" "DisplayVersion" "${VERSION}"
   WriteRegStr HKCU "${GONE}" "DisplayIcon" "$INSTDIR\Lyrics.exe"
-  WriteRegStr HKCU "${GONE}" "Publisher" "The Lyrics authors"
+  WriteRegStr HKCU "${GONE}" "Publisher" "Joriel Fairbanks"
   WriteRegStr HKCU "${GONE}" "InstallLocation" "$INSTDIR"
   WriteRegStr HKCU "${GONE}" "UninstallString" '"$INSTDIR\Uninstall.exe"'
   WriteRegStr HKCU "${GONE}" "QuietUninstallString" '"$INSTDIR\Uninstall.exe" /S'

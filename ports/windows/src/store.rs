@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 //! The same program out of the Microsoft Store (`ports/windows/store.py`). The Store looks after new versions, and Windows
 //! keeps the list of what starts together with the computer by itself, so both work in another way there.
 use lyrics_shared::log;

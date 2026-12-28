@@ -1,18 +1,19 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // One file for everything that goes to a friend: a song with its notes and its look, a mod, a skin, a score to beat
 // A .lyrpack is a zip file with a mod inside and a note on top (pack.json) that says what it is.
 var Packs = {
   END: ".lyrpack",
   // ----- out
-  async give(blob, name) {
+  async give(blob, name, end = Packs.END, type = "application/zip") {
     name =
       (Names.clean(name, 60)
         .replace(/[^\p{L}\p{N} ._()+-]/gu, "")
-        .trim() || "Lyrics pack") + Packs.END;
+        .trim() || "Lyrics pack") + end;
     if (Sys.give) {
       let where = await Sys.give(name, blob);
       return `${name} is in your ${where || "Downloads"} folder`;
     }
-    let f = new File([blob], name, { type: "application/zip" });
+    let f = new File([blob], name, { type });
     // phones and tablets have a sheet for sending things
     if (navigator.canShare && matchMedia("(pointer: coarse)").matches && navigator.canShare({ files: [f] }))
       try {

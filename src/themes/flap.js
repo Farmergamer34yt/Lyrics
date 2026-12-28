@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Theme: Departure board. Little flaps rattle until the line stands there
 Ways.put("flap", {
   come: "cut",

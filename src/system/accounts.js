@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Accounts that say what plays on another device: Spotify, Last.fm, ListenBrainz
 // ---------- accounts ----------
 // The players of this computer need no account. These three are for music that plays somewhere else: on a phone, on a TV, on a

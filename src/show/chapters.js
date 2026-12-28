@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Chapters: how the mood changes inside a song
 // ---------- chapters: how the mood moves through one song ----------
 // Every part of a song is judged by its words, by how fast it is sung and, once the song has been heard,

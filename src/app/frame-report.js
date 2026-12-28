@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // How fast the show runs on this computer, as a text to send along with a question
 // ---------- the last minutes in numbers ----------
 var FrameReport = {

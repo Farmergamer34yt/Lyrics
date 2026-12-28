@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Two words that meet in a line and make something bigger
 // two keywords close together make something neither makes alone
 var Combos = [

@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // How heavy each picture is for the computer (measured)
 // how much work each picture is, 1 = the middle one. Measured; the levels Potato and Low only use light ones
 var StyleCost = {

@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // What all games have in common over the days: points that add up to a level, goals for every song, and the challenge of the day
 var Club = {
   NAMES: [

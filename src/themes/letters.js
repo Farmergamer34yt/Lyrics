@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Small pictures the themes share
 // ---------- the eight themes the app always had, drawn anew ----------
 // a person for the background of a theme

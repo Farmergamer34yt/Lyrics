@@ -1,4 +1,5 @@
 #!/bin/sh
+# Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 # Installs Lyrics for you alone, without an administrator.
 #
 #   ./install.sh               into ~/.local

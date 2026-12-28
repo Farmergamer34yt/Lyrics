@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Hears which word is being sung
 // ---- Auto sync: the Mac listens to the song, finds every word that is sung and moves the lyrics onto the singing.
 // Everything stays on the computer. sync/lyricsync (see lyricsync.c) does the listening; this part turns lyrics into sounds,

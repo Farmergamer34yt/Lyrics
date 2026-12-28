@@ -1,3 +1,4 @@
+# Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 """Makes the files for a release. Works on Windows and on Linux, with the same result:
 
     dist/Lyrics-Windows-setup.exe      the installer

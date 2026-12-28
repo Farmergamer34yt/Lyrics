@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Moods: colors, looks and pace
 var MoodRides = {
   christmas: ["sleigh", "train", "balloons"],

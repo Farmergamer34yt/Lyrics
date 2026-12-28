@@ -1,3 +1,4 @@
+/* Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE. */
 /* ---------- the bar, the menu, the home screen. One idea: words fill with colour like a sung line ---------- */
 @property --k4 {
   syntax: "<number>";
@@ -884,6 +885,7 @@ body.menu4 .name4 {
   top: 50%;
   transform: translate(-50%, -50%);
   width: min(520px, calc(100vw - 40px));
+  box-sizing: border-box;
   max-height: 88vh;
   overflow-y: auto;
   background: rgba(10, 6, 16, 0.9);

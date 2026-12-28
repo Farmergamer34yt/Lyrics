@@ -1,3 +1,4 @@
+# Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 """Builds Lyrics.app on this Mac and puts it into the Applications folder. Started by install.py in the main folder.
 
     --no-open    do not open the app afterwards

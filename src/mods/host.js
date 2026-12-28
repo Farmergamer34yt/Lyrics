@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Mods: finds them, switches them on and off, tells them what happens, and keeps their mistakes away from the show
 // A mod is a folder with a mod.json. How to make one: docs/MODDING.md, and the template in mods/template.
 var Mods = {

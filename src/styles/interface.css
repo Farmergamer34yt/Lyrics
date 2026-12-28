@@ -1,3 +1,4 @@
+/* Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE. */
 /* ---------- the menu, the bar and the home screen ----------
    Deep plum, cream letters, one pink. The names stay quiet; what moves is the song: its title fills with color as it is sung. */
 :root {
@@ -56,6 +57,19 @@ body.menu4 .bar4 { opacity: 0 !important; pointer-events: none !important; }
 :is(.bar4-nav, .mn4, .hm4-lists) i > svg { display: block; width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .bar4-nav i > svg { width: 17px; height: 17px; }
 .bar4-nav button > i:not(:has(svg)) { display: none; }
+/* in a game: a small dock in a corner where nothing else is, and gone while a screen has buttons of its own */
+.dock78 .bar4 { left: auto; right: 14px; top: 14px; bottom: auto; width: auto; gap: 6px; padding: 6px 8px; border-radius: 99px; transform: translateY(-12px); }
+.dock78.low78 .bar4 { top: 84px; }
+body.dock78.awake .bar4.on, .dock78 .bar4.on:hover, .dock78 .bar4.on:focus-within { transform: none; }
+.dock78 .bar4-song, .dock78 .bar4-seek, .dock78 .bar4 .full5 { display: none; }
+.dock78 .bar4-tr button, .dock78 .bar4-tr button:nth-child(2) { width: 34px; height: 34px; }
+.dock78 .bar4-nav button { padding: 8px 11px; border-radius: 99px; }
+.busy78 .bar4, body.busy78 > .syncbar { opacity: 0 !important; pointer-events: none !important; visibility: hidden; }
+@media (max-width: 760px) { .dock78 .bar4 { right: 8px; top: 8px; } .dock78.low78 .bar4 { top: 116px; } .dock78 .bar4-nav span { display: none; } .dock78 .bar4-nav button { padding: 8px; } }
+body.done7 .pause7 { visibility: hidden; }
+/* beside the list of all the words */
+@media (min-width: 1180px) { body:has(.tx76.on) .bar4 { left: calc((100vw - 430px) / 2); width: min(880px, calc(100vw - 470px)); } }
+@media (max-width: 1179px) { body:has(.tx76.on) .bar4 { opacity: 0 !important; pointer-events: none !important; } }
 @media (max-width: 760px) { .bar4 { gap: 10px; bottom: 12px; } .bar4-nav button:not(.key) { display: none; } }
 @media (max-width: 430px) { .bar4-song em, .bar4-tr button:nth-child(1), .bar4-tr button:nth-child(3) { display: none; } }
 
@@ -347,3 +361,24 @@ body.menu4 .hm4-lists { opacity: 0; visibility: hidden; }
 /* the small games: the score can be read on any picture, and their buttons look like the others */
 .hud4 { padding: 12px 18px 12px 16px; border-radius: 16px; background: rgba(23, 17, 29, 0.78); left: 22px !important; top: 20px !important; }
 .hud4 .pts { font-size: 48px !important; }
+
+/* ---- a picture of a line ---- */
+.lc78 { position: fixed; inset: 0; z-index: 100010; display: grid; place-items: center; background: rgba(10, 6, 14, 0.72); font-family: -apple-system, "SF Pro Text", system-ui, "Segoe UI", sans-serif; color: var(--ink77); }
+.lc78-in { display: grid; grid-template-columns: minmax(0, 1.15fr) 340px; gap: 28px; width: min(960px, calc(100vw - 32px)); max-height: calc(100vh - 32px); box-sizing: border-box; padding: 24px; border-radius: 20px; background: var(--bg77); overflow: auto; }
+.lc78-pic { display: grid; place-items: center; min-height: 0; }
+.lc78-pic canvas { max-width: 100%; max-height: min(620px, calc(100vh - 90px)); border-radius: 10px; }
+.lc78 h2 { margin: 0 0 4px; font: 400 26px/1.1 "LX Poster", Impact, sans-serif; }
+.lc78 h3 { margin: 16px 0 8px; font-size: 13.5px; font-weight: 650; color: var(--soft77); }
+.lc78-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 8px; }
+.lc78-row.end { margin: 22px 0 0; }
+.lc78 button { font: inherit; color: inherit; border: 0; cursor: pointer; }
+.lc78 button:disabled { opacity: 0.4; cursor: default; }
+.lc78 .btn4 { padding: 8px 13px; border-radius: 10px; background: var(--card77b); font-size: 13.5px; font-weight: 600; }
+.lc78 .btn4:hover { background: #40334d; }
+.lc78 .btn4[aria-pressed="true"] { background: var(--ink77) !important; color: var(--bg77) !important; }
+.lc78 .btn4.pk { background: var(--pink77); color: #fff; }
+.lc78 .lc78-c { width: 36px; height: 36px; padding: 0; border-radius: 50%; }
+.lc78 .lc78-c[aria-pressed="true"] { outline: 3px solid var(--ink77); outline-offset: 2px; }
+.lc78 button:focus-visible { outline: 3px solid #ffd23f; outline-offset: 2px; }
+@media (max-width: 760px) { .lc78-in { grid-template-columns: 1fr; gap: 14px; padding: 16px; } .lc78-pic canvas { max-height: 38vh; } }
+.about9 .logo78 svg { display: block; width: 54px; height: 54px; }

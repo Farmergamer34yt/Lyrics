@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Loads the letters one after the other
 // ---------- letters, from files ----------
 {

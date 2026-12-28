@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Turns the heard sound into notes for the games
 // ---- from the moments of a song (words, drums, bass, lead) to notes on five lanes
 const CHART = (() => {

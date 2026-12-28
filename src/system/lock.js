@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Keeps the way to the computer to the app itself. This has to stay the first part of the app
 // The window around the page can run commands on this computer. It only listens to messages that carry a key, and it hands that key
 // to the page once, before anything else runs. It is taken here and wiped from the page, so code from a mod never sees it.

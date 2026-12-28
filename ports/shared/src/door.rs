@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 //! The way back from a page where somebody signs in to a music service. The page of the service sends the browser to
 //! `http://127.0.0.1:8943/callback?...`, and this small server picks up the address. It answers this computer only, one
 //! time, and only while somebody is signing in. What the address is worth is decided by the page, which knows what it asked for.

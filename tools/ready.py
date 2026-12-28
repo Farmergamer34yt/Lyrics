@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 """Finished packages in dist/, and whether they still belong to the code in this folder.
 
 The download of this project can bring packages along, so that nobody has to wait for them or needs a compiler. The file

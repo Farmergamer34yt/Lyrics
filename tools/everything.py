@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 """Writes docs/EVERYTHING.md: all guides in one file, for reading, searching and printing.
 
     python3 tools/everything.py            writes it again. Do this after changing a guide

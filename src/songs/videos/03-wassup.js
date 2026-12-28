@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // 3. WASSUP: a lost video game from 2003. Spy drone, night street with a hopping truck, the purple kingdom, abduction chart
 Songs.wassup = () => {
   const BLK = "#10131f",

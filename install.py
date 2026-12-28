@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 """Installs Lyrics on the computer it runs on, for you alone. No administrator is needed.
 
     python3 install.py               install it. A finished package in dist/ is used, otherwise it is built from this folder

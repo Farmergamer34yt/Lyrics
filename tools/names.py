@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 """Writes the two lists of the guide: docs/names.md (every name that mods and settings can use, taken from the running app)
 and docs/parts.md (every part of the app that a mod can change, taken from the source).
 
@@ -93,6 +94,7 @@ def parts_page():
         if not found:
             continue
         folder, file = n.split("/", 1)
+        text = text.replace(build.CREDIT + "\n", "", 1)
         first = text.lstrip().split("\n", 1)[0]
         about = first.lstrip("/ ").replace("|", "\\|").strip() if first.startswith("//") else ""
         folders.setdefault(folder, []).append(f"| `{file}` | {about} | {', '.join(f'`{x}`' for x in found)} |")

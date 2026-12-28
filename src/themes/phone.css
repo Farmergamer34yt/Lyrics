@@ -1,3 +1,4 @@
+/* Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE. */
 .w6-phone .glow { position: absolute; inset: 0; background: radial-gradient(ellipse 62u 78u at 50% 52%, rgba(6,3,14,.72), rgba(6,3,14,.34) 60%, rgba(6,3,14,.12) 100%); }
 .w6-phone .ph { position: absolute; left: 50%; top: 50%; width: 47u; height: 96u; box-sizing: border-box; padding: 1.1u; border-radius: 7.4u; background: linear-gradient(135deg, #6a6d78, #1d1e25 22%, #0c0d12 60%, #54565f); box-shadow: 0 0 0 .22u #000, 0 6u 14u rgba(0,0,0,.6), 0 0 26u color-mix(in srgb, var(--a) 34%, transparent); will-change: transform; }
 .w6-phone .scr { position: relative; height: 100%; border-radius: 6.3u; overflow: hidden; display: flex; flex-direction: column; background: radial-gradient(120% 60% at 15% 100%, color-mix(in srgb, var(--a) 26%, transparent), transparent), radial-gradient(110% 60% at 95% 12%, color-mix(in srgb, var(--b) 22%, transparent), transparent), #0b0b11; }

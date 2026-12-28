@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // The library every moving picture uses, and how one picture turns into the next
 // ---------- generation styles: the picture behind the words ----------
 // Every style is one small shader. Uniforms: T time, B beat, E energy, L bass, N beats so far, D drop,

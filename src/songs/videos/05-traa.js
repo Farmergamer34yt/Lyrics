@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // 5. TRAA: a 1978 airbrushed album sleeve. Mirror-ball moon, a moving truck in orbit, a piano on the horizon, polo on Saturn's rings
 Songs.traa = () => {
   const PLUM = "#2a0b34",

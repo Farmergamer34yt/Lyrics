@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 """Puts the app together. Needs nothing but Python 3.
 
     python3 build.py            build it: web/ is then the whole app, ready to be opened
@@ -17,6 +18,7 @@ import glob, hashlib, json, os, re, subprocess, sys, time
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(ROOT, "src")
 WEB = os.path.join(ROOT, "web")
+CREDIT = "// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE."  # the first line of every file. app.js says it once
 MADE = ("app.js", "mods.js", "sw.js")  # written by this script, never by hand
 
 
@@ -90,7 +92,7 @@ def style(name):
 
 def include(m):
     names = re.findall(r'"([^"]+)"', m.group(1))
-    text = "\n".join(style(n).strip("\n") for n in names) + "\n"
+    text = ("\n".join(style(n).strip("\n") for n in names) + "\n").replace(CREDIT.replace("//", "/*") + " */\n", "")
     return json.dumps(re.sub(r"\n\s*", "\n", text), ensure_ascii=False).replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
 
 
@@ -123,7 +125,7 @@ def part(name):
     path = os.path.join(SRC, name)
     if not os.path.exists(path):
         raise Trouble(f"src/{name} is in parts.txt, but the file is missing")
-    text = read(path)
+    text = read(path).replace(CREDIT + "\n", "", 1)
     text = re.sub(r'\binclude\(((?:"[^"]+",?\s*)+)\)', include, text)
     text = re.sub(r'^([ \t]*)//@ include "([^"]+)"[ \t]*$', splice, text, flags=re.M)
     text = re.sub(r"^[ \t]*//@ parts[ \t]*$", lambda m: table(), text, flags=re.M)
@@ -131,7 +133,7 @@ def part(name):
 
 
 def app():
-    head = f"/* Lyrics {version()} | put together by build.py from the files in src/ | see NOTICES.txt */\n"
+    head = f"/* Lyrics {version()} | made by Joriel Fairbanks | MIT License | put together by build.py from the files in src/ | see NOTICES.txt */\n"
     return head + "(() => {\n" + f'const VERSION = "{version()}", REPO = "{repo()}";\n' + "".join(part(n) for n in parts()) + "})();\n"
 
 

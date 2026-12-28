@@ -1,3 +1,4 @@
+# Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 # Looks once a month for new versions of the steps in .github/workflows, and opens a pull request for them
 version: 2
 updates:

@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Parts for landscapes: hills, trees, houses, water
 var seeded = (e) => {
   let t = (e * 99991) % 2147483647 || 1;

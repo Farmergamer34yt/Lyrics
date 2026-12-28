@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // The people on stage
 // ---------- people on the stage: players and dancers, drawn from a handful of joints ----------
 // One unit is the height of a person, 0,0 is the floor between the feet, y goes up as it gets smaller.

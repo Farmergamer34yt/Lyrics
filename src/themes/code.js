@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Theme: Code. Typed into an editor, letter by letter, and run line by line
 Ways.put("code", {
   n: "Code",

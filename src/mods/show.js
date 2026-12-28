@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // A show of its own for one song, made by a mod: sections that begin at a second, each with something to draw
 var ModShow = {
   list: {},

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 """The text for a release: what is new, from CHANGELOG.md, and which file is for whom."""
 import os, re, sys
 

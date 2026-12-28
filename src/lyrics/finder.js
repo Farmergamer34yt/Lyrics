@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Finds the words of a song
 // ---------- lyrics: the person's own script if there is one, otherwise the open LRCLIB library ----------
 var LyricFinder = {

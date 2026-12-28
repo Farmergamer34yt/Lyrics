@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Auto sync: puts every word at the moment it is sung
 const SYNC = (() => {
   const STORE = "lyr_sync",

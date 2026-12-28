@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // 12. FRAUD: printed like money, investigated like a crime. A banknote, a lie detector, a confession, snakes, the red-string board, bad copies
 Songs.fraud = () => {
   const GR = "#0f3b2c",

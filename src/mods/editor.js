@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // The editor for mods: the files on the left, the text on the right. Saving runs the mod right away
 var Editor = {
   m: null,

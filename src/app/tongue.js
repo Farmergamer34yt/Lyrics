@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // The app in another language: exchanges the texts of menus and games, never the words of a song
 // A mod brings a list { "Now playing": "...", "{} songs": "..." }. {} stands for a number or a name.
 var Tongue = {

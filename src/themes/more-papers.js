@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Themes: Postcard, Treasure map, Blueprint, Recipe, Ticket, Crossword
 Ways.put("postcard", {
   n: "Postcard",

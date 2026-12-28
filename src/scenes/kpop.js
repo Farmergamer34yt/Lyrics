@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // What words set off in K-pop songs
 // ---------- K-pop scenes: words in English and Korean set them off ----------
 var KF = "'Black Han Sans','Do Hyeon','Apple SD Gothic Neo','Malgun Gothic','Noto Sans CJK KR','Noto Sans KR',sans-serif";

@@ -1,3 +1,4 @@
+/* Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE. */
 @property --a { syntax: "<color>"; inherits: true; initial-value: #ff75a0; }
 @property --b { syntax: "<color>"; inherits: true; initial-value: #7a5cff; }
 @property --c { syntax: "<color>"; inherits: true; initial-value: #ffd36b; }

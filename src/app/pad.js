@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Controllers outside of the games: they walk through the menu, the home screen and every question
 // ---------- what the buttons of a controller are called ----------
 var PadName = {

@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // What happens once at the start
 var startUp = () => {
   (Bar.build(),

@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Hears which instruments are playing
 // ---------- what the listener hears, second by second: instruments, kind of music, feeling ----------
 var Ears = (() => {

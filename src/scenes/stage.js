@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Runs the scenes: which word starts which, and how many at once
 var StageWords = Object.fromEntries(Object.keys(Stage).map((k) => ["s_" + k, Stage[k].w || ""]));
 var StageFx = Object.fromEntries(

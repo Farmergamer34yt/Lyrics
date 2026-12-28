@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Everything in one file: settings, scores, timings, songs and mods. For another computer, or for a rainy day
 var Backup = {
   FILE: "backup.json",

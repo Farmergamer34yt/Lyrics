@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // 7. HOODED: ink and one red. Rooftops under a blood moon, a V12 in the rain, the kitchen, a hall of mirrors, the top
 Songs.hooded = () => {
   const INK = "#060608",

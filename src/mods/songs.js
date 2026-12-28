@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Songs that came with a mod or a pack: their notes for Hit the beat, their words, their look, and how to play exactly this song
 var Songs = {
   list: [],

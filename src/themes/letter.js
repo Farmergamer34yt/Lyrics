@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Theme: Letter. Written by hand with a fountain pen, by candlelight
 Ways.put("letter", {
   come: "up",

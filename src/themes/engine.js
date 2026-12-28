@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Themes for the words: a chat, a newspaper, a karaoke room. This is the engine
 // ---------- word themes: whole little worlds in which the words show up ----------
 // A theme gets the lines of one part of the song and hears when a line, a word or a letter is due.

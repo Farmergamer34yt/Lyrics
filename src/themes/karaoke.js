@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Theme: Karaoke room. Two lines on the big screen and a ball that bounces along
 Ways.put("karaoke", {
   n: "Karaoke room",

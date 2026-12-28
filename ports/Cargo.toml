@@ -4,6 +4,7 @@ resolver = "2"
 members = ["shared", "linux", "windows"]
 
 [workspace.package]
+authors = ["Joriel Fairbanks"]
 version = "0.0.0" # the version of the app is in ../VERSION
 edition = "2021"
 rust-version = "1.92"

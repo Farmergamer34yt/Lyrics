@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // The word "Lyrics" inside of a mod: everything a mod can use. Written down for people in docs/MODDING.md
 var LyricsFor = (m) => {
   if (m.api) return m.api;

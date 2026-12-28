@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Where the music comes from: players on this computer, players in the browser, the demo
 // ---------- where the music comes from: the Spotify and Music apps, a player in the browser, or the demo ----------
 // What runs inside the tab of a music site. It only reads what is playing and presses play, pause, next or a spot on the time line.

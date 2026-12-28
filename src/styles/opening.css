@@ -1,3 +1,4 @@
+/* Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE. */
 #w .cam .shot.left { left: 9.5vw; right: 4vw; } #w .cam .shot.right { right: 9.5vw; left: 4vw; }
 #w .ls .cam .shot.stay6 { transition: translate .36s cubic-bezier(.25,1.15,.4,1), scale .36s cubic-bezier(.25,1.15,.4,1), opacity .26s ease; opacity: .74; transform-origin: 50% 50%; pointer-events: none; } #w .ls .cam .shot.stay6.gone6 { opacity: 0; transition-duration: .2s; } #w .ls .cam .shot.stay6:not(.up6) { opacity: 0; } #w .ls .cam .shot.stay6 .w { transition: none; }
 #w .ls .titleseq.titleseq.t4 { animation-duration: var(--tl, 5.2s); } #w .ls.way-soon .titleseq { opacity: 0 !important; transition: opacity .3s; } #w .ls.way-soon .lb { transform: scaleY(0); transition: transform .6s cubic-bezier(.4,0,.2,1); }

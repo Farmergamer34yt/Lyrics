@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // 4. JERKK: a photocopied street zine. Stickers, denim, marker pen, subway cars, everybody jerking
 Songs.jerkk = () => {
   const BLK = "#101010",

@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // The card that says what is being made while a song starts
 // ----- the generator card: what is being found out about the song that just started
 var GeneratorCard = {

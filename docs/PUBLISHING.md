@@ -248,4 +248,4 @@ You may change it, give it another name and publish it ([LICENSE](../LICENSE)). 
 
 1. Change `ID` in `ports/common.py`, so that both apps can live on one computer.
 2. Keep `LICENSE` and both `NOTICES.txt`. The parts that others have made ask for it.
-3. Replace the icon: `ports/icon.png`, `ports/windows/lyrics.ico`, `ports/linux/icons/`, `web/icon-*.png`.
+3. Change the icon: draw a new `ports/icon.svg` and run `python3 tools/icon.py`. It makes every size for the app, the website and all three systems.

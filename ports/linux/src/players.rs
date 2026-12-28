@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 //! What is playing. On Linux nearly every player and every browser tells the session bus about it (MPRIS).
 use dbus::arg::{prop_cast, PropMap, RefArg};
 use dbus::blocking::stdintf::org_freedesktop_dbus::Properties;

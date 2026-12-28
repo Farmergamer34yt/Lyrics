@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Game: Orbit. A record turns in the middle, the words fly in from all sides, and a shield on its edge catches them when they are sung
 Arcade.put("orbit", {
   n: "Orbit",

@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // K-pop concepts, rides and landscapes
 // ---------- K-pop: every song gets a concept, the way a comeback has one ----------
 var KpopConcepts = {

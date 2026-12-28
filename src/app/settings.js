@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Page: Settings
 // ---------- settings in tabs, with a search, a graphics page and a K-pop page ----------
 Object.assign(Options, {
@@ -392,12 +393,51 @@ var SettingsTabs = {
   ],
 };
 // what is new in this version, on the page About and once on the home screen
+var LOGO = () =>
+  `<svg viewBox="0 0 512 512"><rect width="512" height="512" rx="116" fill="#ff4f7d"/><path fill="#fff6ea" transform="translate(170 322)" d="${LineCard.MARK}"/><path fill="#1b1022" transform="translate(342 322)" d="${LineCard.MARK}"/></svg>`;
 var News = {
   list: [
-    ["A new look for everything around the show", "A quiet menu with a small player, cards, switches, and rare settings folded away. On phones, too."],
+    [
+      "Hit the beat in 3D",
+      "Notes with a body, from cubes to rubber ducks. Roads that bend, climb and turn over, and a world beside them.",
+      "Games",
+    ],
+    [
+      "32 new skins",
+      "48 in all, with new shapes, roads, colors, pads, tails and hits. Surprise me picks one, or mixes everything.",
+      "Games",
+    ],
+    [
+      "Nothing is covered anymore",
+      "In a game the bar is a small dock in a free corner, and it steps aside when a screen has buttons of its own.",
+    ],
+    [
+      "Notes that wander",
+      "In Hit the beat they can drift, switch lanes, grow or blink on their way. And every hit can make a sound.",
+      "Games",
+    ],
+    [
+      "Colors for the other games",
+      "Cut the words, Night ride, Word tower and Orbit take any set of colors, and you choose what to collect.",
+      "Games",
+    ],
+    ["A picture of a line", "P turns the words that are sung into a small poster, to keep or to send."],
+    ["Always calm", "Leaves out flashes and shakes in the show, too. It is on the page Games, under Effects.", "Games"],
+    ["A new icon", "Two marks of a quote. They are two notes as well."],
+  ],
+  // from the versions before
+  past: [
+    [
+      "A new look for everything around the show",
+      "A quiet menu with a small player, cards, switches, and rare settings folded away. On phones, too.",
+    ],
     ["Two new games", "Word tower: let go of every word in time. Orbit: catch the words around a record.", "Games"],
     ["More in every game", "Extras, fever, three goals for every song, a challenge every day, and one level for all of them.", "Games"],
-    ["20 more themes for the words", "A jukebox, a treasure map, paper lanterns, a crossword, cross stitch, the beach. 48 in all.", "Styles"],
+    [
+      "20 more themes for the words",
+      "A jukebox, a treasure map, paper lanterns, a crossword, cross stitch, the beach. 48 in all.",
+      "Styles",
+    ],
     ["Themes in Hit the beat", "They play on a screen above the road. T switches them on and off."],
     ["The demo songs have music", "Written for this app, with notes for Hit the beat."],
     ["Better words", "The right song is found more often, and leftovers of lyrics files stay out of the show."],
@@ -432,6 +472,7 @@ var News = {
     ["Calm while you play", "What shakes, flashes or gets in front of a game is left out."],
     ["Controllers everywhere", "In every menu too, not only in the games."],
   ],
+  rows: (l) => l.map(([a, b, page]) => settingRow(a, b, page && button("Open", () => ((Menu.page = page), Menu.show())))),
   fresh: () => Store("lyr_seen") !== VERSION,
   seen: () => Store("lyr_seen", VERSION),
   open: () => ((Menu.tab5 = "About"), Menu.open("Settings")),
@@ -439,11 +480,12 @@ var News = {
 SettingsTabs.About = () => {
   News.seen();
   return [
-    H("div.about9", {}, H("b", {}, "Lyrics"), H("span", {}, "Version " + VERSION)),
-    H("p", {}, "Turns the music you play into a show of words."),
+    H("div.about9", {}, H("i.logo78", { html: LOGO(), "aria-hidden": "true" }), H("b", {}, "Lyrics"), H("span", {}, "Version " + VERSION)),
+    H("p", {}, "Turns the music you play into a show of words. Made by Joriel Fairbanks."),
     Updates.row(),
     H("h2", {}, "New in this version"),
-    News.list.map(([a, b, page]) => settingRow(a, b, page && button("Open", () => ((Menu.page = page), Menu.show())))),
+    News.rows(News.list),
+    fold("From the versions before", News.rows(News.past)),
     Updates.links(),
     H("h2", {}, "Made with"),
     H(

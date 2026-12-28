@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Pictures for K-pop
 // ---------- the option lists grow ----------
 // ---------- K-pop pictures: stages, streets, sets and patterns ----------

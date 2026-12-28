@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Palettes, combos and small shapes that came later
 // ---------- small things that need the rest of the app to be there ----------
 Object.assign(PALETTES, {

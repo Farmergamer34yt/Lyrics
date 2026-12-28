@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // The small bar for the timing of the words
 var syncBar = document.createElement("div");
 syncBar.className = "syncbar";

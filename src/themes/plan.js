@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Which theme fits which song and which line
 // ---------- which theme fits where ----------
 // g genres, m moods, e how much energy, no = never there, say = words that call it

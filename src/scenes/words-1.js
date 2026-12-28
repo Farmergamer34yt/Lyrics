@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // What single words can set off, first set
 var Stage = {
   nuke: {

@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // More things a mod can add: effects, rides, visualizers, musicians, genres, moods, players, places for words, languages, keys and buttons
 // what mods have added besides the lists of choices
 var ModShelf = { keys: [], buttons: [], players: [], lyrics: [] };

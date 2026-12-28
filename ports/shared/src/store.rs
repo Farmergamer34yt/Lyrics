@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 //! Folders and files: the settings of the window, mods and songs, packs that were opened, pictures of the show.
 use crate::page::inside;
 use base64::{engine::general_purpose::STANDARD, Engine};
@@ -246,9 +247,14 @@ pub fn inbox(f: &Folders) -> Value {
 }
 
 /// A finished pack goes to the Downloads folder. Gives the file.
+/// A picture of a line that somebody wants to keep.
+fn picture_name(n: &str) -> bool {
+    n.strip_suffix(".png").is_some_and(|n| pack_name(&format!("{n}.lyrpack")))
+}
+
 pub fn give(f: &Folders, name: &str, data: &str) -> Result<PathBuf, String> {
-    if !pack_name(name) {
-        return Err("That is not a name for a pack".into());
+    if !pack_name(name) && !picture_name(name) {
+        return Err("That is not a name for a pack or a picture".into());
     }
     let to = f.downloads().join(name);
     put(&to, &STANDARD.decode(data).map_err(|e| e.to_string())?)?;
@@ -294,6 +300,7 @@ mod tests {
 
     #[test]
     fn packs_have_sane_names() {
+        assert!(picture_name("Lyrics Paper Lanterns.png") && !picture_name("../x.png") && !picture_name("x.sh") && !picture_name(".png"));
         assert!(pack_name("Paper Rocket.lyrpack") && !pack_name("../x.lyrpack") && !pack_name("x.exe") && !pack_name("a\\b.lyrpack"));
     }
 }

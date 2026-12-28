@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 //! The window, the small symbol next to the clock, the keys that work everywhere, and everything the page asks for.
 /// Prints a line. (`println!` stops the whole program when nobody reads what it prints, as in `lyrics --check | head`)
 macro_rules! say {

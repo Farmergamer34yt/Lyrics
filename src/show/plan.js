@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // The plan of a song: which picture, lettering, colors and rides when
 var OldScenes = ["tunnel", "liquid", "sunset", "warp", "kaleido", "galaxy", "lava", "cityblocks", "rainy", "clouds"];
 var StyleIds = OldScenes.concat(Object.keys(Styles).filter((k) => !OldScenes.includes(k)));

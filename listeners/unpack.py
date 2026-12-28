@@ -1,3 +1,4 @@
+# Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 # writes model.bin and ears.bin, which the listeners need outside a browser, next to this file
 import base64, os
 HERE = os.path.dirname(os.path.abspath(__file__))

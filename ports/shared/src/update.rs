@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 //! A newer version from inside of the app, without a browser and without a terminal. It gets the file for this computer from the
 //! releases of the project, compares it with the published checksum, and hands it to whatever installs programs here.
 //!

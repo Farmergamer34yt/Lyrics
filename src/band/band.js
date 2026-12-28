@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // The band on stage: who stands where and what they do
 // ---------- the band: what plays in the song stands on a stage behind the words and behind the games ----------
 var Band = (() => {

@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // The show director: moves, combos, crowd, drops, party games
 var makeExtra = (root, S) => {
   let cam = root.querySelector(".cam"),

@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // The home screen
 // ----- home: nothing is playing, so the generator shows what it can do
 var Home = {
@@ -141,7 +142,7 @@ var Home = {
         Updates.found && [`Lyrics ${Updates.found.v} is ready`, "Update", Updates.show],
         Updates.fresh && ["A newer version is here", "Open it", () => location.reload()],
         off && ["Listening is off, so nothing moves to the beat", "Switch it on", () => ((Menu.tab5 = "Sound"), Menu.open("Settings"))],
-        News.fresh() && [`New in version ${VERSION}: more games, more themes, a new look`, "See it all", News.open],
+        News.fresh() && [`New in version ${VERSION}: Hit the beat in 3D, 32 more skins, pictures of a line`, "See it all", News.open],
       ].filter(Boolean);
     Home.lists.replaceChildren(
       H(

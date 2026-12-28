@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 """Puts this folder on GitHub: the code, the website, and a release for macOS, Windows and Linux. A project that is there
 already is repaired.
 

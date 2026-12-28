@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // ears: names what is playing. Instruments, kinds of music and moods, one answer for every second of a song.
 // The network is YAMNet (Google, Apache License 2.0), a small MobileNet that learned the names of sounds from two million recordings.
 // Everything runs on this computer. Usage: ears <model file> <job file>

@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Draws the moving pictures on the graphics card
 // ---------- the picture engine: draws a style, turns one into the next, adds glow and film look on fast computers ----------
 var GenDown = `precision mediump float; uniform sampler2D x; uniform vec2 R; uniform float k;

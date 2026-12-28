@@ -596,7 +596,7 @@ Play a song in any player. Lyrics finds out what is on, looks up the words, list
 
 1. Open **Menu**, **Players** once and press **Link** next to the service you use. [Link your players](#link-your-players) has the details for every system.
 2. Start a song. After a few seconds the title appears, and then the first line.
-3. Move the mouse: a bar with the controls comes up at the bottom. **Menu** has everything else.
+3. Move the mouse: a bar with the controls comes up at the bottom. **Menu** has everything else. In a game the bar is a small dock in a corner.
 4. Let it play to the end. The first time, Lyrics listens to all of it and learns when each word is sung. The next time every word sits exactly.
 
 ### Keys in the show
@@ -614,6 +614,7 @@ Play a song in any player. Lyrics finds out what is on, looks up the words, list
 | `T` | tap the beat, four times or more |
 | `V` | the next visualizer |
 | `C` | the crowd in front |
+| `P` | [a picture of the line](#pictures-and-clips) that is sung |
 | `A` | all the words on one side, [see below](#all-the-words) |
 | `←` `→` | five seconds back or on. With `Shift` the song before, or the next one |
 | `↑` `↓` | larger or smaller words |
@@ -753,6 +754,10 @@ If it stutters, look at the *frame rate* and the *sharpness of the picture* firs
 4. Wrong words? **Look for other lyrics** shows what else the library has.
 
 ### Pictures and clips
+
+`P` makes a small poster of the line that is sung. Choose the line, up to three of them, a lettering, colors and a shape: square, tall for a phone, or wide. **Save the picture** puts it into your *Downloads*. On a phone it opens the sheet for sending.
+
+![A line of a song as a small poster](pictures/line.jpg)
 
 **Save what you see** under Settings, Window takes a picture. On a Mac it also records clips with sound. They land in *Movies, Lyrics Clips* on a Mac and in *Pictures, Lyrics* on other systems.
 
@@ -1047,7 +1052,7 @@ Two things have to be on for the notes to fit: **Listen to the music** and **Aut
 
 No music at hand? The demo song on the home screen has notes for every game.
 
-**Effects** on the same page decides how calm it is while you play. *Calm* leaves out what shakes, flashes or turns the picture.
+**Effects** on the same page decides how calm it is while you play. *Calm in games* leaves out what shakes, flashes or turns the picture. *Always calm* does that in the show, too. It is meant for everybody whom flashes bother.
 
 ### Levels, goals and the challenge of the day
 
@@ -1139,6 +1144,7 @@ You can play the whole mix, or only the vocals, the drums, the bass or the lead.
 | Wrong presses | break the streak, so no more mashing | +10% |
 | Notes | fade out early, or appear late | +6% |
 | Cover the road | hides the far end, from 30% on | +4% |
+| On the way | notes that drift, switch lanes, grow or blink before they arrive. They always end up in their lane | +5% |
 | Lanes | mirrored, or shuffled every time | |
 | The song ends | never, when the crowd leaves, or on the first miss | |
 | Goal | beat my best, 90%, 95%, full combo, five stars. When it is missed, the song can start over by itself | |
@@ -1154,7 +1160,30 @@ You can play the whole mix, or only the vocals, the drums, the bass or the lead.
 
 #### Looks
 
-**Skins** has 16 finished ones and every part by itself: 12 shapes of notes, 10 roads, 16 sets of colors and your own, 8 kinds of hits, 9 letterings, and the size, slope and width of the road. Four looks can be saved, and **Copy this look** turns yours into a short text for a friend. A [mod](#skins-for-hit-the-beat) can add more.
+![A 3D skin: cubes, a city and a road with neon lines](pictures/beat-3d.jpg)
+
+Open **Settings, skins and more**, **Skins**. The road next to it shows every choice right away.
+
+| Part | What is in it |
+|---|---|
+| Skins | 48 finished ones. **Surprise me** picks one, **Mix everything** throws the dice for every part. *Every song* gives you a new skin with every song |
+| 3D | notes with a body, how they turn, where the road goes, where you look from, what stands beside the road, and 3D glasses |
+| Notes | 25 flat shapes, 6 kinds of tails for long notes, the size, and words on the notes |
+| Road | 22 roads, 6 kinds of pads, width, slope, height and darkness |
+| Colors | 31 sets, and your own |
+| Hits | 16 kinds of hits, what a long streak does to the road, and a sound for every hit |
+| Screen | 17 letterings, and what else is on the screen |
+| Saved | eight looks of your own. **Copy this look** turns yours into a short text for a friend |
+
+**In three dimensions**
+
+- **Notes with a body:** cubes, dice, cut gems, crystals, pyramids, balls, donuts, stars, hearts, drums, coins, rockets, rubber ducks, cats, planets and speakers. The ring on the road shows where they stand, so they are as easy to time as flat ones.
+- **The road** can run in long bends, hairpins, hills, like a roller coaster or a corkscrew, or float. At the pads it always stays put. **How far** makes it gentle or wild.
+- **You look from** the usual place, low, from above, from the left or the right, or drift from side to side.
+- **Beside the road** there is room for a city, pillars of light, arches, a tunnel, speaker towers, crystals, dancing blocks, a forest, outer space or candy canes. They move with the beat.
+- **3D glasses:** with paper glasses that have a red and a cyan side, the road and the notes stand out of the screen. This draws everything twice.
+
+A [mod](#skins-for-hit-the-beat) can add more skins. On a slow computer straight roads with nothing beside them are the lightest.
 
 #### Themes for the words
 
@@ -1240,6 +1269,10 @@ A record turns in the middle, and the words fly at it from every side. Turn the 
 | Turn | the mouse, a finger, `←` `→`, or a stick |
 | On the beat | press `Space`, click or press a button in the moment a word arrives: more points |
 | Stones | let them pass. They cost energy when they hit the shield |
+
+### The look of these four games
+
+*Cut the words*, *Night ride*, *Word tower* and *Orbit* share two choices on their page: **Colors**, from the song or any set of Hit the beat, and **Things to collect**, golden notes or something with a body, like coins or ducks.
 
 ### Fill the gaps
 
@@ -1733,6 +1766,19 @@ b12    1+4
 
 Five colors, one for each lane. In a note picture the color of its lane shines through wherever the picture is clear.
 
+The rest of the look can come along as well, with the names that the page *Skins* in the game shows:
+
+| Name | What it is | For example |
+|---|---|---|
+| `shape`, `road` | a flat shape and a road of the app, when you have no pictures | `"Crowns"`, `"Lava"` |
+| `body` | notes with a body | `"Rubber ducks"` |
+| `turns`, `hops` | how they move | `"On the beat"`, `"On"` |
+| `way`, `view` | where the road goes, and where you look from | `"Roller coaster"`, `"Low"` |
+| `beside` | what stands beside the road | `"City"` |
+| `pads`, `tails`, `streak` | the pads, long notes, and what a long streak does | `"3D buttons"`, `"Chain"`, `"Burning rails"` |
+
+A name that does not exist is told on the page *Mods*, together with all that do.
+
 ### Settings that come with the mod
 
 ```
@@ -1936,7 +1982,7 @@ These hold a list of things. Fields that nearly all of them know: `name`, `genre
 | `genres` | `name`, `stores`, `like`, `moods`, `colors`, `rides`, `effects`, `moves`, `meanings` |
 | `moods` | `name`, `like`, `energy`, `brightness`, `speed`, `words`, `colors`, `hue` |
 | `themes` | `file`, `style`, `words` that call for it, `come` (how it appears), `tall` |
-| `skins` | `name`, `colors`, `shape`, `notePicture`, `road`, `roadPicture`, `hits`, `font`, `glow` |
+| `skins` | `name`, `colors`, `shape`, `notePicture`, `road`, `roadPicture`, `hits`, `font`, `glow`, `body`, `turns`, `hops`, `view`, `way`, `beside`, `pads`, `tails`, `streak` |
 | `songs` | the folder of a song, or its fields: `title`, `artist`, `links`, `map`, `words`, `look`, `sections`, `sound`, `cover`, `score` |
 | `languages` | `name`, `file`, `direction` |
 
@@ -2599,7 +2645,7 @@ The list is taken from the source by `tools/names.py`.
 | `bar.js` | The bar at the bottom | `Bar` |
 | `generator-card.js` | The card that says what is being made while a song starts | `GeneratorCard` |
 | `home.js` | The home screen | `Home` |
-| `settings.js` | Page: Settings | `hereName`, `LEVEL_INFO`, `levelName`, `chipInfo`, `SettingsTabs`, `News`, `playerNames` |
+| `settings.js` | Page: Settings | `hereName`, `LEVEL_INFO`, `levelName`, `chipInfo`, `SettingsTabs`, `LOGO`, `News`, `playerNames` |
 | `updates.js` | Newer versions: is there one, and getting it without leaving the app. And the way to the project: the guide, and where problems | `Updates` |
 | `speed-meter.js` | The small meter that shows pictures per second | `SpeedMeter` |
 | `frame-report.js` | How fast the show runs on this computer, as a text to send along with a question | `FrameReport` |
@@ -2612,6 +2658,7 @@ The list is taken from the source by `tools/names.py`.
 | `fonts-elsewhere.js` | Letters for computers that do not have the first choice | `AppleMusic` |
 | `awake.js` | The screen stays on while the words move, and the music can stop by itself in the evening | `Awake`, `Nap`, `fullScreen` |
 | `whole-text.js` | All the words of the song on one side: to read ahead, to go to a line, and to sing a part again and again | `WholeText` |
+| `line-card.js` | A picture of a line: the words that were just sung as a small poster, to keep or to send | `LineCard` |
 | `backup.js` | Everything in one file: settings, scores, timings, songs and mods. For another computer, or for a rainy day | `Backup` |
 | `find.js` | Find anything: Ctrl K (or Command K), or the button in the menu. Pages, settings, games, themes, songs from before, and things to do | `Finder` |
 | `gate.js` | Opens and closes the show | `landCache`, `landCopies`, `Landscape`, `ShowGate`, `Root` |
@@ -2635,6 +2682,7 @@ The list is taken from the source by `tools/names.py`.
 | File | What it is | Names |
 |---|---|---|
 | `hit-the-beat.js` | Game: Hit the beat. Five lanes, holds, chords, overdrive, skins | `Fest`, `makeFest` |
+| `beat-3d.js` | Hit the beat in three dimensions: notes that are real bodies, roads that bend, and a world at both sides of the road | `Solid` |
 | `players.js` | Hit the beat with up to four players: who plays with what, everybody's own road, and one pause and one result for all | `PlayModes`, `makeRoom` |
 | `quiz.js` | What Fill the gaps and Name that song share | `Quiz` |
 | `fill-the-gaps.js` | Game: Fill the gaps | `Gaps` |
@@ -2835,7 +2883,7 @@ When pictures come too slowly, `Gfx.tick` first takes every second change of a f
 
 ### Games
 
-`games/hit-the-beat.js` holds the road. Every player gets a road of their own, and `games/players.js` puts up to four of them side by side with one lobby, one pause and one result.
+`games/hit-the-beat.js` holds the road. Its looks are lists: `games/beat-skins.js` fills them, and `games/beat-3d.js` has the bodies, the bends and the worlds. All of it is drawn on flat canvases: a body is turned and lit once for 20 sides, and after that every note is one picture. A road that bends is laid from strips of one picture. Every player gets a road of their own, and `games/players.js` puts up to four of them side by side with one lobby, one pause and one result.
 
 `games/arcade.js` is the base of the other action games: a canvas, the clock of the song, its words, keys, mouse, fingers, controllers, score and result. A game on top of it only draws and reacts, see `games/night-ride.js`. Games in mods use the same base.
 
@@ -3080,6 +3128,8 @@ Games.
 | File | |
 |---|---|
 | `hit-the-beat.js` | Game: Hit the beat. Five lanes, holds, chords, overdrive, skins |
+| `beat-3d.js` | Hit the beat in three dimensions: notes that are real bodies, roads that bend, and a world at both sides of the road |
+| `beat-skins.js` | Hit the beat: more colors, note shapes, roads, hits, letterings, and ready-made skins |
 | `players.js` | Hit the beat with up to four players: who plays with what, everybody's own road, and one pause and one result for all |
 | `club.js` | What all games have in common over the days: points that add up to a level, goals for every song, and the challenge of the day |
 | `quiz.js` | What Fill the gaps and Name that song share |
@@ -3134,6 +3184,7 @@ Menu, pages, home screen and start.
 | `updates.js` | Newer versions: is there one, getting it from inside of the app, and the way to the project. The work itself is done by the window (`ports/shared/src/update.rs`), or on a Mac by the commands in `system/system.js`. |
 | `awake.js` | The screen stays on, the music stops in the evening, and the keys for the full screen. |
 | `whole-text.js` | All the words of the song on one side, and a part of it again and again. |
+| `line-card.js` | A picture of a line: the words that were just sung as a small poster, to keep or to send |
 | `backup.js` | Everything in one file, for another computer. |
 | `find.js` | Find anything: the list of everything there is, and the box for it. |
 | `speed-meter.js` | The small meter that shows pictures per second |
@@ -3645,11 +3696,45 @@ You may change it, give it another name and publish it ([LICENSE](../LICENSE)). 
 
 1. Change `ID` in `ports/common.py`, so that both apps can live on one computer.
 2. Keep `LICENSE` and both `NOTICES.txt`. The parts that others have made ask for it.
-3. Replace the icon: `ports/icon.png`, `ports/windows/lyrics.ico`, `ports/linux/icons/`, `web/icon-*.png`.
+3. Change the icon: draw a new `ports/icon.svg` and run `python3 tools/icon.py`. It makes every size for the app, the website and all three systems.
 
 ---
 
 ## What is new
+
+### 7.8
+
+**Hit the beat in three dimensions**
+- **Notes with a body:** 16 of them, from cubes, dice and gems to rockets, cats and rubber ducks. They turn slowly, quickly or on the beat, and can hop.
+- **Roads that go somewhere:** long bends, hairpins, hills, a roller coaster, a corkscrew. At the pads they stay put, so the timing reads the same.
+- **Six views,** from low above the road to high over it.
+- **A world beside the road:** a city, a tunnel, arches, speaker towers, a forest, outer space and more. All of it moves with the beat.
+- **3D glasses** in red and cyan.
+
+**More of everything for Hit the beat**
+- 32 new skins, 48 in all. *Surprise me* picks one, *Mix everything* throws the dice for every part, and a new skin can come with every song.
+- 13 new shapes, 12 roads, 16 sets of colors, 8 kinds of hits and 8 letterings. New are also 6 kinds of pads, 6 kinds of tails, and flames, lights or speed lines on a long streak.
+- A sound for every hit, if you like: click, clap, drum or chime.
+- Notes that drift, switch lanes, grow or blink on their way, for 5% more points.
+- The page of the skins has parts now, and eight looks can be saved.
+
+**Nothing covers anything anymore**
+- In a game the bar at the bottom is a small dock in a free corner. It steps aside whenever a screen has buttons of its own, like *Who is playing?*, a break, the settings or a result. Before, it lay on top of them.
+- On narrow windows four players stand two by two, the pages of the settings fit, and the words of *Night ride* no longer run through the energy.
+- The page that is open in the settings of Hit the beat can be read again.
+- A new check looks at every button on every screen of every game, on wide and on upright windows.
+
+**New in the app**
+- **A picture of a line:** `P` turns the words that are sung into a small poster to keep or to send.
+- **Colors and things to collect** for *Cut the words*, *Night ride*, *Word tower* and *Orbit*.
+- **Always calm:** no flashes and no shaking in the show, too. Games, Effects.
+- **A new icon:** two marks of a quote that are two notes as well.
+- *About* shows what is new in this version first, and folds the rest away.
+
+**For people who build on it**
+- Lyrics is made by Joriel Fairbanks. The license, every file of the source, the programs, *About* and the website say so.
+- `ports/icon.svg` is the only drawing of the icon, `tools/icon.py` makes every size of it.
+- Skins of mods can use all of the new parts.
 
 ### 7.7
 

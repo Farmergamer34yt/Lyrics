@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // The website of Lyrics: the sung headings, the search, the right download, the demo
 (() => {
   const $ = (s, r = document) => r.querySelector(s),

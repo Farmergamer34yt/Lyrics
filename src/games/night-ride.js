@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Game: Night ride. A road at night, three lanes, and the words of the song stand on it exactly where they are sung
 Arcade.put("ride", {
   n: "Night ride",
@@ -350,7 +351,7 @@ Arcade.put("ride", {
       (g.stroke(), (g.globalAlpha = 1));
     }
     if (G.flash > 0.03) ((g.globalAlpha = G.flash * 0.3), (g.fillStyle = "#ff3b2e"), g.fillRect(0, 0, W, Hh), (g.globalAlpha = 1));
-    Arcade.line(G, g, Hh * 0.075, 3.6);
+    Arcade.line(G, g, G.W < 760 ? 108 : Hh * 0.075, 3.6);
     let nx = G.things.find(
       (o) => !o.gone && (o.k === "low" || o.k === "high") && Math.abs(o.l - 1 - G.x) < 0.5 && o.t - t < 1.3 && o.t > t,
     );

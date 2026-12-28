@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 """Opens the app in a browser with a pretend player behind it and tries everything once.
 
     pip install playwright && playwright install chromium
@@ -235,6 +236,122 @@ def games(play):
         p.wait(3)
     p.set(party=0, players=0)
     p.wait(1)
+    p.close()
+
+
+# every button that can be seen: is it inside of the window, does it lie on top where it is pressed, can its text be read?
+BUTTONS = r"""() => {
+  document.body.classList.add('awake');
+  const out = [], nums = (c) => { const m = c.match(/[\d.]+/g).map(Number); return m.length < 4 ? [...m, 1] : m; },
+    light = (c) => { const f = (v) => ((v /= 255) < 0.04 ? v / 12.9 : ((v + 0.055) / 1.055) ** 2.4); return 0.21 * f(c[0]) + 0.72 * f(c[1]) + 0.07 * f(c[2]); };
+  for (const e of document.querySelectorAll('button, input, select, summary, a[href]')) {
+    const r = e.getBoundingClientRect(), s = getComputedStyle(e);
+    if (e.disabled || r.width < 4 || r.height < 4 || s.pointerEvents === 'none' || !e.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
+    const name = (e.textContent || e.title || e.getAttribute('aria-label') || e.className).trim().slice(0, 30), x = r.left + r.width / 2, y = r.top + r.height / 2;
+    let rolls = false, away = false, faint = 1;
+    for (let q = e; q && q !== document.body; q = q.parentElement) {
+      const t = getComputedStyle(q); faint *= +t.opacity;
+      if (q === e || !/auto|scroll|hidden/.test(t.overflowX + t.overflowY)) continue;
+      const b = q.getBoundingClientRect();
+      if (x < b.left || x > b.right || y < b.top || y > b.bottom) away = true;
+      if (/auto|scroll/.test(t.overflowY) && q.scrollHeight > q.clientHeight + 4) rolls = true;
+    }
+    if (away || faint < 0.15) continue;  // (it can be scrolled to)
+    if (r.left < -2 || r.right > innerWidth + 2 || (!rolls && (r.top < -2 || r.bottom > innerHeight + 2))) { out.push(name + ' is outside of the window'); continue; }
+    const t = document.elementFromPoint(x, y);
+    if (!rolls && t && t !== e && !e.contains(t)) out.push(`${name} is covered by ${String(t.className.baseVal ?? t.className) || t.tagName}`);
+    if (e.tagName === 'BUTTON' && e.textContent.trim() && !e.querySelector('canvas, img')) {
+      let b = [0, 0, 0, 0];
+      for (let q = e; q && b; q = q.parentElement) {
+        const t = getComputedStyle(q);
+        if (t.backgroundImage !== 'none') { b = null; break; }
+        const c = nums(t.backgroundColor), k = (1 - b[3]) * c[3];
+        b = [0, 1, 2].map((i) => b[i] + c[i] * k).concat(b[3] + k);
+        if (b[3] > 0.97) break;
+      }
+      if (b && b[3] > 0.8) { const f = light(nums(s.color)), g = light(b), k = (Math.max(f, g) + 0.05) / (Math.min(f, g) + 0.05); k < 2 && out.push(name + ' can hardly be read'); }
+    }
+  }
+  return [...new Set(out)]; }"""
+
+
+def layout(play):
+    """in every game and on every screen of it no button is covered, outside of the window or unreadable, on wide and on upright windows"""
+    click = "(s) => [...document.querySelectorAll(s)].filter((e) => e.checkVisibility())[0].click()"
+    for size in ((1200, 680), (390, 800)):
+        p = Page(play, size=size, lyr_hint6="1")
+
+        def look(where, wait=0.8):
+            p.do("() => document.body.classList.add('awake')")
+            p.wait(wait)
+            bad = p.do(BUTTONS)
+            assert not bad, f"{where}, {size[0]} x {size[1]}: " + "; ".join(bad)
+
+        p.go(3)
+        look("the show", 1.2)
+        p.set(party=2, players=1)
+        look("who is playing", 1.5)
+        p.page.keyboard.press("Enter")
+        for _ in range(3):
+            p.do(click, "[data-k=bot]")
+            p.wait(0.2)
+        look("who is playing, four of them")
+        p.do(click, ".rm-foot .go")
+        look("four players", 3.5)
+        p.page.keyboard.press("Escape")
+        look("four players, in a break")
+        p.set(party=2, players=0)
+        look("hit the beat", 3)
+        p.do(click, "[data-k=sheet]")
+        for n in range(1, 7):
+            p.do("(n) => [...document.querySelectorAll('[data-k=page]')].find((b) => +b.dataset.v === n).click()", n)
+            for i in range(8 if n == 2 else 1):
+                n == 2 and p.do("(i) => [...document.querySelectorAll('[data-k=sec]')][i].click()", i)
+                look(f"hit the beat, settings, page {n}, part {i + 1}", 0.35)
+        p.do(click, "[data-k=done]")
+        for n, name in ((3, "fill the gaps"), (4, "name that song"), (5, "cut the words"), (6, "night ride"), (7, "word tower"), (8, "orbit")):
+            p.set(party=n)
+            look(name, 2)
+            if n > 4:
+                p.do("() => window.__arc.finish()")
+                look(name + ", the result", 1.3)
+        p.set(party=0)
+        p.wait(0.6)
+        for key, name in (("p", "picture of a line"), ("a", "all the words")):
+            p.page.keyboard.press(key)
+            look(name)
+            p.page.keyboard.press("Escape")
+            p.wait(0.4)
+        p.close()
+
+
+def looks(play):
+    """every skin of Hit the beat, every note, road, view and world beside the road can be drawn, alone and with four players"""
+    p = Page(play, lyr_hint6="1")
+    p.go(3)
+    p.set(party=2, players=0, quality=5)
+    p.wait(2.5)
+    p.do("() => { document.querySelector('[data-k=sheet]').click(); [...document.querySelectorAll('[data-k=page]')][1].click(); }")
+    n = p.do("""async () => {
+      const nap = (n) => new Promise((r) => setTimeout(r, n)), all = (s) => [...document.querySelectorAll(s)];
+      let n = 0;
+      for (let i = 0; i < 6; i++) {
+        all('[data-k=sec]')[i].click();
+        for (const v of all('[data-k=set]').map((b) => b.dataset.v)) { const b = all('[data-k=set]').find((x) => x.dataset.v === v); if (b) { b.click(); n++; await nap(90); } }
+      }
+      for (let i = 0; i < 12; i++) { all('[data-k=sec]')[0].click(); all(i % 2 ? '[data-k=lucky]' : '[data-k=mixup]')[0].click(); n++; await nap(160); }
+      all('[data-k=done]')[0].click();
+      return n; }""")
+    assert n > 200, f"only {n} choices were tried"
+    for skin in (16, 28, 30):
+        p.do("(skin) => localStorage.setItem('lyr_fest', JSON.stringify(Object.assign({ v: 3 }, skin)))", dict(solid=1 + skin % 5, path=skin % 7, stage=skin % 11, road=10 + skin % 12, view=skin % 6))
+        p.set(party=2, players=1)
+        p.wait(1.2)
+        p.page.keyboard.press("Enter")
+        p.do("() => { for (let i = 0; i < 3; i++) document.querySelector('[data-k=bot]').click(); document.querySelector('.rm-foot .go').click(); }")
+        p.wait(3)
+        p.set(party=0, players=0)
+        p.wait(0.5)
     p.close()
 
 
@@ -972,7 +1089,7 @@ def linking(play):
     p.close()
 
 
-CHECKS = [words, lyrics, themes, menu, controller, games, speed, engine, linking, styles, shows, mods, additions, mistakes, packs, versions, updates, handy]
+CHECKS = [words, lyrics, themes, menu, controller, games, layout, looks, speed, engine, linking, styles, shows, mods, additions, mistakes, packs, versions, updates, handy]
 
 if __name__ == "__main__":
     wanted = [a for a in sys.argv[1:] if not a.startswith("-")]

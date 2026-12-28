@@ -1,3 +1,4 @@
+# Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 # The website: the guide, the downloads, and the app itself under /play
 # Switch it on once: Settings, Pages, Source "GitHub Actions". After that every push brings it up to date
 name: Website

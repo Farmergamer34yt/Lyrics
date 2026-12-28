@@ -1,3 +1,4 @@
+/* Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE. */
 #w .bnd5 { pointer-events: none; opacity: 0; }
 #w .bnd5-t { position: absolute; left: 0; right: 0; top: calc(var(--bar, 9vh) + 3.2vh); text-align: center; pointer-events: none; font: 600 2.3vh/1.3 -apple-system, "SF Pro Display", "Segoe UI", system-ui, sans-serif; color: rgba(255,255,255,.86); text-shadow: 0 .1em .8em rgba(0,0,0,.7), 0 0 .2em rgba(0,0,0,.5); opacity: 0; transition: opacity .7s; }
 #w .bnd5-t.on { opacity: 1; }

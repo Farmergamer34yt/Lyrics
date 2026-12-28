@@ -15,7 +15,7 @@
     <mediatype>application/x-lyrpack</mediatype>
   </provides>
   <developer id="app.lyrics">
-    <name>The Lyrics authors</name>
+    <name>Joriel Fairbanks</name>
   </developer>
   <categories>
     <category>AudioVideo</category>

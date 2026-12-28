@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 //! The programs of the start menu: which music services have one, how they are called, and how they are opened.
 //! Windows keeps them all in one list, no matter if they came from the Store, with an installer, or out of a browser.
 use lyrics_shared::{log, services};

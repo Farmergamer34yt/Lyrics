@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 """Writes ports/NOTICES.txt: the licenses of everything that becomes a part of the programs for Windows and Linux.
 
     python3 tools/licenses.py            (after ports/Cargo.lock has changed)

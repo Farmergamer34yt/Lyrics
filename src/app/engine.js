@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Which program draws the page on Linux, whether it uses the graphics card, and what helps when it does not
 // ---------- the engine ----------
 var Engine = {

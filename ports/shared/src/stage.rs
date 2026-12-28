@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 //! The window with the page in it. There are two kinds: our own window with the web view of the system (`own.rs`), and on
 //! Linux a window of a browser that is installed anyway (`ports/linux/src/browser.rs`). The rest of the app does not care.
 use serde_json::Value;

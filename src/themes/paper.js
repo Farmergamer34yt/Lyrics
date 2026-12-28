@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Theme: Front page. Extra, extra: every line is the headline of a new edition
 Ways.put("paper", {
   n: "Front page",

@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // 9. 10: a Swiss poster that got up and danced. Cut paper bars, a falling figure, numbers that count to ten all song long
 Songs.ten = () => {
   const HV = '"Helvetica Neue", Helvetica, Arial, sans-serif',

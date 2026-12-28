@@ -1,3 +1,4 @@
+# Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 # Makes a release by itself: whenever the number in the file VERSION is one that has no release yet, or one with files missing.
 # It builds the app for every system, tries what it built on the real systems, and only then puts it online. When one system
 # does not work, the others get their files all the same.

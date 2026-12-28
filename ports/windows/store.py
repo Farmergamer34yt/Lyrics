@@ -1,3 +1,4 @@
+# Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 """Makes the package for the Microsoft Store out of the finished app. Runs on Windows, with the tools of Microsoft:
 
     python ports/windows/store.py dist/Lyrics-Windows-portable.zip     makes dist/Lyrics-Windows-store.msix

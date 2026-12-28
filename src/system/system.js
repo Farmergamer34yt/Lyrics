@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Everything that talks to the computer goes through here: what is playing, play and pause, files, window, translation
 // ---------- the system under the app ----------
 // Everything that depends on the computer goes through Sys, so the rest of the app is the same everywhere.
@@ -222,7 +223,7 @@ done`,
       // a finished pack goes to the Downloads folder, and from there to a friend
       async give(name, blob) {
         name = String(name);
-        if (!/^[^.\/\x00-\x1f][^\/\x00-\x1f]*\.lyrpack$/.test(name)) throw Error("That is not a name for a pack");
+        if (!/^[^.\/\x00-\x1f][^\/\x00-\x1f]*\.(lyrpack|png)$/.test(name)) throw Error("That is not a name for a pack or a picture");
         let f = `"$HOME/Downloads"/${quote(name)}`;
         await put(f, blob);
         let at = (await sh(`printf %s ${f}`)).trim();

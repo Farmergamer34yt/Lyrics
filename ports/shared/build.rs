@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // The two listeners are plain C files (see ../../listeners). They become part of the program: it starts itself once more
 // to run one of them, so a listener can never take the window down with it.
 use std::{env, fs, path::Path};

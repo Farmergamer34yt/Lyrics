@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Landscapes that belong to a ride or a genre
 // ---------- new landscapes, painted in the colors of the song ----------
 var gx = (h) => React.createElement("g", { dangerouslySetInnerHTML: { __html: h } });

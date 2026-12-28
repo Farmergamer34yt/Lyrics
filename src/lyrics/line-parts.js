@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Keeps a line on screen when the next one is the same
 // ---------- parts of one line ----------
 var sameLine = (T, i, j) =>

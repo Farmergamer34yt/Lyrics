@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Winter and Halloween landscapes
 var seasonOf = (e, t) => {
   let n = [];

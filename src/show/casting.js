@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Which lettering, entrance, exit and motion fits which mood and genre
 // which letters, entrances, exits and motions suit what. Names are the ones in the option lists.
 var LookTag = {

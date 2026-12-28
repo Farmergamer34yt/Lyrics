@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Game: Cut the words. They fly up, hang in the air at the moment they are sung, and want to be cut in two
 Arcade.put("cut", {
   n: "Cut the words",

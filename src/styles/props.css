@@ -1,3 +1,4 @@
+/* Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE. */
 .props { position: absolute; top: 0; left: 0; right: 0; bottom: 0; pointer-events: none; z-index: 6; overflow: hidden; }
   .prop { position: absolute; top: 0; left: 0; right: 0; bottom: 0; }
   .ls.taken .shot { opacity: 0 !important; }

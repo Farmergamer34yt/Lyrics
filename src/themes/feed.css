@@ -1,3 +1,4 @@
+/* Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE. */
 .w6-feed.up .nav6, .w6-feed.up .tr6 { display: none; } .w6-feed.up .mid6 { margin-left: -46u; }
 .w6-feed { background: #0c0d13; } .w6-feed .gl6 { position: absolute; inset: 0; background: radial-gradient(ellipse 70u 60u at 12% 10%, color-mix(in srgb, var(--a) 26%, transparent), transparent 75%), radial-gradient(ellipse 70u 60u at 90% 90%, color-mix(in srgb, var(--b) 24%, transparent), transparent 75%); }
 .w6-feed .nav6 { position: absolute; left: 50%; top: 7u; margin-left: -82u; display: grid; gap: 5.4u; } .w6-feed .nav6 svg { display: block; width: 5.4u; fill: none; stroke: #8b8ea3; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; } .w6-feed .nav6 .on svg { stroke: #fff; fill: #fff; }

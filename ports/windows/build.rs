@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // The icon, the version and the manifest become part of Lyrics.exe.
 fn main() {
     println!("cargo:rerun-if-changed=lyrics.ico");
@@ -12,9 +13,9 @@ fn main() {
     let mut r = winresource::WindowsResource::new();
     r.set_icon("lyrics.ico").set_manifest_file("lyrics.manifest");
     r.set("ProductName", "Lyrics").set("FileDescription", "Lyrics").set("ProductVersion", version.trim()).set("FileVersion", version.trim());
-    r.set("OriginalFilename", "Lyrics.exe").set("LegalCopyright", "MIT License. Credits are in NOTICES.txt");
+    r.set("OriginalFilename", "Lyrics.exe").set("LegalCopyright", "Copyright (c) 2026 Joriel Fairbanks. MIT License. Credits are in NOTICES.txt");
     // (the same name as in the installer: programs without one are taken for suspicious more often)
-    r.set("CompanyName", "The Lyrics authors").set("InternalName", "Lyrics");
+    r.set("CompanyName", "Joriel Fairbanks").set("InternalName", "Lyrics");
     r.set_version_info(winresource::VersionInfo::FILEVERSION, n).set_version_info(winresource::VersionInfo::PRODUCTVERSION, n);
     r.compile().expect("the icon and the version of Lyrics.exe");
 }

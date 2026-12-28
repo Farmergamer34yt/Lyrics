@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Hit the beat with up to four players: who plays with what, everybody's own road, and one pause and one result for all
 // Every controller is a player of its own, and two people can share a keyboard (left half and right half).
 var PlayModes = [
@@ -250,6 +251,8 @@ const makeRoom = (root, S, X) => {
           ease: 0,
           order: 0,
           sight: 0,
+          twist: 0,
+          tick: 0,
         };
       if (typeof s.who !== "number") more.cal = o.cal;
       if (s.dev === "kb" && kbSeats().length > 1) more.kb = s.side === "left" ? keysOf(LEFT, "KeyV") : keysOf(RIGHT, "KeyN");
@@ -257,7 +260,7 @@ const makeRoom = (root, S, X) => {
       if (s.dev === "pad" && guitar) ((more.pad = Object.assign({}, kit.PADS[2][1])), (more.strum = 1));
       else if (typeof s.who !== "number") ((more.pad = Object.assign({}, kit.PADS[0][1])), (more.strum = 0));
       if (s.dev === "kb") more.strum = kbSeats().length > 1 ? 0 : o.strum;
-      return s.skin >= 0 ? Object.assign(more, kit.SKINS[s.skin][1]) : more;
+      return s.skin >= 0 ? Fest.wear(more, s.skin) : more;
     };
   const go = () => {
     if (!seats.length || stage !== "lobby") return;

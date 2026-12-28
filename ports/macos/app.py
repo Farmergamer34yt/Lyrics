@@ -1,3 +1,4 @@
+# Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 """Builds Lyrics.app. install.py puts it into the Applications folder of this Mac, package.py makes a disk image of it."""
 import array, math, os, platform, plistlib, shutil, subprocess, sys, time
 
@@ -104,7 +105,7 @@ def info():
         "LSApplicationCategoryType": "public.app-category.music",
         "CFBundleIconFile": "AppIcon",
         "NSHighResolutionCapable": True,
-        "NSHumanReadableCopyright": "Licenses: Lyrics.app/Contents/Resources/NOTICES.txt",
+        "NSHumanReadableCopyright": "Copyright (c) 2026 Joriel Fairbanks. MIT License. Licenses of others: Lyrics.app/Contents/Resources/NOTICES.txt",
         "NSAudioCaptureUsageDescription": "Lyrics listens to your music to sync the visuals to the beat and the lyrics to the singing. The sound never leaves this computer.",
         "NSAppleEventsUsageDescription": "Lyrics reads what Spotify, Apple Music or a music site in your browser is playing and controls playback.",
         # files that end in .lyrpack open with a double click

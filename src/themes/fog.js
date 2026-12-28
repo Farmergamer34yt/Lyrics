@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Theme: Foggy window. A finger writes on the cold glass, and the city shines through
 Ways.put("fog", {
   n: "Foggy window",

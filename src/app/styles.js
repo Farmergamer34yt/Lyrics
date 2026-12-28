@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Puts the styles on the page
 try {
   let e = JSON.parse(localStorage.getItem("hud_cfg") || "{}");

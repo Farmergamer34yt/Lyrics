@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Metal and neon colors for things that are drawn
 // --- scenes that belong to a kind of music, and to the words that go with it ---
 var steel = (g, x0, x1) => gradient(g, x0, 0, x1, 0, "#6b7280", "#f3f5f9", "#a9b0bd", "#ffffff", "#737b88");

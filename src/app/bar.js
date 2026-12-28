@@ -1,6 +1,8 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // The bar at the bottom
 // ----- the bar at the bottom
 var Bar = {
+  BUSY: ".rm7.lobby, .rm7.paused, .rm7.end, .f5-o.on, .f5-c.on, body.done7 .card7",
   build() {
     // (a button that keeps the focus would answer the space bar a second time)
     let ic = (k, t, f) =>
@@ -63,10 +65,15 @@ var Bar = {
     let L = nowInfo(),
       E = Bar;
     E.el.classList.toggle("on", !!L && showOpen);
-    if (!L || !document.body.classList.contains("awake")) return;
+    // In a game it is a small dock in a free corner, and it steps aside for screens with buttons of their own
+    let p = (window.__prefs || {}).party || 0,
+      body = document.body.classList;
+    body.toggle("dock78", p >= 2);
+    body.toggle("low78", p >= 5);
+    body.toggle("busy78", !!LineCard.el || (p >= 2 && !!document.querySelector(Bar.BUSY)));
+    if (!L || !body.contains("awake")) return;
     let m = L.meta,
       k = L.dur ? clamp01((L.re || 0) / L.dur) : 0,
-      p = (window.__prefs || {}).party || 0,
       q = SYNC.state(),
       note =
         !(L.lines || []).length || Source.kind === "demo" ? "" : q.on ? "synced to the singing" : q.act ? "listening for the words" : "";
@@ -86,7 +93,7 @@ var Bar = {
       let b = (t, f, c, icon) =>
         H(
           "button" + (c || ""),
-          { type: "button", onClick: (e) => (e.currentTarget.blur(), f()) },
+          { type: "button", title: t, onClick: (e) => (e.currentTarget.blur(), f()) },
           H("i", { html: menuIcon(icon || t), "aria-hidden": "true" }),
           H("span", {}, t),
         );

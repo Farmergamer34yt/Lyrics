@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Theme: Neon sign. Glass tubes on a brick wall that flicker and light up
 Ways.put("neon", {
   come: "cut",

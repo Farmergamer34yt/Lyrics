@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Theme: Search. The line is typed into a search box, and the answers show up below
 Ways.put("search", {
   come: "up",

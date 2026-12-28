@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Theme: Posts. Every line is a new post, and the likes climb with the beat
 Ways.put("feed", {
   n: "Posts",

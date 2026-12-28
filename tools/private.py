@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 """Looks for things that must never be in a public project: keys, tokens, passwords, names of private folders and addresses.
 
     python3 tools/private.py            all files that git would take

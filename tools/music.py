@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 """Makes the music of the two demo songs, from nothing but numbers.
 
     python3 tools/music.py          writes web/demo/*.mp3 and the words with their times in src/system/demo-songs.js

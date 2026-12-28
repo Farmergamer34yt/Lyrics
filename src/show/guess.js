@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Guesses the mood and finds the sections of a song
 var SOFT_MOODS = ["melancholy", "dreamy", "chill", "romantic", "nostalgic"];
 var seasonMood = (e, t) => (e ? (SOFT_MOODS.includes(moodFamily(t())) ? (e === "christmas" ? "cozyxmas" : "eerie") : e) : t());

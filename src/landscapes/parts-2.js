@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // More parts for landscapes
 var flowerRow = (e, t, n, r, o, i, l) => {
   let s = seeded(o);

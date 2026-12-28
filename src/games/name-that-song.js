@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Game: Name that song
 // ----- name that song: the generator performs lines of a song, you say which one it is
 var NameSong = {

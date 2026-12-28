@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Theme: Cork board. Notes, photos and red thread, one pin after the other
 Ways.put("board", {
   come: "drop",

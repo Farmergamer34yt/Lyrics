@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Page: Games, and the keys of the small games
 window.addEventListener(
   "keydown",
@@ -19,6 +20,8 @@ var GameShelf = {
     Thumbs.add(cv, (q) => Thumbs.paint(cv, id, q));
     return [cv, over];
   },
+  // a choice for all the games of games/arcade.js. The first name stands for: as it comes
+  pick: (k, names) => dropdown(names, Math.max(0, names.indexOf(Arcade.look()[k])), (i) => Arcade.setLook(k, i ? names[i] : null)),
   line: (look, size, ...w) =>
     H(
       "div.lk4",
@@ -68,6 +71,16 @@ var GameShelf = {
                 `${help}. ${Math.round(plus * 100)}% more points.`,
                 segments(["Off", "On"], Arcade.more(id)[k] ? 1 : 0, (i) => Arcade.setMore(id, k, i)),
               ),
+            ),
+            settingRow(
+              "Colors",
+              "For all four games of this kind.",
+              GameShelf.pick("color", ["From the song", ...Fest.LOOKS.filter((q) => q[1]).map((q) => q[0])]),
+            ),
+            settingRow(
+              "Things to collect",
+              "Golden notes, or something with a body that turns.",
+              GameShelf.pick("thing", ["Golden notes", ...Solid.LIST.map((q) => q[0])]),
             ),
           ],
         };
@@ -223,7 +236,11 @@ Menu.pages.Games = () => {
       ),
     ),
     H("h2", {}, "While you play"),
-    PrefRow("calm", "Effects", "Calm leaves out what shakes, flashes, turns the picture or gets in front of the game."),
+    PrefRow(
+      "calm",
+      "Effects",
+      "Calm leaves out what shakes, flashes, turns the picture or gets in front. Always calm does it in the show, too.",
+    ),
     settingRow(
       "Finish the lyric",
       "No game, just for fun: now and then a word is missing and the room shouts it.",

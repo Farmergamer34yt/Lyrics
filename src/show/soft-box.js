@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // A soft shadow or glow that costs nothing
 // the picture without a graphics chip: soft clouds of the three song colors, sixteen times nine blocks stretched over the screen
 var softBox = (cv) => {

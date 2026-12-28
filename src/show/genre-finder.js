@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Finds out which genre a song has
 // ---------- genre of the song: the music store knows, the words and the sound help out ----------
 var GenreOrder =

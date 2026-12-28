@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Small helpers for words, and the oldest styles of the show
 var showCss = include("styles/show.css");
 var toNumber = (e) => parseFloat(String(e || 0).replace(",", ".")) || 0;

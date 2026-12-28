@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Graphics levels, and Auto, which finds the right one
 // ---------- graphics: from a potato to a supercomputer ----------
 // Every knob has steps from "runs on anything" to "needs a big graphics card". A level is one row of knobs.

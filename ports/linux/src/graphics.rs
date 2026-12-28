@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 //! Gets the web view of the system onto the graphics card, and finds out what this computer has.
 //!
 //! WebKitGTK hands its pictures to the desktop inside of the memory of the card. With the closed NVIDIA driver that breaks

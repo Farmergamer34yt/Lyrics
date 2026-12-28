@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Theme: Scrapbook. Instant photos of the show, with the line written underneath
 Ways.put("album", {
   come: "up",

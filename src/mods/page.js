@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Page: Mods. What is there, on and off, options, mistakes in plain words, and the way to make one
 Menu.pages.Mods = () => {
   if (Editor.m) return Editor.page();

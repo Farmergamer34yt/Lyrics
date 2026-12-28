@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Words that say it is Christmas or Halloween
 var SeasonText = {
   christmas:

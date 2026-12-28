@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Letters, word classes and what rides and grades fit a mood
 var EffectParts = {
   hearts: { fx: "hearts4" },

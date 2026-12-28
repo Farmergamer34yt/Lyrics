@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 //! Runs one of the two listeners. This program starts itself once more for that, so that a listener works at the side and
 //! can never take the window down with it.
 use std::ffi::{c_char, c_int, CString};

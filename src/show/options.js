@@ -1,8 +1,9 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Every choice in the settings
 var Options = {
   chaos: ["Off", "On"],
   party: ["Off", "Finish the lyric", "Hit the beat", "Fill the gaps", "Name that song", "Cut the words", "Night ride", "Word tower", "Orbit"],
-  calm: ["Calm", "Everything"],
+  calm: ["Calm in games", "Everything", "Always calm"],
   turns: ["Often", "Now and then", "Every line", "Off"],
   players: ["Alone", "Together"],
   viz: ["Auto", "Off", "Ring", "Ridges", "Ribbons", "Orb"],

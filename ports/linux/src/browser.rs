@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 //! The show in a window of a browser that is installed: Chromium, Chrome, Brave, Edge or Vivaldi.
 //!
 //! These draw everything on the graphics card, on Wayland as well, and are much faster at that than the web view that

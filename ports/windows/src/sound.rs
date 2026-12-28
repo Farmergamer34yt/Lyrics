@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 //! What the computer plays, taken straight from the speakers (WASAPI loopback). No microphone and no extra driver.
 use lyrics_shared::{clock_now, log, Sink};
 use std::sync::atomic::{AtomicU64, Ordering::Relaxed};

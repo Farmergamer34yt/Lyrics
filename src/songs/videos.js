@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Songs with a music video of their own, and the engine that plays them
 // ---------- songs with a show of their own: the thirteen of DONNA 2 (Softwilly), and SaWaDiKa (LISA) ----------
 // One engine, fourteen art styles. Each song brings its own sections, scenes, lettering, camera moves and word effects.

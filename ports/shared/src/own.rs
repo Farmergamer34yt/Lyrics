@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 //! Our own window with the web view of the system in it.
 use crate::ears::log;
 use crate::stage::{Done, Heard, Mode, Page, Stage, Want};

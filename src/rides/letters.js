@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // How letters ride on things: tow bars, carriages, wings
 // ---------- vehicles that pull the whole lyric line ----------
 // w/h are in vh. "x" drives across, "up" launches, "beam" hovers over the words.

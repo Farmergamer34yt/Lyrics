@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Where a ride goes and where its words sit
 var RideOrder = ["stairs", "car", "plane", "train", "balloons", "comet", "sleigh", "witch", "coaster", "surf"];
 var AIR_RIDES = { plane: 1, sleigh: 1, witch: 1 };

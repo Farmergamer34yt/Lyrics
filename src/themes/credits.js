@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Theme: End credits. The lines roll by like the names after a great film
 Ways.put("credits", {
   n: "End credits",

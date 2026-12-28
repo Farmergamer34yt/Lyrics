@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // The small meter that shows pictures per second
 // ---------- the frame rate in the corner ----------
 var SpeedMeter = {

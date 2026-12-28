@@ -1,1 +1,2 @@
+/* Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE. */
 .w6-graffiti { background: #6f6c68; } .w6-graffiti .spray6 { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); } .w6-graffiti .can6 { position: absolute; left: 0; top: 0; width: 13u; transform-origin: 50% 0; will-change: transform; filter: drop-shadow(1u 2u 1.4u rgba(0,0,0,.45)); } .w6-graffiti .can6 svg { display: block; width: 100%; }

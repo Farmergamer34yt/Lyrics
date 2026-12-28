@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Word moves: how a single word can jump, melt, burn or fly
 // ---------- the show directs itself: moves, combos, crowd, drops, visualizers, party games ----------
 // Moves are words the whole picture obeys. x = { root, el (the word), line (its line), beat (seconds), S (shared state), X (this module) }

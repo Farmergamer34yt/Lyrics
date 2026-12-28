@@ -1,3 +1,4 @@
+/* Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE. */
 /* ---- DONNA 2 videos ---- */
 #w .ls.show .titleseq, #w .ls.show .marquee, #w .ls.show .grade, #w .ls.show .vg, #w .ls.show .disc, #w .ls.show .tiles, #w .ls.show .cam::before { display: none; }
 #w .ls.shpx .sgb, #w .ls.shpx .sgf { image-rendering: pixelated; }

@@ -1,3 +1,4 @@
+/* Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE. */
 /* The website of Lyrics. Its idea is a karaoke screen: blue, white words, and a yellow that follows along.
    On the pages with guides the heading is sung while you read. */
 @font-face { font-family: Kanit; src: url(fonts/kanit-italic.woff2) format("woff2"); font-weight: 800; font-style: italic; font-display: swap; }

@@ -1,4 +1,5 @@
 [package]
+authors.workspace = true
 name = "lyrics-windows"
 description = "Lyrics for Windows: WebView2 for the show, the media controls of Windows for the players, WASAPI for the sound"
 version.workspace = true

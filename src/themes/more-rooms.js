@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Themes: Fridge magnets, Cross stitch, Magazine, Jukebox
 Ways.put("magnets", {
   come: "side",

@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Theme: Receipt. The line is printed, with a price for every feeling
 Ways.put("receipt", {
   come: "up",

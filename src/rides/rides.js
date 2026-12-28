@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // More rides: cars, boats, bikes, rockets
 // ---------- new travelling scenes. The words pass by, something that suits the song leads them ----------
 var inkMix = (v, k, c) => `color-mix(in srgb,var(--${v}) ${k}%,${c})`;

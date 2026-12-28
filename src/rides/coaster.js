@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // The roller coaster and the wave
 // ---------- extra travelling scenes ----------
 var coasterY = (o) => (v) => o * 0.5 + Math.sin(v / 430) * o * 0.17 + Math.sin(v / 190 + 1) * o * 0.05;

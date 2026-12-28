@@ -1,3 +1,4 @@
+# Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 """The list of all guides, for the website (site.py) and for the one file with all of them (everything.py)."""
 import html, re
 

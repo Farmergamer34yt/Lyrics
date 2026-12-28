@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Themes: Skywriting, Beach, Paper lanterns, Space, Sheet music
 Ways.put("sky", {
   come: "zoom",

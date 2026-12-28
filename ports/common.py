@@ -1,3 +1,4 @@
+# Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 """What all ports need to build and pack the app: the page, what the listeners have learned, licenses, checksums."""
 import base64, hashlib, json, os, shutil, subprocess, sys
 

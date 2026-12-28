@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Bursts, falling things and small shapes
 // ---------- more keyword scenes, all drawn. Same rules as the ones above ----------
 var many = (n, fn) => {

@@ -1,3 +1,4 @@
+# Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 """Makes the disk image for a release: dist/Lyrics-macOS.dmg, for Macs with Apple chips and with Intel chips.
 
 Without anything else the app is signed without a name. macOS then asks once before it opens it, see docs/INSTALL.md.

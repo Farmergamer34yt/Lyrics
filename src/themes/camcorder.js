@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Theme: Home video. An old tape with blocky captions, a date and a shaky hand
 Ways.put("camcorder", {
   come: "cut",

@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // The ten first pictures
 // the ten scenes of the first version, one shader each
 var classic = (id, n, o, body) =>

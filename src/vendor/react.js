@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // React and ReactDOM (production build, unchanged). See NOTICES.txt for the license
 var Bh = Object.create;
 var Vc = Object.defineProperty;

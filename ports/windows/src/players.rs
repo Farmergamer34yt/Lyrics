@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 //! What is playing. Windows knows it for every player and every browser that shows up in its media controls.
 //!
 //! Windows calls us when something changes, so between two changes nothing has to be asked and nothing has to be read again.

@@ -68,7 +68,7 @@ When pictures come too slowly, `Gfx.tick` first takes every second change of a f
 
 ## Games
 
-`games/hit-the-beat.js` holds the road. Every player gets a road of their own, and `games/players.js` puts up to four of them side by side with one lobby, one pause and one result.
+`games/hit-the-beat.js` holds the road. Its looks are lists: `games/beat-skins.js` fills them, and `games/beat-3d.js` has the bodies, the bends and the worlds. All of it is drawn on flat canvases: a body is turned and lit once for 20 sides, and after that every note is one picture. A road that bends is laid from strips of one picture. Every player gets a road of their own, and `games/players.js` puts up to four of them side by side with one lobby, one pause and one result.
 
 `games/arcade.js` is the base of the other action games: a canvas, the clock of the song, its words, keys, mouse, fingers, controllers, score and result. A game on top of it only draws and reacts, see `games/night-ride.js`. Games in mods use the same base.
 
@@ -313,6 +313,8 @@ Games.
 | File | |
 |---|---|
 | `hit-the-beat.js` | Game: Hit the beat. Five lanes, holds, chords, overdrive, skins |
+| `beat-3d.js` | Hit the beat in three dimensions: notes that are real bodies, roads that bend, and a world at both sides of the road |
+| `beat-skins.js` | Hit the beat: more colors, note shapes, roads, hits, letterings, and ready-made skins |
 | `players.js` | Hit the beat with up to four players: who plays with what, everybody's own road, and one pause and one result for all |
 | `club.js` | What all games have in common over the days: points that add up to a level, goals for every song, and the challenge of the day |
 | `quiz.js` | What Fill the gaps and Name that song share |
@@ -367,6 +369,7 @@ Menu, pages, home screen and start.
 | `updates.js` | Newer versions: is there one, getting it from inside of the app, and the way to the project. The work itself is done by the window (`ports/shared/src/update.rs`), or on a Mac by the commands in `system/system.js`. |
 | `awake.js` | The screen stays on, the music stops in the evening, and the keys for the full screen. |
 | `whole-text.js` | All the words of the song on one side, and a part of it again and again. |
+| `line-card.js` | A picture of a line: the words that were just sung as a small poster, to keep or to send |
 | `backup.js` | Everything in one file, for another computer. |
 | `find.js` | Find anything: the list of everything there is, and the box for it. |
 | `speed-meter.js` | The small meter that shows pictures per second |

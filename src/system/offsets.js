@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // How early or late the words come, per song
 var OFFSET_KEY = "lyrics_sync";
 var readOffsets = () => {

@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Game: Word tower. Every word is a floor that swings in on a crane and hangs right above the tower when it is sung. Let go in time
 Arcade.put("tower", {
   n: "Word tower",
@@ -374,6 +375,10 @@ Arcade.put("tower", {
         (g.fillStyle = "rgba(255,243,226,.55)"));
       for (let n = Math.max(0, Math.floor(G.cam / 5) * 5); n < G.cam + 14; n += 5)
         (g.fillRect(0, Y(n), steps * 0.4, u * 0.25), g.fillText(n, steps * 0.55, Y(n)));
+      // (the words of the line lie on a dark band, or they would mix with the words on the floors)
+      let band = g.createLinearGradient(0, Hh * 0.88, 0, Hh * 0.93);
+      (band.addColorStop(0, "rgba(11,5,22,0)"), band.addColorStop(1, "rgba(11,5,22,.9)"));
+      ((g.globalAlpha = 1), (g.fillStyle = band), g.fillRect(0, Hh * 0.88, W, Hh * 0.12));
       Arcade.line(G, g, Hh * 0.955);
     }
     G.tip =

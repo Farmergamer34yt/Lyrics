@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // 8. RUN IT UP: a runner on a chart that only goes up. City of lights, pants in the oven, a leather rollercoaster, chrome
 Songs.runitup = () => {
   const NV = "#0b0a1e",

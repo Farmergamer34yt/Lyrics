@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Building blocks for the screens: buttons, covers, thumbnails, short messages
 // ---------- the bar, the menu and the home screen ----------
 var H = (tag, p, ...kids) => {

@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 //! Hands the files of the page to the window. They come from the folder of the app and never from anywhere else.
 use std::collections::VecDeque;
 use std::path::{Component, Path, PathBuf};

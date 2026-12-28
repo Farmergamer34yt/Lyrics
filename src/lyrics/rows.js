@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // From a lyric file to lines, words and moments
 var buildRows = (e, t, n, r, meta) => {
   e = e ? Lrc.clean(e) : e;

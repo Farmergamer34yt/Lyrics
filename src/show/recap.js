@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // End card, what to draw in instrumental breaks, and small helpers
 var RIDE_KINDS = [
   "car_fancy",

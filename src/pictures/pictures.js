@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Moving pictures behind the words. One entry each
 // --- neon, clubs and machines ---
 Sty(

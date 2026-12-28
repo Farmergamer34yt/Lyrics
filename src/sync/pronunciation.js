@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // How words sound in many languages (data)
 // how words sound, so that sung words can be found (made by sync/g2/mksay.py; the rules were learned from espeak-ng readings of common words)
 const SAY = {

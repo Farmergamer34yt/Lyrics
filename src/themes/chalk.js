@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Theme: Chalkboard. Written in chalk, with doodles, until the sponge comes
 Ways.put("chalk", {
   come: "drop",

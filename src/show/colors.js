@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Colors that fit the cover, the mood and each other
 // ---------- colors: the cover, the genre and the mood mixed so that they stay clean ----------
 var hexRgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);

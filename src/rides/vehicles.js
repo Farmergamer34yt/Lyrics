@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Drawn vehicles and their wheels
 // ---------- vehicle artwork (all face right, wheels roll with real distance) ----------
 var artId = 0;

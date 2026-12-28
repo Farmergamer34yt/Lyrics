@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Theme: Movie. Big titles over a landscape, like the opening of a film
 Ways.put("cinema", {
   n: "Movie",

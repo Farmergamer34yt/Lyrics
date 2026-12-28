@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Theme: Livestream. Live captions, a singer in the corner and a chat that loses it
 Ways.put("stream", {
   n: "Livestream",

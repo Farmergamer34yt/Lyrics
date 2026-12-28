@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 const HV_ = '"Helvetica Neue", Helvetica, Arial, sans-serif';
 // 13. PERFECTLY IMPERFECT: one glowing line that is never lifted from the page. It is a train, a bird, a heart, two people, and it wobbles
 Songs.perfect = () => {

@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Keeps the app's own files, so it starts without a connection. Music, lyrics and covers always come fresh.
 const NAME = "lyrics-__STAMP__";
 const IN = "lyrics-in"; // packs that somebody has shared with the app, until the page picks them up

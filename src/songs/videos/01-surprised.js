@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // 1. DON'T ACT SURPRISED: a pop-art comic. Surprise party, breakup page, class of heads, coast road, title fight, moon heist
 Songs.surprised = () => {
   const INK = "#17102b",

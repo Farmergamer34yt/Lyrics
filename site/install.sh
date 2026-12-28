@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 # Puts the newest Lyrics on a Mac or on Linux:
 #   curl -fsSL {{address}}install.sh | bash
 # It downloads the file for this system from the releases of the project, compares it with the published checksum, and installs it.

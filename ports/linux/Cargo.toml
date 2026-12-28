@@ -1,4 +1,5 @@
 [package]
+authors.workspace = true
 name = "lyrics"
 description = "Lyrics for Linux: a Chromium browser or WebKitGTK for the show, MPRIS for the players, PulseAudio or PipeWire for the sound"
 version.workspace = true

@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Word moves, second set
 // ---------- more moves. big: !1 means only the words move, so it may happen next to a camera move ----------
 var WM = (n, w, cd, fn, ms, ease) => ({ n, w, cd, big: !1, run: (x) => x.words((el, i, k) => fn(i, k, el), ms, ease) });

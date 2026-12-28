@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Themes: Television, Mixtape, Museum, Theater, Bus sign
 // what most of these share: every line gets a box of its own, the one before may stay for a while as "old"
 var WayLine = (o, host, cls, keep = 1) => {

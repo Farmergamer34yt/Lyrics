@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Wakes the controls when the mouse moves, and the opening title
 var awakeTimer, edgeTimer;
 var wakeUp = (e) => {

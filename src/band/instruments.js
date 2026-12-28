@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Every instrument, drawn and played
 // ---------- the instruments, each with somebody who plays it ----------
 // play(e) gets e = { t seconds, n beat number, ph phase in the beat, b beat pulse, lv how loud, a, c two colors, sp spectrum, v variant }

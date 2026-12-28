@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Letters for computers that do not have the first choice
 var AppleMusic = /Mac|iP(hone|ad|od)/.test(navigator.platform || navigator.userAgent);
 // ---------- letters for systems that do not come with the fonts the looks were drawn with ----------

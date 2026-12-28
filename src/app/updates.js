@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Newer versions: is there one, and getting it without leaving the app. And the way to the project: the guide, and where problems
 // are reported. All of it only when the app was built from a project on GitHub (build.py fills in REPO); otherwise none of it shows up.
 var Updates = (() => {

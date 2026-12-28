@@ -1,3 +1,4 @@
+/* Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE. */
 /* ---- the action games: what stands around the canvas ---- */
 .arc7 { position: fixed; inset: 0; z-index: 100000; color: #fff3e2; font-family: ui-rounded, "SF Pro Rounded", -apple-system, "Helvetica Neue", "Segoe UI", system-ui, sans-serif; pointer-events: none; user-select: none; -webkit-user-select: none; animation: arcin .5s both; }
 @keyframes arcin { from { opacity: 0; } }

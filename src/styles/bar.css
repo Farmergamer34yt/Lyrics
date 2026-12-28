@@ -1,3 +1,4 @@
+/* Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE. */
 #w .ui { bottom: 28px; left: 50%; right: auto; transform: translateX(-50%); gap: 4px; padding: 6px; border-radius: 18px; background: rgba(20,20,28,.55); backdrop-filter: blur(22px) saturate(1.6); -webkit-backdrop-filter: blur(22px) saturate(1.6); border: 1px solid rgba(255,255,255,.12); box-shadow: 0 10px 40px rgba(0,0,0,.45); flex-wrap: nowrap; max-width: 94vw; overflow-x: auto; }
 #w .ui button { font: 500 12px -apple-system, "SF Pro Text", system-ui, sans-serif; letter-spacing: 0; text-transform: none; background: transparent; border: 0; border-radius: 12px; padding: 7px 11px; color: rgba(255,255,255,.86); white-space: nowrap; transition: background .2s, color .2s; }
 #w .ui button:hover { background: rgba(255,255,255,.12); color: #fff; }

@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // The screen stays on while the words move, and the music can stop by itself in the evening
 var Awake = {
   // 0: while the computer is plugged in, 1: always, 2: never

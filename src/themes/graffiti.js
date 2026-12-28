@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Theme: Graffiti wall. Sprayed onto concrete, then painted over by the next line
 Ways.put("graffiti", {
   n: "Graffiti wall",

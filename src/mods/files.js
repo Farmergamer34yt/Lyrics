@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Files of mods and song packs: reading easy JSON, packing and unpacking, and the place where they are kept
 var ownKey = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
 // ----- JSON the way people write it: comments, a comma too many, names without quotes. Mistakes are told with their line

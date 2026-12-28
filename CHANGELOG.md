@@ -1,5 +1,39 @@
 # What is new
 
+## 7.8
+
+**Hit the beat in three dimensions**
+- **Notes with a body:** 16 of them, from cubes, dice and gems to rockets, cats and rubber ducks. They turn slowly, quickly or on the beat, and can hop.
+- **Roads that go somewhere:** long bends, hairpins, hills, a roller coaster, a corkscrew. At the pads they stay put, so the timing reads the same.
+- **Six views,** from low above the road to high over it.
+- **A world beside the road:** a city, a tunnel, arches, speaker towers, a forest, outer space and more. All of it moves with the beat.
+- **3D glasses** in red and cyan.
+
+**More of everything for Hit the beat**
+- 32 new skins, 48 in all. *Surprise me* picks one, *Mix everything* throws the dice for every part, and a new skin can come with every song.
+- 13 new shapes, 12 roads, 16 sets of colors, 8 kinds of hits and 8 letterings. New are also 6 kinds of pads, 6 kinds of tails, and flames, lights or speed lines on a long streak.
+- A sound for every hit, if you like: click, clap, drum or chime.
+- Notes that drift, switch lanes, grow or blink on their way, for 5% more points.
+- The page of the skins has parts now, and eight looks can be saved.
+
+**Nothing covers anything anymore**
+- In a game the bar at the bottom is a small dock in a free corner. It steps aside whenever a screen has buttons of its own, like *Who is playing?*, a break, the settings or a result. Before, it lay on top of them.
+- On narrow windows four players stand two by two, the pages of the settings fit, and the words of *Night ride* no longer run through the energy.
+- The page that is open in the settings of Hit the beat can be read again.
+- A new check looks at every button on every screen of every game, on wide and on upright windows.
+
+**New in the app**
+- **A picture of a line:** `P` turns the words that are sung into a small poster to keep or to send.
+- **Colors and things to collect** for *Cut the words*, *Night ride*, *Word tower* and *Orbit*.
+- **Always calm:** no flashes and no shaking in the show, too. Games, Effects.
+- **A new icon:** two marks of a quote that are two notes as well.
+- *About* shows what is new in this version first, and folds the rest away.
+
+**For people who build on it**
+- Lyrics is made by Joriel Fairbanks. The license, every file of the source, the programs, *About* and the website say so.
+- `ports/icon.svg` is the only drawing of the icon, `tools/icon.py` makes every size of it.
+- Skins of mods can use all of the new parts.
+
 ## 7.7
 
 **A new interface**

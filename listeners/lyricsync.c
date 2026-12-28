@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // lyricsync: finds when each word of a song's lyrics is sung.
 //   1. isolates the vocals    (Spleeter 2stems vocal network, Deezer, MIT licence)
 //   2. hears the sung sounds  (LyricsAlignment-Multilingual, Jiawen Huang et al., MIT licence)

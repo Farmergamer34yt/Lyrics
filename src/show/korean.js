@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Trigger words and reading help for Korean
 // ---------- Korean words that set things off. A longer match wins over a shorter one ----------
 var KoreanWords = {

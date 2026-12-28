@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // 14. SAWADIKA: one night in Bangkok. A greeting in the dark, a neon alley, a tuk-tuk ride, a boxing ring, kites over the river.
 // Everything here is drawn for this app. The parts follow the song: every refrain gets a place of its own, the verses the ones in between.
 Songs.sawadika = () => {

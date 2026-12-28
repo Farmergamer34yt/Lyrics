@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Small drawings the action games share: a word made of solid letters, a note, a bomb, paint, a blast, the line that is sung
 Object.assign(Arcade, {
   // random numbers that come out the same for the same second of the same song
@@ -48,6 +49,9 @@ Object.assign(Arcade, {
   noteArt(G) {
     let q = Math.min(2, Math.max(1, devicePixelRatio || 1)),
       s = Math.round(G.u * 11 * q);
+    let l = Arcade.look_ || (Arcade.look_ = Arcade.look()),
+      body = l.thing ? Solid.LIST.findIndex((q) => q[0] === l.thing) : -1;
+    if (body >= 0) return Solid.get(body, G.t / 4, "#ffc22e"); // something with a body, and it turns
     if (Arcade.note_ && Arcade.note_.width === s) return Arcade.note_;
     let c = document.createElement("canvas"),
       g = c.getContext("2d"),

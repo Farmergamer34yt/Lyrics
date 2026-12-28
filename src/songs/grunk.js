@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // The show for GRUNK
 // ---------- GRUNK (Softwilly, void & LEX PAIN): a show made for one song ----------
 // Drawn like an anime edit: flat cel colours, ink, halftone, animated "on twos". 153 BPM, about 3:28.

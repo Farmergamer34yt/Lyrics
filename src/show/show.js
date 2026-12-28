@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // The show itself: one component that brings everything on screen
 var LINE_LAYOUTS = ["center", "stack", "left", "tilt"];
 var SHOW_FONTS = ['"Avenir Next Condensed"', "Futura", "-apple-system, system-ui, sans-serif", "Didot"];

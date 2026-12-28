@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // Genres and what fits them
 // ---------- casting: which pictures, letters, rides and moves fit this song right now ----------
 // Genres. re: names used by music stores; mood: what this music usually feels like; inks: accent colors;

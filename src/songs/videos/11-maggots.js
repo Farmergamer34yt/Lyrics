@@ -1,3 +1,4 @@
+// Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE.
 // 11. MAGGOTS: a linocut horror chapbook. Black block, bone paper, one red ink. Graves, a TV, a feast, a crossroads, and the worms
 Songs.maggots = () => {
   const K = "#0d0a09",

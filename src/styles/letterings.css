@@ -1,3 +1,4 @@
+/* Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE. */
 /* ---- lettering, second set. Every look brings its own letters ---- */
 #w .ls .shot.k-marker, #w .ls .shot.k-western, #w .ls .shot.k-blackletter, #w .ls .shot.k-stencil, #w .ls .shot.k-graffiti, #w .ls .shot.k-disco, #w .ls .shot.k-deco, #w .ls .shot.k-script, #w .ls .shot.k-typewriter, #w .ls .shot.k-scifi, #w .ls .shot.k-groovy, #w .ls .shot.k-cinema, #w .ls .shot.k-poster, #w .ls .shot.k-folkhand, #w .ls .shot.k-modern, #w .ls .shot.k-luxe, #w .ls .shot.k-terminal, #w .ls .shot.k-comic, #w .ls .shot.k-bubblegum, #w .ls .shot.k-pixel, #w .ls .shot.k-classic, #w .ls .shot.k-handwritten, #w .ls .shot.k-broken { font-weight: 400 !important; }
 #w .ls .shot[class*=" k-"]:not(.k-outline) .l { -webkit-text-stroke: 0; }
