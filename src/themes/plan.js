@@ -205,6 +205,8 @@ var WayTag = {
     say: "crowd stadium fans everybody together champion champions",
   },
 };
+// (the newer themes say it themselves)
+for (let k in Ways.list) Ways.list[k].tag && (WayTag[k] = Ways.list[k].tag);
 // which theme a word asks for
 var WaySay = {};
 Ways.plan = (T, he, x) => {

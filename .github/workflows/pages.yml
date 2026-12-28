@@ -32,7 +32,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           # (publish.py switches it on while this is running already, so this waits a little)
-          for i in 1 2 3 4 5 6 7 8; do
+          for _ in 1 2 3 4 5 6 7 8; do
             if [ "$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type 2>/dev/null)" = workflow ]; then
               echo "yes=1" >> "$GITHUB_OUTPUT"
               exit 0

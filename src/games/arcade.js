@@ -5,9 +5,10 @@
 //   frame(G, g)       draw one picture on the canvas g. G.t is the second of the song, G.dt the time since the last picture
 //   press(G, what)    "left", "right", "up", "down", "ok" or "alt" was pressed (keys, controller, a swipe)
 //   move(G, p)        the mouse or a finger moved: p.x, p.y and where it was before, p.px, p.py
+//   goals             (optional) [["Cut 50 words", (G) => G.cuts > 49], ...] for the goals of a song
 //   result(G)         (optional) more lines for the result: [["Words cut", 120], ...]
 var Arcade = {
-  IDS: [null, null, null, null, null, "cut", "ride"], // the choice "party" as a number; mods add theirs at the end
+  IDS: [null, null, null, null, null, "cut", "ride", "tower", "orbit"], // the choice "party" as a number; mods add theirs at the end
   LV: ["Easy", "Normal", "Hard"],
   list: {},
   el: null,
@@ -53,6 +54,22 @@ var Arcade = {
     Store("lyr_arcade_lv", Object.assign(Store("lyr_arcade_lv") || {}, { [id]: l }));
     Arcade.d && Arcade.d.id === id && Arcade.fresh();
   },
+  // what makes it harder, and is worth more
+  MORE: { fast: ["Faster", "Everything comes quicker", 0.25], one: ["One life", "The first mistake ends it", 0.5] },
+  more: (id) => (Store("lyr_arcade_more") || {})[id] || {},
+  setMore(id, k, on) {
+    let all = Store("lyr_arcade_more") || {};
+    all[id] = Object.assign({}, all[id], { [k]: on ? 1 : 0 });
+    Store("lyr_arcade_more", all);
+    Arcade.d && Arcade.d.id === id && Arcade.fresh();
+  },
+  // extras that come along now and then: what they are called, their color, and how long they last
+  GIFT: {
+    double: ["Double points", "#ffd34d", 10],
+    shield: ["Shield: the next mistake is free", "#6fe3ff", 0],
+    magnet: ["Magnet: everything comes to you", "#ff7ad1", 7],
+    heart: ["Energy", "#7df0b0", 0],
+  },
   best: (id, key) => ((Store("lyr_arcade") || {})[id] || {})[key],
   songKey: () => {
     let L = window.__lyr;
@@ -80,10 +97,17 @@ var Arcade = {
           html: ICONS.pause,
           onClick: (e) => (e.currentTarget.blur(), window.__lyr && window.__lyr.playpause()),
         }),
-        (Arcade.fuel = H("div.fuel7", { title: "Energy" }, H("i"))),
+        (Arcade.fuel = H("div.fuel7", { title: "Energy" }, H("i"), H("u"))),
         H("span.lv7", {}, Arcade.LV[Arcade.level(d.id)]),
       ),
-      H("div.pts7", {}, (Arcade.pts = H("b", {}, "0")), (Arcade.mul = H("span", {}, ""))),
+      H(
+        "div.pts7",
+        {},
+        (Arcade.pts = H("b", {}, "0")),
+        (Arcade.mul = H("span", {}, "")),
+        (Arcade.race = H("em", { title: "Compared with your best run on this song" }, "")),
+      ),
+      (Arcade.gifts = H("div.gift7")),
       (Arcade.said = H("div.say7")),
       (Arcade.hint = H("div.hint7")),
       (Arcade.card = H("div.card7")),
@@ -117,67 +141,115 @@ var Arcade = {
     Arcade.shut();
     let G = (Arcade.G = Arcade.box(d));
     Arcade.lines = null;
-    Arcade.pts._v = Arcade.mul._v = null;
+    Arcade.pts._v = Arcade.mul._v = Arcade.race._v = Arcade.gifts._v = null;
+    Arcade.el.classList.remove("hot7");
+    let old = Arcade.best(d.id, G.key + "|" + G.level);
+    ((G.record = old ? old.s : 0), (G.ghost = (old && old.r) || null));
+    G.goals = G.key ? Club.goals(d, G.key).map(([text, f], i) => ({ text, f, i, done: !!(Club.done(d.id, G.key) & (1 << i)) })) : [];
+    G.day = Club.today();
     d.start(G);
   },
   // everything one try needs to remember
   box(d) {
-    let G = {
-      key: Arcade.songKey(),
-      level: Arcade.level(d.id),
-      t: 0,
-      dt: 0,
-      W: innerWidth,
-      H: innerHeight,
-      u: innerHeight / 100,
-      score: 0,
-      combo: 0,
-      best: 0,
-      hit: 0,
-      seen: 0,
-      energy: 1,
-      words: [],
-      beats: [],
-      cols: ["#ff4a8f", "#3aa5ff", "#ffc22e"],
-      get colors() {
-        return G.cols;
-      },
-      dev: "mouse",
-      beat: 0,
-      phase: 0,
-      stick: [0, 0, 0, 0],
-      from: null,
-      // points, with the combo on top; the energy comes back a little
-      gain(n, more = 0.02) {
-        G.combo++;
-        G.hit++;
-        G.seen++;
-        G.best = Math.max(G.best, G.combo);
-        let m = G.multi(),
-          v = Math.round(n * m);
-        G.score += v;
-        G.energy = Math.min(1, G.energy + more);
-        return v;
-      },
-      lose(n = 0.1) {
-        G.combo > 9 && G.say("Combo lost", "#b9b2c8");
-        G.combo = 0;
-        G.seen++;
-        G.energy = Math.max(0, G.energy - n * [0.45, 1, 1.5][G.level]);
-      },
-      multi: () => Math.min(8, 1 + Math.floor(G.combo / 8)),
-      say(t, col) {
-        Arcade.said && Arcade.G === G && Arcade.said.replaceChildren(H("span", { style: { color: col || "#fff3e2" } }, t));
-      },
-      rumble(k = 0.5, ms = 120) {
-        for (let p of (navigator.getGamepads && navigator.getGamepads()) || [])
-          if (p && p.vibrationActuator && p.vibrationActuator.playEffect)
-            try {
-              let r = p.vibrationActuator.playEffect("dual-rumble", { duration: ms, strongMagnitude: k, weakMagnitude: k });
-              r && r.catch && r.catch(() => {});
-            } catch {}
-      },
-    };
+    let more = Arcade.more(d.id),
+      G = {
+        key: Arcade.songKey(),
+        level: Arcade.level(d.id),
+        t: 0,
+        dt: 0,
+        W: innerWidth,
+        H: innerHeight,
+        u: innerHeight / 100,
+        score: 0,
+        combo: 0,
+        best: 0,
+        hit: 0,
+        seen: 0,
+        energy: 1,
+        fast: !!more.fast,
+        one: !!more.one,
+        pace: more.fast ? 0.78 : 1, // how long things can be seen
+        bonus: 1 + (more.fast ? Arcade.MORE.fast[2] : 0) + (more.one ? Arcade.MORE.one[2] : 0),
+        power: {}, // extras that are on: { double: until }
+        gifts: 0,
+        fever: 0, // fills up with every hit. When it is full, everything counts double for a while
+        hot: 0,
+        fevers: 0,
+        run: [], // the score every four seconds, to race against
+        words: [],
+        beats: [],
+        cols: ["#ff4a8f", "#3aa5ff", "#ffc22e"],
+        get colors() {
+          return G.cols;
+        },
+        dev: "mouse",
+        beat: 0,
+        phase: 0,
+        stick: [0, 0, 0, 0],
+        from: null,
+        // points, with the combo on top; the energy comes back a little
+        gain(n, more = 0.02) {
+          G.combo++;
+          G.hit++;
+          G.seen++;
+          G.best = Math.max(G.best, G.combo);
+          let m = G.multi() * (G.hot > G.t ? 2 : 1) * (G.has("double") ? 2 : 1) * G.bonus,
+            v = Math.round(n * m);
+          G.score += v;
+          if (G.hot <= G.t && (G.fever += n > 40 ? 1 / 34 : 1 / 120) >= 1)
+            ((G.fever = 0), (G.hot = G.t + 9), G.fevers++, G.say("Fever: everything counts double", "#ffd34d"), G.rumble(0.7, 220));
+          G.energy = Math.min(1, G.energy + more);
+          return v;
+        },
+        lose(n = 0.1) {
+          if (G.power.shield && n > 0.03) {
+            (delete G.power.shield, G.seen++, G.say("The shield took it", "#6fe3ff"));
+            return;
+          }
+          if (G.one && n > 0.03) ((G.energy = 0), (G.combo = 0), G.seen++);
+          G.fever *= 0.6;
+          G.combo > 9 && G.say("Combo lost", "#b9b2c8");
+          G.combo = 0;
+          G.seen++;
+          G.energy = Math.max(0, G.energy - n * [0.45, 1, 1.5][G.level]);
+        },
+        has: (k) => G.power[k] > G.t,
+        // an extra was caught
+        give(k) {
+          let [text, col, s] = Arcade.GIFT[k];
+          G.gifts++;
+          G.power[k] = s ? G.t + s : 1e9;
+          if (k === "heart") (delete G.power.heart, (G.energy = Math.min(1, G.energy + 0.4)));
+          G.say(text, col);
+          G.rumble(0.5, 90);
+        },
+        // is it time for an extra? Asked by the games when they put something out for second t
+        gift(t) {
+          if (G.giftAt == null) G.giftAt = Math.max(G.from || 0, G.t) + 14;
+          if (t < G.giftAt || !G.key) return null;
+          let r = Arcade.rnd(G, t * 0.77)();
+          G.giftAt = t + 19 + r * 9;
+          return G.energy < 0.45
+            ? "heart"
+            : G.power.shield
+              ? r < 0.5
+                ? "double"
+                : "magnet"
+              : ["double", "shield", "magnet"][Math.floor(r * 3)];
+        },
+        multi: () => Math.min(8, 1 + Math.floor(G.combo / 8)),
+        say(t, col) {
+          Arcade.said && Arcade.G === G && Arcade.said.replaceChildren(H("span", { style: { color: col || "#fff3e2" } }, t));
+        },
+        rumble(k = 0.5, ms = 120) {
+          for (let p of (navigator.getGamepads && navigator.getGamepads()) || [])
+            if (p && p.vibrationActuator && p.vibrationActuator.playEffect)
+              try {
+                let r = p.vibrationActuator.playEffect("dual-rumble", { duration: ms, strongMagnitude: k, weakMagnitude: k });
+                r && r.catch && r.catch(() => {});
+              } catch {}
+        },
+      };
     return G;
   },
   // a still picture of a game, for the page where one is picked
@@ -270,6 +342,7 @@ var Arcade = {
       if (keep) (Arcade.card.replaceChildren(keep), (Arcade.on = old), document.body.classList.add("done7"));
     }
     if (Arcade.lines !== S.lines) ((Arcade.lines = S.lines), Arcade.read(S));
+    Arcade.now = performance.now();
     let back = x.re < G.t - 1.2;
     if (back && x.re < 4 && G.seen) {
       // (it may be the next song, which says its name a moment later: then its result stays for a while)
@@ -311,18 +384,51 @@ var Arcade = {
     // what stands around it
     let put = (el, v) => el._v !== v && ((el._v = v), (el.textContent = v));
     put(Arcade.pts, Math.round(G.score).toLocaleString("en-US"));
-    put(Arcade.mul, G.multi() > 1 ? G.multi() + "\u00d7  " + G.combo : G.combo > 2 ? String(G.combo) : "");
+    let times = G.multi() * (G.hot > G.t ? 2 : 1) * (G.has("double") ? 2 : 1);
+    put(Arcade.mul, times > 1 ? times + "\u00d7  " + G.combo : G.combo > 2 ? String(G.combo) : "");
     let e = G.energy.toFixed(2);
     Arcade.fuel._v !== e &&
       ((Arcade.fuel._v = e), Arcade.fuel.style.setProperty("--e", e), Arcade.fuel.classList.toggle("low", G.energy < 0.26));
     let tip = Arcade.on ? "" : !key ? "Play a song. Its words come flying" : !G.playing && !Menu.isOpen ? "Paused. P goes on" : G.tip || "";
     Arcade.hint._v !== tip && ((Arcade.hint._v = tip), Arcade.hint.replaceChildren(tip ? H("span", {}, tip) : ""));
+    // extras that are on, the fever, the race against the best run
+    let chips = Object.keys(G.power)
+      .filter((k) => G.has(k))
+      .map((k) => k + (G.power[k] > 1e8 ? "" : Math.ceil(G.power[k] - G.t)))
+      .join();
+    if (Arcade.gifts._v !== chips) {
+      Arcade.gifts._v = chips;
+      Arcade.gifts.replaceChildren(
+        ...Object.keys(G.power)
+          .filter((k) => G.has(k))
+          .map((k) => {
+            let left = G.power[k] > 1e8 ? "" : String(Math.ceil(G.power[k] - G.t));
+            return H("span", { style: { "--c": Arcade.GIFT[k][1] } }, Arcade.GIFT[k][0].split(":")[0], left && H("b", {}, left));
+          }),
+      );
+    }
+    let hot = G.hot > G.t,
+      f = (hot ? (G.hot - G.t) / 9 : G.fever).toFixed(2);
+    Arcade.fuel._f !== f && ((Arcade.fuel._f = f), Arcade.fuel.style.setProperty("--f", f));
+    Arcade.el.classList.contains("hot7") !== hot && Arcade.el.classList.toggle("hot7", hot);
+    if (G.playing && !G.over && !G.jump) {
+      let i = Math.floor(G.t / 4);
+      G.run[i] == null && (G.run[i] = Math.round(G.score));
+      let g = G.ghost,
+        diff = g && (G.from || 0) < 25 && g[i] != null ? Math.round(G.score - (g[i] + ((g[i + 1] ?? g[i]) - g[i]) * (G.t / 4 - i))) : null;
+      if (Arcade.now - (Arcade.raced || 0) > 400) {
+        Arcade.raced = Arcade.now;
+        put(Arcade.race, diff == null || i < 2 ? "" : (diff < 0 ? "\u2212" : "+") + Math.abs(diff).toLocaleString("en-US"));
+        Arcade.race.classList.toggle("behind", diff < 0);
+        Arcade.check(G);
+      }
+    }
     // the end
     if (!Arcade.on && !G.over) {
       let last = G.words.length ? G.words[G.words.length - 1].end : 0,
         end = G.dur ? Math.min(G.dur - 1.2, last ? Math.max(last + 3, G.dur - 12) : 1e9) : 1e9;
       if (G.seen > 11 && G.t > end) Arcade.finish();
-      else if (G.energy <= 0 && G.level) ((G.over = 1), Arcade.finish(!0));
+      else if (G.energy <= 0 && (G.level || G.one)) ((G.over = 1), Arcade.finish(!0));
     }
     if (Arcade.on && Arcade.on.back && Arcade.on.key === key && performance.now() - Arcade.on.back > 1500) Arcade.shut();
     if (Arcade.on) {
@@ -332,6 +438,23 @@ var Arcade = {
         bar = Arcade.card.querySelector(".rm-left");
       bar && (bar.style.scale = (next ? Math.max(0, left).toFixed(3) : 0) + " 1");
       left <= 0 && Arcade.shut();
+    }
+  },
+
+  // goals that were reached just now
+  check(G) {
+    let d = Arcade.d;
+    G.whole = (G.from || 0) < 25;
+    for (let g of G.goals)
+      if (!g.done && g.f(G)) {
+        ((g.done = !0), (g.fresh = !0));
+        Club.tick(d.id, G.key, g.i);
+        G.won = (G.won || 0) + 1;
+        G.say("Goal: " + g.text, "#7df0b0");
+      }
+    if (!G.day.done && G.day.id === d.id && G.day.f(G)) {
+      ((G.day.done = !0), (G.dayWon = Club.finishDay()));
+      G.say("Challenge of the day done", "#7df0b0");
     }
   },
 
@@ -348,8 +471,16 @@ var Arcade = {
       k = G.key + "|" + G.level,
       was = mine[k],
       best = whole && G.score > ((was && was.s) || 0);
+    G.final = !out;
+    G.key && Arcade.check(G);
+    let xp = G.key && G.seen > 5 ? Club.add(G.score / 400 + (G.won || 0) * 40 + (out ? 0 : 10)) + (G.dayWon || 0) : 0;
     if (best) {
-      mine[k] = { s: Math.round(G.score), p: pct };
+      mine[k] = { s: Math.round(G.score), p: pct, r: Array.from({ length: Math.min(200, G.run.length) }, (_, i) => G.run[i] ?? 0) };
+      // (the whole way is only kept for the last ones)
+      Object.keys(mine)
+        .filter((q) => mine[q].r)
+        .slice(0, -40)
+        .forEach((q) => delete mine[q].r);
       let l = Object.keys(mine);
       l.length > 400 && delete mine[l[0]];
       Store("lyr_arcade", all);
@@ -380,6 +511,13 @@ var Arcade = {
             .slice(0, 3)
             .map(([n, v]) => H("div", {}, H("small", {}, n), H("b", {}, String(v)))),
         ),
+        G.goals.length > 0 &&
+          H(
+            "ul.goal77",
+            {},
+            G.goals.map((g) => H("li" + (g.done ? ".on" : "") + (g.fresh ? ".new" : ""), {}, g.text)),
+          ),
+        xp > 0 && H("div.xp77", {}, Club.bar(), H("small", {}, `+${xp}` + (G.dayWon ? " with the challenge of the day" : ""))),
         H(
           "div.rm-go",
           {},
@@ -420,7 +558,10 @@ var Arcade = {
     }
     G.playing && Arcade.d.press && Arcade.d.press(G, w, e);
   },
+  hold: {}, // directions that are held down right now
   key(e) {
+    let h = Arcade.KEYS[e.code];
+    if (h && e.type === "keyup") return void (Arcade.hold[h] = 0);
     if (
       window.__typing ||
       Menu.isOpen ||
@@ -437,6 +578,7 @@ var Arcade = {
     if (!w) return;
     eat();
     if (e.repeat) return;
+    Arcade.hold[w] = 1;
     Arcade.G.dev = "keys";
     Arcade.act(w, e);
   },
@@ -463,6 +605,7 @@ var Arcade = {
       p.buttons.forEach((b, i) => put("b" + i, b.value || (b.pressed ? 1 : 0), 0.4, 0.25));
       p.axes.slice(0, 2).forEach((v, i) => (put("a" + i + "+", v - rest[i], 0.6, 0.35), put("a" + i + "-", rest[i] - v, 0.6, 0.35)));
       Arcade.was[p.index] = now;
+      Arcade.padHold = { left: now.b14 || now.b4, right: now.b15 || now.b5 };
       if (p.axes.some((v, i) => i < 4 && Math.abs(v - (rest[i] || 0)) > 0.2)) G.dev = "pad";
       if (G.dev === "pad") G.stick = [0, 1, 2, 3].map((i) => ((v) => (Math.abs(v) < 0.14 ? 0 : v))((p.axes[i] || 0) - (rest[i] || 0)));
     }
@@ -506,6 +649,8 @@ var Arcade = {
 };
 Arcade.ears = [
   ["keydown", (e) => Arcade.key(e), !0],
+  ["keyup", (e) => Arcade.key(e), !0],
+  ["blur", () => (Arcade.hold = {}), !1],
   ["pointerdown", (e) => Arcade.point(e), !0],
   ["pointermove", (e) => Arcade.point(e), !0],
   ["pointerup", (e) => Arcade.point(e), !0],

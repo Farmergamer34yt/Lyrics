@@ -25,11 +25,30 @@ body.play7 #w .ls .cam, body.play7 #w .ls .titleseq, body.play7 #w .ls .intro, b
 .card7 .rm-left { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: #ffc22e; transform-origin: 0 50%; scale: 0 1; }
 .card7 .stars4 { justify-content: center; margin: 1.2vh 0 0; }
 .arc7.ride .hint7 { top: 21vh; }
-/* ---- the page where a game is picked ---- */
-.gxs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 26px 24px; margin: 22px 0 34px; }
-.gx7 { display: flex; flex-direction: column; } .gx7 p { margin: 12px 0 14px; } .gx7 .row4 { margin-top: auto; }
-.gxa { position: relative; height: 176px; border-radius: 18px; overflow: hidden; background: #0c0714; cursor: pointer; isolation: isolate; } .gxa > canvas, .gxa > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: scale .5s cubic-bezier(.2,.9,.3,1); } .gxa:hover > canvas, .gxa:hover > img { scale: 1.05; }
-.gxa::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(transparent, rgba(8,4,16,.86)); } .gxa h2 { position: absolute; z-index: 2; left: 18px; bottom: 12px; margin: 0; font: 400 33px/1 "LX Poster", Impact, sans-serif; letter-spacing: .01em; text-shadow: 0 2px 12px #000a; }
-.gx7.on .gxa { outline: 3px solid #ffd23f; outline-offset: 3px; }
-.gxa .lk4 { position: absolute; inset: 0 0 34px; display: grid; place-items: center; background: none; } .gxa .lk4 .shot { gap: .1em .3em; } .gxa .gp { display: inline-block; width: 2.1em; border-bottom: .1em solid #ffd23f; }
-.gxa .pads { position: absolute; left: 16%; right: 16%; top: 104px; display: flex; justify-content: space-between; } .gxa .pads i { width: 38px; height: 16px; border-radius: 9px; background: rgba(12,7,20,.8); border: 3px solid; box-shadow: 0 0 16px currentColor; }
+/* ---- extras, fever, the race against the best run, goals ---- */
+.fuel7 u { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: #fff3e2; transform-origin: 0 50%; transform: scaleX(var(--f, 0)); transition: transform .2s; } .hot7 .fuel7 u { height: 100%; background: #ffd34d; opacity: .85; }
+.hot7::after { content: ""; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 0 .5vh #ffd34d, inset 0 0 9vh rgba(255, 190, 50, .4); animation: archot .5s ease-in-out infinite alternate; } @keyframes archot { from { opacity: .55; } }
+.pts7 em { display: block; font: 700 clamp(13px, 2.1vh, 19px)/1.4 system-ui, sans-serif; color: #7df0b0; font-variant-numeric: tabular-nums; } .pts7 em.behind { color: #ffb2a4; }
+.gift7 { position: absolute; left: 30px; top: 84px; display: grid; gap: 7px; justify-items: start; } .gift7 span { display: flex; gap: 8px; padding: 6px 13px; border-radius: 99px; background: #0d0920d0; color: var(--c); font-size: 14px; font-weight: 700; } .gift7 b { color: #fff3e2; font-variant-numeric: tabular-nums; }
+.goal77 { list-style: none; margin: 1.8vh 0 0; padding: 0; display: grid; gap: 5px; text-align: left; font-size: 14px; } .goal77 li { display: flex; align-items: center; gap: 10px; opacity: .62; } .goal77 li::before { content: ""; flex: none; width: 16px; height: 16px; border-radius: 50%; box-shadow: inset 0 0 0 2px currentColor; }
+.goal77 li.on { opacity: 1; } .goal77 li.on::before { box-shadow: none; background: #7df0b0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.3l2.6 2.6L12 5.4' fill='none' stroke='%231a0d1c' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); } .goal77 li.new { color: #7df0b0; font-weight: 700; }
+.club77 { display: flex; align-items: center; gap: 10px; font-size: 13.5px; } .club77 b { font-weight: 700; } .club77 span { opacity: .7; } .club77 i { flex: 1; min-width: 70px; height: 7px; border-radius: 9px; overflow: hidden; background: rgba(255, 243, 226, .16); } .club77 u { display: block; height: 100%; border-radius: 9px; background: #7df0b0; }
+.xp77 { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; margin-top: 1.8vh; text-align: left; } .xp77 small { font-size: 13px; font-weight: 700; color: #7df0b0; }
+@media (max-height: 620px) { .goal77 { display: none; } }
+
+/* fill the gaps and name that song: golden words, lives, jokers */
+.gold77 .blank i { border-color: #ffe27a; box-shadow: 0 3px 12px -2px #ffd23f; }
+.box4.gold77 { box-shadow: 0 0 0 2px #ffd23f, 0 0 40px #ffd23f55; }
+.hp77 { display: flex; align-items: center; gap: 6px; min-height: 18px; margin-top: 4px; }
+.hp77 em { font: 600 13px/1 inherit; font-style: normal; font-size: 13px; padding: 4px 9px; border-radius: 9px; background: #7df0b0; color: #10301f; text-shadow: none; }
+.life77 { width: 13px; height: 13px; border-radius: 50%; background: #ff4f8b; }
+.life77.gone { background: rgba(255, 243, 226, 0.25); }
+.jk77 { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.jk77:empty { display: none; }
+.jk77 button { display: flex; align-items: center; gap: 8px; border: 0; border-radius: 11px; padding: 8px 13px; background: rgba(255, 243, 226, 0.1); font-size: 14px; font-weight: 600; cursor: pointer; }
+.jk77 button:disabled { opacity: 0.35; cursor: default; }
+.jk77 kbd { font: inherit; opacity: 0.6; }
+.lost77 { margin: 14px 0 4px; font-size: 14.5px; }
+.lost77 p { margin: 4px 0; opacity: 0.85; }
+.lost77 mark { background: none; color: #ffd23f; font-weight: 700; }
+.sub77 { font-size: 14px; opacity: 0.75; }

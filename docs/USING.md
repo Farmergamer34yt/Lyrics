@@ -27,6 +27,8 @@ Play a song in any player. Lyrics finds out what is on, looks up the words, list
 | `V` | the next visualizer |
 | `C` | the crowd in front |
 | `A` | all the words on one side, [see below](#all-the-words) |
+| `←` `→` | five seconds back or on. With `Shift` the song before, or the next one |
+| `↑` `↓` | larger or smaller words |
 | `F` | full screen. `F11` does the same in the app |
 | `Ctrl K`, on a Mac `⌘K` | find anything: a setting, a page, a game, a theme, a song from before, or something to do |
 | `1` to `8` | classic pictures. `0` is Auto |
@@ -111,7 +113,7 @@ On Windows the program is `Lyrics.exe` in `%LOCALAPPDATA%\Programs\Lyrics`.
 - **Mood.** Lyrics reads the words and listens to the sound. A song can start wild and turn dark: then the look turns with it. *Now playing* shows the moods of the song as a line, and lets you pick another one.
 - **Kind of music.** The music store says what kind of music it is. Each of the 22 kinds has pictures, letterings, rides and moves of its own. A fast rap gets fast cars, a folk song a campfire.
 - **Words that set something off.** About 1,900 words have a scene, and more make a single word move. Sing about rain and it rains. English works best, and there are many words in Korean and Spanish. [All of them](names.md) are in a list.
-- **Themes.** For one part of a song the words show up inside a little world: a chat, a newspaper, a karaoke room, a departure board. There are 28.
+- **Themes.** For one part of a song the words show up inside a little world: a chat, a newspaper, a jukebox, a treasure map, a crossword. There are 48.
 - **Rides.** A car, a train, a dragon or a lift carries the lines past.
 - **The band.** Lyrics hears which instruments play and puts them on a stage behind the words: a pianist, strings, a big band. K-pop songs get a dance group instead.
 - **Some songs have a show of their own**, drawn for just that song.
@@ -122,11 +124,13 @@ The same song always gets the same show. **Surprise me** makes another one.
 
 ![The page Now playing](pictures/menu.jpg)
 
+The pages stand at the left, and on a phone at the bottom. The search above them (`Ctrl K`, on a Mac `⌘K`) finds every page, setting, game and song. The small player at the foot of the menu shows the song that is on, on every page.
+
 | Page | What is there |
 |---|---|
-| Now playing | mood, kind of music, other lyrics, timing |
+| Now playing | all the words, surprise me, play a game. Below: other lyrics, timing, mood, themes, kind of music |
 | Styles | everything the show can use, to look at and to pick: themes, pictures, letterings, rides, scenes, moves. What you do not like, you can leave out |
-| Games | [six games](GAMES.md) made from the song that plays |
+| Games | [seven games](GAMES.md) made from the song that plays |
 | Songs | [your own songs and notes](SHARING.md), and files from friends |
 | Mods | [changes to the app](MODDING.md), made by others or by you |
 | Players | link Spotify, Apple Music and others, choose which ones count, and the last songs |
@@ -137,7 +141,7 @@ The same song always gets the same show. **Surprise me** makes another one.
 
 ### Change how a song looks
 
-1. Play it and open **Menu**, **Now playing**. The mood and the kind of music that were found are at the top. Another **Genre** changes the whole look, for this song or **for everything by this artist**.
+1. Play it and open **Menu**, **Now playing**. The mood and the kind of music that were found are on this page. Another **Kind of music** changes the whole look, for this song or **for everything by this artist**.
 2. Open **Styles** and pick what you like: themes, pictures, letterings, rides, scenes, moves, and how words come and go.
 3. Open **Songs** and press **Keep this look**, if it should always look like this.
 

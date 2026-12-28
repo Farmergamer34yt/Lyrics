@@ -1,5 +1,50 @@
 # What is new
 
+## 7.7
+
+**A new interface**
+- The menu has a quiet list with icons at the side, in groups. A small player at its foot shows the song and controls it, on every page. On phones the pages stand at the bottom.
+- Settings that belong together are one card. *Off* and *On* is one switch, and it answers to its whole name. What is rarely needed is folded away, and the search still finds it.
+- *Now playing* begins with what people do most: all the words, surprise me, play a game.
+- The page *Games* shows every game as a card. Open one for its level, its extras and the goals for the song that is on.
+- The home screen has four large buttons, your players, and the songs from before.
+- The bar at the bottom says what its buttons are, and has one for the words.
+
+**Two new games, and more in the others**
+- **Word tower:** every word swings in on a crane. Let go right when it is sung. One button is enough.
+- **Orbit:** turn a shield around a record and catch the words from every side.
+- **Extras** in the action games: double points, a shield, a magnet, energy. A long combo brings a **fever**, in which everything counts double. You see how you do against your best run.
+- **Three goals** for every song in every game, a **challenge of the day**, and one **level** that grows with everything you play.
+- *Cut the words* has hard words that need two cuts. *Night ride* has ramps with notes in the air, and pays for close calls. Both can be played *Faster* or with *One life* for more points.
+- *Fill the gaps* has golden words, a safety net and, if you like, three lives. At the end it shows the words you missed.
+- *Name that song* has three jokers, points that grow with every right answer in a row, and a round of one minute.
+
+**20 more themes for the words, 48 in all**
+- Old television, Mixtape, Museum, Theater, Bus sign, Postcard, Treasure map, Building plan, Recipe, Ticket, Crossword, Skywriting, Beach, Paper lanterns, Space, Sheet music, Fridge magnets, Cross stitch, Magazine, Jukebox.
+- **Themes in Hit the beat:** they play on a screen above the road. *Themes* in the panel of the game or the key `T` switches them on and off.
+
+**Sound for the demo, and videos on the website**
+- Both demo songs have music now. Tune, words and sound were made for this app, by `tools/music.py`. They come with notes for Hit the beat.
+- The website shows the app in three videos with sound.
+
+**Better words**
+- Lyrics files from many hands are put into one form first: several times in front of one line, a shift for the whole file, codes like `&amp;`, notes about who wrote the song, and marks like *[Chorus]* no longer show up on the stage.
+- The library sometimes gave another song of the same artist, or a song with a similar name. Title, singer and length have to fit now.
+- When the library does not answer, Lyrics asks again a little later, not only with the next song.
+- Titles with *live*, *edit* or *mix* inside of another word are no longer cut (*Alive*, *Meditation*).
+- Lines in Japanese, Chinese and Thai are cut into words. Before, a whole line was one giant word.
+
+**Handy**
+- `←` `→` go five seconds back and on, with `Shift` to another song. `↑` `↓` make the words larger and smaller.
+
+**Smoother**
+- While the menu is open, everything behind it rests. In our measurement the page *Settings* needs 40% less work than before.
+- The page *Styles* draws only the themes that can be seen, and needs less than half of the work while it stands still, with 20 more of them.
+- The strip with the timing draws a quarter of what it did.
+
+**Repaired**
+- A lone *0* on the page Help, and a list of best scores that grew without an end.
+
 ## 7.6
 
 **Updates from inside the app**

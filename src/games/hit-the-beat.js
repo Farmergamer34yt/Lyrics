@@ -45,7 +45,10 @@ Fest.SKINS = [
   ["Royal", { shape: 3, road: 5, look: 14, fxs: 1, font: 4 }],
   ["Cherry blossom", { shape: 9, road: 9, look: 15, fxs: 7, font: 0 }],
 ];
-Fest.LOOK = "shape road look fxs font verdict words beats numbers crowd map lyrics size wide slope height dark dim".split(" "); // what a saved look holds
+Fest.LOOK = "shape road look fxs font verdict words beats numbers crowd map lyrics themes size wide slope height dark dim".split(" "); // what a saved look holds
+// the themes for the words (a chat, a jukebox): on a screen above the road, or not at all. The show asks here
+Fest.ways = 0;
+Fest.show = (v) => v === Fest.ways || ((Fest.ways = v), (Ways.small = v === 1), window.dispatchEvent(new Event("fest-ways")));
 Fest.FONTS = ["", "Bangers", "Pixelify Sans", "Lilita One", "Righteous", "Creepster", "Tilt Neon", "Knewave", "Bungee"];
 // the choices in the settings: what they are called there
 Fest.OPT = {
@@ -70,6 +73,7 @@ Fest.OPT = {
   crowd: ["Off", "On"],
   map: ["Off", "On"],
   lyrics: ["Hidden", "Shown"],
+  themes: ["Off", "On"],
   auto: ["Off", "On"],
   meter: ["Off", "On"],
   rewind: ["Goes right on", "Counts you back in"],
@@ -298,6 +302,7 @@ var makeFest = (root, S, X, seat) => {
       crowd: 1,
       map: 1,
       lyrics: 1,
+      themes: 1,
       size: 100,
       wide: 100,
       slope: 50,
@@ -1074,6 +1079,7 @@ var makeFest = (root, S, X, seat) => {
     else if (e.key === "ArrowLeft") pick("part", -1);
     else if (e.code === "Equal") pick("sp", 2);
     else if (e.code === "Minus") pick("sp", -2);
+    else if (e.code === "KeyT") (e.repeat || pick("themes", 1), say6());
     else if (card && e.key === "Enter") ui.card.querySelector(".f5-go button").click();
     else if (les && e.key === "Escape") school();
     else if (card && e.key === "Escape") shut();
@@ -1322,12 +1328,14 @@ var makeFest = (root, S, X, seat) => {
       row("part", "Play", partName()) +
       row("level", "Level", CHART.LV[o.level].name) +
       row("sp", "Speed", NUM.sp[3](o.sp)) +
+      row("themes", "Themes", OPT.themes[o.themes]) +
       `<button class="f5-w" data-r data-k="sheet">Settings, skins and more</button>` +
       `<button class="f5-w${watch ? " on" : ""}" data-r data-k="watch">${watch ? "Stop watching, let me play" : "Watch how it is played"}</button>` +
       `<p>${b ? `Your best: <b>${num(b.s)}</b> ${"\u2605".repeat(Math.min(5, b.r))}${b.fc ? " full combo" : ""}` : "No score on this song yet"}${f ? `<br>To beat: <b>${num(f.s)}</b> by ${esc(f.by)}${f.on ? "" : " on " + esc(f.lv)}` : ""}${many ? `<br>${many}` : ""}</p>` +
       `<p>${dev === "pad" ? `${esc(nameOf("od"))}: overdrive. ${esc(nameOf("pause"))}: pause.${o.pad.again ? ` Hold ${esc(nameOf("again"))}: restart.` : ""}` : `${esc(nameOf("od"))}: overdrive. ${esc(nameOf("pause"))}: pause. Hold ${esc(nameOf("again"))}: restart. Esc: leave.`}</p>`;
     mark();
   };
+  const say6 = () => window.__toast && window.__toast("Themes for the words: " + OPT.themes[o.themes].toLowerCase());
   let awakeAt = 0;
   const wake = () => (awakeAt = performance.now());
   // what the settings hide or show around the road
@@ -1336,7 +1344,9 @@ var makeFest = (root, S, X, seat) => {
     const c = (n, v) => box.classList.toggle(n, !!v);
     (c("nonum", !o.numbers), c("fewnum", o.numbers === 1), c("nocrowd", !o.crowd));
     box.style.setProperty("--dim", o.dim / 100);
-    seat || root.classList.toggle("nolyr", on && !o.lyrics);
+    if (seat) return;
+    root.classList.toggle("nolyr", on && !o.lyrics);
+    Fest.show(on && o.lyrics ? o.themes : 0);
   };
   const lettering = () =>
     o.font &&
@@ -1404,6 +1414,11 @@ var makeFest = (root, S, X, seat) => {
       opt("crowd", "Crowd meter") +
       opt("map", "Song map", "The whole song at the right edge once it is known. Click a part to practise it.") +
       opt("lyrics", "Lyrics above") +
+      opt(
+        "themes",
+        "Themes for the words",
+        "A chat, a jukebox, a treasure map: for parts of the song the words show up on a screen above the road. T switches it while you play.",
+      ) +
       `<h5>My saved looks</h5><div class="f5-set" data-r>${[0, 1, 2, 3].map((i) => `<button data-k="look${o.looks[i] ? "get" : "put"}" data-v="${i}">${o.looks[i] ? "Look " + (i + 1) : "Save as " + (i + 1)}</button>`).join("")}</div>` +
       `<div class="f5-set" data-r><button data-k="copy">Copy this look</button><button data-k="paste">Paste a look</button>${o.looks.some(Boolean) ? `<button data-k="wipe">Clear saved looks</button>` : ""}</div><p class="tip">A copied look is a short text. Send it to somebody, or keep it.</p>`,
     3: () => {
@@ -1829,6 +1844,14 @@ var makeFest = (root, S, X, seat) => {
     medal("mirror", good && o.order);
     medal("parts", s.parts === 31);
     medal("days", s.row >= 5);
+    // points for the level that all games share: what was hit counts, a harder level counts more
+    seat ||
+      (run.xp =
+        r.got > 20
+          ? Club.add(
+              (r.pct * (0.6 + 0.2 * Math.min(4, run.lv == null || !o.adapt ? o.level : run.lv)) + (r.fc ? 40 : 0)) * (r.whole ? 1 : 0.4),
+            )
+          : 0);
   };
 
   // ----- lessons: a clock, a small band and some notes of their own
@@ -2378,6 +2401,7 @@ var makeFest = (root, S, X, seat) => {
         (fc ? `<u class="fc">Full combo</u>` : "") +
         (goal == null ? "" : `<u class="${goal ? "ok" : "no"}">${goal ? "Goal reached" : "Goal missed"}</u>`) +
         won.map((w) => `<u class="md">Medal: ${w[2]}</u>`).join("") +
+        (run.xp ? `<u class="md">+${run.xp} for level ${Club.level().l + 1}</u>` : "") +
         `<ul>${[
           ["Perfect", n[3]],
           ["Great", n[2]],

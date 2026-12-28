@@ -2,6 +2,14 @@
 Arcade.put("ride", {
   n: "Night ride",
   d: "Three lanes, a fast bike, and every word waits on the road right where it is sung. Ride through the words, hop over barriers, duck under beams. Arrow keys, a controller, the mouse or swipes.",
+  s: "Ride a fast bike through the words, over ramps and under beams",
+  goals: [
+    ["Ride through 80 words", (G) => G.got >= 80],
+    ["10 barriers", (G) => G.dares >= 10],
+    ["5 close calls", (G) => G.close >= 5],
+    ["Jump from 3 ramps", (G) => G.ramps >= 3],
+    ["Never hit anything", (G) => G.final && G.whole && G.level > 0 && !G.crashes],
+  ],
   zoom: 1.75,
   start(G) {
     Object.assign(G, {
@@ -23,6 +31,10 @@ Arcade.put("ride", {
       got: 0,
       coins: 0,
       dares: 0,
+      close: 0,
+      ramps: 0,
+      crashes: 0,
+      fly: 1, // how high a jump goes: more from a ramp
       flash: 0,
     });
     document.fonts && document.fonts.load('60px "Lilita One"', "Ag").catch(() => {});
@@ -38,7 +50,7 @@ Arcade.put("ride", {
   gap: [0.6, 0.38, 0.26],
   notes(G) {
     // the words have moved: what is not in sight yet is laid out again
-    let e = G.t + this.see[G.level];
+    let e = G.t + this.see[G.level] * G.pace;
     G.things = G.things.filter((o) => o.t < e);
     G.far = Math.min(G.far || 0, e);
   },
@@ -61,6 +73,9 @@ Arcade.put("ride", {
       if (nx && nx.t - w.t < gap && nx.s.length > w.s.length + 3 && nx.t - G.lastWord >= gap) return;
       let r = Arcade.rnd(G, w.t);
       put({ k: "word", t: w.t, l: w.t - G.lastWord < 0.34 && r() < 0.5 ? G.path : walk(r), w, s: w.s, c: G.count++ % 3 });
+      // an extra lies in another lane: whoever wants it has to be quick
+      let k = G.gift(w.t);
+      k && put({ k: "gift", kind: k, t: w.t + 0.24, l: G.path === 1 ? (r() < 0.5 ? 0 : 2) : 1 });
       G.lastWord = w.t;
     });
     let near = (t) => {
@@ -78,6 +93,14 @@ Arcade.put("ride", {
       if (n > 1.5) {
         // nobody sings: notes on the road, two to a beat, and something to hop over at the end of every second bar
         if (q.k % 4 === 0) walk(r);
+        if (q.k % 16 === 11 && q.t - G.lastDare > 1.4 && n > 3) {
+          // a ramp, and an arc of notes in the air behind it
+          put({ k: "ramp", t: q.t, l: G.path });
+          for (let j = 1; j < 6; j++) put({ k: "note", t: q.t + j * 0.17, l: G.path, h: Math.sin((j / 6) * 3.1416) * 1.5 });
+          G.lastDare = q.t + 1.1;
+          return;
+        }
+        if (q.t < G.lastDare) return;
         if (q.k % 8 === 7 && q.t - G.lastDare > 1.4) {
           put({ k: r() < 0.6 ? "low" : "high", t: q.t, l: G.path });
           G.lastDare = q.t;
@@ -108,7 +131,7 @@ Arcade.put("ride", {
   },
   press(G, w) {
     if (w === "left" || w === "right") G.lane = Math.min(2, Math.max(0, G.lane + (w === "left" ? -1 : 1)));
-    else if (w === "up" || w === "ok") G.h <= 0.02 && !G.vh && ((G.vh = 1), (G.air = 0), (G.duck = 0));
+    else if (w === "up" || w === "ok") G.h <= 0.02 && !G.vh && ((G.vh = 1), (G.air = 0), (G.duck = 0), (G.fly = 1));
     else if (w === "down") (G.h > 0.05 && (G.air = Math.max(G.air, 0.46)), (G.duck = 0.62));
   },
   move(G, p, first) {
@@ -118,7 +141,7 @@ Arcade.put("ride", {
   },
   frame(G, g) {
     let { W, H: Hh, u, t, dt } = G,
-      D = this.see[G.level],
+      D = this.see[G.level] * G.pace,
       now = performance.now(),
       yh = Hh * 0.35,
       yr = Hh * 0.87,
@@ -136,8 +159,8 @@ Arcade.put("ride", {
       ((G.x += vx), (G.vx += (vx / Math.max(dt, 0.001) - G.vx) * Math.min(1, dt * 12)));
       if (G.vh) {
         G.air += dt;
-        let k = G.air / 0.62;
-        G.h = k >= 1 ? 0 : Math.sin(k * 3.1416);
+        let k = G.air / (G.fly > 1 ? 1.05 : 0.62);
+        G.h = k >= 1 ? 0 : Math.sin(k * 3.1416) * G.fly;
         k >= 1 && ((G.vh = 0), this.dust(G, 8));
       }
       G.duck = Math.max(0, G.duck - dt);
@@ -243,6 +266,29 @@ Arcade.put("ride", {
       if (o.gone || !G.playing) return;
       let d = t - o.t,
         here = Math.abs(G.x - (o.l - 1)) < 0.52;
+      if (o.k === "gift") {
+        if (d > -0.05 && here) {
+          let p = P(o.l - 1, 0, 0.75);
+          ((o.gone = 1), G.give(o.kind), this.pop(G, p[0], p[1], Arcade.GIFT[o.kind][1], 14));
+        } else if (d > 0.13) o.gone = 1;
+        return;
+      }
+      if (o.k === "ramp") {
+        if (d > 0) {
+          o.gone = 1;
+          here &&
+            ((G.vh = 1),
+            (G.air = 0),
+            (G.duck = 0),
+            (G.fly = 1.75),
+            G.ramps++,
+            G.gain(80, 0.01),
+            G.say("Fly", "#7fe0ff"),
+            G.rumble(0.6, 140));
+        }
+        return;
+      }
+      if (G.has("magnet") && (o.k === "word" || o.k === "note")) here = !0;
       if (o.k === "word" || o.k === "note") {
         if (d > -0.05 && here) {
           o.gone = 1;
@@ -254,13 +300,21 @@ Arcade.put("ride", {
         } else if (d > 0.13) ((o.gone = 1), o.k === "word" && ((o.w.got = -1), G.lose(0.06)));
       } else if (d > 0) {
         o.gone = 1;
-        if (!here) return;
+        if (!here) {
+          // out of the lane at the last moment
+          if (o.k === "wall" && Math.abs(G.vx) > 0.9 && Math.abs(G.x - (o.l - 1)) < 1.05)
+            (G.close++, G.gain(70, 0.01), G.say("Close call", "#7ff0c0"));
+          return;
+        }
         let ok = o.k === "low" ? G.h > 0.3 : o.k === "high" ? G.duck > 0 && G.h < 0.4 : !1;
         if (ok) {
           (G.gain(60, 0.01), G.dares++, G.say(o.k === "low" ? "Over it" : "Under it", "#7ff0c0"));
           return;
         }
-        (G.lose(0.2), (G.combo = 0), (G.hurt = 0.9), (G.flash = 1), G.rumble(1, 260), G.say("Ouch", "#ff7a5c"));
+        let safe = G.power.shield;
+        G.lose(0.2);
+        if (safe) return;
+        (G.crashes++, (G.combo = 0), (G.hurt = 0.9), (G.flash = 1), G.rumble(1, 260), G.say("Ouch", "#ff7a5c"));
         let p = P(G.x, 0, 0.5);
         this.pop(G, p[0], p[1], "#ff7a5c", 16);
       }
@@ -425,8 +479,9 @@ Arcade.put("ride", {
   },
   note(G, g, [x, y, s], lw, o, t) {
     let img = Arcade.noteArt(G),
-      w = lw * 0.5 * s,
-      k = 0.9 + 0.1 * Math.sin(t * 7 + o.t * 5);
+      w = lw * 0.5 * s;
+    if (o.h) y -= o.h * lw * 0.92 * s;
+    let k = 0.9 + 0.1 * Math.sin(t * 7 + o.t * 5);
     ((g.save(),
     (g.globalAlpha *= 0.3),
     (g.fillStyle = "#ffc22e"),
@@ -435,6 +490,36 @@ Arcade.put("ride", {
     g.fill()),
       g.restore());
     g.drawImage(img, x - (w * k) / 2, y - lw * 0.55 * s - (w * k) / 2, w * k, w * k);
+  },
+  gift(G, g, [x, y, s], lw, o, t) {
+    let w = lw * 0.95 * s,
+      up = lw * s * (0.6 + 0.05 * Math.sin(t * 5));
+    g.drawImage(Arcade.giftArt(o.kind), x - w / 2, y - up - w / 2, w, w);
+  },
+  ramp(G, g, [x, y, s], lw, o, t) {
+    // a wedge with arrows that run upwards
+    let w = lw * 0.9 * s,
+      h = lw * 0.42 * s,
+      f = g.createLinearGradient(0, y - h, 0, y);
+    (f.addColorStop(0, "#7fe0ff"), f.addColorStop(1, "#27508c"), (g.fillStyle = f));
+    (g.beginPath(),
+      g.moveTo(x - w / 2, y),
+      g.lineTo(x - w * 0.4, y - h),
+      g.lineTo(x + w * 0.4, y - h),
+      g.lineTo(x + w / 2, y),
+      g.closePath(),
+      g.fill());
+    ((g.strokeStyle = "#fff"), (g.lineWidth = Math.max(1, h * 0.12)), (g.lineCap = g.lineJoin = "round"));
+    for (let i = 0; i < 2; i++) {
+      let k = (t * 2.2 + i * 0.5) % 1,
+        yy = y - h * (0.1 + k * 0.6);
+      ((g.globalAlpha *= 0.99),
+        g.beginPath(),
+        g.moveTo(x - w * 0.16, yy),
+        g.lineTo(x, yy - h * 0.26),
+        g.lineTo(x + w * 0.16, yy),
+        g.stroke());
+    }
   },
   low(G, g, [x, y, s], lw, o, t) {
     // a barrier with stripes and two lamps
@@ -677,6 +762,6 @@ Arcade.put("ride", {
   },
   result: (G) => [
     ["Words", G.got],
-    ["Notes", G.coins],
+    ["Tricks", G.dares + G.close + G.ramps],
   ],
 });

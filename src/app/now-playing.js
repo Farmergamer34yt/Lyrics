@@ -1,4 +1,12 @@
 // Page: Now playing
+// a large button with a picture, a name and a line about it
+var quickTile = (icon, name, text, go, pk) =>
+  H(
+    "button.tile77" + (pk ? ".pk" : ""),
+    { type: "button", onClick: go },
+    H("i", { html: menuIcon(icon) }),
+    H("span", {}, H("b", {}, name), text && H("small", {}, text)),
+  );
 // ----- the song that is on: its moods, its genre, its words and their timing
 Menu.pages["Now playing"] = () => {
   let L = nowInfo();
@@ -17,6 +25,7 @@ Menu.pages["Now playing"] = () => {
         {},
         button(Browser.own() ? "Choose music" : "See my players", () => Menu.open("Players"), !0),
         button("Play the demo", () => (Demo.start(), Menu.close())),
+        button("Play the K-pop demo", () => (Demo.start("kpop"), Menu.close())),
       ),
     ];
   let m = L.meta,
@@ -97,6 +106,24 @@ Menu.pages["Now playing"] = () => {
         H("span", {}, m.artist + (Source.kind === "web" && Webs.state ? `, playing on ${siteName(Webs.state.u)}` : "")),
       ),
     ),
+    H(
+      "div.quick77",
+      {},
+      T.length > 0 && quickTile("Words", "All the words", "Read along, or go to a line", () => (Menu.close(), WholeText.open())),
+      quickTile("Lucky", "Surprise me", "Another look, right away", () => (Menu.close(), L.surprise && L.surprise())),
+      quickTile("Games", "Play a game", "With this song", () => ((Menu.page = "Games"), Menu.show())),
+    ),
+    H("h2", {}, "Words"),
+    settingRow(
+      T.length ? "Words found" : "No words found",
+      src ? (LyricFinder.from === "demo" ? capital(src) : "From " + src) : null,
+      H(
+        "div.row4",
+        {},
+        button("Look for other lyrics", () => (SYNC.find(), toast("Looking for other lyrics"))),
+      ),
+    ),
+    T.length > 0 && [H("h2", {}, "Timing"), H("div.hold4")],
     S.length > 0 && [
       H("h2", {}, "The mood through the song"),
       bar,
@@ -139,7 +166,7 @@ Menu.pages["Now playing"] = () => {
         ]
       );
     })(),
-    H("h2", {}, "Genre"),
+    H("h2", {}, "Kind of music"),
     settingRow(
       g.g ? Genres[g.g].n : "Not known yet",
       say && capital(say),
@@ -155,17 +182,5 @@ Menu.pages["Now playing"] = () => {
         pick,
       ),
     ),
-    H("h2", {}, "Words"),
-    settingRow(
-      T.length ? "Words found" : "No words found",
-      src ? (LyricFinder.from === "demo" ? capital(src) : "From " + src) : null,
-      H(
-        "div.row4",
-        {},
-        T.length > 0 && button("Show all of them", WholeText.open),
-        button("Look for other lyrics", () => (SYNC.find(), toast("Looking for other lyrics"))),
-      ),
-    ),
-    T.length > 0 && [H("h2", {}, "Timing"), H("div.hold4")],
   ];
 };

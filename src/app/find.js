@@ -75,19 +75,16 @@ var Finder = {
     for (let tab in SettingsTabs) {
       if (typeof SettingsTabs[tab] !== "function") continue;
       put(tab, "Settings", page("Settings", tab), "page " + (Finder.MORE[tab] || ""));
-      [SettingsTabs[tab]()]
-        .flat(9)
-        .filter((x) => x && x.classList && x.classList.contains("set4"))
-        .forEach((x) => {
-          let small = x.querySelector("small"),
-            name = [...x.querySelector("span").childNodes]
-              .filter((n) => n.nodeType === 3)
-              .map((n) => n.data)
-              .join("");
-          // (the list of what is new is no setting)
-          if (tab === "About" && News.list.some((n) => n[0] === name)) return;
-          put(name, "Settings, " + tab, () => (page("Settings", tab)(), Finder.point(name)), small ? small.textContent : "");
-        });
+      rowsIn(SettingsTabs[tab]()).forEach((x) => {
+        let small = x.querySelector("small"),
+          name = [...x.querySelector("span").childNodes]
+            .filter((n) => n.nodeType === 3)
+            .map((n) => n.data)
+            .join("");
+        // (the list of what is new is no setting)
+        if (tab === "About" && News.list.some((n) => n[0] === name)) return;
+        put(name, "Settings, " + tab, () => (page("Settings", tab)(), Finder.point(name)), small ? small.textContent : "");
+      });
     }
     for (let tab in HelpTabs) put(tab, "Help", () => ((Menu.tab9 = tab), Menu.open("Help")), "how guide");
     // ----- games, themes, songs
@@ -130,6 +127,8 @@ var Finder = {
     setTimeout(() => {
       let row = [...Menu.body.querySelectorAll(".set4")].find((x) => x.querySelector("span").textContent.startsWith(name));
       if (!row) return;
+      let box = row.closest("details");
+      box && (box.open = !0);
       row.scrollIntoView({ block: "center" });
       row.classList.add("here76");
       setTimeout(() => row.classList.remove("here76"), 2200);

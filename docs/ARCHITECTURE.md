@@ -72,7 +72,9 @@ When pictures come too slowly, `Gfx.tick` first takes every second change of a f
 
 `games/arcade.js` is the base of the other action games: a canvas, the clock of the song, its words, keys, mouse, fingers, controllers, score and result. A game on top of it only draws and reacts, see `games/night-ride.js`. Games in mods use the same base.
 
-`games/quiz.js` carries the two word games.
+`games/quiz.js` carries the two word games. `games/club.js` keeps the level, the goals and the challenge of the day for all of them.
+
+Hit the beat can show the themes for the words on a screen above the road: the game sets `Fest.ways`, and the show plans its themes as usual.
 
 ## Mods
 
@@ -118,6 +120,7 @@ The computer: players, sound, files, storage.
 
 | File | |
 |---|---|
+| `demo-songs.js` | The words, times and notes of the demo songs. `tools/music.py` writes it together with the music in `web/demo` |
 | `lock.js` | Keeps the way to the computer to the app itself. This has to stay the first part of the app |
 | `browser-player.js` | The browser version: plays files and playlists, or listens to another tab or the microphone, when there is no app window around the page |
 | `ears-worker.js` | Runs in a worker: turns sound into the numbers that the instrument and beat listeners need |
@@ -145,6 +148,7 @@ The words.
 
 | File | |
 |---|---|
+| `clean.js` | Lyrics come from many hands. This brings every file into the same simple form, and picks the right song from the library |
 | `rows.js` | From a lyric file to lines, words and moments |
 | `finder.js` | Finds the words of a song |
 | `line-parts.js` | Keeps a line on screen when the next one is the same |
@@ -285,6 +289,10 @@ Themes for the words.
 | `metro.js` | Theme: Metro map. Every word is a stop, and the train runs right through the line |
 | `fog.js` | Theme: Foggy window. A finger writes on the cold glass, and the city shines through |
 | `cards.js` | Theme: Card section. A whole stadium turns its cards over to spell the words |
+| `more-objects.js` | Themes: Old television, Mixtape, Museum, Theater, Bus sign, and what the newer themes share |
+| `more-papers.js` | Themes: Postcard, Treasure map, Building plan, Recipe, Ticket, Crossword |
+| `more-skies.js` | Themes: Skywriting, Beach, Paper lanterns, Space, Sheet music |
+| `more-rooms.js` | Themes: Fridge magnets, Cross stitch, Magazine, Jukebox |
 | `plan.js` | Which theme fits which song and which line |
 | `gallery.js` | The themes in the settings and in the styles page |
 | `styles.js` | The styles of the themes |
@@ -306,12 +314,15 @@ Games.
 |---|---|
 | `hit-the-beat.js` | Game: Hit the beat. Five lanes, holds, chords, overdrive, skins |
 | `players.js` | Hit the beat with up to four players: who plays with what, everybody's own road, and one pause and one result for all |
+| `club.js` | What all games have in common over the days: points that add up to a level, goals for every song, and the challenge of the day |
 | `quiz.js` | What Fill the gaps and Name that song share |
 | `fill-the-gaps.js` | Game: Fill the gaps |
 | `name-that-song.js` | Game: Name that song |
 | `arcade.js` | What the action games share: a canvas, the clock of the song, its words, keys, mouse, fingers and controllers, the score and the result. |
 | `arcade-art.js` | Small drawings the action games share: a word made of solid letters, a note, a bomb, paint, a blast, the line that is sung |
 | `cut-the-words.js` | Game: Cut the words. They fly up, hang in the air at the moment they are sung, and want to be cut in two |
+| `word-tower.js` | Game: Word tower. Every word swings in on a crane and is dropped when it is sung |
+| `orbit.js` | Game: Orbit. A shield turns around a record and catches the words |
 | `night-ride.js` | Game: Night ride. A road at night, three lanes, and the words of the song stand on it exactly where they are sung |
 
 ### `src/mods/`

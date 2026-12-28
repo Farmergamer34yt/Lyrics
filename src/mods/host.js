@@ -304,7 +304,7 @@ var Mods = {
     let o = p;
     for (let k in Mods.base)
       if (p[k] >= Mods.base[k] && !(Options[k][p[k]] && Mods.here(k, p[k]))) (o === p && (o = Object.assign({}, p)), (o[k] = 0));
-    if (o.party > 6) (o === p && (o = Object.assign({}, p)), (o.party = 0));
+    if (o.party > 8) (o === p && (o = Object.assign({}, p)), (o.party = 0));
     return o;
   },
 

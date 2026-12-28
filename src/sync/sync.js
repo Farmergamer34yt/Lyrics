@@ -1098,24 +1098,21 @@ const SYNC = (() => {
   };
 
   // ---- other lyrics: when these are not the words that are sung (or there are none), LRCLIB may have the right ones. What was heard decides
-  const plainName = (s) =>
-      s
-        .replace(/\s*[([][^)\]]*(feat|ft\.|with|remaster|version|edit|mix|live|bonus|deluxe)[^)\]]*[)\]]/gi, "")
-        .replace(/\s+-\s+.*(remaster|version|edit|mix|live).*$/i, "")
-        .trim() || s,
-    parse = (text) => {
+  const parse = (text) => {
       const o = [];
-      text.split("\n").forEach((l) => {
-        const m = l.match(/^\s*\[(\d+):(\d+(?:\.\d+)?)\](.*)/);
-        m &&
-          o.push({
-            t: +m[1] * 60 + +m[2],
-            text: m[3]
-              .replace(/<\d+:\d+(?:\.\d+)?>/g, "")
-              .replace(/\s+/g, " ")
-              .trim(),
-          });
-      });
+      Lrc.clean(text)
+        .split("\n")
+        .forEach((l) => {
+          const m = l.match(/^\s*\[(\d+):(\d+(?:\.\d+)?)\](.*)/);
+          m &&
+            o.push({
+              t: +m[1] * 60 + +m[2],
+              text: m[3]
+                .replace(/<\d+:\d+(?:\.\d+)?>/g, "")
+                .replace(/\s+/g, " ")
+                .trim(),
+            });
+        });
       return o;
     },
     ALT = "lyr_other",
@@ -1131,8 +1128,7 @@ const SYNC = (() => {
     const v = others()[key];
     return v === "-" ? null : v;
   };
-  const search = (m) =>
-    Sys.get("https://lrclib.net/api/search", { track_name: plainName(m.track), artist_name: m.artist.split(/,|&| x | feat/i)[0].trim() });
+  const search = (m) => Sys.get("https://lrclib.net/api/search", { track_name: Lrc.title(m.track), artist_name: Lrc.singer(m.artist) });
   // Lyrics without times: another release of the same song often has the same words with times. They say about where every line is, and then the
   // singing is found in seconds. What is heard still has the last word
   const asked = new Set(),
@@ -1185,13 +1181,14 @@ const SYNC = (() => {
       const seen = new Set([flat(c.lines.join(" "))]),
         can = [];
       list
-        .filter((x) => x && !x.instrumental && (x.syncedLyrics || x.plainLyrics))
+        .filter((x) => x && !x.instrumental && (x.syncedLyrics || x.plainLyrics) && Lrc.sameTitle(x.trackName, c.meta.track))
         .sort((x, y) => Math.abs((x.duration || 0) - c.dur) - Math.abs((y.duration || 0) - c.dur) || !!y.syncedLyrics - !!x.syncedLyrics)
         .forEach((x) => {
           const raw = x.syncedLyrics || "PLAIN::" + x.plainLyrics,
             o = x.syncedLyrics
               ? parse(raw)
-              : x.plainLyrics
+              : Lrc.clean(raw)
+                  .slice(7)
                   .split("\n")
                   .map((l) => l.trim())
                   .filter(Boolean)

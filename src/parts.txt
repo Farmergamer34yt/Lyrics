@@ -4,6 +4,7 @@ system/browser-player.js
 system/ears-worker.js
 system/system.js
 system/offsets.js
+lyrics/clean.js
 sync/pronunciation.js
 sync/beat.js
 sync/reader.js
@@ -59,6 +60,7 @@ show/genre-finder.js
 pictures/kpop.js
 show/kpop.js
 show/plan.js
+system/demo-songs.js
 system/sources.js
 system/services.js
 system/accounts.js
@@ -85,10 +87,13 @@ app/start.js
 games/quiz.js
 games/fill-the-gaps.js
 games/name-that-song.js
+games/club.js
 games/arcade.js
 games/arcade-art.js
 games/cut-the-words.js
 games/night-ride.js
+games/word-tower.js
+games/orbit.js
 app/games.js
 app/pad.js
 show/extras.js
@@ -136,6 +141,10 @@ themes/platform.js
 themes/metro.js
 themes/fog.js
 themes/cards.js
+themes/more-objects.js
+themes/more-papers.js
+themes/more-skies.js
+themes/more-rooms.js
 themes/plan.js
 themes/gallery.js
 themes/styles.js

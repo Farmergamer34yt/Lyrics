@@ -83,13 +83,20 @@ var Bar = {
     E.on !== on && ((E.on = on), (E.pp.innerHTML = on ? ICONS.pause : ICONS.play));
     if (E.party !== p) {
       E.party = p;
-      let b = (t, f, c) => H("button" + (c || ""), { type: "button", onClick: (e) => (e.currentTarget.blur(), f()) }, t);
+      let b = (t, f, c, icon) =>
+        H(
+          "button" + (c || ""),
+          { type: "button", onClick: (e) => (e.currentTarget.blur(), f()) },
+          H("i", { html: menuIcon(icon || t), "aria-hidden": "true" }),
+          H("span", {}, t),
+        );
       E.nav.replaceChildren(
         ...(p >= 2
-          ? [b("Leave the game", () => setPref({ party: 0 }), ".hot.key"), b("Menu", () => Menu.toggle(), ".key")]
+          ? [b("Leave the game", () => setPref({ party: 0 }), ".hot.key", "Close"), b("Menu", () => Menu.toggle(), ".key")]
           : [
+              b("Words", () => WholeText.toggle()),
               b("Styles", () => Menu.open("Styles")),
-              b("Games", () => Menu.open("Games"), ".hot"),
+              b("Games", () => Menu.open("Games")),
               ...ModShelf.buttons.map((x) => b(x.name, () => x.run())),
               b("Menu", () => Menu.toggle(), ".key"),
             ]),

@@ -135,10 +135,17 @@ var Home = {
         ),
         button(Webs.on ? "Details" : "Link", () => Menu.open("Players"), !Webs.on),
       ),
-      old = pastRow(4);
+      old = pastRow(4),
+      off = !Browser.own() && window.__shellInfo && window.__shellInfo.audio === false,
+      notes = [
+        Updates.found && [`Lyrics ${Updates.found.v} is ready`, "Update", Updates.show],
+        Updates.fresh && ["A newer version is here", "Open it", () => location.reload()],
+        off && ["Listening is off, so nothing moves to the beat", "Switch it on", () => ((Menu.tab5 = "Sound"), Menu.open("Settings"))],
+        News.fresh() && [`New in version ${VERSION}: more games, more themes, a new look`, "See it all", News.open],
+      ].filter(Boolean);
     Home.lists.replaceChildren(
       H(
-        "section",
+        "section.src77",
         {},
         Browser.own()
           ? Browser.home()
@@ -147,36 +154,20 @@ var Home = {
             : [H("h2", {}, "Where do you listen?"), row("spotify"), row("music"), web],
       ),
       H(
-        "section.past",
+        "section.go77",
         {},
-        H("h2", {}, old.length ? "Play again" : "Songs you play land here"),
-        old.length ? H("ul.lst4", {}, old) : H("p", {}, "The last ones wait here for another round."),
-      ),
-      H(
-        "section.hm4-go",
-        {},
-        H("h2", {}, "No music at hand?"),
-        button("Play the demo", () => Demo.start(), !0),
-        button("Play the K-pop demo", () => Demo.start("kpop")),
-        Updates.found && button(`Update to Lyrics ${Updates.found.v}`, Updates.show),
-        Updates.fresh && button("Open the newer version", () => location.reload()),
-        fillBar("button", "Look through the styles", { type: "button", onClick: () => Menu.open("Styles") }),
-        fillBar("button", "Games", { type: "button", onClick: () => Menu.open("Games") }),
-        fillBar("button", "Settings", { type: "button", onClick: () => Menu.open("Settings") }),
-        News.fresh() && fillBar("button", "See what is new", { type: "button", onClick: News.open }),
+        H("h2", {}, "Or start here"),
         H(
-          "p.now5",
+          "div.quick77",
           {},
-          `Graphics: ${Gfx.auto ? "Auto" : (Gfx.LEVEL[Gfx.level] || {}).n || "your own"}${Gfx.auto && Gfx.mem.t ? ", " + Gfx.LEVEL[Gfx.level].n.toLowerCase() : ""}. `,
-          H("button", { type: "button", onClick: () => ((Menu.tab5 = "Graphics"), Menu.open("Settings")) }, "Change"),
-          !Browser.own() &&
-            window.__shellInfo &&
-            window.__shellInfo.audio === false && [
-              " Listening is off. ",
-              H("button", { type: "button", onClick: () => ((Menu.tab5 = "Sound"), Menu.open("Settings")) }, "Switch it on"),
-            ],
+          quickTile("Demo", "Play the demo", "A song without music at hand", () => Demo.start(), !old.length),
+          quickTile("Games", "Games", "For any song, alone or together", () => Menu.open("Games")),
+          quickTile("Styles", "Styles", "Themes, pictures, letters", () => Menu.open("Styles")),
+          quickTile("Menu", "Menu", "Songs, mods, settings, help", () => Menu.open("Settings")),
         ),
+        notes.slice(0, 1).map(([t, b, f]) => H("p.note77", {}, H("span", {}, t), H("button", { type: "button", onClick: f }, b))),
       ),
+      ...(old.length ? [H("section.past", {}, H("h2", {}, "Play again"), H("ul.strip77", {}, old))] : []),
     );
   },
   build() {

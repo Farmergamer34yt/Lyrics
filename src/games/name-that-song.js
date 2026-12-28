@@ -105,7 +105,16 @@ var NameSong = {
     "BIBI",
   ],
   start() {
-    Object.assign(NameSong, { state: "menu", pool: [], round: 0, score: 0, right: 0, log: [], cur: null });
+    Object.assign(NameSong, {
+      state: "menu",
+      pool: [],
+      round: 0,
+      score: 0,
+      right: 0,
+      log: [],
+      cur: null,
+      fast: Store("lyr_name_fast") ? 1 : 0,
+    });
     NameSong.el = H("div.name4");
     document.body.append(NameSong.el);
     document.body.classList.add("quiz4");
@@ -120,7 +129,7 @@ var NameSong = {
   },
   menu(note) {
     NameSong.state = "menu";
-    let best = Store("lyr_name") || 0,
+    let best = Store(NameSong.fast ? "lyr_name_minute" : "lyr_name") || 0,
       n = Past.list().length,
       f = H("input", {
         type: "text",
@@ -133,7 +142,19 @@ var NameSong = {
         "div.end4.wide",
         {},
         H("h1", {}, "Name that song"),
-        H("p", {}, "Lines of a song appear one by one. The sooner you know it, the more it is worth. Ten rounds."),
+        H("p", {}, "Lines of a song appear one by one. The sooner you know it, the more it is worth."),
+        segments(
+          ["Ten songs", "One minute"],
+          NameSong.fast,
+          (i) => ((NameSong.fast = i), Store("lyr_name_fast", i || null), NameSong.menu(note)),
+        ),
+        H(
+          "p.sub77",
+          {},
+          NameSong.fast
+            ? "As many songs as you can in sixty seconds. A right answer gives two seconds back, a wrong one takes four."
+            : "Three in a row and the points grow. You have three jokers, each of them once.",
+        ),
         note && H("p.new", {}, note),
         H(
           "div.row4",
@@ -223,13 +244,26 @@ var NameSong = {
           ? "That gave only " + list.length + " songs. Add another artist."
           : "No songs came back. Check the name or the internet connection.",
       );
-    Object.assign(NameSong, { pool: list, round: 0, score: 0, right: 0, log: [], again: [kind, text] });
+    Object.assign(NameSong, {
+      pool: list,
+      round: 0,
+      score: 0,
+      right: 0,
+      row: 0,
+      top: 0,
+      log: [],
+      again: [kind, text],
+      jokers: { two: 1, line: 1, time: 1 },
+      end: performance.now() + 6e4,
+    });
     NameSong.next();
   },
   next() {
-    let n = Math.min(10, NameSong.pool.length);
-    if (NameSong.round >= n) return NameSong.finish(n);
-    let s = NameSong.pool[NameSong.round++],
+    let n = NameSong.fast ? 1e3 : Math.min(10, NameSong.pool.length);
+    if (NameSong.round >= n || (NameSong.fast && performance.now() >= NameSong.end)) return NameSong.finish(NameSong.log.length);
+    // (in one minute the songs may come round again, in another order)
+    NameSong.round > 0 && NameSong.round % NameSong.pool.length === 0 && (NameSong.pool = Quiz.mix(NameSong.pool));
+    let s = NameSong.pool[NameSong.round++ % NameSong.pool.length],
       // same artist first: that makes good wrong answers
       rest = Quiz.mix(NameSong.pool.filter((x) => x !== s))
         .sort((a, b) => (b.a === s.a) - (a.a === s.a) + (Math.random() - 0.5) * 0.6)
@@ -257,9 +291,24 @@ var NameSong = {
       NameSong.pick,
     );
     c.worth = H("span.mul", {}, "");
+    c.left = H("span.lv", {}, NameSong.fast ? "" : `${NameSong.round} of ${n}`);
+    c.help = H(
+      "div.jk77",
+      {},
+      NameSong.fast
+        ? []
+        : NameSong.JOKERS.map(([k, t, key]) =>
+            H(
+              "button",
+              { type: "button", disabled: !NameSong.jokers[k], onClick: (e) => (e.currentTarget.blur(), NameSong.joker(k)) },
+              H("kbd", {}, key),
+              t,
+            ),
+          ),
+    );
     NameSong.el.replaceChildren(
-      H("div.hud4", {}, H("b.pts", {}, NameSong.score.toLocaleString("en-US")), c.worth, H("span.lv", {}, `${NameSong.round} of ${n}`)),
-      H("div.box4.on", {}, H("div.tm", {}, c.bar), c.ans),
+      H("div.hud4", {}, H("b.pts", {}, NameSong.score.toLocaleString("en-US")), c.worth, c.left),
+      H("div.box4.on", {}, H("div.tm", {}, c.bar), c.ans, c.help),
     );
     NameSong.style();
     NameSong.clue();
@@ -315,35 +364,74 @@ var NameSong = {
     );
   },
   SPAN: 24, // seconds per round
+  JOKERS: [
+    ["two", "Take two away", "H"],
+    ["line", "Another line", "N"],
+    ["time", "Ten more seconds", "T"],
+  ],
+  joker(k) {
+    let c = NameSong.cur;
+    if (NameSong.state !== "play" || NameSong.fast || !c || c.done || !NameSong.jokers[k]) return;
+    if (k === "line" && c.shown >= c.clues.length) return toast("All lines are out already");
+    NameSong.jokers[k] = 0;
+    c.help.children[NameSong.JOKERS.findIndex((x) => x[0] === k)].disabled = !0;
+    if (k === "two")
+      Quiz.mix([0, 1, 2, 3].filter((i) => i !== c.right))
+        .slice(0, 2)
+        .forEach((i) => c.ans.children[i] && (c.ans.children[i].disabled = !0));
+    else if (k === "line") NameSong.clue();
+    else c.t0 = Math.min(performance.now(), c.t0 + 1e4);
+  },
+  // three in a row: half as much again; five: double
+  mul: () => (NameSong.row >= 5 ? 2 : NameSong.row >= 3 ? 1.5 : 1),
   pick(i) {
     let c = NameSong.cur;
     if (NameSong.state === "menu") return;
     if (NameSong.state !== "play" || !c || c.done) return;
+    if (i != null && c.ans.children[i] && c.ans.children[i].disabled) return;
     c.done = !0;
     c.at = performance.now();
     let left = clamp01(1 - (c.at - c.t0) / 1e3 / NameSong.SPAN),
       ok = i === c.right,
-      pts = ok ? Math.round(100 + 900 * left) : 0;
+      mul = (NameSong.row = ok ? NameSong.row + 1 : 0) && NameSong.mul(),
+      pts = ok ? Math.round((NameSong.fast ? 300 : 100 + 900 * left) * mul) : 0;
+    NameSong.top = Math.max(NameSong.top, NameSong.row);
+    NameSong.fast && (NameSong.end += ok ? 2e3 : -4e3);
     ok && (NameSong.right++, (NameSong.score += pts));
     NameSong.log.push({ s: c.s, ok, pts });
     Quiz.mark(c.ans, c.right, i);
-    c.worth.textContent = ok ? "+" + pts : i == null ? "Time is up" : "Not this one";
+    c.worth.textContent = ok ? "+" + pts + (mul > 1 ? `, ${NameSong.row} in a row` : "") : i == null ? "Time is up" : "Not this one";
     NameSong.el.querySelector(".pts").textContent = NameSong.score.toLocaleString("en-US");
     let L = window.__lyr;
     ok && L && L.extra && ((L.extra.cheer = 1), L.extra.drop && NameSong.right % 3 === 0 && L.extra.drop(0.6));
   },
   key: (e) =>
-    NameSong.state === "play" && Quiz.KEY[e.code] != null
-      ? (e.repeat || NameSong.pick(Quiz.KEY[e.code]), !0)
-      : e.key === " " || e.key === "Enter"
-        ? NameSong.state === "play"
-        : !1,
+    NameSong.state === "play" && { KeyH: 1, KeyN: 1, KeyT: 1 }[e.code] && !NameSong.fast
+      ? (e.repeat || NameSong.joker({ KeyH: "two", KeyN: "line", KeyT: "time" }[e.code]), !0)
+      : NameSong.state === "play" && Quiz.KEY[e.code] != null
+        ? (e.repeat || NameSong.pick(Quiz.KEY[e.code]), !0)
+        : e.key === " " || e.key === "Enter"
+          ? NameSong.state === "play"
+          : !1,
   tick() {
     let c = NameSong.cur,
       now = performance.now();
     if (NameSong.state !== "play" || !c) return;
-    if (Menu.isOpen && !c.done) return void (c.t0 += 16);
-    let s = (now - c.t0) / 1e3;
+    // (the clock stands while the menu is open)
+    let gone = now - (NameSong.saw || now);
+    NameSong.saw = now;
+    if (Menu.isOpen && !c.done) return void ((c.t0 += gone), (NameSong.end += gone));
+    let s = (now - c.t0) / 1e3,
+      left = (NameSong.end - now) / 1e3;
+    if (NameSong.fast) {
+      c.left.textContent = Math.max(0, Math.ceil(left)) + " seconds left";
+      c.bar.style.transform = `scaleX(${clamp01(left / 60).toFixed(4)})`;
+      if (c.done) return void (now - c.at > 750 && NameSong.next());
+      c.worth.textContent = NameSong.row > 2 ? `${NameSong.row} in a row` : "";
+      c.shown < c.clues.length && s > c.shown * 3.5 && NameSong.clue();
+      left <= 0 && NameSong.finish(NameSong.log.length);
+      return;
+    }
     if (c.done) return void (now - c.at > 2100 && NameSong.next());
     c.bar.style.transform = `scaleX(${clamp01(1 - s / NameSong.SPAN).toFixed(4)})`;
     c.worth.textContent = Math.round(100 + 900 * clamp01(1 - s / NameSong.SPAN)) + " points";
@@ -352,33 +440,45 @@ var NameSong = {
   },
   finish(n) {
     NameSong.state = "end";
-    let best = Store("lyr_name") || 0,
+    let store = NameSong.fast ? "lyr_name_minute" : "lyr_name",
+      best = Store(store) || 0,
+      xp = NameSong.right ? Club.add(NameSong.score / 40) : 0,
       c = document.querySelector("#w .ls .nm4");
     c && c.remove();
-    NameSong.score > best && Store("lyr_name", NameSong.score);
+    NameSong.score > best && Store(store, NameSong.score);
     NameSong.el.replaceChildren(
       Quiz.end({
-        title: NameSong.right === n ? "You know them all" : `${NameSong.right} of ${n} songs`,
-        stars: Math.max(NameSong.right ? 1 : 0, Math.min(5, Math.round((NameSong.score / (n * 850)) * 5))),
+        title: NameSong.fast
+          ? `${NameSong.right} songs in a minute`
+          : NameSong.right === n
+            ? "You know them all"
+            : `${NameSong.right} of ${n} songs`,
+        stars: Math.max(
+          NameSong.right ? 1 : 0,
+          Math.min(5, Math.round((NameSong.fast ? NameSong.right / 14 : NameSong.score / (n * 950)) * 5)),
+        ),
         score: NameSong.score,
-        text: "The sooner you know it, the more points you get.",
+        text: NameSong.top > 2 ? `${NameSong.top} in a row at best.` : "The sooner you know it, the more points you get.",
         best: NameSong.score > best && best ? "A new best" : "",
-        more: H(
-          "ul.lst4",
-          {},
-          NameSong.log.map((x) =>
-            H(
-              "li",
-              {},
+        more: [
+          xp > 0 && H("div.xp77", {}, Club.bar(), H("small", {}, "+" + xp)),
+          H(
+            "ul.lst4",
+            {},
+            NameSong.log.map((x) =>
               H(
-                "button",
-                { type: "button", title: "Look it up in Spotify", onClick: () => Sys.search(x.s.t, x.s.a) },
-                H("i.dot4" + (x.ok ? ".on" : "")),
-                H("span", {}, H("b", {}, x.s.t), H("em", {}, x.s.a)),
+                "li",
+                {},
+                H(
+                  "button",
+                  { type: "button", title: "Look it up in Spotify", onClick: () => Sys.search(x.s.t, x.s.a) },
+                  H("i.dot4" + (x.ok ? ".on" : "")),
+                  H("span", {}, H("b", {}, x.s.t), H("em", {}, x.s.a)),
+                ),
               ),
             ),
           ),
-        ),
+        ],
         buttons: [
           button("Again", () => NameSong.begin(...NameSong.again), !0),
           button("Other songs", () => NameSong.menu()),

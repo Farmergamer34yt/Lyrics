@@ -144,6 +144,85 @@ def menu(play):
     p.close()
 
 
+LYRICS = r"""() => {
+  const Lrc = window.__in.Lrc, bad = [], t = (n, a, b) => { a = JSON.stringify(a); b = JSON.stringify(b); a === b || bad.push(`${n}: got ${a}, not ${b}`); };
+  t('several times',Lrc.clean("[ti:x]\n[00:12.00][01:30.5]Hey there\n[00:20.00]Two"),"[00:12.00]Hey there\n[00:20.00]Two\n[01:30.50]Hey there");
+  t('offset',Lrc.clean("[offset:+500]\n[00:12.00]<00:12.00>Hey <00:13.00>you"),"[00:11.50]<00:11.50>Hey <00:12.50>you");
+  t('colon',Lrc.clean("[00:12:50]Hey\r\n[00:14.123]You"),"[00:12.50]Hey\n[00:14.12]You");
+  t('notes',Lrc.clean("[00:01.00]♪\n[00:12.00]Don&#39;t &amp; <i>stop</i>\n[00:20.00] ♪ ♪"),"[00:01.00]\n[00:12.00]Don't & stop\n[00:20.00]");
+  t('credits',Lrc.clean("[00:00.00]作词 : Someone\n[00:01.00]作曲 : Other\n[00:02.00]Produced by: Kim\n[00:12.00]Hey\n[00:15.00]You"),"[00:12.00]Hey\n[00:15.00]You");
+  t('intro pause stays',Lrc.clean("[00:01.00]\n[00:12.00]Hey"),"[00:01.00]\n[00:12.00]Hey");
+  t('parts',Lrc.clean("PLAIN::[Chorus]\nHey you\n[Verse 2: Kim]\nChorus:\nHook me up\nDrop\n(Repeat x2)\nBridge over water\n12Embed"),"PLAIN::\nHey you\n\n\nHook me up\nDrop\n\nBridge over water\n");
+  t('only credits',Lrc.clean("PLAIN::"),"");
+  t('words by us is sung',Lrc.clean("PLAIN::Music: it is everything\nHey"),"PLAIN::Hey");
+  t('timed zero',Lrc.timed("[00:00.00]a\n[00:00.00]b\n[00:00.00]c",200),false);
+  t('timed far',Lrc.timed("[00:10.00]a\n[05:00.00]b",200),false);
+  t('timed ok',Lrc.timed("[00:10.00]a\n[03:00.00]b",200),true);
+  for(const [a,b] of [["Song - Meditation","Song - Meditation"],["Hello (Deliver Me)","Hello (Deliver Me)"],["Stay (with Someone)","Stay"],["Hey - 2011 Remaster","Hey"],["Hey (feat. X) - Radio Edit","Hey"],["Alive","Alive"],["Live Forever","Live Forever"],["(Interlude)","(Interlude)"],["Hey ft. Kim","Hey"],["One - Two","One - Two"],["Butter - Official Video","Butter"]]) t('title '+a,Lrc.title(a),b);
+  for(const [a,b] of [["Lil Nas X","Lil Nas X"],["A x B","A"],["Tyler, The Creator","Tyler"],["IU","IU"]]) t('singer '+a,Lrc.singer(a),b);
+  t('the/the',Lrc.sameSinger("The Weeknd","The Beatles"),false); t('IU',Lrc.sameSinger("IU","IU, Suga"),true); t('U2',Lrc.sameSinger("U2","U2"),true); t('spaces',Lrc.sameSinger("BLACKPINK","Black Pink"),true); t('hangul',Lrc.sameSinger("아이유","아이유 (IU)"),true); t('dj',Lrc.sameSinger("DJ A","DJ B"),false);
+  t('hello',Lrc.sameTitle("Hello","Hello Goodbye"),false); t('rem',Lrc.sameTitle("Hey Jude - Remastered 2015","Hey Jude"),true); t('punct',Lrc.sameTitle("Don’t Stop","Dont stop!"),true);
+  const L=(trackName,artistName,duration,s=1,more={})=>Object.assign({trackName,artistName,duration,plainLyrics:"a\nb",syncedLyrics:s?"[00:10.00]a\n[02:00.00]b":null},more);
+  const S={track:"Stay",artist:"The Kids",dur:180};
+  t('wrong song',Lrc.best([L("Go","The Kids",180),L("Stay","The Others",180)],S)||0,0);
+  t('right one',Lrc.best([L("Stay (Remix)","The Kids",181),L("Stay","The Kids",183),L("Stay","The Kids",180,0)],S).x.duration,183);
+  t('far synced or near plain',Lrc.best([L("Stay","The Kids",192),L("Stay","The Kids",180,0)],S).x.duration,180);
+  t('other letters',Lrc.best([L("밤편지","IU",253)],{track:"밤편지",artist:"아이유",dur:253}).x.artistName,"IU");
+  t('raw fallback',Lrc.raw({syncedLyrics:"[00:00.00]Hey\n[00:00.00]You"},200),"PLAIN::Hey\nYou");
+  t('without spaces',Lrc.spaced("もう一度だけ君に会いたくて").split(" ").every((w)=>[...w].length<7),true);
+  t('together again',Lrc.close(Lrc.spaced("我们在雨中慢慢地走回家")),"我们在雨中慢慢地走回家");
+  t('Korean stays',Lrc.spaced("Hello 안녕 내 사랑"),"Hello 안녕 내 사랑");
+  return bad;
+}"""
+
+
+def lyrics(play):
+    """lyrics from many hands come into the same form, and the right song is picked from the library"""
+    p = Page(play)
+    bad = p.do(LYRICS)
+    assert not bad, "\n    ".join(bad)
+    p.close()
+
+
+# plays every theme for the words from its first line to its last one, on a clock of its own, wide and upright
+THEMES = """async () => {
+  const L = ["Paper lanterns over the river", "Hold on", "I never thought that we would walk so far away from the city lights tonight", "\\uc548\\ub155 \\ub0b4 \\uc0ac\\ub791 forever", "Dancing till the morning"], bad = [];
+  let t = 1;
+  const lines = L.map((x, i) => { const w = x.split(" "), t0 = t; t += 3; return { t: t0, text: x, ln: i, words: w.map((s, j) => ({ s, a: t0 + (j * 2.2) / w.length, b: t0 + ((j + 1) * 2.2) / w.length, kw: "", hold: j === w.length - 1 })) }; });
+  for (const id of Object.keys(window.__w6.list)) {
+    if (innerWidth < innerHeight && !window.__w6.list[id].tall) continue;
+    const box = document.createElement("div");
+    box.className = "w6 w6-" + id + " full here";
+    document.querySelector("#w").append(box);
+    try {
+      const run = window.__w6.play(id, box, { lines, meta: { track: "Paper City Lights", artist: "The Night Shift", art: "" }, sKey: "x", seed: 3 }, 0, L.length - 1, {});
+      for (let re = 0, now = 1000; re < 17; re += 0.05, now += 50) run.frame({ re, now, dt: 0.05, beat: 0.4, phase: 0, bpm: 115, bass: 0.5, spec: null, playing: true, gl: null });
+      run.size(); // (a new window size builds it up again)
+      if (!box.children.length) bad.push(id + " shows nothing");
+      run.end();
+    } catch (e) { bad.push(id + ": " + e.message); }
+    box.remove();
+    await new Promise((r) => setTimeout(r, 0));
+  }
+  return bad;
+}"""
+
+
+def themes(play):
+    """every theme for the words plays from start to end, on wide and on upright screens, and in Hit the beat they can be switched"""
+    for size in ((1180, 720), (420, 820)):
+        p = Page(play, size=size)
+        bad = p.do(THEMES)
+        assert not bad, "\n    ".join(bad)
+        if size[0] > 1000:
+            p.go(3)
+            p.set(party=2, players=0, ways=2)
+            p.page.wait_for_function("() => window.__w6.on()", timeout=20000)
+            p.page.keyboard.press("t")
+            p.page.wait_for_function("() => !window.__w6.on()", timeout=20000)
+        p.close()
+
+
 def games(play):
     """every game starts, runs and stops, alone and with several players"""
     p = Page(play)
@@ -169,7 +248,7 @@ def styles(play):
     # every lettering can be seen on its page: a color, a fill that is cut to the letters, or an outline
     bad = p.do("""async () => { const nap = (n) => new Promise((r) => setTimeout(r, n)), clear = (c) => /, 0\\)$|transparent/.test(c);
       window.__in.Menu.open('Styles'); await nap(400);
-      [...document.querySelectorAll('.tabs4 button')].find((b) => b.textContent === 'Lettering').click(); await nap(900);
+      [...document.querySelectorAll('.tabs5 button')].find((b) => b.textContent === 'Lettering').click(); await nap(900);
       return [...document.querySelectorAll('.gal4 .it4')].filter((e) => { const c = getComputedStyle(e.querySelector('.l'));
         return clear(c.color) && !(c.webkitBackgroundClip === 'text' && c.backgroundImage !== 'none') && !(parseFloat(c.webkitTextStrokeWidth) > 0 && !clear(c.webkitTextStrokeColor)); })
         .map((e) => e.querySelector('.nm').textContent); }""")
@@ -247,7 +326,7 @@ def additions(play):
       // the menus in another language, and back again
       const undo = L.addLanguage({ name: 'Test', texts: { Styles: 'Aussehen', '{} moves. Some wait for a word, others come with the beat when they suit the music. Point at one to see it.': 'Es sind {}' } });
       window.__menu('Styles'); await nap(500); out.menu = document.querySelector('.mn4-nav .cur').textContent === 'Aussehen';
-      [...document.querySelectorAll('.tabs4 button')].find((x) => x.textContent === 'Moves').click(); await nap(400); out.number = /^Es sind [0-9]+$/.test(document.querySelector('.mn4-in p').textContent);
+      [...document.querySelectorAll('.tabs5 button')].find((x) => x.textContent === 'Moves').click(); await nap(400); out.number = /^Es sind [0-9]+$/.test(document.querySelector('.mn4-in p').textContent);
       window.__in.Menu.close(); undo(); window.__menu('Styles'); await nap(300); out.back = document.querySelector('.mn4-nav .cur').textContent === 'Styles'; window.__in.Menu.close();
       // words from somewhere else, and a player from somewhere else
       L.addLyrics({ name: 'Mine', first: true, find: async (s) => s.title === 'Other song' && '[00:01.00]Words from a mod\\n[00:04.00]And a second line of them\\n[00:08.00]The third one' });
@@ -527,7 +606,8 @@ def handy(play):
     p.close()
     assert b"not-for-others" not in base64.b64decode(data), "the key of an account is in the file"
     for trust in (True, False):
-        p = Page(play, host=host)
+        # (at an address of its own: a page from a file sometimes finds its storage empty when it begins again)
+        p = Page(play, host=host, at="http://lyrics.localhost/")
         p.do("(b) => { const I = window.__in; I.Packs.open(new Blob([I.Depot.bytes(b)]), 'x.lyrpack'); }", data)
         p.page.wait_for_selector(".pk7in button")
         # (the page begins again when everything is in its place)
@@ -559,7 +639,11 @@ def controller(play):
         p.do("() => window.__tap(13)")
         assert p.do("() => window.__mark()") == want, p.do("() => window.__mark()")
     p.do("() => window.__tap(15)")
-    assert p.do("() => window.__mark()") == "Play alone", p.do("() => window.__mark()")
+    assert p.do("() => window.__mark()").startswith("Challenge of the day"), p.do("() => window.__mark()")
+    p.do("async () => { await window.__tap(13); await window.__tap(0); }")
+    assert p.do("() => !!document.querySelector('.big77')"), "the card of a game did not open: " + p.do("() => window.__mark()")
+    p.do("() => window.__tap(1)")
+    assert p.do("() => !document.querySelector('.big77') && !!document.querySelector('.gxs')"), "no way back to all games"
     p.do("async () => { for (let i = 0; i < 4; i++) await window.__tap(5); }")
     assert p.do("() => window.__mark()") == "Settings", p.do("() => window.__mark()")
     p.do("async () => { await window.__tap(1); await window.__tap(1); }")
@@ -888,7 +972,7 @@ def linking(play):
     p.close()
 
 
-CHECKS = [words, menu, controller, games, speed, engine, linking, styles, shows, mods, additions, mistakes, packs, versions, updates, handy]
+CHECKS = [words, lyrics, themes, menu, controller, games, speed, engine, linking, styles, shows, mods, additions, mistakes, packs, versions, updates, handy]
 
 if __name__ == "__main__":
     wanted = [a for a in sys.argv[1:] if not a.startswith("-")]

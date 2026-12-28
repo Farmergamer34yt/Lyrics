@@ -11,9 +11,10 @@ The list is taken from the source by `tools/names.py`.
 | File | What it is | Names |
 |---|---|---|
 | `kit.js` | Building blocks for the screens: buttons, covers, thumbnails, short messages | `H`, `ICONS`, `setPref`, `nowInfo`, `fillBar`, `coverBox`, `moodText`, `button`, `toast`, `Thumbs`, `Skips` |
-| `menu.js` | The menu and its rows | `Menu`, `OPTION_NAMES`, `settingRow`, `segments`, `dropdown`, `PrefRow`, `SliderRow` |
+| `menu.js` | The menu and its rows | `MENU_ART`, `menuIcon`, `MiniPlayer`, `Menu`, `OPTION_NAMES`, `settingRow`, `fold`, `rowsIn`, `onOff`, `isOnOff`, `segments`, `dropdown`, `PrefRow`, `SliderRow` |
 | `tongue.js` | The app in another language: exchanges the texts of menus and games, never the words of a song | `Tongue` |
 | `gallery.js` | Page: Styles | `smallHead`, `wordTile`, `lookCss`, `modsHere`, `galleryItem`, `liveScene`, `sceneTile`, `sceneName`, `niceName` |
+| `now-playing.js` | Page: Now playing | `quickTile` |
 | `players.js` | Page: Players | `playerState`, `linkButton`, `webState`, `pastRow`, `ServiceCard`, `AccountCard` |
 | `help.js` | Page: Help | `HelpTabs`, `tabRow` |
 | `bar.js` | The bar at the bottom | `Bar` |
@@ -27,6 +28,7 @@ The list is taken from the source by `tools/names.py`.
 | `first-run.js` | The first start | `FirstRun` |
 | `browser-pages.js` | Pages of the browser version: add music, listen, playlists | `Browser` |
 | `start.js` | What happens once at the start | `startUp` |
+| `games.js` | Page: Games, and the keys of the small games | `GameShelf` |
 | `pad.js` | Controllers outside of the games: they walk through the menu, the home screen and every question | `PadName`, `Pad` |
 | `fonts-elsewhere.js` | Letters for computers that do not have the first choice | `AppleMusic` |
 | `awake.js` | The screen stays on while the words move, and the music can stop by itself in the evening | `Awake`, `Nap`, `fullScreen` |
@@ -58,6 +60,7 @@ The list is taken from the source by `tools/names.py`.
 | `quiz.js` | What Fill the gaps and Name that song share | `Quiz` |
 | `fill-the-gaps.js` | Game: Fill the gaps | `Gaps` |
 | `name-that-song.js` | Game: Name that song | `NameSong` |
+| `club.js` | What all games have in common over the days: points that add up to a level, goals for every song, and the challenge of the day | `Club` |
 | `arcade.js` | What the action games share: a canvas, the clock of the song, its words, keys, mouse, fingers and controllers, the score and the result. | `Arcade`, `clockPlaying` |
 
 ## src/landscapes
@@ -76,6 +79,7 @@ The list is taken from the source by `tools/names.py`.
 
 | File | What it is | Names |
 |---|---|---|
+| `clean.js` | Lyrics come from many hands. This brings every file into the same simple form, before anything else looks at it | `Lrc` |
 | `rows.js` | From a lyric file to lines, words and moments | `buildRows` |
 | `line-parts.js` | Keeps a line on screen when the next one is the same | `sameLine`, `stayLine` |
 
@@ -176,5 +180,6 @@ The list is taken from the source by `tools/names.py`.
 | `engine.js` | Themes for the words: a chat, a newspaper, a karaoke room. This is the engine | `uu`, `cssUnits`, `wordTimes`, `longPause`, `Textures`, `Ways` |
 | `letters.js` | Small pictures the themes share | `personSvg`, `svgBox`, `clockText`, `HEART_SVG` |
 | `pixels.js` | Pixel figures for the two old video games | `Pixels` |
+| `more-objects.js` | Themes: Television, Mixtape, Museum, Theater, Bus sign | `WayLine`, `WayDots` |
 | `plan.js` | Which theme fits which song and which line | `WayTag`, `WaySay` |
-| `gallery.js` | The themes in the settings and in the styles page | `rollUp`, `Hint`, `themeDemo`, `themePicture`, `themesTab` |
+| `gallery.js` | The themes in the settings and in the styles page | `rollUp`, `Hint`, `themeDemo`, `themeSheet`, `themePicture`, `themesTab` |

@@ -19,12 +19,16 @@ var Gaps = {
       warn: "",
     });
     Gaps.how = Store("lyr_gaps_how") || 0;
+    Gaps.fresh();
     Gaps.el = H("div.gap4");
-    Gaps.hud = H("div.hud4", {}, H("b.pts", {}, "0"), H("span.mul", {}, ""), H("span.lv", {}, "Level 1"));
+    Gaps.hud = H("div.hud4", {}, H("b.pts", {}, "0"), H("span.mul", {}, ""), H("span.lv", {}, "Level 1"), H("span.hp77"));
     Gaps.box = H("div.box4");
     Gaps.el.append(Gaps.hud, Gaps.box);
     document.body.append(Gaps.el);
   },
+  // what begins anew with every song. "Three lives": the third mistake ends the round, and everything counts half as much again
+  fresh: () =>
+    Object.assign(Gaps, { lives: Store("lyr_gaps_lives") ? 3 : 0, hard: !!Store("lyr_gaps_lives"), save: 0, no: 0, golden: 0, lost: [] }),
   stop() {
     Gaps.unhide();
     Gaps.el && Gaps.el.remove();
@@ -128,8 +132,10 @@ var Gaps = {
       part = (l) => l.map((w) => w.s).join(" "),
       before = part(q.g.w.slice(a, q.i)),
       after4 = part(q.g.w.slice(q.i + q.n, q.i + q.n + 6));
+    // every sixth gap is a golden one
+    q.gold = ++Gaps.no % 6 === 0;
     q.blank = H(
-      "span.blank",
+      q.gold ? "span.blank.gold77" : "span.blank",
       {},
       q.how
         ? [...q.type].map((c) => H("i", {}, /[\p{L}\p{N}]/u.test(c) ? "" : c))
@@ -150,7 +156,8 @@ var Gaps = {
       q.ans,
       q.tip,
     );
-    Gaps.box.className = "box4 on";
+    Gaps.box.className = "box4 on" + (q.gold ? " gold77" : "");
+    q.gold && toast("A golden word: three times the points");
   },
   hide(on) {
     let q = Gaps.gap,
@@ -169,19 +176,31 @@ var Gaps = {
     q.done = !0;
     q.at = performance.now();
     Gaps.all++;
-    let left = clamp01((q.t - Gaps.re) / (q.t - q.from));
+    let left = clamp01((q.t - Gaps.re) / (q.t - q.from)),
+      saved = !ok && Gaps.save > 0 && Gaps.streak > 0;
     if (ok) {
       Gaps.right++;
       Gaps.streak++;
       Gaps.best = Math.max(Gaps.best, Gaps.streak);
       let mul = Math.min(4, 1 + Math.floor(Gaps.streak / 4)),
-        pts = Math.round((100 * q.n * (q.how ? 1.6 : 1) + 100 * left) * mul * (Gaps.hint ? 0.5 : 1));
+        pts = Math.round(
+          (100 * q.n * (q.how ? 1.6 : 1) + 100 * left) * mul * (Gaps.hint ? 0.5 : 1) * (q.gold ? 3 : 1) * (Gaps.hard ? 1.5 : 1),
+        );
+      q.gold && Gaps.golden++;
+      // eight in a row earn a safety net: the next mistake does not cost the streak
+      Gaps.streak % 8 === 0 && !Gaps.save && ((Gaps.save = 1), toast("Safety net: your next mistake keeps the streak"));
       Gaps.score += pts;
       q.pts = pts;
       if (Gaps.streak % 5 === 0 && Gaps.lvl < 6) (Gaps.lvl++, toast("Level " + Gaps.lvl));
       let L = window.__lyr;
       L && L.extra && ((L.extra.cheer = 1), (L.extra.kick = 0.05));
+    } else if (saved) {
+      Gaps.save = 0;
+      Gaps.lost.push(q);
+      toast("The safety net held");
     } else {
+      Gaps.lost.push(q);
+      Gaps.hard && Gaps.lives--;
       Gaps.streak = 0;
       Gaps.lvl > 1 && Gaps.all % 2 && Gaps.lvl--;
     }
@@ -192,6 +211,7 @@ var Gaps = {
     q.tip.disabled = !0;
     Gaps.last = q.t;
     Gaps.paint();
+    Gaps.hard && Gaps.lives < 1 && setTimeout(() => Gaps.el && !Gaps.ended && window.__lyr && Gaps.finish(window.__lyr, !0), 1500);
   },
   pick(i) {
     let q = Gaps.gap;
@@ -200,10 +220,14 @@ var Gaps = {
   },
   paint() {
     let mul = Math.min(4, 1 + Math.floor(Gaps.streak / 4)),
-      [p, m, l] = Gaps.hud.children;
+      [p, m, l, h] = Gaps.hud.children;
     p.textContent = Gaps.score.toLocaleString("en-US");
     m.textContent = Gaps.streak > 1 ? `${Gaps.streak} in a row${mul > 1 ? `, ${mul}\u00d7` : ""}` : "";
     l.textContent = "Level " + Gaps.lvl;
+    h.replaceChildren(
+      ...(Gaps.hard ? [0, 1, 2].map((i) => H("i.life77" + (i < Gaps.lives ? "" : ".gone"))) : []),
+      ...(Gaps.save ? [H("em", {}, "Safety net")] : []),
+    );
   },
   // help: two wrong answers go away, or the first letter shows; the word is then worth half
   help() {
@@ -240,7 +264,7 @@ var Gaps = {
     q &&
       [...q.blank.children].forEach((c, k) => /[\p{L}\p{N}]/u.test((q.type || q.text)[k] || "") && (c.textContent = Gaps.typed[i++] || ""));
   },
-  finish(S) {
+  finish(S, out) {
     Gaps.ended = !0;
     Gaps.unhide();
     let k = Gaps.all ? Gaps.right / Gaps.all : 0,
@@ -249,13 +273,41 @@ var Gaps = {
       id = songId(S.meta.artist, S.meta.track),
       old = (all[id] || {}).s || 0;
     Gaps.score > old && ((all[id] = { s: Gaps.score, stars, t: S.meta.track, a: S.meta.artist }), Store("lyr_gaps", all));
+    // (the last few hundred songs are enough)
+    let ids = Object.keys(all);
+    ids.length > 400 && (ids.slice(0, ids.length - 400).forEach((k) => delete all[k]), Store("lyr_gaps", all));
+    let xp = Gaps.all > 3 ? Club.add(Gaps.score / 60 + (out ? 0 : 10)) : 0,
+      seen = new Set(),
+      lost = Gaps.lost.filter((q) => !seen.has(q.text.toLowerCase()) && seen.add(q.text.toLowerCase())).slice(-5);
     Gaps.box.className = "box4";
     Gaps.el.append(
       Quiz.end({
-        title: S.meta.track,
+        title: out ? "Out of lives" : S.meta.track,
         stars,
         score: Gaps.score,
-        text: `${Gaps.right} of ${Gaps.all} words, ${Gaps.best} in a row at best`,
+        text: `${Gaps.right} of ${Gaps.all} words, ${Gaps.best} in a row at best${Gaps.golden ? `, ${Gaps.golden} golden` : ""}`,
+        more: H(
+          "div",
+          {},
+          lost.length > 0 &&
+            H(
+              "div.lost77",
+              {},
+              H("b", {}, "Words to remember"),
+              lost.map((q) =>
+                H(
+                  "p",
+                  {},
+                  q.g.w
+                    .slice(Math.max(0, q.i - 4), q.i)
+                    .map((w) => w.s)
+                    .join(" ") + " ",
+                  H("mark", {}, q.text),
+                ),
+              ),
+            ),
+          xp > 0 && H("div.xp77", {}, Club.bar(), H("small", {}, "+" + xp)),
+        ),
         best: Gaps.score > old && old ? "Your best on this song so far" : "",
         buttons: [
           button(
@@ -337,6 +389,7 @@ var Gaps = {
         last: 0,
         lines: null,
       });
+      Gaps.fresh();
       Gaps.paint();
     }
     if (Gaps.lines !== S.lines) Gaps.load(S);

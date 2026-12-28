@@ -7,7 +7,7 @@ let heardAt = 0; // when the window around the page has heard something for the 
 window.__audioIn = (e) => {
   let t = performance.now();
   // a song out of a pack is played by the page, and the window hears it as well: one of them is enough
-  if (e.own && Sys.lent && t - heardAt < 1500) return;
+  if (e.own && (Sys.lent || Demo.on) && t - heardAt < 1500) return;
   if (!e.own && e.on) heardAt = t;
   ((Sound.on = !!e.on),
     (Sound.at = t),

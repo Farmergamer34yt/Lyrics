@@ -1,5 +1,6 @@
 // From a lyric file to lines, words and moments
 var buildRows = (e, t, n, r, meta) => {
+  e = e ? Lrc.clean(e) : e;
   window.__plain = { on: !1 };
   if (!e || !e.trim()) return (meta && (SYNC.none(meta), e === "" && SYNC.empty(meta)), []);
   let o = [],
@@ -73,6 +74,8 @@ var buildRows = (e, t, n, r, meta) => {
       }),
         o.push({ t: c, text: k.replace(/\s+/g, " ").trim(), times: u.some((v) => v != null) ? u : null }));
     });
+  // Japanese, Chinese and Thai are written without spaces: such a line is cut into its words, or it would be one giant word
+  o.forEach((l) => l.times || (l.text = Lrc.spaced(l.text)));
   if (meta && o.length) {
     o = SYNC.fit(e, o, n, meta, pins);
     window.__plain.on && (window.__plain.t = o.map((c) => c.t));

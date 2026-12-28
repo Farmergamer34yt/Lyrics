@@ -328,6 +328,7 @@ def make():
         os.makedirs(os.path.join(OUT, "fonts"), exist_ok=True)
         shutil.copy2(os.path.join(fonts, a), os.path.join(OUT, "fonts", b + ".woff2"))
     shutil.copytree(os.path.join(ROOT, "docs", "pictures"), os.path.join(OUT, "pictures"))
+    shutil.copytree(os.path.join(ROOT, "site", "videos"), os.path.join(OUT, "videos"))
     shutil.copytree(os.path.join(ROOT, "web"), os.path.join(OUT, "play"), ignore=shutil.ignore_patterns(".DS_Store"))
     for n in ("icon-192.png", "icon-512.png"):
         shutil.copy2(os.path.join(ROOT, "web", n), OUT)

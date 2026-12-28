@@ -184,3 +184,8 @@ body.f5set > canvas, body.f5set > .ctl, body.f5set > .syncbar, #w .ls:has(.f5.se
 @media (max-height: 460px) { #w .f5-p { display: none; } }
 #w .ui button.go { background: linear-gradient(100deg, #ff4a8f, #a86cff); color: #fff; font-weight: 700; } #w .ui button.go.on { background: rgba(255,255,255,.16); }
 #w .f5-c { overflow: hidden; } #w .f5-c::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: #ffc22e; transform-origin: 0 50%; scale: var(--left, 0) 1; }
+
+/* the themes for the words while the notes come down: on a screen above the road */
+#w .ls.fw1 .w6s { transform: translateY(1.6vh) scale(.35); transform-origin: 50% 0; }
+#w .ls.fw1 .w6 { border-radius: 3vh; box-shadow: 0 0 0 1.1vh #0b0914, 0 0 0 1.5vh #ffffff26, 0 3vh 9vh 2vh #000a; }
+@media (max-aspect-ratio: 1/1) { #w .ls.fw1 .w6s { bottom: auto; height: 46vh; transform: translateY(6vh) scale(.62); } }

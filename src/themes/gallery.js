@@ -51,7 +51,7 @@ var Hint = {
     if (!k || now - Hint.at < 2800 || !window.__toast || document.body.classList.contains("menu4")) return;
     Hint.done();
     window.__toast(
-      matchMedia("(hover: hover)").matches ? "W brings another theme for the words" : "Menu, Styles has 28 themes for the words",
+      matchMedia("(hover: hover)").matches ? "W brings another theme for the words" : `Menu, Styles has ${Object.keys(WayTag).length} themes for the words`,
       5200,
     );
   },
@@ -90,12 +90,24 @@ var themeDemo = () => {
     });
   return { E: { lines, meta: { track: "Never Going Home", artist: "The Night Shift", art: "" }, seed: 3, sKey: "demo" }, from: 0, to: 3 };
 };
+// All cards share one sheet of styles. (A browser that cannot do that gets a copy for every card)
+var themeSheet = (room) => {
+  let T = themeSheet,
+    css = document.getElementById("css6").textContent;
+  try {
+    T.one || (T.one = new CSSStyleSheet()).replaceSync(css);
+    room.adoptedStyleSheets = [T.one];
+    return [];
+  } catch {
+    return [H("style", {}, css)];
+  }
+};
 // one card: a small still picture of the theme, and the real thing while you point at it
 var themePicture = (id, X) => {
   let pic = H("div.wp6"),
     // (a room of its own, so that the styles of the menu stay outside)
     room = pic.attachShadow({ mode: "open" }),
-    sheet = H("style", {}, document.getElementById("css6").textContent),
+    sheet = themeSheet(room),
     run = null,
     at = null,
     live = 0,
@@ -106,7 +118,7 @@ var themePicture = (id, X) => {
         w = 177.78 * U,
         box = H("div", { className: `w6 w6-${id}${D.full ? " full" : ""}${still ? " still" : " here"}` });
       room.replaceChildren(
-        sheet,
+        ...sheet,
         H(
           "div",
           {

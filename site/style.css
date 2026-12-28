@@ -88,12 +88,17 @@ code, pre { font-family: Mono, ui-monospace, monospace; font-variant-ligatures: 
 .screen .quiet, .screen .small a { color: #fff; font-weight: 700; }
 .small { font-size: 1rem; margin: 0; color: #d5dbff; }
 .stage { margin: clamp(-15rem, -18vw, -7rem) auto 0; width: min(76rem, 90vw); position: relative; z-index: 1; }
-.stage button { position: relative; display: block; width: 100%; padding: 0; border: 0; background: #000; cursor: pointer; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 6px; }
-.stage img { width: 100%; }
-.stage button span { position: absolute; left: 1.2rem; bottom: 1.2rem; padding: .7rem 1.4rem .7rem 1.1rem; border-radius: 4px; background: var(--sung); color: var(--deep); font: 800 1.1rem/1.3 Nunito, sans-serif; }
-.stage button span::before { content: ""; display: inline-block; margin-right: .6em; border: .42em solid transparent; border-left: .7em solid; border-right: 0; }
-.stage button:hover span { background: #fff; }
-.stage iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 6px; background: #000; }
+.stage video, .film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 6px; background: #000; }
+.reel .film { grid-column: 1 / -1; }
+.reel.two .film { grid-row: 3; }
+.reel.three .film { grid-column: span 6; }
+.film figcaption { font-size: 1.1rem; }
+:is(.stage, .try) button { position: relative; display: block; width: 100%; padding: 0; border: 0; background: #000; cursor: pointer; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 6px; }
+:is(.stage, .try) img { width: 100%; }
+:is(.stage, .try) button span { position: absolute; left: 1.2rem; bottom: 1.2rem; padding: .7rem 1.4rem .7rem 1.1rem; border-radius: 4px; background: var(--sung); color: var(--deep); font: 800 1.1rem/1.3 Nunito, sans-serif; }
+:is(.stage, .try) button span::before { content: ""; display: inline-block; margin-right: .6em; border: .42em solid transparent; border-left: .7em solid; border-right: 0; }
+:is(.stage, .try) button:hover span { background: #fff; }
+:is(.stage, .try) iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 6px; background: #000; }
 figcaption { margin-top: .6rem; color: var(--soft); font-size: 1rem; line-height: 1.45; }
 
 /* pictures in a row that is not a row */
@@ -106,9 +111,9 @@ figcaption { margin-top: .6rem; color: var(--soft); font-size: 1rem; line-height
 .reel img { border-radius: 4px; }
 .reel .a { grid-column: 1 / 9; grid-row: span 2; }
 .reel .b, .reel .c { grid-column: 9 / 13; }
-.two .a { grid-column: 5 / 13; grid-row: 3 / span 2; }
-.two .b { grid-column: 1 / 5; grid-row: 3; }
-.two .c { grid-column: 1 / 5; grid-row: 4; }
+.two .a { grid-column: 5 / 13; grid-row: 4 / span 2; }
+.two .b { grid-column: 1 / 5; grid-row: 4; }
+.two .c { grid-column: 1 / 5; grid-row: 5; }
 .reel .a figcaption { font-size: 1.1rem; }
 
 .mod { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 5vw, 4rem); align-items: center; }

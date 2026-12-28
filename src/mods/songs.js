@@ -28,6 +28,7 @@ var Songs = {
   },
   byKey(key, has) {
     let i = String(key).indexOf(" - ");
+    if (has === "map" && Demo.on && i > 0 && key.slice(i + 3) === Demo.track) return Demo.notes();
     return i < 0 ? null : Songs.of(key.slice(i + 3), key.slice(0, i), has);
   },
   rev: 0,

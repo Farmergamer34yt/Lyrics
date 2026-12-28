@@ -95,7 +95,7 @@ var WholeText = {
           H(
             "li",
             { "data-i": i },
-            H("button.t", { type: "button", onClick: () => T.go(i) }, l.text),
+            H("button.t", { type: "button", onClick: () => T.go(i) }, Lrc.close(l.text)),
             H("button.r", {
               type: "button",
               title: "Again and again",

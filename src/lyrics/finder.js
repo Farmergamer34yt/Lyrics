@@ -2,18 +2,22 @@
 // ---------- lyrics: the person's own script if there is one, otherwise the open LRCLIB library ----------
 var LyricFinder = {
   from: "", // "script", "lrclib", "demo", ""
+  broke: !1, // the library did not answer: worth another try
   async get(artist, track, dur) {
+    LyricFinder.broke = !1;
     if (Demo.on && track === Demo.track) return ((LyricFinder.from = "demo"), Demo.lrc);
     let id = songId(artist, track),
       had = Store("lyr_lrc:" + id),
       mod = await LyricFinder.mods(artist, track, dur, !0);
     if (mod) return mod;
-    if (had && had.x) return ((LyricFinder.from = had.s || "lrclib"), had.x);
+    // (what older versions have kept was looked up less carefully, so it only counts when there is no connection)
+    if (had && had.x && had.v > 1) return ((LyricFinder.from = had.s || "lrclib"), had.x);
     let own = await Sys.ownLyrics(artist, track).catch(() => "");
     if (own && own.trim()) return ((LyricFinder.from = "script"), own);
     let raw = await LyricFinder.lrclib(artist, track, dur);
     if (!raw && (mod = await LyricFinder.mods(artist, track, dur, !1))) return mod;
-    raw && (Store("lyr_lrc:" + id, { x: raw, s: "lrclib" }), listedGenre("lyr_lrcs", "lyr_lrc:" + id, 60));
+    if (!raw && LyricFinder.broke && had && had.x) return ((LyricFinder.from = "lrclib"), had.x);
+    raw && (Store("lyr_lrc:" + id, { x: raw, s: "lrclib", v: 2 }), listedGenre("lyr_lrcs", "lyr_lrc:" + id, 200));
     LyricFinder.from = raw ? "lrclib" : "";
     return raw || "";
   },
@@ -41,19 +45,15 @@ var LyricFinder = {
     try {
       return JSON.parse(await Sys.get("https://lrclib.net/api/" + path, Object.fromEntries(args)));
     } catch {
+      // (a song that it does not know is an answer, too. This is none)
+      LyricFinder.broke = !0;
       return null;
     }
   },
-  raw: (x) => (x && !x.instrumental ? x.syncedLyrics || (x.plainLyrics ? "PLAIN::" + x.plainLyrics : "") : ""),
   async lrclib(artist, track, dur) {
-    let clean = (s) =>
-        String(s)
-          .replace(/\s*[\[(][^\])]*(feat|ft\.|with|remaster|version|edit|live|mono|stereo|deluxe|bonus)[^\])]*[\])]/gi, "")
-          .replace(/\s+-\s+.*(remaster|version|edit|live|mix|mono|stereo).*$/i, "")
-          .trim() || s,
-      first = String(artist)
-        .split(/,| & | feat| ft\.| x /i)[0]
-        .trim(),
+    let song = { artist, track, dur },
+      name = Lrc.title(track),
+      first = Lrc.singer(artist),
       ex = await LyricFinder.ask(
         "get",
         [
@@ -61,26 +61,15 @@ var LyricFinder = {
           ["track_name", track],
         ].concat(dur > 20 ? [["duration", Math.round(dur)]] : []),
       );
-    if (ex && ex.syncedLyrics) return ex.syncedLyrics;
-    let near = (l) =>
-        (Array.isArray(l) ? l : [])
-          .filter(
-            (x) =>
-              LyricFinder.raw(x) &&
-              plainName(x.artistName)
-                .split(" ")
-                .some((w) => w.length > 2 && plainName(artist).includes(w)),
-          )
-          .map((x) => ({ x, d: dur > 20 && x.duration ? Math.abs(x.duration - dur) : 4 }))
-          .filter((y) => y.d < 14)
-          .sort((p, q) => !!q.x.syncedLyrics - !!p.x.syncedLyrics || p.d - q.d)[0],
-      hit =
-        near(
-          await LyricFinder.ask("search", [
-            ["track_name", clean(track)],
-            ["artist_name", first],
-          ]),
-        ) || near(await LyricFinder.ask("search", [["q", first + " " + clean(track)]]));
-    return LyricFinder.raw(hit && hit.x) || LyricFinder.raw(ex);
+    if (ex && ex.syncedLyrics && Lrc.timed(ex.syncedLyrics, dur)) return Lrc.raw(ex, dur);
+    let near = async (...args) => Lrc.best(await LyricFinder.ask("search", args), song),
+      hit = await near(["track_name", name], ["artist_name", first]);
+    if (!hit || !hit.times) {
+      let more = await near(["q", first + " " + name]);
+      more && (!hit || more.cost < hit.cost) && (hit = more);
+    }
+    // names that are written another way: only the title, and then the length has to be right
+    if (!hit && !(ex && ex.plainLyrics) && dur > 20) hit = await near(["track_name", name]);
+    return Lrc.raw(hit && hit.x, dur) || Lrc.raw(ex, dur);
   },
 };

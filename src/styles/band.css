@@ -113,7 +113,7 @@
 .g5-words1 #w#w .ls .shot:is(.k-foil5, .k-glitter5) .w .l { animation-play-state: paused !important; }
 .g5-words1 #w#w .ls .shot.k-neon .w { text-shadow: 0 0 .05em #fff, 0 0 .3em var(--a), 0 .05em .12em rgba(0,0,0,.6) !important; } .g5-words1 #w#w .ls .shot.k-neon .w[data-s="now"] { text-shadow: 0 0 .06em #fff, 0 0 .36em var(--b), 0 .05em .12em rgba(0,0,0,.6) !important; }
 .g5-cam0 #w .ls .cam { transform: none !important; }
-.g5-glass0 .mn4, .g5-glass0 .bar4, .g5-glass0 .f5-p, .g5-glass0 .syncbar { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; } .g5-glass0 .mn4 { background: #0d0613; } .g5-glass0 .bar4 { background-color: rgba(18,9,24,.96); }
+.g5-glass0 .mn4, .g5-glass0 .bar4, .g5-glass0 .f5-p, .g5-glass0 .syncbar { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; } .g5-glass0 .mn4 { background: linear-gradient(90deg, var(--side77) 244px, var(--bg77) 244px); } @media (max-width: 860px) { .g5-glass0 .mn4 { background: var(--bg77); } } .g5-glass0 .bar4 { background-color: rgba(18,9,24,.96); }
 .g5-trans0 #w .xf { animation-duration: .01s !important; }
 .ask5 { position: fixed; z-index: 100002; left: 50%; bottom: 5vh; transform: translateX(-50%); width: min(460px, 92vw); max-height: 78vh; overflow: auto; padding: 18px 20px 20px; border-radius: 18px; background: rgba(20,13,33,.985); color: #fff3e2; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif; box-shadow: 0 18px 60px rgba(0,0,0,.5); }
 .ask5 h2 { margin: 0 0 10px; font-size: 19px; line-height: 1.25; } .ask5 p { margin: 10px 0 0; font-size: 13.5px; line-height: 1.45; opacity: .8; } .ask5 p:empty { display: none; } .ask5 .row4 { margin-top: 14px; }
@@ -126,7 +126,6 @@
 .drop5::after { content: "Drop your songs here"; position: fixed; inset: 14px; z-index: 100009; display: grid; place-items: center; border: 3px dashed #ffd23f; border-radius: 24px; background: rgba(12,6,22,.72); color: #fff3e2; font: 700 clamp(24px, 4vw, 46px)/1.1 system-ui, -apple-system, "Segoe UI", system-ui, sans-serif; pointer-events: none; }
 .ask5 .btn4 { border: 0; color: inherit; font: inherit; cursor: pointer; }
 .asking5 .hm4-lists { opacity: .12 !important; pointer-events: none; }
-@media (max-width: 860px) { .mn4-nav { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 78px), transparent calc(100% - 50px)); mask-image: linear-gradient(90deg, #000 calc(100% - 78px), transparent calc(100% - 50px)); } }
 .bar4-r5 { display: flex; align-items: center; gap: 2px; } .bar4 .full5 { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; } .bar4 .full5:hover { background: rgba(255,243,226,.14); } .bar4 .full5 svg { width: 19px; height: 19px; fill: currentColor; }
 #w .b5end .endcard { justify-content: flex-start; gap: .6vh; padding-top: calc(var(--bar, 9vh) + 2.4vh); background: linear-gradient(rgba(0,0,0,.62), rgba(0,0,0,0) 36%, rgba(0,0,0,0) 62%, rgba(0,0,0,.6)); }
 #w .b5end .endcard > img { display: none; }

@@ -260,7 +260,18 @@ var WebPlayer = (() => {
       if (ac.state !== "running") await Promise.race([ac.resume(), new Promise((ok) => setTimeout(ok, 1500))]);
       return ac;
     },
-    hears = () => !!ac && ac.state === "running" && (!!live || (deck && !deck.paused));
+    guest = null, // the demo song: it is no file of the person, but it is heard the same way
+    hears = () => !!ac && ac.state === "running" && (!!live || (deck && !deck.paused) || (!!guest && !guest.paused)),
+    through = async (el) => {
+      try {
+        await engine();
+        if (ac.state !== "running") return;
+        let w = ac.createMediaElementSource(el);
+        (w.connect(tap), w.connect(ac.destination));
+        guest = el;
+        A = fresh();
+      } catch {}
+    };
 
   // ---- song files
   let clean = (s) =>
@@ -564,6 +575,7 @@ var WebPlayer = (() => {
 
   // ---- what the rest of the app asks for
   let api = {
+    through,
     name: "web",
     can: { sound: !!AC && typeof WebAssembly === "object", apps: 0, tabs: 0, window: 0, own: 0, web: 1 },
     now: async () => {

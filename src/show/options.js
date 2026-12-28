@@ -1,7 +1,7 @@
 // Every choice in the settings
 var Options = {
   chaos: ["Off", "On"],
-  party: ["Off", "Finish the lyric", "Hit the beat", "Fill the gaps", "Name that song", "Cut the words", "Night ride"],
+  party: ["Off", "Finish the lyric", "Hit the beat", "Fill the gaps", "Name that song", "Cut the words", "Night ride", "Word tower", "Orbit"],
   calm: ["Calm", "Everything"],
   turns: ["Often", "Now and then", "Every line", "Off"],
   players: ["Alone", "Together"],

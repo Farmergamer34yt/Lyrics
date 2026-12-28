@@ -8,8 +8,9 @@ Every game is made from the song that plays: its words, its beat, its instrument
 
 1. Play a song in your player.
 2. Press `G`, or open **Menu**, **Games**.
-3. Pick a game and a level, and press **Play**.
-4. `Esc` leaves the game. The song goes on.
+3. Choose a game. Its card has the level, the extras and the goals for this song.
+4. Press **Play**.
+5. `Esc` leaves the game. The song goes on.
 
 Two things have to be on for the notes to fit: **Listen to the music** and **Auto sync**, both under Settings, Sound. The first time a song plays, Lyrics listens along and makes the notes while you play. The next time all of them are there from the start. The same song always gets the same notes.
 
@@ -18,11 +19,35 @@ Two things have to be on for the notes to fit: **Listen to the music** and **Aut
 | [Hit the beat](#hit-the-beat) | press five lanes in time, alone or with up to four people | yes |
 | [Cut the words](#cut-the-words) | cut every word when it is sung | yes |
 | [Night ride](#night-ride) | ride a motorbike through the words | yes |
+| [Word tower](#word-tower) | let go of every word in time, and build | yes |
+| [Orbit](#orbit) | catch the words around a record | yes |
 | [Fill the gaps](#fill-the-gaps) | put missing words back | yes |
 | [Name that song](#name-that-song) | say which song it is | no |
 | [Finish the lyric](#finish-the-lyric) | shout the missing word, at a party | yes |
 
+No music at hand? The demo song on the home screen has notes for every game.
+
 **Effects** on the same page decides how calm it is while you play. *Calm* leaves out what shakes, flashes or turns the picture.
+
+## Levels, goals and the challenge of the day
+
+Everything you play adds to one **level**, from *Listener* to *Legend*. It is at the top of the page Games.
+
+- **Three goals** for every song in every action game, for example *A combo of 50* or *Never hit anything*. The same song always has the same goals. They are on the card of the game, and each one is worth points for your level.
+- **The challenge of the day** is one task with any song. Do it on several days in a row and it is worth more every time.
+
+Cut the words, Night ride, Word tower and Orbit share some rules:
+
+| | |
+|---|---|
+| Combo | eight in a row add one to the multiplier, up to 8× |
+| Fever | a long combo fills the bar. Then everything counts double for a while |
+| Extras | catch them like a word: double points, a shield against the next mistake, a magnet, energy |
+| Your best run | a small line shows how far you are ahead of it, or behind |
+| Faster | everything comes quicker, 25% more points |
+| One life | the first mistake ends it, 50% more points |
+
+On Easy the energy never runs out.
 
 ## Hit the beat
 
@@ -111,6 +136,10 @@ You can play the whole mix, or only the vocals, the drums, the bass or the lead.
 
 **Skins** has 16 finished ones and every part by itself: 12 shapes of notes, 10 roads, 16 sets of colors and your own, 8 kinds of hits, 9 letterings, and the size, slope and width of the road. Four looks can be saved, and **Copy this look** turns yours into a short text for a friend. A [mod](MODDING.md#skins-for-hit-the-beat) can add more.
 
+### Themes for the words
+
+For parts of a song the words show up inside a little world: a jukebox, a newspaper, a treasure map. In this game it plays on a screen above the road. **Themes** in the panel at the left switches them on and off, and so does `T` while you play.
+
 ### Together
 
 ![Four players side by side](pictures/together.jpg)
@@ -147,9 +176,9 @@ Every word flies up right when it is sung and hangs in the air for a moment.
 | Right on time | 160 points, less when it is early or late |
 | Important words | count double |
 | In the chorus | everything counts double |
-| Eight in a row | one more on the multiplier, up to 8× |
+| Hard words | have a thick rim and need two cuts |
 
-Missed words and bombs cost energy, hits bring it back. On Easy it never runs out.
+Missed words and bombs cost energy, hits bring it back.
 
 ## Night ride
 
@@ -165,6 +194,33 @@ A fast bike, three lanes, and the words stand on the road exactly where they are
 
 The mouse and swipes on a touch screen work as well. A word is worth 100 points, a note 25, a barrier that you got past 60. Important words and the chorus count double. Riding into something costs a fifth of your energy and the combo.
 
+- **Ramps** throw you into the air. Up there a row of notes is waiting.
+- **Close calls:** change the lane at the last moment, and it is worth extra.
+
+## Word tower
+
+![Word tower](pictures/word-tower.jpg)
+
+Every word swings in on a crane. Let go of it right when it is sung.
+
+1. Press `Space`, click, tap, or press any button of a controller.
+2. What sticks out breaks off, and the next floor has less room. Right on time, nothing breaks off.
+3. Several perfect floors in a row make the tower wider again.
+
+The higher you build, the more a floor is worth. The town gets small below you, then come the clouds, and then the stars.
+
+## Orbit
+
+![Orbit](pictures/orbit.jpg)
+
+A record turns in the middle, and the words fly at it from every side. Turn the shield to where the next one comes from.
+
+| | |
+|---|---|
+| Turn | the mouse, a finger, `←` `→`, or a stick |
+| On the beat | press `Space`, click or press a button in the moment a word arrives: more points |
+| Stones | let them pass. They cost energy when they hit the shield |
+
 ## Fill the gaps
 
 Words go missing from the song that plays. Put them back before they are sung.
@@ -175,17 +231,27 @@ Words go missing from the song that plays. Put them back before they are sung.
 
 The faster, the more points. Four in a row add one to the multiplier, up to 4×. After five in a row it gets harder, up to level 6.
 
+- **Golden words:** every sixth gap counts three times as much.
+- **Safety net:** eight in a row earn one. Your next mistake then keeps the streak.
+- **Three lives**, on the card of the game: the third mistake ends the round, and all points count half as much again.
+
+At the end you see the words that you missed.
+
 ## Name that song
 
 Lines of a song appear one by one, and you say which song it is. It needs no music.
 
 1. Pick a mix, or type one or more artists with commas between them. There is also a round with the songs that you have heard lately.
 2. Answer as soon as you know it: a round begins at 1,000 points and loses some every second.
-3. After ten rounds you see your score, and can look the songs up.
+3. After ten songs you see your score, and can look them up.
+
+Three right answers in a row count half as much again, five count double. You have three jokers, each of them once: `H` takes two answers away, `N` shows another line, `T` gives you ten more seconds.
+
+**One minute:** as many songs as you can. A right answer gives two seconds back, a wrong one takes four.
 
 ## Finish the lyric
 
-For parties: now and then a word is missing, and the room shouts it. No points, no keys. Switch it on under **Just for fun**.
+For parties: now and then a word is missing, and the room shouts it. No points, no keys. Switch it on at the bottom of the page Games.
 
 ## Notes of your own
 

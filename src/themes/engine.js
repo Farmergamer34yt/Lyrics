@@ -493,7 +493,7 @@ var Ways = (() => {
     warm = (id, text = "Ab") => {
       let ko = /[\u1100-\u11ff\u2e80-\uffdc]/.test(text),
         k = id + (ko ? "k" : ""),
-        [tex, fonts] = NEED[id] || ["", ""],
+        [tex, fonts] = NEED[id] || (L[id] && L[id].need) || ["", ""],
         jobs = [];
       if (warmed.has(k)) return;
       warmed.add(k);
@@ -544,6 +544,7 @@ var Ways = (() => {
       list: L,
       play,
       covers: false,
+      small: false, // on a screen above the road: what is behind it can still be seen
       put: (id, d) => (L[id] = d),
       warm,
       // called for every picture. x: { re, now, dt, beat, phase, bpm, bass, playing }
@@ -607,7 +608,7 @@ var Ways = (() => {
             }
           }
         }
-        api.covers = !!now && now.full && x.now - since > 850 && !api.want;
+        api.covers = !!now && now.full && !api.small && x.now - since > 850 && !api.want;
         api.want && x.now > api.want && (api.want = 0);
       },
       on: () => (now ? now.id : ""),

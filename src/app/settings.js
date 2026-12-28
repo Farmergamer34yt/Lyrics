@@ -78,43 +78,50 @@ var SettingsTabs = {
           ),
         ),
       ],
-      H("h2", {}, "What you see"),
+      H("h2", {}, "The look"),
       PrefRow("genre", "Genre theme", "Pictures, letters, rides and moves that suit the music. Auto finds out what it is."),
-      PrefRow("arc", "Follow the mood", "When a song turns quiet, dark or wild, the look turns with it."),
-      PrefRow("mood", "Mood", "Auto reads it from the words and the sound."),
-      PrefRow("flow", "Lines and rides", "Rides carry the words past in a car, a train or a dragon."),
-      PrefRow(
-        "ways",
-        "Themes for the words",
-        "Texting, news, letters and 25 more: for one part of the song the words show up inside them.",
-      ),
-      PrefRow("way", "Which theme", "Auto picks what suits the part. Styles, Themes shows them all."),
-      PrefRow("backdrop", "Background"),
-      PrefRow(
-        "keywords",
-        "Scenes for words",
-        "Fire, rain, crown and about 3,000 other words set something off, in English, Korean and Spanish.",
-      ),
-      PrefRow("moves", "Word moves", "Words that knock, sway or hop with the music."),
-      H("h2", {}, "On stage"),
-      PrefRow("band", "The band", "The instruments that are heard in the song, played behind the words and behind the games."),
-      PrefRow("crowd", "Crowd in front"),
-      PrefRow("dressing", "Stage lights"),
-      PrefRow("viz", "Visualizer"),
-      PrefRow("drops", "Chorus drops"),
-      PrefRow("extras", "Giant words behind the chorus"),
-      H("h2", {}, "Colors and strength"),
       PrefRow("colors", "Colors", "Auto mixes the cover, the genre and the mood."),
       s.colors === 6 && SliderRow("hue", "My hue"),
       SliderRow("power", "Impact", "How hard beats and big words hit."),
-      SliderRow("speed", "Speed of the background"),
-      H("h2", {}, "Extras"),
-      PrefRow("songs", "Specials for single songs"),
-      PrefRow("particles", "Particles"),
-      PrefRow("atmo", "Weather over landscapes"),
-      PrefRow("tape", "Old tape look"),
-      PrefRow("bars", "Film bars"),
-      PrefRow("chaos", "Chaos", "Forget what fits and mix everything."),
+      PrefRow(
+        "ways",
+        "Themes for the words",
+        `Texting, news, letters and ${Object.keys(WayTag).length - 3} more: for one part of the song the words show up inside them.`,
+      ),
+      H("h2", {}, "On stage"),
+      PrefRow("band", "The band", "The instruments that are heard in the song, played behind the words and behind the games."),
+      PrefRow("crowd", "Crowd in front"),
+      PrefRow("drops", "Chorus drops"),
+      fold(
+        "More about the look",
+        PrefRow("mood", "Mood", "Auto reads it from the words and the sound."),
+        PrefRow("arc", "Follow the mood", "When a song turns quiet, dark or wild, the look turns with it."),
+        PrefRow("flow", "Lines and rides", "Rides carry the words past in a car, a train or a dragon."),
+        PrefRow("way", "Which theme", "Auto picks what suits the part. Styles, Themes shows them all."),
+        PrefRow("backdrop", "Background"),
+        SliderRow("speed", "Speed of the background"),
+        PrefRow(
+          "keywords",
+          "Scenes for words",
+          "Fire, rain, crown and about 3,000 other words set something off, in English, Korean and Spanish.",
+        ),
+        PrefRow("moves", "Word moves", "Words that knock, sway or hop with the music."),
+      ),
+      fold(
+        "More about the stage",
+        PrefRow("dressing", "Stage lights"),
+        PrefRow("viz", "Visualizer"),
+        PrefRow("extras", "Giant words behind the chorus"),
+        PrefRow("particles", "Particles"),
+        PrefRow("atmo", "Weather over landscapes"),
+      ),
+      fold(
+        "Extras",
+        PrefRow("songs", "Specials for single songs"),
+        PrefRow("tape", "Old tape look"),
+        PrefRow("bars", "Film bars"),
+        PrefRow("chaos", "Chaos", "Forget what fits and mix everything."),
+      ),
     ];
   },
   Words: () => {
@@ -216,14 +223,16 @@ var SettingsTabs = {
             (Gfx.battery() ? " On battery it stays at medium or below." : ""),
         ),
       Engine.rows(),
-      H("h2", {}, "Fine tuning"),
-      H("p.hint5", {}, "Changing one of these makes the level your own."),
-      Gfx.KEYS.map((k, i) => {
-        let q = Gfx.KNOB[k],
-          cur = (Gfx.row || [])[i] || 0,
-          pick = (n) => (setPref({ quality: Gfx.knob(k, n) }), setTimeout(Menu.again, 60));
-        return settingRow(q.n, null, q.l.length < 5 && q.l.join("").length < 36 ? segments(q.l, cur, pick) : dropdown(q.l, cur, pick));
-      }),
+      fold(
+        "Fine tuning",
+        H("p.hint5", {}, "Changing one of these makes the level your own."),
+        Gfx.KEYS.map((k, i) => {
+          let q = Gfx.KNOB[k],
+            cur = (Gfx.row || [])[i] || 0,
+            pick = (n) => (setPref({ quality: Gfx.knob(k, n) }), setTimeout(Menu.again, 60));
+          return settingRow(q.n, null, q.l.length < 5 && q.l.join("").length < 36 ? segments(q.l, cur, pick) : dropdown(q.l, cur, pick));
+        }),
+      ),
       H("h2", {}, "Other"),
       settingRow(
         "Show the frame rate",
@@ -385,6 +394,14 @@ var SettingsTabs = {
 // what is new in this version, on the page About and once on the home screen
 var News = {
   list: [
+    ["A new look for everything around the show", "A quiet menu with a small player, cards, switches, and rare settings folded away. On phones, too."],
+    ["Two new games", "Word tower: let go of every word in time. Orbit: catch the words around a record.", "Games"],
+    ["More in every game", "Extras, fever, three goals for every song, a challenge every day, and one level for all of them.", "Games"],
+    ["20 more themes for the words", "A jukebox, a treasure map, paper lanterns, a crossword, cross stitch, the beach. 48 in all.", "Styles"],
+    ["Themes in Hit the beat", "They play on a screen above the road. T switches them on and off."],
+    ["The demo songs have music", "Written for this app, with notes for Hit the beat."],
+    ["Better words", "The right song is found more often, and leftovers of lyrics files stay out of the show."],
+    ["The arrow keys", "Left and right go through the song, up and down change the size of the words."],
     ["Updates from inside the app", "One button gets a new version, checks it, installs it and opens Lyrics again."],
     ["Find anything", "Ctrl K, or Command K on a Mac: settings, pages, games, themes, songs from before."],
     ["All the words", "A opens the whole text. Choose a line to go there, or sing a part again and again."],
@@ -409,7 +426,6 @@ var News = {
     ["Windows and Linux", "Lyrics is a real app there now, too: small, fast, and it follows every player."],
     ["Mods for everything", "Effects, rides, people for the band, kinds of music, moods, players, whole languages.", "Mods"],
     ["Play together", "Up to four players side by side in Hit the beat, each with a controller or half of the keyboard.", "Games"],
-    ["Two new games", "Cut the words, and Night ride: a fast bike on a road made of the song.", "Games"],
     ["Lines that swipe, spin and cut", "The way short videos do it. A mod that comes along and is on from the start.", "Mods"],
     ["Songs of your own", "Make notes for any song, and send it to friends in one file. They play exactly the same.", "Songs"],
     ["SaWaDiKa", "The song by LISA has a show of its own: Bangkok at night, drawn for this app."],
@@ -474,13 +490,13 @@ Menu.pages.Settings = () => {
       onInput: (e) => {
         let q = e.target.value.trim().toLowerCase();
         if (!q) return go(Menu.tab5);
+        // (with the name of the page they are on)
         let hit = Object.keys(SettingsTabs)
           .filter((k) => typeof SettingsTabs[k] === "function")
-          .flatMap((k) =>
-            [SettingsTabs[k]()]
-              .flat(9)
-              .filter((x) => x && x.classList && x.classList.contains("set4") && x.textContent.toLowerCase().includes(q)),
-          );
+          .flatMap((k) => {
+            let l = rowsIn(SettingsTabs[k]()).filter((x) => x.textContent.toLowerCase().includes(q));
+            return l.length ? [H("h2", {}, k)].concat(l) : [];
+          });
         put(hit.length ? hit : H("p.hint5", {}, "Nothing has that in its name. Try one word, such as crowd or color."));
       },
     });

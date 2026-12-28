@@ -26,7 +26,7 @@ LOOK = [
 ]
 MAIL = re.compile(r"\b[\w.+-]+@(?!(?:users\.noreply\.github\.com|example\.(?:com|org)|localhost)\b)[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[a-z]{2,}\b")
 FILES = re.compile(r"(?:^|/)(?:\.env(?:\..+)?|id_(?:rsa|ed25519|ecdsa)|.+\.(?:pem|key|p12|pfx|keystore|jks|mobileprovision)|\.netrc|\.npmrc|\.pypirc|credentials(?:\.json)?|.*cookies?\.txt)$")
-SKIP = re.compile(r"\.(?:woff2|png|jpg|jpeg|bmp|ico|mp3|wav|webm|wasm|bin|zip|gz)$")
+SKIP = re.compile(r"\.(?:woff2|png|jpg|jpeg|bmp|ico|mp3|wav|webm|mp4|wasm|bin|zip|gz)$")
 PEOPLE = {"NOTICES.txt"}  # licenses have to name the people who made something, with their address
 SELF = "tools/private.py"
 

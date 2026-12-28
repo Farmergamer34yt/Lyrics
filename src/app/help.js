@@ -28,6 +28,9 @@ var HelpTabs = (() => {
         ["Space", "Play or pause"],
         [AppleMusic ? "Return" : "Enter", "Type anything and the show performs it"],
         ["R", "Surprise me"],
+        ["\u2190 \u2192", "Five seconds back or on. With Shift: the song before, the next one"],
+        ["\u2191 \u2193", "Larger or smaller words"],
+        ["[ ]", "The words later or earlier, when they do not fit the song"],
         ["W", "Another theme for this part"],
         ["H", "Drop"],
         ["S", "Lines, rides or both"],
@@ -42,7 +45,7 @@ var HelpTabs = (() => {
         ["Drag a word", "Throw it around"],
         ["Hold the mouse", "Charge up and let go"],
       ]),
-      ModShelf.keys.length && [
+      ModShelf.keys.length > 0 && [
         h("Keys from your mods"),
         keys(ModShelf.keys.map((x) => [x.key.length < 2 ? x.key.toUpperCase() : capital(x.key), x.name])),
       ],
@@ -194,7 +197,7 @@ var tabRow = (names, cur, go) => {
 };
 Menu.pages.Help = () => {
   let body = H("div.sec5.help9"),
-    put = (k) => ((Menu.tab9 = k), body.replaceChildren(...HelpTabs[k]().flat(9)));
+    put = (k) => ((Menu.tab9 = k), body.replaceChildren(...HelpTabs[k]().flat(9).filter(Boolean)));
   put(Menu.tab9);
   return [H("h1", {}, "Help"), tabRow(Object.keys(HelpTabs), Menu.tab9, put), body];
 };

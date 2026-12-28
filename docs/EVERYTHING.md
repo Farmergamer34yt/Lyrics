@@ -615,6 +615,8 @@ Play a song in any player. Lyrics finds out what is on, looks up the words, list
 | `V` | the next visualizer |
 | `C` | the crowd in front |
 | `A` | all the words on one side, [see below](#all-the-words) |
+| `←` `→` | five seconds back or on. With `Shift` the song before, or the next one |
+| `↑` `↓` | larger or smaller words |
 | `F` | full screen. `F11` does the same in the app |
 | `Ctrl K`, on a Mac `⌘K` | find anything: a setting, a page, a game, a theme, a song from before, or something to do |
 | `1` to `8` | classic pictures. `0` is Auto |
@@ -699,7 +701,7 @@ On Windows the program is `Lyrics.exe` in `%LOCALAPPDATA%\Programs\Lyrics`.
 - **Mood.** Lyrics reads the words and listens to the sound. A song can start wild and turn dark: then the look turns with it. *Now playing* shows the moods of the song as a line, and lets you pick another one.
 - **Kind of music.** The music store says what kind of music it is. Each of the 22 kinds has pictures, letterings, rides and moves of its own. A fast rap gets fast cars, a folk song a campfire.
 - **Words that set something off.** About 1,900 words have a scene, and more make a single word move. Sing about rain and it rains. English works best, and there are many words in Korean and Spanish. [All of them](#lists-of-names) are in a list.
-- **Themes.** For one part of a song the words show up inside a little world: a chat, a newspaper, a karaoke room, a departure board. There are 28.
+- **Themes.** For one part of a song the words show up inside a little world: a chat, a newspaper, a jukebox, a treasure map, a crossword. There are 48.
 - **Rides.** A car, a train, a dragon or a lift carries the lines past.
 - **The band.** Lyrics hears which instruments play and puts them on a stage behind the words: a pianist, strings, a big band. K-pop songs get a dance group instead.
 - **Some songs have a show of their own**, drawn for just that song.
@@ -710,11 +712,13 @@ The same song always gets the same show. **Surprise me** makes another one.
 
 ![The page Now playing](pictures/menu.jpg)
 
+The pages stand at the left, and on a phone at the bottom. The search above them (`Ctrl K`, on a Mac `⌘K`) finds every page, setting, game and song. The small player at the foot of the menu shows the song that is on, on every page.
+
 | Page | What is there |
 |---|---|
-| Now playing | mood, kind of music, other lyrics, timing |
+| Now playing | all the words, surprise me, play a game. Below: other lyrics, timing, mood, themes, kind of music |
 | Styles | everything the show can use, to look at and to pick: themes, pictures, letterings, rides, scenes, moves. What you do not like, you can leave out |
-| Games | [six games](#games) made from the song that plays |
+| Games | [seven games](#games) made from the song that plays |
 | Songs | [your own songs and notes](#songs-and-mods-for-others-lyrpack), and files from friends |
 | Mods | [changes to the app](#make-your-own-mod), made by others or by you |
 | Players | link Spotify, Apple Music and others, choose which ones count, and the last songs |
@@ -725,7 +729,7 @@ The same song always gets the same show. **Surprise me** makes another one.
 
 #### Change how a song looks
 
-1. Play it and open **Menu**, **Now playing**. The mood and the kind of music that were found are at the top. Another **Genre** changes the whole look, for this song or **for everything by this artist**.
+1. Play it and open **Menu**, **Now playing**. The mood and the kind of music that were found are on this page. Another **Kind of music** changes the whole look, for this song or **for everything by this artist**.
 2. Open **Styles** and pick what you like: themes, pictures, letterings, rides, scenes, moves, and how words come and go.
 3. Open **Songs** and press **Keep this look**, if it should always look like this.
 
@@ -854,6 +858,8 @@ Open **Menu**, **Settings**, or press `M` and choose it. Everything counts right
 
 You can leave all of it alone. **Auto** picks what suits the song.
 
+What is changed most often is open. The rest is folded away under names like **More about the look**: click one to open it. The search looks inside of them, too.
+
 ### Show
 
 | Setting | Choices | What it does |
@@ -864,7 +870,7 @@ You can leave all of it alone. **Auto** picks what suits the song.
 | Mood | Auto, or one of 33 | Auto reads it from the words and the sound |
 | Lines and rides | Mix, lines only, rides only | Rides carry the words past in a car, a train or a dragon |
 | Themes for the words | Often, now and then, all the time, when the words ask for it, never | For one part of a song the words show up inside a chat, a newspaper, a karaoke room |
-| Which theme | Auto, or one of 28 | |
+| Which theme | Auto, or one of 48 | *Styles, Themes* shows them all |
 | Background | Auto, styles, landscapes | |
 | Scenes for words | On, off | Fire, rain, crown and thousands of other words set something off, in English, Korean and Spanish |
 | Word moves | On, off | Words that knock, sway or hop with the music |
@@ -934,7 +940,7 @@ You can leave all of it alone. **Auto** picks what suits the song.
 | Scenes and visualizers | off | on |
 | Changes between pictures | a simple fade | all of them |
 | Camera moves | off | on |
-| Blur behind menus | off | on |
+| The show behind the menu | off, everything rests while the menu is open | on |
 | Game road | simple | full |
 
 The first two cost the most. Change them first when it stutters.
@@ -952,7 +958,7 @@ The first two cost the most. Change them first when it stutters.
 | Korean as it sounds | On, off | |
 | K-pop look for every song | Off, on | |
 
-**Play the K-pop demo** shows all of it without music.
+**Play the K-pop demo** shows all of it with a song that was made for it.
 
 ### Sound
 
@@ -1022,8 +1028,9 @@ Every game is made from the song that plays: its words, its beat, its instrument
 
 1. Play a song in your player.
 2. Press `G`, or open **Menu**, **Games**.
-3. Pick a game and a level, and press **Play**.
-4. `Esc` leaves the game. The song goes on.
+3. Choose a game. Its card has the level, the extras and the goals for this song.
+4. Press **Play**.
+5. `Esc` leaves the game. The song goes on.
 
 Two things have to be on for the notes to fit: **Listen to the music** and **Auto sync**, both under Settings, Sound. The first time a song plays, Lyrics listens along and makes the notes while you play. The next time all of them are there from the start. The same song always gets the same notes.
 
@@ -1032,11 +1039,35 @@ Two things have to be on for the notes to fit: **Listen to the music** and **Aut
 | [Hit the beat](#hit-the-beat) | press five lanes in time, alone or with up to four people | yes |
 | [Cut the words](#cut-the-words) | cut every word when it is sung | yes |
 | [Night ride](#night-ride) | ride a motorbike through the words | yes |
+| [Word tower](#word-tower) | let go of every word in time, and build | yes |
+| [Orbit](#orbit) | catch the words around a record | yes |
 | [Fill the gaps](#fill-the-gaps) | put missing words back | yes |
 | [Name that song](#name-that-song) | say which song it is | no |
 | [Finish the lyric](#finish-the-lyric) | shout the missing word, at a party | yes |
 
+No music at hand? The demo song on the home screen has notes for every game.
+
 **Effects** on the same page decides how calm it is while you play. *Calm* leaves out what shakes, flashes or turns the picture.
+
+### Levels, goals and the challenge of the day
+
+Everything you play adds to one **level**, from *Listener* to *Legend*. It is at the top of the page Games.
+
+- **Three goals** for every song in every action game, for example *A combo of 50* or *Never hit anything*. The same song always has the same goals. They are on the card of the game, and each one is worth points for your level.
+- **The challenge of the day** is one task with any song. Do it on several days in a row and it is worth more every time.
+
+Cut the words, Night ride, Word tower and Orbit share some rules:
+
+| | |
+|---|---|
+| Combo | eight in a row add one to the multiplier, up to 8× |
+| Fever | a long combo fills the bar. Then everything counts double for a while |
+| Extras | catch them like a word: double points, a shield against the next mistake, a magnet, energy |
+| Your best run | a small line shows how far you are ahead of it, or behind |
+| Faster | everything comes quicker, 25% more points |
+| One life | the first mistake ends it, 50% more points |
+
+On Easy the energy never runs out.
 
 ### Hit the beat
 
@@ -1125,6 +1156,10 @@ You can play the whole mix, or only the vocals, the drums, the bass or the lead.
 
 **Skins** has 16 finished ones and every part by itself: 12 shapes of notes, 10 roads, 16 sets of colors and your own, 8 kinds of hits, 9 letterings, and the size, slope and width of the road. Four looks can be saved, and **Copy this look** turns yours into a short text for a friend. A [mod](#skins-for-hit-the-beat) can add more.
 
+#### Themes for the words
+
+For parts of a song the words show up inside a little world: a jukebox, a newspaper, a treasure map. In this game it plays on a screen above the road. **Themes** in the panel at the left switches them on and off, and so does `T` while you play.
+
 #### Together
 
 ![Four players side by side](pictures/together.jpg)
@@ -1161,9 +1196,9 @@ Every word flies up right when it is sung and hangs in the air for a moment.
 | Right on time | 160 points, less when it is early or late |
 | Important words | count double |
 | In the chorus | everything counts double |
-| Eight in a row | one more on the multiplier, up to 8× |
+| Hard words | have a thick rim and need two cuts |
 
-Missed words and bombs cost energy, hits bring it back. On Easy it never runs out.
+Missed words and bombs cost energy, hits bring it back.
 
 ### Night ride
 
@@ -1179,6 +1214,33 @@ A fast bike, three lanes, and the words stand on the road exactly where they are
 
 The mouse and swipes on a touch screen work as well. A word is worth 100 points, a note 25, a barrier that you got past 60. Important words and the chorus count double. Riding into something costs a fifth of your energy and the combo.
 
+- **Ramps** throw you into the air. Up there a row of notes is waiting.
+- **Close calls:** change the lane at the last moment, and it is worth extra.
+
+### Word tower
+
+![Word tower](pictures/word-tower.jpg)
+
+Every word swings in on a crane. Let go of it right when it is sung.
+
+1. Press `Space`, click, tap, or press any button of a controller.
+2. What sticks out breaks off, and the next floor has less room. Right on time, nothing breaks off.
+3. Several perfect floors in a row make the tower wider again.
+
+The higher you build, the more a floor is worth. The town gets small below you, then come the clouds, and then the stars.
+
+### Orbit
+
+![Orbit](pictures/orbit.jpg)
+
+A record turns in the middle, and the words fly at it from every side. Turn the shield to where the next one comes from.
+
+| | |
+|---|---|
+| Turn | the mouse, a finger, `←` `→`, or a stick |
+| On the beat | press `Space`, click or press a button in the moment a word arrives: more points |
+| Stones | let them pass. They cost energy when they hit the shield |
+
 ### Fill the gaps
 
 Words go missing from the song that plays. Put them back before they are sung.
@@ -1189,17 +1251,27 @@ Words go missing from the song that plays. Put them back before they are sung.
 
 The faster, the more points. Four in a row add one to the multiplier, up to 4×. After five in a row it gets harder, up to level 6.
 
+- **Golden words:** every sixth gap counts three times as much.
+- **Safety net:** eight in a row earn one. Your next mistake then keeps the streak.
+- **Three lives**, on the card of the game: the third mistake ends the round, and all points count half as much again.
+
+At the end you see the words that you missed.
+
 ### Name that song
 
 Lines of a song appear one by one, and you say which song it is. It needs no music.
 
 1. Pick a mix, or type one or more artists with commas between them. There is also a round with the songs that you have heard lately.
 2. Answer as soon as you know it: a round begins at 1,000 points and loses some every second.
-3. After ten rounds you see your score, and can look the songs up.
+3. After ten songs you see your score, and can look them up.
+
+Three right answers in a row count half as much again, five count double. You have three jokers, each of them once: `H` takes two answers away, `N` shows another line, `T` gives you ten more seconds.
+
+**One minute:** as many songs as you can. A right answer gives two seconds back, a wrong one takes four.
 
 ### Finish the lyric
 
-For parties: now and then a word is missing, and the room shouts it. No points, no keys. Switch it on under **Just for fun**.
+For parties: now and then a word is missing, and the room shouts it. No points, no keys. Switch it on at the bottom of the page Games.
 
 ### Notes of your own
 
@@ -2097,7 +2169,7 @@ Often, Now and then, Every line, Off, Swipe up, Whip pan, Punch in, Snap back, S
 
 `theme`.
 
-Auto, Texting, Code, Letter, Breaking news, Adventure game, Movie, Cork board, Livestream, Typewriter, Departure board, Front page, Comic book, Neon sign, Karaoke room, End credits, Scrapbook, Home video, Posts, Search, Receipt, Chalkboard, Graffiti wall, Poster wall, Old computer, Jump and run, Metro map, Foggy window, Card section, Reels
+Auto, Texting, Code, Letter, Breaking news, Adventure game, Movie, Cork board, Livestream, Typewriter, Departure board, Front page, Comic book, Neon sign, Karaoke room, End credits, Scrapbook, Home video, Posts, Search, Receipt, Chalkboard, Graffiti wall, Poster wall, Old computer, Jump and run, Metro map, Foggy window, Card section, Old television, Mixtape, Museum, Theater, Bus sign, Postcard, Treasure map, Building plan, Recipe, Ticket, Crossword, Skywriting, Beach, Paper lanterns, Space, Sheet music, Fridge magnets, Cross stitch, Magazine, Jukebox, Reels
 
 ### Rides
 
@@ -2518,9 +2590,10 @@ The list is taken from the source by `tools/names.py`.
 | File | What it is | Names |
 |---|---|---|
 | `kit.js` | Building blocks for the screens: buttons, covers, thumbnails, short messages | `H`, `ICONS`, `setPref`, `nowInfo`, `fillBar`, `coverBox`, `moodText`, `button`, `toast`, `Thumbs`, `Skips` |
-| `menu.js` | The menu and its rows | `Menu`, `OPTION_NAMES`, `settingRow`, `segments`, `dropdown`, `PrefRow`, `SliderRow` |
+| `menu.js` | The menu and its rows | `MENU_ART`, `menuIcon`, `MiniPlayer`, `Menu`, `OPTION_NAMES`, `settingRow`, `fold`, `rowsIn`, `onOff`, `isOnOff`, `segments`, `dropdown`, `PrefRow`, `SliderRow` |
 | `tongue.js` | The app in another language: exchanges the texts of menus and games, never the words of a song | `Tongue` |
 | `gallery.js` | Page: Styles | `smallHead`, `wordTile`, `lookCss`, `modsHere`, `galleryItem`, `liveScene`, `sceneTile`, `sceneName`, `niceName` |
+| `now-playing.js` | Page: Now playing | `quickTile` |
 | `players.js` | Page: Players | `playerState`, `linkButton`, `webState`, `pastRow`, `ServiceCard`, `AccountCard` |
 | `help.js` | Page: Help | `HelpTabs`, `tabRow` |
 | `bar.js` | The bar at the bottom | `Bar` |
@@ -2534,6 +2607,7 @@ The list is taken from the source by `tools/names.py`.
 | `first-run.js` | The first start | `FirstRun` |
 | `browser-pages.js` | Pages of the browser version: add music, listen, playlists | `Browser` |
 | `start.js` | What happens once at the start | `startUp` |
+| `games.js` | Page: Games, and the keys of the small games | `GameShelf` |
 | `pad.js` | Controllers outside of the games: they walk through the menu, the home screen and every question | `PadName`, `Pad` |
 | `fonts-elsewhere.js` | Letters for computers that do not have the first choice | `AppleMusic` |
 | `awake.js` | The screen stays on while the words move, and the music can stop by itself in the evening | `Awake`, `Nap`, `fullScreen` |
@@ -2565,6 +2639,7 @@ The list is taken from the source by `tools/names.py`.
 | `quiz.js` | What Fill the gaps and Name that song share | `Quiz` |
 | `fill-the-gaps.js` | Game: Fill the gaps | `Gaps` |
 | `name-that-song.js` | Game: Name that song | `NameSong` |
+| `club.js` | What all games have in common over the days: points that add up to a level, goals for every song, and the challenge of the day | `Club` |
 | `arcade.js` | What the action games share: a canvas, the clock of the song, its words, keys, mouse, fingers and controllers, the score and the result. | `Arcade`, `clockPlaying` |
 
 ### src/landscapes
@@ -2583,6 +2658,7 @@ The list is taken from the source by `tools/names.py`.
 
 | File | What it is | Names |
 |---|---|---|
+| `clean.js` | Lyrics come from many hands. This brings every file into the same simple form, before anything else looks at it | `Lrc` |
 | `rows.js` | From a lyric file to lines, words and moments | `buildRows` |
 | `line-parts.js` | Keeps a line on screen when the next one is the same | `sameLine`, `stayLine` |
 
@@ -2683,8 +2759,9 @@ The list is taken from the source by `tools/names.py`.
 | `engine.js` | Themes for the words: a chat, a newspaper, a karaoke room. This is the engine | `uu`, `cssUnits`, `wordTimes`, `longPause`, `Textures`, `Ways` |
 | `letters.js` | Small pictures the themes share | `personSvg`, `svgBox`, `clockText`, `HEART_SVG` |
 | `pixels.js` | Pixel figures for the two old video games | `Pixels` |
+| `more-objects.js` | Themes: Television, Mixtape, Museum, Theater, Bus sign | `WayLine`, `WayDots` |
 | `plan.js` | Which theme fits which song and which line | `WayTag`, `WaySay` |
-| `gallery.js` | The themes in the settings and in the styles page | `rollUp`, `Hint`, `themeDemo`, `themePicture`, `themesTab` |
+| `gallery.js` | The themes in the settings and in the styles page | `rollUp`, `Hint`, `themeDemo`, `themeSheet`, `themePicture`, `themesTab` |
 
 ---
 
@@ -2762,7 +2839,9 @@ When pictures come too slowly, `Gfx.tick` first takes every second change of a f
 
 `games/arcade.js` is the base of the other action games: a canvas, the clock of the song, its words, keys, mouse, fingers, controllers, score and result. A game on top of it only draws and reacts, see `games/night-ride.js`. Games in mods use the same base.
 
-`games/quiz.js` carries the two word games.
+`games/quiz.js` carries the two word games. `games/club.js` keeps the level, the goals and the challenge of the day for all of them.
+
+Hit the beat can show the themes for the words on a screen above the road: the game sets `Fest.ways`, and the show plans its themes as usual.
 
 ### Mods
 
@@ -2808,6 +2887,7 @@ The computer: players, sound, files, storage.
 
 | File | |
 |---|---|
+| `demo-songs.js` | The words, times and notes of the demo songs. `tools/music.py` writes it together with the music in `web/demo` |
 | `lock.js` | Keeps the way to the computer to the app itself. This has to stay the first part of the app |
 | `browser-player.js` | The browser version: plays files and playlists, or listens to another tab or the microphone, when there is no app window around the page |
 | `ears-worker.js` | Runs in a worker: turns sound into the numbers that the instrument and beat listeners need |
@@ -2835,6 +2915,7 @@ The words.
 
 | File | |
 |---|---|
+| `clean.js` | Lyrics come from many hands. This brings every file into the same simple form, and picks the right song from the library |
 | `rows.js` | From a lyric file to lines, words and moments |
 | `finder.js` | Finds the words of a song |
 | `line-parts.js` | Keeps a line on screen when the next one is the same |
@@ -2975,6 +3056,10 @@ Themes for the words.
 | `metro.js` | Theme: Metro map. Every word is a stop, and the train runs right through the line |
 | `fog.js` | Theme: Foggy window. A finger writes on the cold glass, and the city shines through |
 | `cards.js` | Theme: Card section. A whole stadium turns its cards over to spell the words |
+| `more-objects.js` | Themes: Old television, Mixtape, Museum, Theater, Bus sign, and what the newer themes share |
+| `more-papers.js` | Themes: Postcard, Treasure map, Building plan, Recipe, Ticket, Crossword |
+| `more-skies.js` | Themes: Skywriting, Beach, Paper lanterns, Space, Sheet music |
+| `more-rooms.js` | Themes: Fridge magnets, Cross stitch, Magazine, Jukebox |
 | `plan.js` | Which theme fits which song and which line |
 | `gallery.js` | The themes in the settings and in the styles page |
 | `styles.js` | The styles of the themes |
@@ -2996,12 +3081,15 @@ Games.
 |---|---|
 | `hit-the-beat.js` | Game: Hit the beat. Five lanes, holds, chords, overdrive, skins |
 | `players.js` | Hit the beat with up to four players: who plays with what, everybody's own road, and one pause and one result for all |
+| `club.js` | What all games have in common over the days: points that add up to a level, goals for every song, and the challenge of the day |
 | `quiz.js` | What Fill the gaps and Name that song share |
 | `fill-the-gaps.js` | Game: Fill the gaps |
 | `name-that-song.js` | Game: Name that song |
 | `arcade.js` | What the action games share: a canvas, the clock of the song, its words, keys, mouse, fingers and controllers, the score and the result. |
 | `arcade-art.js` | Small drawings the action games share: a word made of solid letters, a note, a bomb, paint, a blast, the line that is sung |
 | `cut-the-words.js` | Game: Cut the words. They fly up, hang in the air at the moment they are sung, and want to be cut in two |
+| `word-tower.js` | Game: Word tower. Every word swings in on a crane and is dropped when it is sung |
+| `orbit.js` | Game: Orbit. A shield turns around a record and catches the words |
 | `night-ride.js` | Game: Night ride. A road at night, three lanes, and the words of the song stand on it exactly where they are sung |
 
 #### `src/mods/`
@@ -3562,6 +3650,51 @@ You may change it, give it another name and publish it ([LICENSE](../LICENSE)). 
 ---
 
 ## What is new
+
+### 7.7
+
+**A new interface**
+- The menu has a quiet list with icons at the side, in groups. A small player at its foot shows the song and controls it, on every page. On phones the pages stand at the bottom.
+- Settings that belong together are one card. *Off* and *On* is one switch, and it answers to its whole name. What is rarely needed is folded away, and the search still finds it.
+- *Now playing* begins with what people do most: all the words, surprise me, play a game.
+- The page *Games* shows every game as a card. Open one for its level, its extras and the goals for the song that is on.
+- The home screen has four large buttons, your players, and the songs from before.
+- The bar at the bottom says what its buttons are, and has one for the words.
+
+**Two new games, and more in the others**
+- **Word tower:** every word swings in on a crane. Let go right when it is sung. One button is enough.
+- **Orbit:** turn a shield around a record and catch the words from every side.
+- **Extras** in the action games: double points, a shield, a magnet, energy. A long combo brings a **fever**, in which everything counts double. You see how you do against your best run.
+- **Three goals** for every song in every game, a **challenge of the day**, and one **level** that grows with everything you play.
+- *Cut the words* has hard words that need two cuts. *Night ride* has ramps with notes in the air, and pays for close calls. Both can be played *Faster* or with *One life* for more points.
+- *Fill the gaps* has golden words, a safety net and, if you like, three lives. At the end it shows the words you missed.
+- *Name that song* has three jokers, points that grow with every right answer in a row, and a round of one minute.
+
+**20 more themes for the words, 48 in all**
+- Old television, Mixtape, Museum, Theater, Bus sign, Postcard, Treasure map, Building plan, Recipe, Ticket, Crossword, Skywriting, Beach, Paper lanterns, Space, Sheet music, Fridge magnets, Cross stitch, Magazine, Jukebox.
+- **Themes in Hit the beat:** they play on a screen above the road. *Themes* in the panel of the game or the key `T` switches them on and off.
+
+**Sound for the demo, and videos on the website**
+- Both demo songs have music now. Tune, words and sound were made for this app, by `tools/music.py`. They come with notes for Hit the beat.
+- The website shows the app in three videos with sound.
+
+**Better words**
+- Lyrics files from many hands are put into one form first: several times in front of one line, a shift for the whole file, codes like `&amp;`, notes about who wrote the song, and marks like *[Chorus]* no longer show up on the stage.
+- The library sometimes gave another song of the same artist, or a song with a similar name. Title, singer and length have to fit now.
+- When the library does not answer, Lyrics asks again a little later, not only with the next song.
+- Titles with *live*, *edit* or *mix* inside of another word are no longer cut (*Alive*, *Meditation*).
+- Lines in Japanese, Chinese and Thai are cut into words. Before, a whole line was one giant word.
+
+**Handy**
+- `←` `→` go five seconds back and on, with `Shift` to another song. `↑` `↓` make the words larger and smaller.
+
+**Smoother**
+- While the menu is open, everything behind it rests. In our measurement the page *Settings* needs 40% less work than before.
+- The page *Styles* draws only the themes that can be seen, and needs less than half of the work while it stands still, with 20 more of them.
+- The strip with the timing draws a quarter of what it did.
+
+**Repaired**
+- A lone *0* on the page Help, and a list of best scores that grew without an end.
 
 ### 7.6
 

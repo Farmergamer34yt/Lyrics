@@ -540,28 +540,13 @@ Menu.pages.Styles = () => {
           );
       }
     },
-    bar = H(
-      "div.tabs4",
-      {},
-      tabs.map((t) =>
-        fillBar("button", t, {
-          type: "button",
-          "aria-pressed": String(t === Menu.tab),
-          onClick: (e) => (
-            (Menu.tab = t),
-            [...bar.children].forEach((b) => b.setAttribute("aria-pressed", String(b === e.currentTarget))),
-            (Thumbs.q = []),
-            draw()
-          ),
-        }),
-      ),
-    );
+    bar = tabRow(tabs, Menu.tab, (t) => ((Menu.tab = t), (Thumbs.q = []), draw()));
   draw();
   return [
     H(
-      "div.row4",
+      "div.top77",
       {},
-      H("h1", { style: { flex: 1 } }, "Styles"),
+      H("h1", {}, "Styles"),
       button(
         "Surprise me",
         () => (

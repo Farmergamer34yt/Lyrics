@@ -134,7 +134,7 @@ var Pad = {
       (e) =>
         !e.disabled &&
         e.type !== "file" &&
-        !e.matches(".mn4-x, .mn4-foot *") &&
+        !e.matches(".mn4-x, .mn4-foot *, .find77") &&
         e.offsetWidth > 0 &&
         e.offsetHeight > 0 &&
         getComputedStyle(e).visibility !== "hidden",

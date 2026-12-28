@@ -86,6 +86,38 @@ def cut(play):
     save(p, "cut-the-words")
 
 
+# plays Word tower and Orbit well enough for a picture
+BOT = """() => setInterval(() => { const A = window.__arc, G = A.G, d = A.d; if (!d || !G.playing) return;
+  if (d.id === "tower" && G.cur && Math.abs(G.t - G.cur.t) < 0.05) d.press(G, "ok");
+  if (d.id === "orbit") { const o = G.things.filter((o) => o.hold || (!o.gone && o.k !== "stone")).sort((a, b) => a.t - b.t)[0]; if (o) ((G.dev = "mouse"), (G.go = o.a)); } }, 16)"""
+
+
+def tower(play):
+    p = page(play)
+    p.set(party=7)
+    p.go(2)
+    p.do(BOT)
+    p.wait(17.5)
+    save(p, "word-tower")
+
+
+def orbit(play):
+    p = page(play)
+    p.set(party=8)
+    p.go(2)
+    p.do(BOT)
+    p.wait(15.2)
+    save(p, "orbit")
+
+
+def jukebox(play):
+    p = page(play)
+    choose(p, theme="Jukebox")
+    p.go(2.5)
+    p.wait(8.6)
+    save(p, "jukebox")
+
+
 def song(play):
     p = page(play, "SaWaDiKa", "LISA", quality=1)
     p.page.wait_for_function("() => { const s = window.__lyr.extra.song; return s.info && s.info().secs; }", timeout=15000)
@@ -169,7 +201,7 @@ def players(play):
     save(p, "players")
 
 
-ALL = [show, theme, together, ride, cut, song, mods, styles, home, beat, maker, players, menu_page("menu", "Now playing"), menu_page("games", "Games"), menu_page("graphics", "Settings", "Graphics")]
+ALL = [show, theme, jukebox, together, ride, cut, tower, orbit, song, mods, styles, home, beat, maker, players, menu_page("menu", "Now playing"), menu_page("games", "Games"), menu_page("graphics", "Settings", "Graphics")]
 if __name__ == "__main__":
     os.makedirs(FOLDER, exist_ok=True)
     want = sys.argv[1:]

@@ -10,125 +10,223 @@ window.addEventListener(
   },
   !0,
 );
-Menu.pages.Games = () => {
-  let go = (n, more) => (setPref(Object.assign({ party: n }, more)), Menu.close()),
-    P = window.__prefs || {},
-    cur = P.party || 0,
-    songs = (() => {
-      try {
-        return Object.values(JSON.parse(localStorage.getItem("lyr_fest") || "{}").best || {}).length;
-      } catch {
-        return 0;
-      }
-    })(),
-    gaps = Store("lyr_gaps") || {},
-    top = Object.values(gaps).sort((a, b) => b.s - a.s)[0],
-    best = Store("lyr_name") || 0,
-    how = Store("lyr_gaps_how") || 0,
-    n1 = (v) => v.toLocaleString("en-US"),
-    pic = (id, t, over) => {
-      let cv = H("canvas");
-      cv._t = t;
-      Thumbs.add(cv, (q) => Thumbs.paint(cv, id, q));
-      return [cv, over];
-    },
-    draw = (id) => {
-      let cv = H("canvas");
-      setTimeout(() => cv.isConnected && Arcade.preview(id, cv), 30);
-      return [cv];
-    },
-    line = (look, size, ...w) =>
+// every game: its picture, a short line, a few more words, and what can be chosen before it starts
+var GameShelf = {
+  at: 0, // the one whose card is open
+  pic(id, t, over) {
+    let cv = H("canvas");
+    cv._t = t;
+    Thumbs.add(cv, (q) => Thumbs.paint(cv, id, q));
+    return [cv, over];
+  },
+  line: (look, size, ...w) =>
+    H(
+      "div.lk4",
+      {},
       H(
-        "div.lk4",
+        "div.shot.k-" + look,
+        { style: { fontSize: size + "px" } },
+        w.map((x) => H("span.w", { "data-s": "sung" }, x || H("i.gp"))),
+      ),
+    ),
+  list() {
+    let n1 = (v) => v.toLocaleString("en-US"),
+      played = (() => {
+        try {
+          return Object.values(JSON.parse(localStorage.getItem("lyr_fest") || "{}").best || {}).length;
+        } catch {
+          return 0;
+        }
+      })(),
+      top = Object.values(Store("lyr_gaps") || {}).sort((a, b) => b.s - a.s)[0],
+      best = Store("lyr_name") || 0,
+      act = (id, n) => {
+        let d = Arcade.list[id],
+          b = Object.values((Store("lyr_arcade") || {})[id] || {}).sort((x, y) => y.s - x.s)[0];
+        return {
+          n,
+          id,
+          name: d.n,
+          s: d.s || "",
+          d: d.d,
+          art: () => {
+            if (d.art) return [H("img", { src: d.art, alt: "" })];
+            let cv = H("canvas");
+            setTimeout(() => cv.isConnected && Arcade.preview(id, cv), 30);
+            return [cv];
+          },
+          best: b ? "Best: " + n1(b.s) : d.by ? "From the mod " + d.by : "",
+          set: () => [
+            settingRow(
+              "Level",
+              "Easy is slow and forgiving. Hard is fast, and there is more of everything.",
+              segments(Arcade.LV, Arcade.level(id), (i) => Arcade.setLevel(id, i)),
+            ),
+            Object.entries(Arcade.MORE).map(([k, [name, help, plus]]) =>
+              settingRow(
+                name,
+                `${help}. ${Math.round(plus * 100)}% more points.`,
+                segments(["Off", "On"], Arcade.more(id)[k] ? 1 : 0, (i) => Arcade.setMore(id, k, i)),
+              ),
+            ),
+          ],
+        };
+      };
+    return [
+      {
+        n: 2,
+        name: "Hit the beat",
+        s: "Notes roll down five lanes",
+        d: "The notes of the song roll towards you, made from its beat and its tune. Alone you get lessons, skins, medals and practice. Together, up to four play side by side.",
+        art: () =>
+          GameShelf.pic(
+            "neonroad",
+            6,
+            H(
+              "div.pads",
+              {},
+              ["#ff4a8f", "#ffb02e", "#2ee6a6", "#3aa5ff", "#a86cff"].map((c) => H("i", { style: { color: c, borderColor: c } })),
+            ),
+          ),
+        best: played > 0 ? played + (played === 1 ? " song played" : " songs played") : "",
+        two: !0,
+        set: () => [
+          settingRow(
+            "Levels, keys and skins",
+            "They are in the panel at the left edge of the game. Themes for the words can be switched there, too, or with T.",
+          ),
+        ],
+      },
+      act("cut", 5),
+      act("ride", 6),
+      act("tower", 7),
+      act("orbit", 8),
+      {
+        n: 3,
+        name: "Fill the gaps",
+        s: "Put the missing words back",
+        d: "Words go missing from the song that plays. Put them back before they are sung. Every sixth one is golden, eight in a row earn a safety net, and five in a row make it harder.",
+        art: () => GameShelf.pic("chalk", 11, GameShelf.line("folkhand", 31, "put", "the", "", "back")),
+        best: top ? `Best: ${n1(top.s)} on ${top.t}` : "",
+        set: () => [
+          settingRow(
+            "How you answer",
+            null,
+            segments(["Pick the word", "Type it"], Store("lyr_gaps_how") || 0, (i) => Store("lyr_gaps_how", i)),
+          ),
+          settingRow(
+            "Three lives",
+            "The third mistake ends the round. All points count half as much again.",
+            segments(["Off", "On"], Store("lyr_gaps_lives") ? 1 : 0, (i) => Store("lyr_gaps_lives", i || null)),
+          ),
+        ],
+      },
+      {
+        n: 4,
+        name: "Name that song",
+        s: "Which song are these lines from?",
+        d: "Lines of a song are performed, you say which one it is. Artists you choose, songs you played, or a mix. Ten songs with three jokers, or as many as you can in a minute. Needs no music.",
+        art: () => GameShelf.pic("flashbulbs", 9, GameShelf.line("poster", 25, "which", "song", "is", "this?")),
+        best: best > 0 ? "Best: " + n1(best) : "",
+      },
+      ...Arcade.IDS.slice(9)
+        .map((id, i) => id && Arcade.list[id] && act(id, i + 9))
+        .filter(Boolean),
+    ];
+  },
+  play(n, more) {
+    let on = ((window.__prefs || {}).party || 0) === n;
+    GameShelf.at = 0;
+    setPref(Object.assign({ party: on ? 0 : n }, n === 2 ? { players: 0 } : {}, more));
+    Menu.close();
+  },
+  // one game: large, with its choices, its goals for the song that is on, and the way in
+  card(g) {
+    let P = window.__prefs || {},
+      on = P.party === g.n,
+      L = nowInfo(),
+      key = L ? songId(L.meta.artist, L.meta.track) : "",
+      d = g.id && Arcade.list[g.id],
+      had = d && key ? Club.done(g.id, key) : 0;
+    return [
+      H(
+        "button.back77",
+        { type: "button", "data-back": 1, onClick: () => ((GameShelf.at = 0), Menu.show()) },
+        H("i", { html: '<svg viewBox="0 0 24 24"><path d="M14.5 5.500 8 12l6.500 6.500"/></svg>' }),
+        H("span", {}, "All games"),
+      ),
+      H(
+        "div.big77",
         {},
+        H("div.gxa", {}, g.art()),
         H(
-          "div.shot.k-" + look,
-          { style: { fontSize: size + "px" } },
-          w.map((x) => H("span.w", { "data-s": "sung" }, x || H("i.gp"))),
+          "div",
+          {},
+          H("h1", {}, g.name),
+          H("p", {}, g.d),
+          H(
+            "div.row4",
+            {},
+            button(on ? "Leave the game" : g.two ? "Play alone" : "Play", () => GameShelf.play(g.n), !0),
+            g.two &&
+              !(on && P.players) &&
+              button("Play together", () => ((GameShelf.at = 0), setPref({ party: 2, players: 1 }), Menu.close())),
+            g.best && H("small", {}, g.best),
+          ),
         ),
       ),
-    // one game: a picture with its name on it, what it is about, and the way in
-    tile = (o) =>
-      H(
-        "div.gx7" + (o.on ? ".on" : ""),
-        {},
-        H("div.gxa", { onClick: o.play }, o.art, H("h2", {}, o.n)),
-        H("p", {}, o.d),
-        H("div.row4", {}, o.go, o.more, o.best && H("small", {}, o.best)),
-      ),
-    act = (id, n) => {
-      let d = Arcade.list[id],
-        all = Object.values((Store("lyr_arcade") || {})[id] || {}),
-        b = all.sort((x, y) => y.s - x.s)[0];
-      return tile({
-        n: d.n,
-        d: d.d,
-        on: cur === n,
-        art: d.art ? [H("img", { src: d.art, alt: "" })] : draw(id),
-        play: () => go(cur === n ? 0 : n),
-        go: button(cur === n ? "Leave" : "Play", () => go(cur === n ? 0 : n), !0),
-        more: segments(Arcade.LV, Arcade.level(id), (i) => Arcade.setLevel(id, i)),
-        best: b ? "Best: " + n1(b.s) : d.by ? "From the mod " + d.by : "",
-      });
-    };
+      g.set && [H("h2", {}, "Before you start"), g.set()],
+      d &&
+        key && [
+          H("h2", {}, "Goals for " + L.meta.track),
+          H(
+            "ul.goals77",
+            {},
+            Club.goals(d, key).map((x, i) => H("li" + (had & (1 << i) ? ".done" : ""), {}, x[0])),
+          ),
+        ],
+    ].flat(9);
+  },
+};
+Menu.pages.Games = () => {
+  let P = window.__prefs || {},
+    cur = P.party || 0,
+    all = GameShelf.list(),
+    one = GameShelf.at && all.find((g) => g.n === GameShelf.at),
+    day = Club.today(),
+    of = all.find((g) => g.id === day.id);
   lookCss();
+  if (one) return GameShelf.card(one);
   return [
-    H("h1", {}, "Games"),
-    H(
-      "p",
-      {},
-      "Every game is made from the song that plays: its words, its beat, its instruments. Any controller works, and a second one is a second player.",
-    ),
+    H("div.top77", {}, H("h1", {}, "Games"), Club.bar()),
+    H("p", {}, "Each one is made from the song that plays: its words, its beat, its instruments."),
+    of &&
+      H(
+        "button.day77" + (day.done ? ".done" : ""),
+        { type: "button", onClick: () => ((GameShelf.at = of.n), Menu.show()) },
+        H("b", {}, day.done ? "Done for today" : "Challenge of the day"),
+        H("span", {}, `${of.name}: ${day.text}`),
+        day.done && Club.get().row > 1 && H("em", {}, Club.get().row + " days in a row"),
+      ),
     H(
       "div.gxs",
       {},
-      tile({
-        n: "Hit the beat",
-        d: "Five lanes, and the notes of the song roll towards you. Alone you get lessons, skins, medals and practice. Together, up to four play side by side.",
-        on: cur === 2,
-        art: pic(
-          "neonroad",
-          6,
-          H(
-            "div.pads",
-            {},
-            ["#ff4a8f", "#ffb02e", "#2ee6a6", "#3aa5ff", "#a86cff"].map((c) => H("i", { style: { color: c, borderColor: c } })),
-          ),
+      all.map((g) =>
+        H(
+          "button.gx7" + (cur === g.n ? ".on" : ""),
+          { type: "button", onClick: () => ((GameShelf.at = g.n), Menu.show()) },
+          H("div.gxa", {}, g.art()),
+          H("b", {}, g.name),
+          H("span", {}, cur === g.n ? "You are playing this one" : g.s || g.d),
+          g.best && H("small", {}, g.best),
         ),
-        play: () => go(cur === 2 ? 0 : 2, { players: 0 }),
-        go: cur === 2 ? button("Leave", () => go(0), !0) : button("Play alone", () => go(2, { players: 0 }), !0),
-        more: cur === 2 && P.players ? null : button("Play together", () => go(2, { players: 1 })),
-        best: songs > 0 && songs + (songs === 1 ? " song played" : " songs played"),
-      }),
-      act("cut", 5),
-      act("ride", 6),
-      tile({
-        n: "Fill the gaps",
-        d: "Words go missing from the song that plays. Put them back before they are sung. Five in a row and it gets harder.",
-        on: cur === 3,
-        art: pic("chalk", 11, line("folkhand", 31, "put", "the", "", "back")),
-        play: () => go(cur === 3 ? 0 : 3),
-        go: button(cur === 3 ? "Leave" : "Play", () => go(cur === 3 ? 0 : 3), !0),
-        more: segments(["Pick the word", "Type it"], how, (i) => Store("lyr_gaps_how", i)),
-        best: top && `Best: ${n1(top.s)} on ${top.t}`,
-      }),
-      tile({
-        n: "Name that song",
-        d: "Lines of a song are performed, you say which one it is. Artists you choose, songs you played, or a mix. Needs no music.",
-        on: cur === 4,
-        art: pic("flashbulbs", 9, line("poster", 25, "which", "song", "is", "this?")),
-        play: () => go(cur === 4 ? 0 : 4),
-        go: button(cur === 4 ? "Leave" : "Play", () => go(cur === 4 ? 0 : 4), !0),
-        best: best > 0 && "Best: " + n1(best),
-      }),
-      Arcade.IDS.slice(7).map((id, i) => id && Arcade.list[id] && act(id, i + 7)),
+      ),
     ),
     H("h2", {}, "While you play"),
     PrefRow("calm", "Effects", "Calm leaves out what shakes, flashes, turns the picture or gets in front of the game."),
-    H("h2", {}, "Just for fun"),
     settingRow(
       "Finish the lyric",
-      "Now and then a word is missing and the room shouts it. No points.",
+      "No game, just for fun: now and then a word is missing and the room shouts it.",
       segments(["Off", "On"], cur === 1 ? 1 : 0, (i) => setPref({ party: i })),
     ),
     settingRow(

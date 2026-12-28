@@ -6,6 +6,7 @@
 *.mp3 binary
 *.wav binary
 *.webm binary
+*.mp4 binary
 src/vendor/** linguist-vendored
 web/listen/** linguist-vendored
 src/sync/pronunciation.js linguist-generated

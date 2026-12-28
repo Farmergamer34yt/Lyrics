@@ -4,6 +4,8 @@ Open **Menu**, **Settings**, or press `M` and choose it. Everything counts right
 
 You can leave all of it alone. **Auto** picks what suits the song.
 
+What is changed most often is open. The rest is folded away under names like **More about the look**: click one to open it. The search looks inside of them, too.
+
 ## Show
 
 | Setting | Choices | What it does |
@@ -14,7 +16,7 @@ You can leave all of it alone. **Auto** picks what suits the song.
 | Mood | Auto, or one of 33 | Auto reads it from the words and the sound |
 | Lines and rides | Mix, lines only, rides only | Rides carry the words past in a car, a train or a dragon |
 | Themes for the words | Often, now and then, all the time, when the words ask for it, never | For one part of a song the words show up inside a chat, a newspaper, a karaoke room |
-| Which theme | Auto, or one of 28 | |
+| Which theme | Auto, or one of 48 | *Styles, Themes* shows them all |
 | Background | Auto, styles, landscapes | |
 | Scenes for words | On, off | Fire, rain, crown and thousands of other words set something off, in English, Korean and Spanish |
 | Word moves | On, off | Words that knock, sway or hop with the music |
@@ -84,7 +86,7 @@ You can leave all of it alone. **Auto** picks what suits the song.
 | Scenes and visualizers | off | on |
 | Changes between pictures | a simple fade | all of them |
 | Camera moves | off | on |
-| Blur behind menus | off | on |
+| The show behind the menu | off, everything rests while the menu is open | on |
 | Game road | simple | full |
 
 The first two cost the most. Change them first when it stutters.
@@ -102,7 +104,7 @@ The first two cost the most. Change them first when it stutters.
 | Korean as it sounds | On, off | |
 | K-pop look for every song | Off, on | |
 
-**Play the K-pop demo** shows all of it without music.
+**Play the K-pop demo** shows all of it with a song that was made for it.
 
 ## Sound
 

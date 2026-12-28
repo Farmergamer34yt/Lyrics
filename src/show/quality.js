@@ -24,7 +24,7 @@ var Gfx = (() => {
       scene: { n: "Scenes and visualizers", l: ["Off", "On"], v: [0, 1] },
       trans: { n: "Changes between pictures", l: ["Simple fade", "All of them"], v: [0, 1] },
       cam: { n: "Camera moves", l: ["Off", "On"], v: [0, 1] },
-      glass: { n: "Blur behind menus", l: ["Off", "On"], v: [0, 1] },
+      glass: { n: "The show behind the menu", l: ["Off", "On"], v: [0, 1] },
       game: { n: "Game road", l: ["Simple", "Normal", "Full"], v: [0, 1, 2] },
     },
     KEYS = Object.keys(KNOB),
@@ -32,7 +32,7 @@ var Gfx = (() => {
     LEVEL = {
       potato: { n: "Potato", d: "Old or very slow computers", k: [1, 0, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0] },
       low: { n: "Low", d: "Older laptops", k: [2, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 0, 1, 0, 0] },
-      medium: { n: "Medium", d: "Most laptops, or to save battery", k: [3, 2, 2, 2, 0, 1, 2, 2, 1, 1, 1, 1, 1, 1, 1] },
+      medium: { n: "Medium", d: "Most laptops, or to save battery", k: [3, 2, 2, 2, 0, 1, 2, 2, 1, 1, 1, 1, 1, 0, 1] },
       high: { n: "High", d: "Newer computers", k: [3, 3, 2, 2, 1, 2, 2, 2, 2, 1, 1, 1, 1, 1, 2] },
       ultra: { n: "Ultra", d: "Fast graphics", k: [4, 4, 2, 2, 2, 2, 2, 3, 2, 1, 1, 1, 1, 1, 2] },
       extreme: { n: "Extreme", d: "Big graphics cards and supercomputers", k: [5, 5, 2, 2, 3, 2, 3, 3, 3, 1, 1, 1, 1, 1, 2] },

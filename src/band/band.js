@@ -654,16 +654,8 @@ var Band = (() => {
 var KpopDemo = {
   track: "Candy Moonlight",
   artist: "The demo group",
-  dur: 104,
   genre: "K-Pop",
-  moods: [
-    [0, "party"],
-    [22, "euphoric"],
-    [45, "fierce"],
-    [58, "dreamy"],
-    [76, "hyper"],
-  ],
-  lrc: "[00:06.00]Three, two, one, the lights come down\n[00:09.20]\uc624\ub298 \ubc24 \uc6b0\ub9ac \ub458\uc774 \ub2ec\ube5b \uc544\ub798\n[00:12.60]Heart on fire, turn the music loud\n[00:15.90]\uc2ec\uc7a5\uc774 \ub450\uadfc\ub450\uadfc \ucda4\uc744 \ucdb0\n[00:19.20]\n[00:22.00]Candy stars are falling on the floor\n[00:25.30]\uaf43\uc78e\ucc98\ub7fc \ud769\ub0a0\ub824, give me more\n[00:28.60]Hands up high, we own the night\n[00:31.80]\ube5b\ub098\ub294 \ub108\uc640 \ub098, hold on tight\n[00:35.00]Saranghae, say it one more time\n[00:38.40]\uc0ac\ub791\ud574, everybody cross the line\n[00:41.80]\n[00:45.00]Queen of the city, crown on my head\n[00:47.40]\ud638\ub791\uc774 \ub208\ube5b, run instead\n[00:49.80]\uc704\ud5d8\ud574, danger, step to the side\n[00:52.20]Boom boom boom, enjoy the ride\n[00:55.00]\n[00:59.00]Rain on the window, \ub208\ubb3c\uc774 \ud758\ub7ec\n[01:02.60]\uc6b0\uc0b0 \ud558\ub098\ub85c \ub458\uc774 \uac78\uc5b4\n[01:06.20]Every photo smiles at me\n[01:09.60]\ucd94\uc5b5\uc740 \ubcc4\uc774 \ub418\uc5c8\uc9c0\n[01:13.00]\n[01:16.60]Candy stars are falling on the floor\n[01:19.80]\uaf43\uc78e\ucc98\ub7fc \ud769\ub0a0\ub824, give me more\n[01:23.00]Hands up high, we own the night\n[01:26.20]\ube5b\ub098\ub294 \ub108\uc640 \ub098, hold on tight\n[01:29.40]Saranghae, say it one more time\n[01:32.80]\uc0ac\ub791\ud574, everybody cross the line\n[01:36.40]",
+  file: "candy-moonlight",
 };
 {
   let e = document.createElement("style");

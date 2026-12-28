@@ -22,6 +22,21 @@ window.addEventListener(
       }
       return;
     }
+    // the arrows go through the song and change the size of the words
+    let L = !field && showOpen && !Finder.el && !Packs.box && ((window.__prefs || {}).party || 0) < 2 && nowInfo(),
+      eat = () => (e.preventDefault(), e.stopImmediatePropagation());
+    if (L && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
+      let way = e.key === "ArrowRight" ? 1 : -1;
+      eat();
+      if (e.shiftKey) return e.repeat || playerCommand(way > 0 ? "next track" : "previous track");
+      let to = Math.max(0, (L.re || 0) + way * 5);
+      return void (L.seek && (L.seek(to), toast(`${Math.floor(to / 60)}:${String(Math.floor(to % 60)).padStart(2, "0")}`)));
+    }
+    if (L && (e.key === "ArrowUp" || e.key === "ArrowDown")) {
+      let [, , lo, hi] = SLIDERS.find((x) => x[0] === "scale"),
+        size = Math.max(lo, Math.min(hi, ((window.__prefs || {}).scale || 100) + (e.key === "ArrowUp" ? 5 : -5)));
+      return (eat(), setPref({ scale: size }), toast(`Text size ${size}%`));
+    }
     if ((e.key === "m" || e.key === "M") && !e.repeat && !field && ((window.__prefs || {}).party || 0) < 2)
       (e.preventDefault(), e.stopImmediatePropagation(), Menu.open());
   },

@@ -392,6 +392,9 @@ Menu.pages.Songs = () => {
 // (the tests in tests/ look inside)
 window.__LYRICS_TEST &&
   (window.__in = {
+    Demo,
+    Gaps,
+    NameSong,
     Mods,
     Accounts,
     Links,
@@ -408,6 +411,7 @@ window.__LYRICS_TEST &&
     Turns,
     Menu,
     Lock,
+    Lrc,
     get Updates() {
       return Updates;
     },

@@ -66,14 +66,13 @@ var stripRaf = 0;
 var syncStrip = () => {
   const seen = () => Menu.isOpen && syncBar.parentNode !== document.body && syncBar.classList.contains("open");
   if (stripRaf || !seen()) return;
-  let n = 0;
-  const step = () => {
+  let last = 0;
+  const step = (at) => {
     stripRaf = 0;
     if (!seen()) return SYNC.play("strip", !1);
     stripRaf = requestAnimationFrame(step);
-    n++;
-    // thirty pictures per second are plenty for a strip that moves this slowly
-    n % 2 && stripDraw();
+    // twenty-five pictures per second are plenty for a strip that moves this slowly
+    at - last > 38 && ((last = at), stripDraw());
   };
   stripRaf = requestAnimationFrame(step);
 };
@@ -90,7 +89,9 @@ var stripDraw = () => {
     hop = 256 / 22050;
   g.clearRect(0, 0, W, H);
   if (T) {
-    const tn = T.tn;
+    const tn = T.tn,
+      loud = new Path2D(),
+      soft = new Path2D();
     for (let x = 0; x < W; x += 4) {
       const i = Math.floor((now + (x / W - STRIP_NOW) * STRIP_SPAN) / hop);
       if (i < 1 || i >= tn.n) continue;
@@ -101,9 +102,9 @@ var stripDraw = () => {
             ? Math.max(0, (tn.row[i * 9 + 7] - 33 - 38) / 46) * 0.7
             : 0,
         h = Math.min(1, v) ** 1.6 * H * 0.42 + 1;
-      g.fillStyle = sung ? "#ff8fbf" : "#ffffff40";
-      g.fillRect(x, H * 0.45 - h, 3, h * 2);
+      (sung ? loud : soft).rect(x, H * 0.45 - h, 3, h * 2);
     }
+    ((g.fillStyle = "#ffffff40"), g.fill(soft), (g.fillStyle = "#ff8fbf"), g.fill(loud));
   }
   g.font = "600 21px -apple-system, system-ui, sans-serif";
   g.textBaseline = "middle";

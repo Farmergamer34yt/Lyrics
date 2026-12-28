@@ -97,11 +97,16 @@
     phone && $(".get .quiet").remove();
   }
 
+  // ----- one video at a time
+  const films = [...document.querySelectorAll("video")];
+  films.forEach((v) => v.addEventListener("play", () => films.forEach((o) => o !== v && o.pause())));
+
   // ----- the demo: the app itself, only when somebody asks for it
   const demo = $("#demo");
   demo &&
     (demo.onclick = () => {
       const f = document.createElement("iframe");
+      f.allow = "autoplay; fullscreen";
       f.src = "play/?demo";
       f.title = "The demo of Lyrics";
       f.allow = "fullscreen; autoplay";

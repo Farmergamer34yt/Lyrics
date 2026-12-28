@@ -2,7 +2,7 @@
 
 Play a song and its words become a show. Lyrics finds the words, listens to the music, works out the mood, and builds pictures, letters, scenes and a band on stage around every line. Then it turns the same song into games.
 
-**[Download for macOS, Windows and Linux](../../releases/latest)**
+**[Download for macOS, Windows and Linux](../../releases/latest)**, or **[watch it first, with sound](https://YOUR-NAME.github.io/Lyrics/)**
 
 [![Release](../../actions/workflows/release.yml/badge.svg)](../../actions/workflows/release.yml)
 
@@ -12,6 +12,7 @@ Play a song and its words become a show. Lyrics finds the words, listens to the 
 |---|---|
 | ![A line in the speech bubble of a comic book](docs/pictures/theme.jpg) | ![Four players side by side in Hit the beat](docs/pictures/together.jpg) |
 | ![Night ride: a motorbike on a road, the words stand on it](docs/pictures/night-ride.jpg) | ![Cut the words: a word is cut in two](docs/pictures/cut-the-words.jpg) |
+| ![Word tower: floors made of words](docs/pictures/word-tower.jpg) | ![A line on the glass of a jukebox](docs/pictures/jukebox.jpg) |
 | ![The show for the song SaWaDiKa: a tuk-tuk in Bangkok at night](docs/pictures/song.jpg) | ![The editor for mods](docs/pictures/mods.jpg) |
 
 ## Get started
@@ -98,10 +99,10 @@ On Linux the show runs two to four times as fast when Chromium, Chrome, Brave, E
 
 ## What it can do
 
-- **The show.** More than 100 moving pictures, 28 themes in which the words turn into a chat, a newspaper or a karaoke room, scenes for about 1,900 words, landscapes, rides, and a band that plays the instruments that are heard. It follows the mood when a song changes.
+- **The show.** More than 100 moving pictures, 48 themes in which the words turn into a chat, a jukebox or a treasure map, scenes for about 1,900 words, landscapes, rides, and a band that plays the instruments that are heard. It follows the mood when a song changes.
 - **Your players.** Link Spotify, Apple Music, YouTube Music and eight more services, in every version. With an account it also follows your phone, your TV or a speaker.
 - **Auto sync.** Listens to the singing and puts every word at the right moment. Everything happens on the computer itself.
-- **Six games.** Hit the beat with five lanes for one to four players, Cut the words, Night ride, Fill the gaps, Name that song and Finish the lyric. Any controller works.
+- **Seven games.** Hit the beat with five lanes for one to four players, Cut the words, Night ride, Word tower, Orbit, Fill the gaps and Name that song. With goals for every song and a challenge every day. Any controller works.
 - **Mods for everything.** Pictures, letters, effects, rides, musicians, kinds of music, songs, games, whole languages. There is a template for each of them and an editor in the app.
 - **Songs to share.** Make your own notes for a song and send them as one file. Whoever opens it plays exactly the same song.
 - **Keeps itself up to date.** One button in the settings gets a new version, checks it and installs it. And one file takes your settings, scores, songs and mods to another computer.

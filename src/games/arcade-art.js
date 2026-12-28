@@ -74,6 +74,62 @@ Object.assign(Arcade, {
     (f.addColorStop(0, "#fff6cf"), f.addColorStop(0.5, "#ffd34d"), f.addColorStop(1, "#ff9d1f"), (g.fillStyle = f), g.fill());
     return (Arcade.note_ = c);
   },
+  // three numbers from 0 to 1 that never change, for stars and houses
+  fixed(i) {
+    let all = (Arcade.fixed_ = Arcade.fixed_ || []);
+    return (all[i] = all[i] || [1, 2, 3].map((k) => ((v) => v - Math.floor(v))(Math.sin((i + 1) * 12.9898 * k + k * 78.233) * 43758.5453)));
+  },
+  // a color, darker: k 1 is black
+  mixed(col, k) {
+    let [r, g, b] = Arcade.rgb(col);
+    return `rgb(${Math.round(r * (1 - k) + 14 * k)},${Math.round(g * (1 - k) + 8 * k)},${Math.round(b * (1 - k) + 26 * k)})`;
+  },
+  // an extra: a bubble with a sign in it. r: half its size
+  giftArt(k) {
+    let all = (Arcade.gift_ = Arcade.gift_ || {});
+    if (all[k]) return all[k];
+    let c = (all[k] = document.createElement("canvas")),
+      g = c.getContext("2d"),
+      col = Arcade.GIFT[k][1];
+    c.width = c.height = 200;
+    g.translate(100, 100);
+    let gl = g.createRadialGradient(0, 0, 50, 0, 0, 98);
+    (gl.addColorStop(0, Arcade.alpha(col, 0.55)),
+      gl.addColorStop(1, Arcade.alpha(col, 0)),
+      (g.fillStyle = gl),
+      g.fillRect(-100, -100, 200, 200));
+    let f = g.createRadialGradient(-22, -28, 6, 0, 0, 66);
+    (f.addColorStop(0, "#fff"), f.addColorStop(0.35, Arcade.alpha(col, 1)), f.addColorStop(1, "#241636"));
+    ((g.fillStyle = f), g.beginPath(), g.arc(0, 0, 64, 0, 6.2832), g.fill(), (g.lineWidth = 6), (g.strokeStyle = "#fff"), g.stroke());
+    ((g.fillStyle = g.strokeStyle = "#1a0d1c"), (g.lineCap = g.lineJoin = "round"));
+    if (k === "double")
+      ((g.font = '900 58px "Lilita One", system-ui, sans-serif'),
+        (g.textAlign = "center"),
+        (g.textBaseline = "middle"),
+        g.fillText("2\u00d7", 0, 4));
+    else if (k === "shield")
+      (g.beginPath(),
+        g.moveTo(0, -36),
+        g.quadraticCurveTo(16, -24, 32, -24),
+        g.quadraticCurveTo(34, 18, 0, 38),
+        g.quadraticCurveTo(-34, 18, -32, -24),
+        g.quadraticCurveTo(-16, -24, 0, -36),
+        g.fill());
+    else if (k === "magnet")
+      ((g.lineWidth = 17),
+        (g.lineCap = "butt"),
+        g.beginPath(),
+        g.moveTo(-22, -30),
+        g.lineTo(-22, 4),
+        g.arc(0, 4, 22, 3.1416, 0, !0),
+        g.lineTo(22, -30),
+        g.stroke(),
+        (g.fillStyle = "#fff"),
+        g.fillRect(-31, -32, 18, 13),
+        g.fillRect(13, -32, 18, 13));
+    else (g.beginPath(), g.moveTo(0, 34), g.bezierCurveTo(-62, -8, -26, -46, 0, -18), g.bezierCurveTo(26, -46, 62, -8, 0, 34), g.fill());
+    return c;
+  },
   bomb(g, r, t) {
     // a black ball with a burning fuse
     let l = 0.75 + 0.25 * Math.sin(t * 12);

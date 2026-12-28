@@ -53,6 +53,7 @@ fn kind_of_file(p: &Path) -> &'static str {
         "svg" => "image/svg+xml",
         "woff2" => "font/woff2",
         "wasm" => "application/wasm",
+        "mp3" => "audio/mpeg",
         _ => "application/octet-stream",
     }
 }

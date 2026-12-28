@@ -331,8 +331,11 @@ var Show = ({ close: close }) => {
         ),
       [rows, plan, sKey, genre, prefs.ways, prefs.way, prefs.chaos, way6x.r],
     ),
+    // Hit the beat can show the themes too: on a screen above the road
+    [fest77, setFest77] = React.useState(Fest.ways),
+    party77 = prefs.party && !(fest77 && prefs.party === 2 && !prefs.players),
     way6 =
-      hold4 || prefs.party || !rows[cur]
+      hold4 || party77 || !rows[cur]
         ? null
         : window.__storyForce
           ? {
@@ -345,6 +348,12 @@ var Show = ({ close: close }) => {
             : way6x.x && way6x.x.s === sKey && cur >= way6x.x.from && cur <= way6x.x.to
               ? way6x.x
               : ways6[cur],
+    fest77on = React.useEffect(() => {
+      let f = () => setFest77(Fest.ways);
+      f();
+      window.addEventListener("fest-ways", f);
+      return () => window.removeEventListener("fest-ways", f);
+    }, []),
     wayD = way6 ? Ways.list[way6.k] : null,
     riding =
       !own &&
@@ -443,7 +452,7 @@ var Show = ({ close: close }) => {
       setTurn,
       way: way6,
       stays6: !riding && !hold4 && !way6 && cur > 0 && sameLine(rows, cur - 1, cur),
-      hold6: !!(hold4 || prefs.party || own || window.__storyForce),
+      hold6: !!(hold4 || party77 || own || window.__storyForce),
       col: colors,
       chorus: inChorus,
       dur: song.dur,
@@ -621,13 +630,17 @@ var Show = ({ close: close }) => {
       return (
         Q
           ? given(Q)
-          : LyricFinder.get(song.artist, song.track, song.dur)
-              .then((Y) => {
-                dead || given(SYNC.other(song.artist + " - " + song.track) || Y || "");
-              })
-              .catch(() => {
-                dead || given("");
-              }),
+          : (function look(n) {
+              LyricFinder.get(song.artist, song.track, song.dur)
+                .catch(() => "")
+                .then((Y) => {
+                  if (dead) return;
+                  let text = SYNC.other(song.artist + " - " + song.track) || Y || "";
+                  given(text);
+                  // (no connection for a moment, or a busy library: the song is still on, so there is time to ask again)
+                  !text && LyricFinder.broke && n < 4 && setTimeout(() => dead || look(n + 1), [4e3, 1e4, 25e3, 6e4][n]);
+                });
+            })(0),
         Sys.ownRules(I)
           .then((Y) => {
             if (dead) return;
@@ -1074,7 +1087,9 @@ var Show = ({ close: close }) => {
           // behind the menu, and when the song has been paused for a while, fewer pictures are enough
           let cap6 = Q.cap || 0,
             calm6 = Menu.isOpen
-              ? 33
+              ? Gfx.v.glass
+                ? 50
+                : 120 // (nothing of the show can be seen)
               : clock.current.playing || now - mouseAt < 3000
                 ? 0
                 : now - (stage.current.playedAt || 0) > 5000
@@ -1997,7 +2012,7 @@ var Show = ({ close: close }) => {
     {
       ref: rootRef,
       "data-cs": prefs.chaos ? part.n : void 0,
-      className: `ls ${way6 ? "way-on" : ""} ${prefs.chaos ? "chaos" : ""} mood-${moodFamily(mood)} mood-${mood} ${prefs.tape ? "tape" : ""} ${readable ? "readable" : ""} ${stage.current.light4 ? "light" : ""} ${onLand ? "landed" : ""} ${song.track ? "" : "home"}`,
+      className: `ls ${way6 ? "way-on" : ""} ${fest77 && prefs.party === 2 ? "fw" + fest77 : ""} ${prefs.chaos ? "chaos" : ""} mood-${moodFamily(mood)} mood-${mood} ${prefs.tape ? "tape" : ""} ${readable ? "readable" : ""} ${stage.current.light4 ? "light" : ""} ${onLand ? "landed" : ""} ${song.track ? "" : "home"}`,
       style: {
         "--a": rgbText(colors[0]),
         "--b": rgbText(colors[1]),

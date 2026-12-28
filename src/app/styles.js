@@ -26,7 +26,7 @@ polishCss.textContent += include("styles/hit-the-beat.css", "styles/players.css"
 document.head.appendChild(polishCss);
 var screenCss = document.createElement("style");
 screenCss.textContent = include("styles/letterings.css");
-screenCss.textContent += include("styles/screens.css", "styles/arcade.css", "styles/mods.css");
+screenCss.textContent += include("styles/screens.css", "styles/arcade.css", "styles/mods.css", "styles/interface.css");
 document.head.appendChild(screenCss);
 var extraFonts = document.createElement("style");
 extraFonts.textContent = ``;

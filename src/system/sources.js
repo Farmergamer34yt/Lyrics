@@ -305,45 +305,92 @@ var Demo = {
   on: !1,
   track: "Paper City Lights",
   artist: "The demo",
-  dur: 92,
   genre: "Synthwave",
-  moods: [
-    [0, "midnight"],
-    [18, "hyper"],
-    [33, "moody"],
-    [51, "euphoric"],
-    [67, "dreamy"],
-  ],
-  lrc: "[00:03.00]Turn on the paper city lights\n[00:06.40]Fold me a car and let it fly\n[00:09.80]Run through the rain on neon streets\n[00:13.20]Diamonds and thunder at our feet\n[00:16.60]\n[00:18.20]Hands up we're louder than the sky\n[00:21.60]Hearts on fire and stars in our eyes\n[00:25.00]Dance till the morning lets us go\n[00:28.40]Upside down in the afterglow\n[00:32.00]\n[00:35.00]Now it is quiet\n[00:38.60]Shadows on the wall\n[00:42.20]One little candle\n[00:45.80]Whispers down the hall\n[00:49.40]\n[00:52.00]Hands up we're louder than the sky\n[00:55.40]Hearts on fire and stars in our eyes\n[00:58.80]Dance till the morning lets us go\n[01:02.20]Upside down in the afterglow\n[01:06.00]\n[01:09.00]Butterflies over a paper sea\n[01:12.60]Wave after wave they carry me\n[01:16.20]Turn off the paper city lights\n[01:20.00]Goodnight goodnight goodnight",
+  file: "paper-city-lights",
   list: {},
+  // Words, tune and sound of both demo songs were made for this app: see tools/music.py
   start(kind) {
-    // (the words of both demos were written for this app)
-    Demo.list.one = Demo.list.one || {
-      track: Demo.track,
-      artist: Demo.artist,
-      dur: Demo.dur,
-      genre: Demo.genre,
-      moods: Demo.moods,
-      lrc: Demo.lrc,
-      ways: Demo.ways,
-    };
-    Object.assign(Demo, kind === "kpop" ? KpopDemo : Demo.list.one);
-    Object.assign(Demo, { on: !0, pos: 0, at: performance.now(), play: !0 });
+    Demo.list.one = Demo.list.one || { track: Demo.track, artist: Demo.artist, genre: Demo.genre, file: Demo.file, ways: Demo.ways };
+    let d = kind === "kpop" ? KpopDemo : Demo.list.one;
+    Demo.hush();
+    Object.assign(Demo, d, DemoSongs[d.file], { on: !0, pos: 0, at: performance.now(), play: !0 });
+    Demo.sing();
     window.dispatchEvent(new CustomEvent("players"));
+  },
+  // the notes for Hit the beat, made with the tune
+  notes() {
+    let d = DemoSongs[Demo.file];
+    d.q = d.q || {
+      m: { id: "demo" },
+      dir: Demo.file,
+      title: Demo.track,
+      artist: Demo.artist,
+      by: "",
+      map: Object.assign(MapText.read(`title: ${Demo.track}\nartist: ${Demo.artist}\n` + d.map), { id: Demo.file, by: "" }),
+    };
+    return d.q;
+  },
+  // the music. Where it cannot be played the words still run, on a clock
+  sound: null,
+  wait: 0,
+  async sing() {
+    let url = `demo/${Demo.file}.mp3`,
+      el = (Demo.sound = new Audio()),
+      mine = () => Demo.sound === el && Demo.on,
+      go = async (src) => {
+        ((el.src = src), await el.play());
+        if (!mine()) return el.pause();
+        ((Demo.wait = 0), Demo.look());
+        Demo.play || el.pause();
+      };
+    el.volume = 0.85;
+    // (the words wait for the first sound, but not for long)
+    Demo.wait = performance.now() + 4000;
+    try {
+      // (a page from a file may play a sound, but not look into it: led through the listener it would be silent)
+      location.protocol === "file:" || (await Promise.race([WebPlayer.through(el), new Promise((r) => setTimeout(r, 1200))]));
+      // app windows play best what is already in their memory; a page on the web can begin before everything is loaded
+      let whole = async () => go(URL.createObjectURL(await (await fetch(url)).blob())),
+        ways = Sys.name !== "web" && location.protocol !== "file:" ? [whole, () => go(url)] : [() => go(url), whole];
+      await ways[0]().catch((e) => {
+        if (mine()) return ways[1]();
+        throw e;
+      });
+    } catch {
+      if (!mine()) return;
+      ((Demo.sound = null), Object.assign(Demo, { wait: 0, pos: 0, at: performance.now() }));
+    }
+  },
+  hush() {
+    let el = Demo.sound;
+    Demo.sound = null;
+    el && (el.pause(), el.removeAttribute("src"), el.load());
+  },
+  // where the music is right now
+  look() {
+    let el = Demo.sound;
+    if (Demo.wait > performance.now()) Object.assign(Demo, { pos: 0, at: performance.now() });
+    else if (el && Demo.play && !el.paused) Object.assign(Demo, { pos: el.currentTime, at: performance.now() });
   },
   stop() {
     Demo.on = !1;
+    Demo.hush();
     window.dispatchEvent(new CustomEvent("players"));
   },
-  now: () => Demo.pos + (Demo.play ? (performance.now() - Demo.at) / 1e3 : 0),
+  now: () => (Demo.look(), Demo.pos + (Demo.play ? (performance.now() - Demo.at) / 1e3 : 0)),
   send(cmd) {
     let p = Demo.now(),
-      m = /position to ([\d.]+)/.exec(cmd);
+      m = /position to ([\d.]+)/.exec(cmd),
+      el = Demo.sound;
     Object.assign(Demo, {
       pos: m ? +m[1] : /next|prev/.test(cmd) ? 0 : p,
       at: performance.now(),
       play: cmd === "playpause" ? !Demo.play : Demo.play,
     });
+    if (el) {
+      (m || /next|prev/.test(cmd)) && (el.currentTime = Demo.pos);
+      Demo.play ? el.paused && el.play().catch(() => 0) : el.pause();
+    }
     return Promise.resolve("");
   },
 };
@@ -352,6 +399,8 @@ var Source = {
   native: null,
   kind: "",
   pick(row, mid) {
+    // (some systems list the sound of this window as one more player: the demo song must not make way for itself)
+    if (row[1] === document.title && !row[2]) row.length = 0;
     let ok = row.length >= 6 && row[1],
       on = ok && row[0] === "playing";
     Source.native = ok ? { on, t: row[1], a: row[2] } : null;
@@ -366,7 +415,7 @@ var Source = {
     if (w && Links.only && !Links.is(serviceAt(w.u))) w = null;
     if (on && Demo.on) Demo.stop();
     if (Demo.on) {
-      if (Demo.now() >= Demo.dur) Demo.stop();
+      if (Demo.now() >= Demo.dur - 0.2) Demo.stop();
       else
         return (
           (Source.kind = "demo"),

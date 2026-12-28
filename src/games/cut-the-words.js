@@ -2,6 +2,13 @@
 Arcade.put("cut", {
   n: "Cut the words",
   d: "Every word flies up and hangs in the air for a moment, right when it is sung. Slash it with the mouse, a finger, a stick or the arrow keys, and stay away from the bombs.",
+  s: "Slash every word in the air when it is sung",
+  goals: [
+    ["Cut 60 words", (G) => G.cuts >= 60],
+    ["Three at once", (G) => G.multiBest >= 3],
+    ["25 cuts right on time", (G) => G.sharp >= 25],
+    ["No bomb touched", (G) => G.final && G.whole && G.level > 0 && !G.bombs],
+  ],
   swipe: !1,
   start(G) {
     Object.assign(G, {
@@ -16,6 +23,7 @@ Arcade.put("cut", {
       multi_: [],
       bombs: 0,
       cuts: 0,
+      multiBest: 0,
       sharp: 0,
       tip: "",
     });
@@ -41,7 +49,7 @@ Arcade.put("cut", {
   notes(G) {
     let gap = this.gap[G.level],
       big = (w) => w.s.length + (w.key ? 5 : 0) + (w.long ? 3 : 0),
-      from = G.t + this.up[G.level] + 0.15,
+      from = G.t + this.up[G.level] * G.pace + 0.15,
       out = [];
     G.words.forEach((w) => {
       if (w.t < from) return;
@@ -55,7 +63,7 @@ Arcade.put("cut", {
   // something goes up so that it hangs in the air at second t
   launch(G, k, t, s, w) {
     let r = Arcade.rnd(G, t * 7.3 + (w ? w.s.length : 3)),
-      up = this.up[G.level],
+      up = this.up[G.level] * G.pace,
       last = G.items[G.items.length - 1],
       n = (G.count = (G.count || 0) + 1),
       // from side to side, never right on top of the one before
@@ -75,6 +83,9 @@ Arcade.put("cut", {
       vr: (r() - 0.5) * 0.7,
       dir: ["left", "right", "up", "down"][Math.floor(r() * (G.level ? 4 : 2))],
       c: n % 3,
+      // a word that is sung for a long time is hard: the first cut only cracks it
+      hp: k === "word" && w && w.long && G.level ? 2 : 1,
+      gift: k === "word" && w ? G.gift(t) : null,
     };
     it.g = (2 * (G.H * 1.14 - it.ya)) / (up * up);
     it.img = k === "word" ? Arcade.sprite(G, s, w && w.key ? "#ffc22e" : G.cols[it.c]) : null;
@@ -88,6 +99,16 @@ Arcade.put("cut", {
     let p = this.at(it, G.t),
       off = Math.abs(G.t - it.t),
       late = off < 0.1 ? 3 : off < 0.24 ? 2 : 1;
+    if (it.hp > 1 && !G.has("magnet")) {
+      if (Arcade.now - (it.hitAt || 0) < 110) return;
+      ((it.hp = 1), (it.hitAt = Arcade.now), (it.crack = ang));
+      G.score += Math.round(40 * G.multi());
+      G.rumble(0.3, 40);
+      G.say("Once more", "#fff3e2");
+      G.slash = { x: p.x, y: p.y, a: ang, l: it.img.width / it.img.q, at: performance.now() };
+      return;
+    }
+    if (it.hitAt && Arcade.now - it.hitAt < 110) return;
     it.done = 1;
     if (it.k === "bomb") {
       G.lose(0.24);
@@ -101,12 +122,14 @@ Arcade.put("cut", {
     it.w && ((it.w.got = 1), (it.w.at = performance.now()));
     G.cuts++;
     late === 3 && G.sharp++;
+    it.gift && G.give(it.gift);
     let rush = window.__lyr && window.__lyr.chorus ? 2 : 1,
       v = G.gain([0, 60, 100, 160][late] * (it.k === "note" ? 0.5 : 1) * (it.w && it.w.key ? 2 : 1) * rush, 0.022);
     G.rumble(0.35, 50);
     // more than one with the same stroke
     let now = performance.now();
     G.multi_ = G.multi_.filter((t) => now - t < 420).concat(now);
+    G.multiBest = Math.max(G.multiBest, G.multi_.length);
     if (G.multi_.length > 2) {
       let plus = G.multi_.length * 100;
       G.score += plus;
@@ -237,7 +260,7 @@ Arcade.put("cut", {
   frame(G, g) {
     let { W, H: Hh, u, t, dt } = G,
       now = performance.now(),
-      up = this.up[G.level],
+      up = this.up[G.level] * G.pace,
       keys = G.dev === "keys" || (G.dev === "pad" && !G.stick.some((v) => v));
     // a little darker behind the words, so that they stand out on every picture
     let v = g.createRadialGradient(W / 2, Hh * 0.45, Hh * 0.1, W / 2, Hh * 0.5, W * 0.72);
@@ -287,6 +310,7 @@ Arcade.put("cut", {
       if (it.done) return;
       let p = this.at(it, t),
         d = it.t - t;
+      if (G.has("magnet") && it.k !== "bomb" && d <= 0) return this.cut(G, it, -0.6 + (it.n % 3) * 0.5, p.x, p.y);
       if (d < -up * 0.98) {
         it.done = 1;
         if (it.k === "bomb") return;
@@ -315,7 +339,18 @@ Arcade.put("cut", {
         img = it.img || Arcade.noteArt(G);
       g.scale(pop / img.q, pop / img.q);
       g.drawImage(img, -img.width / 2, -img.height / 2);
+      if (it.crack != null) {
+        // the crack of the first cut
+        g.rotate(it.crack - p.r);
+        ((g.strokeStyle = "#fff"), (g.lineWidth = u * 0.5 * img.q), (g.lineJoin = "round"), g.beginPath());
+        for (let i = 0; i < 9; i++) g[i ? "lineTo" : "moveTo"]((i / 8 - 0.5) * img.width * 0.9, (i % 2 ? 1 : -1) * u * 0.8 * img.q);
+        g.stroke();
+      }
       g.restore();
+      if (it.gift) {
+        let q = u * 9;
+        g.drawImage(Arcade.giftArt(it.gift), p.x + (it.img ? it.img.width / it.img.q / 2 : 0) - q * 0.3, p.y - q * 0.9, q, q);
+      }
       if (keys && it.k !== "bomb" && Math.abs(d) < up * 0.75) {
         // with keys: which way
         let r = u * 3,
