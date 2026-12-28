@@ -61,9 +61,23 @@ SYNC.onState = () => {
 // nine seconds of the song around now: how loud the voice is, and where the words sit
 const STRIP_SPAN = 9;
 const STRIP_NOW = 0.52;
+// (one loop, and only while the strip is on the page of the menu)
+var stripRaf = 0;
 var syncStrip = () => {
-  if (!syncBar.classList.contains("open")) return;
-  requestAnimationFrame(syncStrip);
+  const seen = () => Menu.isOpen && syncBar.parentNode !== document.body && syncBar.classList.contains("open");
+  if (stripRaf || !seen()) return;
+  let n = 0;
+  const step = () => {
+    stripRaf = 0;
+    if (!seen()) return SYNC.play("strip", !1);
+    stripRaf = requestAnimationFrame(step);
+    n++;
+    // thirty pictures per second are plenty for a strip that moves this slowly
+    n % 2 && stripDraw();
+  };
+  stripRaf = requestAnimationFrame(step);
+};
+var stripDraw = () => {
   const c = syncBar.querySelector("canvas"),
     g = c.getContext("2d"),
     S = window.__lyr || {},

@@ -61,6 +61,15 @@ For music sites in a browser, one switch is needed in the browser itself. *Chrom
 - **Windows**: update *Microsoft Edge WebView2 Runtime*, and the driver of the graphics card.
 - Start with all mods off: on the page Mods, or rename the folder `Mods`.
 
+## The update does not work
+
+- *This version is still being put together*: GitHub needs about half an hour for a new version. Try it again later.
+- *GitHub does not answer*: is the computer online? A company or a school may block GitHub.
+- *This desktop has no window that asks for your password* (Linux): small desktops such as Hyprland or Sway need a program for that, a polkit agent, for example `hyprpolkitagent` or `polkit-gnome`. Or take the line that Lyrics shows you.
+- *Move Lyrics to the folder Applications first* (Mac): the app was opened from the folder Downloads or from the disk image.
+- *Lyrics was prevented from modifying apps on your Mac*: open **System Settings**, **Privacy & Security**, **App Management**, switch Lyrics on, and press **Update** once more.
+- Whatever it is, [the line for the terminal](INSTALL.md#with-one-line) works. Nothing is lost: the old version stays complete until the new one is in its place.
+
 ## The keys that work everywhere do not work
 
 Another program may use the same keys. On Windows and Linux [you can change them](USING.md#keys-that-work-everywhere). On Wayland no program may do this: put `lyrics --toggle` onto a key in the settings of your desktop.

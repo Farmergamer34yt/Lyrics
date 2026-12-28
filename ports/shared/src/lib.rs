@@ -13,6 +13,7 @@ pub mod services;
 pub mod stage;
 mod store;
 mod trial;
+pub mod update;
 mod window;
 
 pub use bridge::Extra;
@@ -134,6 +135,8 @@ pub trait Platform: Send + Sync + 'static {
     fn paste(&self) -> Option<String> {
         None
     }
+    /// Keeps the screen from going dark, or lets it again. Always called on the thread of the window.
+    fn awake(&self, _on: bool) {}
     /// Is the computer plugged in?
     fn power(&self) -> bool;
     fn login(&self) -> bool;
@@ -186,8 +189,16 @@ pub trait Platform: Send + Sync + 'static {
     }
     /// Somebody picked an engine by hand, so what went wrong before does not count any more.
     fn forget_trouble(&self, _: &Settings) {}
-    /// Starts the program once more, in place of this one.
-    fn again(&self) {}
+    /// Starts the program once more, in place of this one. `quiet`: without its window, because that was hidden.
+    fn again(&self, _quiet: bool) {}
+    /// How this copy was installed (`update.rs`). `home` is the folder with the app.
+    fn kind(&self, _home: &Path) -> update::Kind {
+        update::Kind { name: "own", file: String::new(), asks: false }
+    }
+    /// Installs a newer version from a file that was compared with its checksum. Trouble without a text: somebody has changed their mind.
+    fn install(&self, _kind: &update::Kind, _file: &Path, _home: &Path, _quiet: bool) -> Result<update::Then, update::Trouble> {
+        Err(update::trouble("This copy cannot do that by itself", true))
+    }
     /// A message without the window, for when it cannot be opened.
     fn tell(&self, title: &str, text: &str, link: &str);
 }

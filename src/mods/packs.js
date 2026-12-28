@@ -51,6 +51,11 @@ var Packs = {
     } catch (e) {
       return Packs.tell("This file cannot be opened", e.message + ". Ask for it once more, maybe it was cut off on the way.");
     }
+    if (files["backup.json"]) {
+      let dec = new TextDecoder();
+      for (let p in files) files[p] = Depot.isText(p) ? dec.decode(files[p]) : new Blob([files[p]], { type: Depot.kind(p) });
+      return Backup.ask(files);
+    }
     // some people zip the folder, others what is in it
     if (!files["mod.json"]) {
       let top = Object.keys(files).find((p) => /^[^/]+\/mod\.json$/.test(p)),

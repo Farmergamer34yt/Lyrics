@@ -280,7 +280,11 @@ var Webs = {
     let busy = !window.__showing || (Source.native && Source.native.on);
     (busy ? Promise.resolve() : Webs.look()).then(() => {
       let s = Webs.state;
-      Webs.timer = setTimeout(Webs.loop, busy ? 4e3 : s && s.on ? 1500 : s ? 2200 : 4e3);
+      // (looking through the tabs is work for the browser, too. At the end of a song it looks right when the next one begins)
+      let left = s && s.on && s.d ? (s.d - s.p) * 1e3 - (performance.now() - s.at) : 9e9,
+        key = s ? s.key + s.on : "";
+      key !== Webs.was && ((Webs.was = key), window.__nowSoon && window.__nowSoon());
+      Webs.timer = setTimeout(Webs.loop, busy ? 4e3 : !s ? 4e3 : !s.on ? 2200 : left > 400 && left < 2500 ? left + 250 : 2000);
     });
   },
   send(cmd, val) {

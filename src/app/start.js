@@ -1,6 +1,15 @@
 // What happens once at the start
 var startUp = () => {
-  (Bar.build(), GeneratorCard.build(), Home.build(), Webs.loop(), Links.start(), Accounts.start(), Browser.build(), Pad.start(), setWindow("state"), FirstRun());
+  (Bar.build(),
+    GeneratorCard.build(),
+    Home.build(),
+    Webs.loop(),
+    Links.start(),
+    Accounts.start(),
+    Browser.build(),
+    Pad.start(),
+    setWindow("state"),
+    FirstRun());
   Sys.canTranslate().then(
     (r) => (Menu.canTranslate = r),
     () => {},

@@ -353,7 +353,11 @@ Menu, pages, home screen and start.
 | `keys.js` | Keys of the show and the menu |
 | `settings.js` | Page: Settings |
 | `tongue.js` | The app in another language: exchanges the texts of menus and games, never the words of a song |
-| `updates.js` | Is there a newer version? And the way to the project: the guide, and where problems are reported. |
+| `updates.js` | Newer versions: is there one, getting it from inside of the app, and the way to the project. The work itself is done by the window (`ports/shared/src/update.rs`), or on a Mac by the commands in `system/system.js`. |
+| `awake.js` | The screen stays on, the music stops in the evening, and the keys for the full screen. |
+| `whole-text.js` | All the words of the song on one side, and a part of it again and again. |
+| `backup.js` | Everything in one file, for another computer. |
+| `find.js` | Find anything: the list of everything there is, and the box for it. |
 | `speed-meter.js` | The small meter that shows pictures per second |
 | `engine.js` | Which program draws the page on Linux, whether it uses the graphics card, and what helps when it does not |
 | `frame-report.js` | How fast the show runs on this computer, as a text to send along with a question |

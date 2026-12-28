@@ -257,15 +257,6 @@ var Show = ({ close: close }) => {
         ),
       [rows, coverTone, wordBeat, song.track, genre],
     );
-  React.useEffect(() => {
-    if (!(!song.track || !rows.length))
-      try {
-        localStorage.setItem(
-          "hud_song:" + song.artist.trim().toLowerCase() + "|" + song.track.trim().toLowerCase(),
-          JSON.stringify({ mood: songMood, bpm: wordBeat.r ? wordBeat.bpm : 0 }),
-        );
-      } catch {}
-  }, [songMood, wordBeat, rows]);
   let baseMood = prefs.mood ? BASE_MOODS[prefs.mood - 1] : songMood,
     prof = React.useMemo(() => Arc.load(songId(song.artist, song.track)), [song.track, song.artist]),
     plan = React.useMemo(
@@ -545,6 +536,18 @@ var Show = ({ close: close }) => {
     React.useEffect(() => {
       let C = !1,
         I = 0,
+        // Every question costs a little work, on a Mac even a whole program. While a song plays, one per second keeps the words
+        // exact. When nothing plays, or nobody looks, the window speaks up as soon as something changes, so it can rest
+        restAfter = () => {
+          let c = clock.current,
+            left = stage.current.dur ? stage.current.dur - c.pos - (performance.now() - c.at) / 1e3 : 99,
+            q = SYNC.state();
+          if (Sys.can.web || Demo.on) return 1e3;
+          if (!showOpen || document.hidden) return 4e3;
+          if (!c.playing) return performance.now() - c.at < 5e3 ? 1e3 : 2500;
+          // (on a Mac, a song that was heard from start to end needs less looking after. Its end is not missed)
+          return Sys.name === "mac" && q.on && q.sure > 0.85 && left > 6 ? 2e3 : 1e3;
+        },
         Q = () => {
           let Y = performance.now();
           I = 0;
@@ -587,7 +590,7 @@ var Show = ({ close: close }) => {
             })
             .catch(() => {})
             .then(() => {
-              C || (I = setTimeout(Q, again ? 30 : 1e3));
+              C || (I = setTimeout(Q, again ? 30 : restAfter()));
               again = !1;
             });
         },
@@ -1075,9 +1078,12 @@ var Show = ({ close: close }) => {
               : clock.current.playing || now - mouseAt < 3000
                 ? 0
                 : now - (stage.current.playedAt || 0) > 5000
-                  ? stage.current.lines.length
-                    ? 45
-                    : 33
+                  ? // (nobody has touched anything for three minutes, and nothing plays)
+                    now - Math.max(mouseAt, stage.current.playedAt || 0) > 18e4
+                    ? 90
+                    : stage.current.lines.length
+                      ? 45
+                      : 33
                   : 0;
           clock.current.playing && (stage.current.playedAt = now);
           calm6 > cap6 && ((cap6 = calm6), Gfx.calm(now));
@@ -1754,9 +1760,8 @@ var Show = ({ close: close }) => {
                           g.save(),
                           g.translate(y.x, y.y),
                           g.rotate(y.rot),
-                          (g.fillStyle = y.c || inkCss[Math.floor(y.s) % 3]),
-                          (g.font = `${y.s}px "Apple Symbols", "Arial Unicode MS", sans-serif`),
-                          g.fillText(y.g, -y.s / 3, y.s / 3),
+                          (y.c = y.c || inkCss[Math.floor(y.s) % 3]),
+                          g.drawImage(glyphArt(y.g, y.c, y.s * q5), -y.s, -y.s, y.s * 2, y.s * 2),
                           g.restore()));
             }),
             (rings = rings.filter((y) => (y.life -= dt * 1.8) > 0)),
@@ -1795,7 +1800,8 @@ var Show = ({ close: close }) => {
               a: Math.random() * 6,
             }),
             (rainLive = rainNow ? rainLive.filter((y) => y.y > -20 && y.y < H + 20) : []),
-            (g.font = "28px serif"),
+            // (only the hearts are letters. Setting a font makes the browser look at all styles again, so not in every frame)
+            rainNow === 2 && rainLive.length && (g.font = "28px serif"),
             rainLive.forEach((y) => {
               ((y.x += (y.vx + Math.sin(showTime * 2 + y.a) * 40) * dt),
                 (y.y += y.vy * dt * (1 + kick)),

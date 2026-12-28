@@ -8,7 +8,7 @@ use serde_json::Value;
 /// What this program answers. The page takes care of everything that is not in this list.
 pub const OPS: &[&str] = &[
     "now", "player", "players", "services", "openApp", "playLink", "door", "clock", "forget", "heard", "listen", "drop", "open", "copy", "paste",
-    "window", "give", "inbox", "files",
+    "window", "give", "inbox", "files", "update", "awake",
 ];
 
 pub struct Call {

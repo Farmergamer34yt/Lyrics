@@ -143,7 +143,7 @@ When one system fails, the others get their files all the same. **Re-run failed 
 3. Put the same number into the file `VERSION`, for example `7.6`.
 4. Type `python3 publish.py` once more. In GitHub Desktop: **Commit to main**, then **Push origin**.
 
-A number without a release makes a release. Everybody who has the app sees that there is a new version. Without a new number, everything is tried and the website is brought up to date, and nothing else.
+A number without a release makes a release. Everybody who has the app sees that there is a new version as soon as all files are online, and gets it with **Settings**, **About**, **Update**. Without a new number, everything is tried and the website is brought up to date, and nothing else.
 
 When something was changed on the website of GitHub in the meantime, `publish.py` brings it into your folder first.
 

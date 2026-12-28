@@ -36,6 +36,7 @@ All guides in one file, to read from the start to the end, to print, or to searc
 **About**
 
 - [What is new](#what-is-new)
+- [Privacy](#privacy)
 - [Security](#security)
 
 ---
@@ -145,6 +146,25 @@ There are two ways. Both end with the same app.
 
 - **One line for the terminal.** The quickest way, and macOS and Windows do not warn.
 - **A file from the page [Releases](../../../releases/latest).** You open it like any other download.
+
+### What your computer needs
+
+| | At least | Better | For *Ultra* in 4K |
+|---|---|---|---|
+| System | macOS 15, Windows 10 (64-bit, version 1809), Ubuntu 22.04, Debian 12, or a current Fedora or Arch | macOS 15 or newer, Windows 11, a current Linux | the same |
+| Processor | 2 cores, 64-bit | 4 cores from about 2018 on: Core i5 of the 8th generation, Ryzen 5 2600, any Apple M chip | 6 cores: Ryzen 5 5600, Core i5 of the 12th generation, Apple M Pro |
+| Graphics | none, with the level *Potato* | what is built into a processor from 2018 on, or any Apple M chip | RTX 3060, RX 6600 XT or better |
+| Memory | 4 GB | 8 GB | 16 GB |
+| Free disk space | 300 MB | 1 GB | 1 GB |
+| Internet | to find the words | the same | the same |
+
+On Windows it also needs Microsoft WebView2. Windows 11 and most computers with Windows 10 have it, and where it is missing, Lyrics offers the free download. There is no version for Windows on ARM chips.
+
+With the first column expect the levels *Potato* or *Low*, with the second *Medium* or *High* on a Full HD screen. You do not have to know any of this: [Auto](#graphics-1) tests the computer and picks the level.
+
+These are estimates. They come from how much every level draws and from tests on a computer without a graphics card, where the app took about 600 MB of memory. If yours does better or worse, [tell us](#tell-us-about-it) what **Settings**, **Graphics** says.
+
+The version in the browser runs on any computer or phone from the last few years with an up-to-date browser. Only Chrome and Edge on a computer can listen to another tab.
 
 ### With one line
 
@@ -326,11 +346,23 @@ What a browser cannot do: see what other apps play, stay on top of other windows
 
 ### New versions
 
-Lyrics looks once a day whether there is a new version and tells you on the home screen and under Settings, About. Nothing is installed by itself.
+Lyrics looks once a day whether there is a new version. When there is one, a dot stands next to **Settings** in the menu, and the home screen has a button.
 
-1. Quit Lyrics (on Linux `lyrics --quit`).
-2. Take the new file from the page Releases.
-3. Install it over the old one, the same way as the first time. Settings, mods, songs and scores stay.
+1. Open **Settings**, **About**.
+2. Press **Update**. Lyrics gets the file, compares it with the published checksum and installs it.
+3. It closes and opens again by itself. Settings, mods, songs and scores stay.
+
+| | Good to know |
+|---|---|
+| macOS | macOS may ask once more whether Lyrics may hear the sound and control your players. That is because the app has changed. Lyrics has to be in the folder *Applications*. When macOS says that it *was prevented from modifying apps*, [allow it](#the-update-does-not-work) |
+| Windows | Works for the version from the installer. The one from the zip file and the one from the Microsoft Store get theirs the usual way |
+| Linux, `.deb`, `.rpm` and Arch | Your desktop asks for your password, because the package belongs to the system |
+| Linux, `.tar.gz` | No password, when it was installed for you alone |
+| Browser | It loads new versions by itself. When one is ready while you use it, **Settings**, **About** has a button |
+
+**Without asking.** With **Look for new versions**, **By themselves**, Lyrics installs new versions while nothing plays and nobody uses it. That works wherever no password is needed. **Off** never asks GitHub at all.
+
+**The other way** always works: use [the line](#with-one-line) again, or take the new file from the page Releases and install it over the old one. Versions up to 7.5 only have this way.
 
 ### Is the file real?
 
@@ -429,6 +461,15 @@ For music sites in a browser, one switch is needed in the browser itself. *Chrom
 - **Windows**: update *Microsoft Edge WebView2 Runtime*, and the driver of the graphics card.
 - Start with all mods off: on the page Mods, or rename the folder `Mods`.
 
+### The update does not work
+
+- *This version is still being put together*: GitHub needs about half an hour for a new version. Try it again later.
+- *GitHub does not answer*: is the computer online? A company or a school may block GitHub.
+- *This desktop has no window that asks for your password* (Linux): small desktops such as Hyprland or Sway need a program for that, a polkit agent, for example `hyprpolkitagent` or `polkit-gnome`. Or take the line that Lyrics shows you.
+- *Move Lyrics to the folder Applications first* (Mac): the app was opened from the folder Downloads or from the disk image.
+- *Lyrics was prevented from modifying apps on your Mac*: open **System Settings**, **Privacy & Security**, **App Management**, switch Lyrics on, and press **Update** once more.
+- Whatever it is, [the line for the terminal](#with-one-line) works. Nothing is lost: the old version stays complete until the new one is in its place.
+
 ### The keys that work everywhere do not work
 
 Another program may use the same keys. On Windows and Linux [you can change them](#keys-that-work-everywhere). On Wayland no program may do this: put `lyrics --toggle` onto a key in the settings of your desktop.
@@ -484,6 +525,15 @@ The version in the browser does, with files of your own or with what it hears in
 **Is it safe?**
 The code is open, and GitHub builds the files from it. [What the app does and does not do](#security)
 
+**How do I get a new version?**
+Settings, About, **Update**. Lyrics gets it, checks it, installs it and opens again. [More about it](#new-versions)
+
+**Can I take everything along to another computer?**
+Yes. Settings, Data, **Save to a file** puts settings, scores, timings, songs and mods into one file. On the other computer drop it onto the window of Lyrics.
+
+**What does Lyrics know about me?**
+Nothing leaves your device about you. To find words and covers it asks public services for the song. [The whole privacy statement](#privacy)
+
 **Why do macOS and Windows warn about the download?**
 Because its maker has no certificate that costs money every year, not because something was found. [Installing with one line](#with-one-line) goes without the warning, and [this part](#why-macos-and-windows-warn) explains it.
 
@@ -509,7 +559,7 @@ Not by itself. Songs in Korean show how they sound in Latin letters. A [mod](#ma
 ### About speed
 
 **Which computer do I need?**
-Any. There are six levels, and *Potato* needs no graphics chip.
+Nearly any from the last ten years. There are six levels, and *Potato* needs no graphics chip. [What is needed at least, and what is better](#what-your-computer-needs) has the details.
 
 **It is slow on Linux.**
 1. Install a browser it can use. Arch: `sudo pacman -S --needed chromium`. Debian: `sudo apt install chromium`. Fedora: `sudo dnf install chromium`. Ubuntu: the `.deb` from [google.com/chrome](https://www.google.com/chrome/). Browsers from Snap and Flatpak don't count.
@@ -564,6 +614,9 @@ Play a song in any player. Lyrics finds out what is on, looks up the words, list
 | `T` | tap the beat, four times or more |
 | `V` | the next visualizer |
 | `C` | the crowd in front |
+| `A` | all the words on one side, [see below](#all-the-words) |
+| `F` | full screen. `F11` does the same in the app |
+| `Ctrl K`, on a Mac `⌘K` | find anything: a setting, a page, a game, a theme, a song from before, or something to do |
 | `1` to `8` | classic pictures. `0` is Auto |
 | `\` | Auto sync on or off |
 | <code>&#124;</code> | listen to this song again |
@@ -585,6 +638,15 @@ You can also drag a word through the picture, or hold the mouse and let go. Mods
 | the shoulder buttons | other songs, and other pages in the menu |
 
 The names on the screen are the ones of your controller.
+
+### All the words
+
+`A` opens the whole text of the song on the right side. It follows the song, and the line that is sung stands out.
+
+- **Choose a line** to go there.
+- **Sing it again and again:** press the two arrows next to a line. Press them on a later line as well, and everything from the first to the second one is repeated. Press them once more inside of that part, or **Go on with the song**, and it ends. This is good for learning a verse.
+
+`A` or `Esc` closes it.
 
 ### Keys that work everywhere
 
@@ -896,6 +958,7 @@ The first two cost the most. Change them first when it stutters.
 
 | Setting | What it does |
 |---|---|
+| Stop the music | After this song, or in 15 minutes up to 2 hours. Good for the evening |
 | Listen to the music | Beats, drops, the band, the games and Auto sync need it. Only the sound that is playing is used, never the microphone |
 | Auto sync | Listens to the singing and puts every line where it belongs |
 | What it hears now | The instruments and the beat, right at this moment. Good to see whether anything arrives |
@@ -910,6 +973,7 @@ The first two cost the most. Change them first when it stutters.
 | Small window in a corner | |
 | Stay on top of other windows | Not on Wayland, where no program may do that by itself |
 | Display | Moves to the next one, when there are several |
+| Keep the screen on | When plugged in, always, off. While a song plays and the show can be seen, the screen does not go dark |
 | Open when music starts | |
 | Open when I log in | |
 | Save what you see | A picture of the show. On a Mac also a clip with sound |
@@ -920,13 +984,21 @@ What the system does not allow is not shown.
 
 | Button | What it does |
 |---|---|
+| Save to a file | Settings, scores, timings, songs and mods in one file. Your accounts for music are not in it |
+| Choose the file | Brings all of it back, here or on another computer. You can also drop the file onto the window |
 | Clear the list | The songs on the home screen |
 | Bring them back | Everything that you have left out under **Styles** |
 | Back to the start | All settings. Scores, saved timings, songs and mods stay |
 
 ### About
 
-The version, what is new in it, whether there is a newer one, and the way to report a problem. The daily look for a new version can be switched off here.
+The version, what is new in it, and the way to report a problem. When there is a newer version, **Update** [gets and installs it](#new-versions).
+
+| Look for new versions | |
+|---|---|
+| Off | never asks GitHub |
+| Tell me | looks once a day, and you decide |
+| By themselves | installs them while nothing plays and nobody uses the app. Only there where no password is needed |
 
 ### Where all of this is kept
 
@@ -2455,7 +2527,7 @@ The list is taken from the source by `tools/names.py`.
 | `generator-card.js` | The card that says what is being made while a song starts | `GeneratorCard` |
 | `home.js` | The home screen | `Home` |
 | `settings.js` | Page: Settings | `hereName`, `LEVEL_INFO`, `levelName`, `chipInfo`, `SettingsTabs`, `News`, `playerNames` |
-| `updates.js` | Is there a newer version? And the way to the project: the guide, and where problems are reported. | `Updates` |
+| `updates.js` | Newer versions: is there one, and getting it without leaving the app. And the way to the project: the guide, and where problems | `Updates` |
 | `speed-meter.js` | The small meter that shows pictures per second | `SpeedMeter` |
 | `frame-report.js` | How fast the show runs on this computer, as a text to send along with a question | `FrameReport` |
 | `engine.js` | Which program draws the page on Linux, whether it uses the graphics card, and what helps when it does not | `Engine` |
@@ -2464,9 +2536,13 @@ The list is taken from the source by `tools/names.py`.
 | `start.js` | What happens once at the start | `startUp` |
 | `pad.js` | Controllers outside of the games: they walk through the menu, the home screen and every question | `PadName`, `Pad` |
 | `fonts-elsewhere.js` | Letters for computers that do not have the first choice | `AppleMusic` |
+| `awake.js` | The screen stays on while the words move, and the music can stop by itself in the evening | `Awake`, `Nap`, `fullScreen` |
+| `whole-text.js` | All the words of the song on one side: to read ahead, to go to a line, and to sing a part again and again | `WholeText` |
+| `backup.js` | Everything in one file: settings, scores, timings, songs and mods. For another computer, or for a rainy day | `Backup` |
+| `find.js` | Find anything: Ctrl K (or Command K), or the button in the menu. Pages, settings, games, themes, songs from before, and things to do | `Finder` |
 | `gate.js` | Opens and closes the show | `landCache`, `landCopies`, `Landscape`, `ShowGate`, `Root` |
 | `styles.js` | Puts the styles on the page | `baseRules`, `baseFrames`, `baseStyle`, `polishCss`, `screenCss`, `extraFonts` |
-| `sync-bar.js` | The small bar for the timing of the words | `syncBar`, `syncOffset`, `syncOffsetText`, `syncAuto`, `syncBarSay`, `STRIP_SPAN`, `STRIP_NOW`, `syncStrip`, `stripGrab` |
+| `sync-bar.js` | The small bar for the timing of the words | `syncBar`, `syncOffset`, `syncOffsetText`, `syncAuto`, `syncBarSay`, `STRIP_SPAN`, `STRIP_NOW`, `stripRaf`, `syncStrip`, `stripDraw`, `stripGrab` |
 | `end.js` | Wakes the controls when the mouse moves, and the opening title | `awakeTimer`, `wakeUp`, `barStyle`, `splash`, `seekStyle` |
 
 ### src/band
@@ -2579,7 +2655,7 @@ The list is taken from the source by `tools/names.py`.
 | `genre-finder.js` | Finds out which genre a song has | `GenreOrder`, `genreOf`, `songId`, `plainName`, `Store`, `listedGenre`, `GenreFind` |
 | `kpop.js` | K-pop concepts, rides and landscapes | `KpopConcepts`, `Kpop` |
 | `plan.js` | The plan of a song: which picture, lettering, colors and rides when | `OldScenes`, `StyleIds`, `capital`, `LookW`, `NiceNames`, `indexOfOption`, `MoodFx`, `Plan4`, `rideFor`, `castE`, `InkLooks`, `CastSong`, `SongMood`, `nameMood`, `autoMove`, `fitLine`, `chorusLines`, `spec16` |
-| `extras.js` | Palettes, combos and small shapes that came later | `litGlow`, `coinArt` |
+| `extras.js` | Palettes, combos and small shapes that came later | `litGlow`, `glyphPics`, `glyphArt`, `coinArt` |
 | `quality.js` | Graphics levels, and Auto, which finds the right one | `Gfx` |
 | `soft-box.js` | A soft shadow or glow that costs nothing | `softBox` |
 
@@ -2967,7 +3043,11 @@ Menu, pages, home screen and start.
 | `keys.js` | Keys of the show and the menu |
 | `settings.js` | Page: Settings |
 | `tongue.js` | The app in another language: exchanges the texts of menus and games, never the words of a song |
-| `updates.js` | Is there a newer version? And the way to the project: the guide, and where problems are reported. |
+| `updates.js` | Newer versions: is there one, getting it from inside of the app, and the way to the project. The work itself is done by the window (`ports/shared/src/update.rs`), or on a Mac by the commands in `system/system.js`. |
+| `awake.js` | The screen stays on, the music stops in the evening, and the keys for the full screen. |
+| `whole-text.js` | All the words of the song on one side, and a part of it again and again. |
+| `backup.js` | Everything in one file, for another computer. |
+| `find.js` | Find anything: the list of everything there is, and the box for it. |
 | `speed-meter.js` | The small meter that shows pictures per second |
 | `engine.js` | Which program draws the page on Linux, whether it uses the graphics card, and what helps when it does not |
 | `frame-report.js` | How fast the show runs on this computer, as a text to send along with a question |
@@ -3020,6 +3100,8 @@ Windows and Linux share nearly everything: `ports/shared` has the window, the ke
 | `seen`, `tend` | the window is seen or not; twice a minute a look at the programs behind the web view |
 | `has` | which of the extras work here: symbol, keys, staying on top |
 | `tell` | a message without the window |
+| `kind`, `install` | how this copy was installed, and what puts a newer version in its place |
+| `awake` | keeps the screen on |
 | `stage` | another kind of window, if there is a better one than a web view. Linux has one: `browser.rs` |
 
 `shared/src/stage.rs` is the line between the app and its window: show, hide, place, picture, screens, and what happens in it. `own.rs` is the window with the web view of the system.
@@ -3038,7 +3120,7 @@ cargo run -p lyrics -- --check
 cargo run -p lyrics -- --try    # opens the window, plays the demo, and measures
 ```
 
-`LYRICS_LOG=1` prints what happens, `LYRICS_DATA` puts settings and mods into another folder, `LYRICS_HOME` takes the page from another folder. On Linux `LYRICS_ENGINE` picks the engine for one start, `LYRICS_BROWSER` is the path of another browser, and `LYRICS_BROWSER_ARGS` are switches for it.
+`LYRICS_FROM=file:///some/folder` takes new versions from a folder with the files of a release, to try the update. `LYRICS_LOG=1` prints what happens, `LYRICS_DATA` puts settings and mods into another folder, `LYRICS_HOME` takes the page from another folder. On Linux `LYRICS_ENGINE` picks the engine for one start, `LYRICS_BROWSER` is the path of another browser, and `LYRICS_BROWSER_ARGS` are switches for it.
 
 ### A window of your own: three answers
 
@@ -3114,6 +3196,8 @@ For the beat the shell calls `window.__audioIn({ on, bpm, bass, level, beatAge, 
 | `ownLyrics` | `artist`, `track` | lyrics from somewhere else in LRC form, or an empty text |
 | `files` | `do`: `list`, `read`, `write`, `remove`, `reveal`; `path`, `data` (base64) | mods in a folder that people can open. `list` gives `[{ path, size, at }]`. The page checks every path, and the shell has to check it once more |
 | `give` | `name`, `data` (base64) | takes a finished `.lyrpack` file and puts it where people find it, or opens a window for sending things. Gives the name of the place, such as `Downloads` |
+| `awake` | `on` | keeps the screen from going dark while `on` is true. Without it the page asks the browser |
+| `update` | `do`: `how`, `get` (with `v`), `state`, `stop`, `install` | a newer version of the app in place of this one. `how` gives `{ kind, file, can, asks, repo }`: the file in a release that this copy needs, whether it can do it by itself, and whether the system asks for a password. `get` begins to load version `v` and comes back at once, `state` gives `{ step, got, why, line }` with the steps `getting`, `checking`, `ready`, `installing` and `failed`. The shell only takes higher versions, only from the releases of its own project, and only when the checksum is right. `ports/shared/src/update.rs` does all of it, and a port adds how a file is installed |
 | `playSong`, `songLink`, `playlists`, `playlist` | see `Host` in `src/system/system.js` | only useful with one certain player |
 
 The page tells nobody about its window. A shell with a window of its own calls `window.__shell({ full, mini, onTop, autoShow, login, audio, displays, recording, pictures, audioTrouble })` after start and after every change, and the settings show a switch for every one of these that is there. `audioTrouble` is a sentence that says why nothing can be heard. A shell with more than one engine adds `engine: { kind, name, way, used, chip, pick, browser, get }`, and the page about graphics shows it. `window.__power(true)` means the computer is plugged in, `false` that it runs on battery, and the automatic graphics level stays lower then.
@@ -3368,7 +3452,7 @@ When one system fails, the others get their files all the same. **Re-run failed 
 3. Put the same number into the file `VERSION`, for example `7.6`.
 4. Type `python3 publish.py` once more. In GitHub Desktop: **Commit to main**, then **Push origin**.
 
-A number without a release makes a release. Everybody who has the app sees that there is a new version. Without a new number, everything is tried and the website is brought up to date, and nothing else.
+A number without a release makes a release. Everybody who has the app sees that there is a new version as soon as all files are online, and gets it with **Settings**, **About**, **Update**. Without a new number, everything is tried and the website is brought up to date, and nothing else.
 
 When something was changed on the website of GitHub in the meantime, `publish.py` brings it into your folder first.
 
@@ -3478,6 +3562,33 @@ You may change it, give it another name and publish it ([LICENSE](../LICENSE)). 
 ---
 
 ## What is new
+
+### 7.6
+
+**Updates from inside the app**
+- *Settings, About, Update* gets a new version, compares it with its checksum, installs it, and opens Lyrics again. On macOS, Windows and Linux. Settings, mods, songs and scores stay.
+- It shows what is new before you decide, and says in plain words when something goes wrong. The old version stays complete until the new one is in its place.
+- *By themselves* installs new versions while nothing plays and nobody uses the app, wherever no password is needed.
+- The version in the browser says when a newer one is ready. Before, it showed the old one until it was opened twice.
+
+**New and handy**
+- **Find anything:** `Ctrl K`, on a Mac `⌘K`. Settings, pages, games, themes, songs from before, and things to do.
+- **All the words:** `A` opens the whole text on one side. Choose a line to go there, or sing a part again and again.
+- **Everything in one file:** *Settings, Data* saves settings, scores, timings, songs and mods, and brings them back on another computer.
+- **Stop the music** after this song or after a while, in *Settings, Sound*.
+- **The screen stays on** while a song plays, in *Settings, Window*.
+- `F` and `F11` for the full screen.
+
+**Smoother**
+- Every visit to the page *Now playing* left a small drawing loop behind that never ended. After five visits that made about 97,000 drawing steps per second for nothing, until the app was closed. It is gone.
+- The listener also went on working as if that page was still open. It rests again.
+- On a Mac, Spotify and Apple Music now tell Lyrics when something changes. So it asks them less often while the music is paused, while the window is hidden, and once a song is synced.
+- When nothing plays and nobody is there for three minutes, the home screen draws at a third of its speed.
+- Words are fitted into the themes with fewer tries.
+
+**Privacy and what your computer needs**
+- A [privacy statement](#privacy), also on the website and under *Settings, About*.
+- [What your computer needs](#what-your-computer-needs), at least and better.
 
 ### 7.5
 
@@ -3631,6 +3742,70 @@ You may change it, give it another name and publish it ([LICENSE](../LICENSE)). 
 
 ---
 
+## Privacy
+
+*Last changed on December 27, 2026. It covers the Lyrics app for macOS, Windows and Linux, the version that runs in the browser, and this website.*
+
+**In short: Lyrics has no accounts, no ads and no tracking. The people who make it do not receive any data about you. What the app knows stays on your device. To find the words and the look of a song, it asks a few public services for that song, and nothing else.**
+
+### What stays on your device
+
+- **Your settings, scores, mods and songs**, the last 60 songs that were shown, the words that were found, and the timing that the app has worked out for them.
+- **The sound.** With *Listen to the music* switched on, the app follows the sound that your device plays, to find the beat and the singing. It works this out on your device. Short pieces of sound are written to a temporary folder for that and deleted right after. No sound is kept, and none is sent anywhere. The version in the browser uses the microphone or the sound of another tab only when you choose that and your browser asks you first.
+- **Linked players.** On this device the app only asks your players what is playing. It never sees your password.
+- **Linked accounts** (Spotify, Last.fm, ListenBrainz), if you add one: the key that the service hands out, or the user name you typed. Lyrics never asks for the password of a service. **Unlink** deletes it.
+
+### What is sent, and to whom
+
+| When | To whom | What |
+|---|---|---|
+| A song plays | [LRCLIB](https://lrclib.net), an open library of lyrics | artist, title and length of the song |
+| A song plays | Apple, the search of the iTunes Store | artist and title, to find the kind of music and a cover |
+| A song has a cover | the service that your player names, for example Spotify | a request for that picture |
+| Once a day | GitHub | a question for the number of the newest version. You can switch this off under *Settings*, *About* |
+| You press *Update*, or new versions install themselves because you said so | GitHub | a request for the new version |
+| You have linked an account | that service: Spotify, Last.fm or ListenBrainz | a question for what is playing, and your commands such as play and pause |
+| You save a Spotify link | Spotify | that link, to find its name |
+
+As with every request on the internet, these services see your IP address. The requests carry no name, no number that stands for you, and nothing else about you or your device beyond what every program or browser sends. What the services do with a request is written in their own privacy policies.
+
+The app sends nothing else by itself: no statistics, no crash reports, no list of what you listen to.
+
+### What only leaves your device when you want it
+
+- **Files for friends.** When you share a song, a mod or a score, the file has in it what you see on the screen for it. You decide who gets it.
+- **Save everything** puts your settings, scores, timings, songs and mods into a file on your device. The keys to linked accounts are not in it.
+- **Report a problem** opens a form on GitHub in your browser, with the version of the app and your system filled in. You see everything before you send it. What you post there is public.
+- **Mods** are made by other people. A mod with code in it can contact websites of its own and see what the app has stored. The app asks before it adds one. Only add those that you trust.
+
+### This website
+
+It sets no cookies, counts no visitors and loads nothing from other companies. The version of the app that you can try here keeps its settings in your browser, on your device. The website is hosted by GitHub Pages, and GitHub stores the IP addresses of visitors for security: [GitHub's privacy statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement). GitHub shows the people who make Lyrics totals only, such as the number of downloads.
+
+### The parts that draw the window
+
+The app shows its window with the web view of your system: WebKit on macOS and Linux, Microsoft Edge WebView2 on Windows, or a Chromium browser that you have installed on Linux. These belong to Apple, Microsoft and others, and your system keeps them up to date. They may contact their makers the way they do for every other app. The privacy settings of your system apply to them.
+
+### Children
+
+Lyrics does not collect data from anybody, so it does not collect data from children either.
+
+### Look at it or delete it
+
+The people who make Lyrics have no data about you, so there is nothing that they could show you, correct, sell or delete. You have all of it yourself:
+
+- **In the app:** *Settings*, *Data* clears the list of songs and the settings. *Players*, *Unlink* removes an account.
+- **Everything:** remove the app and then its folder. [Where it is](#where-all-of-this-is-kept)
+- **In the browser:** delete the data of this website in the settings of your browser.
+
+### Changes and questions
+
+When something in this statement changes, the date at the top changes with it, and [the history of this file](../../../commits/main/docs/PRIVACY.md) shows what was different before. The code of the app is open, so everybody can check what is written here.
+
+Questions go to the page of the project on GitHub, under **Issues**. For something that should not be public, use **Security**, **Report a vulnerability**.
+
+---
+
 ## Security
 
 Please do not write about a security problem in a public issue. Open the page **Security** of this project on GitHub and choose **Report a vulnerability**. Only the people who make the app can read it. They answer within a week, and you are named in the notes of the version that fixes it, if you like.
@@ -3646,5 +3821,6 @@ The newest version is the one that gets fixes.
 - **On Linux** the show may be drawn by a browser that you have installed. It gets a profile of its own, so it sees nothing of your tabs, passwords or history. Only Lyrics can talk to it, and the small server that gives it the page answers this computer alone and has nothing but the files of the app. A browser may also contact its maker when it starts, the way it always does.
 - **The sound** of your computer is worked on in memory and on your own disk, and deleted right after. Nothing of it leaves the computer.
 - **From the internet** the app asks for the words of the song ([LRCLIB](https://lrclib.net)), its cover and genre (the search of the iTunes Store), and once a day whether there is a new version (GitHub). The last one can be switched off under Settings, About. When you have linked an account, it also asks that service what is playing.
+- **New versions** come only from the releases of the project that the app was built from, over an encrypted connection, and only when their checksum is the published one. The window decides that, not the page, so no mod can have something else installed. On Linux the package manager asks for your password as always.
 - **Releases** are built by GitHub from the code that everybody can see. `gh attestation verify <file> --repo <owner>/<project>` proves it, and `SHA256SUMS.txt` has a checksum for every file.
 - `tools/private.py` looks for keys, passwords and private data in the project after every push.

@@ -31,6 +31,10 @@
         Write-Host 'The checksum is right. Installing'
         $done = Start-Process -FilePath $setup -ArgumentList '/S' -Wait -PassThru
         if ($done.ExitCode -ne 0) { throw "The installer stopped with the number $($done.ExitCode)." }
+        # (so that the app knows where its next version comes from)
+        $data = Join-Path $env:LOCALAPPDATA 'Lyrics'
+        New-Item -ItemType Directory -Force -Path $data | Out-Null
+        Set-Content -Encoding ascii -Path (Join-Path $data 'origin') -Value '{{repo}}'
         $app = Join-Path $env:LOCALAPPDATA 'Programs\Lyrics\Lyrics.exe'
         Write-Host 'Done. Lyrics is in the Start menu.'
         if ((Test-Path $app) -and -not $env:LYRICS_QUIET) { Start-Process $app }

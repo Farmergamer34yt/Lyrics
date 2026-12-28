@@ -66,6 +66,12 @@ def stage(folder):
     return folder
 
 
+def made(folder, kind):
+    """Leaves a note in the app about what brought it here, so that it knows which file has the next version (shared/src/update.rs)."""
+    common.put(os.path.join(folder, "lib/lyrics/made"), kind.encode())
+    os.chmod(os.path.join(folder, "lib/lyrics/made"), 0o644)
+
+
 def oldest(program):
     """The oldest C library that the program runs with."""
     with open(program, "rb") as f:
@@ -76,6 +82,7 @@ def oldest(program):
 def deb(files, work, out):
     root = common.fresh(os.path.join(work, "deb"))
     shutil.copytree(files, root + "/usr")
+    made(root + "/usr", "deb")
     size = sum(os.path.getsize(os.path.join(b, n)) for b, _, l in os.walk(root) for n in l) // 1024
     os.makedirs(root + "/usr/share/doc/lyrics")
     shutil.copy2(os.path.join(common.ROOT, "LICENSE"), root + "/usr/share/doc/lyrics/copyright")
@@ -85,7 +92,7 @@ Architecture: {DEB}
 Maintainer: The Lyrics authors <lyrics@users.noreply.github.com>
 Installed-Size: {size}
 Depends: libc6 (>= {oldest(root + "/usr/bin/lyrics")}), libwebkit2gtk-4.1-0 (>= 2.40), libgtk-3-0t64 | libgtk-3-0, libpulse0, libdbus-1-3
-Recommends: libayatana-appindicator3-1, gstreamer1.0-plugins-good, xdg-utils, chromium | google-chrome-stable | brave-browser | microsoft-edge-stable
+Recommends: libayatana-appindicator3-1, gstreamer1.0-plugins-good, xdg-utils, curl | wget, chromium | google-chrome-stable | brave-browser | microsoft-edge-stable
 Section: sound
 Priority: optional
 Homepage: {WEB}
@@ -99,6 +106,7 @@ def rpm(files, work, out):
     # (rpmbuild does not like spaces in the names of folders)
     top = tempfile.mkdtemp(prefix="lyrics-rpm-")
     shutil.copytree(files, top + "/usr")
+    made(top + "/usr", "rpm")
     spec = os.path.join(top, "lyrics.spec")
     common.put(spec, f"""Name: lyrics
 Version: {common.version()}
@@ -109,6 +117,7 @@ URL: {WEB}
 Requires: (webkit2gtk4.1 or libwebkit2gtk-4_1-0)
 Requires: (pulseaudio-libs or libpulse0)
 Recommends: gstreamer1-plugins-good
+Recommends: (curl or wget)
 Suggests: chromium
 AutoReqProv: yes
 %global __os_install_post %{{nil}}
@@ -140,6 +149,7 @@ def arch(files, work, out):
     """The kind of package that pacman takes: the files, and two lists in front of them."""
     root = common.fresh(os.path.join(work, "arch"))
     shutil.copytree(files, root + "/usr")
+    made(root + "/usr", "arch")
     os.makedirs(root + "/usr/share/licenses/lyrics")
     shutil.copy2(os.path.join(common.ROOT, "LICENSE"), root + "/usr/share/licenses/lyrics/LICENSE")
     # (Arch wants no folder lib64 or share/doc of another kind, and all of this is in the right place already)
@@ -179,6 +189,7 @@ def arch(files, work, out):
 
 def tar(files, work, out):
     name = f"Lyrics-{common.version()}"
+    made(files, "tar")
     with tarfile.open(out, "w:gz", compresslevel=9) as t:
 
         def plain(i):

@@ -20,7 +20,7 @@ The list is taken from the source by `tools/names.py`.
 | `generator-card.js` | The card that says what is being made while a song starts | `GeneratorCard` |
 | `home.js` | The home screen | `Home` |
 | `settings.js` | Page: Settings | `hereName`, `LEVEL_INFO`, `levelName`, `chipInfo`, `SettingsTabs`, `News`, `playerNames` |
-| `updates.js` | Is there a newer version? And the way to the project: the guide, and where problems are reported. | `Updates` |
+| `updates.js` | Newer versions: is there one, and getting it without leaving the app. And the way to the project: the guide, and where problems | `Updates` |
 | `speed-meter.js` | The small meter that shows pictures per second | `SpeedMeter` |
 | `frame-report.js` | How fast the show runs on this computer, as a text to send along with a question | `FrameReport` |
 | `engine.js` | Which program draws the page on Linux, whether it uses the graphics card, and what helps when it does not | `Engine` |
@@ -29,9 +29,13 @@ The list is taken from the source by `tools/names.py`.
 | `start.js` | What happens once at the start | `startUp` |
 | `pad.js` | Controllers outside of the games: they walk through the menu, the home screen and every question | `PadName`, `Pad` |
 | `fonts-elsewhere.js` | Letters for computers that do not have the first choice | `AppleMusic` |
+| `awake.js` | The screen stays on while the words move, and the music can stop by itself in the evening | `Awake`, `Nap`, `fullScreen` |
+| `whole-text.js` | All the words of the song on one side: to read ahead, to go to a line, and to sing a part again and again | `WholeText` |
+| `backup.js` | Everything in one file: settings, scores, timings, songs and mods. For another computer, or for a rainy day | `Backup` |
+| `find.js` | Find anything: Ctrl K (or Command K), or the button in the menu. Pages, settings, games, themes, songs from before, and things to do | `Finder` |
 | `gate.js` | Opens and closes the show | `landCache`, `landCopies`, `Landscape`, `ShowGate`, `Root` |
 | `styles.js` | Puts the styles on the page | `baseRules`, `baseFrames`, `baseStyle`, `polishCss`, `screenCss`, `extraFonts` |
-| `sync-bar.js` | The small bar for the timing of the words | `syncBar`, `syncOffset`, `syncOffsetText`, `syncAuto`, `syncBarSay`, `STRIP_SPAN`, `STRIP_NOW`, `syncStrip`, `stripGrab` |
+| `sync-bar.js` | The small bar for the timing of the words | `syncBar`, `syncOffset`, `syncOffsetText`, `syncAuto`, `syncBarSay`, `STRIP_SPAN`, `STRIP_NOW`, `stripRaf`, `syncStrip`, `stripDraw`, `stripGrab` |
 | `end.js` | Wakes the controls when the mouse moves, and the opening title | `awakeTimer`, `wakeUp`, `barStyle`, `splash`, `seekStyle` |
 
 ## src/band
@@ -144,7 +148,7 @@ The list is taken from the source by `tools/names.py`.
 | `genre-finder.js` | Finds out which genre a song has | `GenreOrder`, `genreOf`, `songId`, `plainName`, `Store`, `listedGenre`, `GenreFind` |
 | `kpop.js` | K-pop concepts, rides and landscapes | `KpopConcepts`, `Kpop` |
 | `plan.js` | The plan of a song: which picture, lettering, colors and rides when | `OldScenes`, `StyleIds`, `capital`, `LookW`, `NiceNames`, `indexOfOption`, `MoodFx`, `Plan4`, `rideFor`, `castE`, `InkLooks`, `CastSong`, `SongMood`, `nameMood`, `autoMove`, `fitLine`, `chorusLines`, `spec16` |
-| `extras.js` | Palettes, combos and small shapes that came later | `litGlow`, `coinArt` |
+| `extras.js` | Palettes, combos and small shapes that came later | `litGlow`, `glyphPics`, `glyphArt`, `coinArt` |
 | `quality.js` | Graphics levels, and Auto, which finds the right one | `Gfx` |
 | `soft-box.js` | A soft shadow or glow that costs nothing | `softBox` |
 

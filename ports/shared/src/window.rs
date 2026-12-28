@@ -13,6 +13,7 @@ use crate::own::{is_web, Own};
 use crate::page::{self, Covers};
 use crate::stage::{Heard, Mode, Page, Stage, Want};
 use crate::store::{self, Folders, Settings};
+use crate::update::{Then, Updater};
 use crate::{door, listen, services, trial, Can, Cover, Do, Platform, Wish, VERSION};
 use global_hotkey::{hotkey::HotKey, GlobalHotKeyEvent, GlobalHotKeyManager, HotKeyState};
 use interprocess::local_socket::{prelude::*, ListenerOptions, Stream};
@@ -69,6 +70,8 @@ enum News {
     Sound(String),
     /// a trial takes too long
     Late,
+    /// a newer version is in its place
+    Updated,
 }
 
 enum Ask {
@@ -97,6 +100,9 @@ struct App {
     key: String,
     /// the program starts again as soon as the storage of the page is safe
     again: bool,
+    /// and it does so without its window
+    quietly: bool,
+    up: Arc<Updater>,
     ears: Arc<Ears>,
     ask: Sender<Ask>,
     out: EventLoopProxy<News>,
@@ -194,7 +200,8 @@ pub fn run(p: Arc<dyn Platform>) -> ! {
         std::process::exit(0);
     }
     let trying = trial::wanted();
-    if !trying && tell_the_first(&args) {
+    // (when none is running, there is nothing to end. Without this, a window would open just to close again)
+    if !trying && (tell_the_first(&args) || args.iter().any(|a| a == "--quit")) {
         std::process::exit(0);
     }
     let stop = |e: String| -> ! {
@@ -258,6 +265,8 @@ pub fn run(p: Arc<dyn Platform>) -> ! {
         stage,
         key,
         again: false,
+        quietly: false,
+        up: Updater::new(&f),
         mode,
         shown: false,
         ready: false,
@@ -472,6 +481,10 @@ impl App {
                 trial::clean();
                 std::process::exit(1);
             }
+            News::Updated => {
+                self.quietly = !self.shown;
+                return self.act("again");
+            }
             News::Do(w) => return self.act(&w),
             News::Args(a) => {
                 let quiet = a.iter().all(|x| x.starts_with("--")) && !a.is_empty();
@@ -650,6 +663,10 @@ impl App {
                 store::drop_files(&self.f.sound(), &c.d["files"]);
                 done(Ok("".into()));
             }
+            "awake" => {
+                self.p.awake(c.d["on"].as_bool().unwrap_or(false));
+                done(Ok("".into()));
+            }
             "open" => {
                 let u = c.text("url");
                 if is_web(&u) {
@@ -687,6 +704,25 @@ impl App {
             "files" => {
                 let f = self.f.clone();
                 at_the_side(Box::new(move || store::files(&f.mods(), &c.d)));
+            }
+            // a newer version, see update.rs
+            "update" => {
+                let (up, p, out, quiet) = (self.up.clone(), self.p.clone(), self.out.clone(), !self.shown);
+                match c.text("do").as_str() {
+                    "how" => done(Ok(up.how(&*p))),
+                    "get" => done(up.get(&*p, &c.text("v")).map(|_| "".into())),
+                    "stop" => {
+                        up.stop();
+                        done(Ok("".into()));
+                    }
+                    "install" => at_the_side(Box::new(move || {
+                        if up.install(&*p, quiet)? == Then::Again {
+                            let _ = out.send_event(News::Updated);
+                        }
+                        Ok("".into())
+                    })),
+                    _ => done(Ok(up.state(&*p))),
+                }
             }
             // the page has drawn some pictures, so this way of drawing works
             "alive" => {
@@ -915,7 +951,7 @@ impl App {
         self.stage.end();
         self.p.ended();
         if self.again {
-            self.p.again();
+            self.p.again(self.quietly);
         }
     }
 

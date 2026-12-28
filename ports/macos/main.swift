@@ -811,7 +811,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWind
         NotificationCenter.default.addObserver(forName: NSApplication.didChangeScreenParametersNotification, object: nil, queue: .main) { [weak self] _ in
             MainActor.assumeIsolated { if self?.shown == true { self?.place() }; self?.rebuildMenu() }
         }
+        // the players say by themselves when something begins, ends or changes, so the page does not have to wait for its next look
+        for player in ["com.spotify.client.PlaybackStateChanged", "com.apple.Music.playerInfo"] {
+            DistributedNotificationCenter.default().addObserver(forName: Notification.Name(player), object: nil, queue: .main) { [weak self] _ in
+                MainActor.assumeIsolated { _ = self?.web.evaluateJavaScript("window.__nowSoon && window.__nowSoon()", completionHandler: nil) }
+            }
+        }
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) { [weak self] in
+            // (after an update that came while it was hidden, it stays hidden)
+            if CommandLine.arguments.contains("--quiet") { return }
             MainActor.assumeIsolated { self?.show() }
         }
     }

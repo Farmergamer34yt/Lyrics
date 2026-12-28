@@ -104,6 +104,7 @@ On Linux the show runs two to four times as fast when Chromium, Chrome, Brave, E
 - **Six games.** Hit the beat with five lanes for one to four players, Cut the words, Night ride, Fill the gaps, Name that song and Finish the lyric. Any controller works.
 - **Mods for everything.** Pictures, letters, effects, rides, musicians, kinds of music, songs, games, whole languages. There is a template for each of them and an editor in the app.
 - **Songs to share.** Make your own notes for a song and send them as one file. Whoever opens it plays exactly the same song.
+- **Keeps itself up to date.** One button in the settings gets a new version, checks it and installs it. And one file takes your settings, scores, songs and mods to another computer.
 - **Small and fast.** Native windows instead of a browser that comes along. Six graphics levels from Potato to Extreme, and a test that finds the right one.
 
 ## Guides
@@ -111,7 +112,7 @@ On Linux the show runs two to four times as fast when Chromium, Chrome, Brave, E
 | | |
 |---|---|
 | **[First steps](docs/FIRST-STEPS.md)** | from nothing to your first game, in ten minutes |
-| [Install](docs/INSTALL.md) | every step for every system, updates, building it yourself |
+| [Install](docs/INSTALL.md) | every step for every system, [what your computer needs](docs/INSTALL.md#what-your-computer-needs), updates, building it yourself |
 | [The show](docs/USING.md) | keys, commands, the menu |
 | [Link your players](docs/PLAYERS.md) | Spotify, Apple Music, YouTube Music and more, here and on your phone |
 | [Every setting](docs/SETTINGS.md) | what each of them does |
@@ -121,6 +122,7 @@ On Linux the show runs two to four times as fast when Chromium, Chrome, Brave, E
 | [When something does not work](docs/TROUBLESHOOTING.md) | and [questions and answers](docs/FAQ.md) |
 | [How it all fits together](docs/ARCHITECTURE.md) | the code. [PORTING.md](docs/PORTING.md) is about the systems |
 | [Put it on GitHub](docs/PUBLISHING.md) | your own copy with releases and a website, with one command |
+| [Privacy](docs/PRIVACY.md) | what stays on your device, and what is sent to whom |
 | **[Everything on one page](docs/EVERYTHING.md)** | all of these guides in one file |
 
 The same guides are on the website of this project, together with a version of the app to try in the browser.

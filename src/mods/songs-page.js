@@ -411,4 +411,19 @@ window.__LYRICS_TEST &&
     get Updates() {
       return Updates;
     },
+    get Finder() {
+      return Finder;
+    },
+    get WholeText() {
+      return WholeText;
+    },
+    get Backup() {
+      return Backup;
+    },
+    get Awake() {
+      return Awake;
+    },
+    get Nap() {
+      return Nap;
+    },
   });

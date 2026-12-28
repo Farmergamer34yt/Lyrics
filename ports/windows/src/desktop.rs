@@ -1,6 +1,7 @@
 //! Everything around the window on Windows.
 use crate::{apps, players::Controls, sound, store};
 use lyrics_shared::tao::window::Window;
+use lyrics_shared::update::{silent, trouble, Kind, Then, Trouble};
 use lyrics_shared::wry::{self, MemoryUsageLevel, Result as Wry, WebView, WebViewBuilder, WebViewBuilderExtWindows, WebViewExtWindows};
 use lyrics_shared::{log, Can, Extra, Platform, Players, Sink};
 use std::path::{Path, PathBuf};
@@ -13,7 +14,9 @@ use windows::Win32::Graphics::Dxgi::{CreateDXGIFactory1, IDXGIFactory1, DXGI_ADA
 use windows::Win32::Graphics::Gdi::{EnumDisplaySettingsW, DEVMODEW, ENUM_CURRENT_SETTINGS};
 use windows::Win32::System::Com::{STGM_CREATE, STGM_READWRITE};
 use windows::Win32::System::Console::{AttachConsole, ATTACH_PARENT_PROCESS};
-use windows::Win32::System::Power::{GetSystemPowerStatus, SYSTEM_POWER_STATUS};
+use windows::Win32::System::Power::{
+    GetSystemPowerStatus, SetThreadExecutionState, ES_CONTINUOUS, ES_DISPLAY_REQUIRED, ES_SYSTEM_REQUIRED, SYSTEM_POWER_STATUS,
+};
 use windows::Win32::System::Registry::{RegDeleteKeyValueW, RegGetValueW, RegSetKeyValueW, HKEY_CURRENT_USER, REG_SZ, RRF_RT_REG_SZ};
 use windows::Win32::System::Threading::{
     GetCurrentProcess, OpenProcess, ProcessPowerThrottling, SetProcessInformation, PROCESS_POWER_THROTTLING_CURRENT_VERSION,
@@ -107,6 +110,12 @@ impl Platform for Windows {
     }
     fn start(&self, service: &str) -> bool {
         apps::door(service).is_some_and(|d| shell(&d, ""))
+    }
+    fn awake(&self, on: bool) {
+        // SAFETY: a plain call. It counts for as long as this thread lives
+        unsafe {
+            SetThreadExecutionState(if on { ES_CONTINUOUS | ES_DISPLAY_REQUIRED | ES_SYSTEM_REQUIRED } else { ES_CONTINUOUS });
+        }
     }
     fn power(&self) -> bool {
         let mut s = SYSTEM_POWER_STATUS::default();
@@ -219,6 +228,24 @@ impl Platform for Windows {
     }
     fn extra(&self, _: &Path) -> Extra {
         Extra { store: store::is(), ..Extra::default() }
+    }
+    // (the installer leaves the program that takes everything away again)
+    fn kind(&self, home: &Path) -> Kind {
+        let (name, file) = match () {
+            _ if store::is() => ("store", ""),
+            _ if home.join("Uninstall.exe").is_file() => ("setup", "Lyrics-Windows-setup.exe"),
+            _ => ("portable", ""),
+        };
+        Kind { name, file: file.into(), asks: false }
+    }
+    /// The installer asks this program to end, waits for that, and opens the new one.
+    fn install(&self, _: &Kind, file: &Path, _: &Path, quiet: bool) -> Result<Then, Trouble> {
+        let mut p = silent(file).args(["/S", if quiet { "/AGAIN=quiet" } else { "/AGAIN=1" }]).spawn().map_err(|e| {
+            trouble(format!("The installer could not be started ({e}). A program that watches over this computer may have stopped it."), true)
+        })?;
+        // this program is not here any more when all goes well
+        let end = p.wait();
+        Err(trouble(format!("The installer has stopped ({}).", end.map_or("?".into(), |s| s.to_string())), true))
     }
     fn graphics(&self) -> lyrics_shared::serde_json::Value {
         let mut cards = Vec::new();

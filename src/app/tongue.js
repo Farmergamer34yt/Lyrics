@@ -4,7 +4,7 @@ var Tongue = {
   list: [],
   now: null,
   // where the show writes the words of the song, and where somebody writes code
-  not: ".cam, .w6, .shot, .sgt, .ed7 textarea, .ed7 pre, .hl7, [data-own], script, style",
+  not: ".cam, .tx76-l, .tx76-h b, .w6, .shot, .sgt, .ed7 textarea, .ed7 pre, .hl7, [data-own], script, style",
   pick() {
     let want = Store("lyr_language"),
       l = want === "English" ? null : Tongue.list.find((x) => x.name === want) || Tongue.list[Tongue.list.length - 1] || null;

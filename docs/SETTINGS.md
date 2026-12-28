@@ -108,6 +108,7 @@ The first two cost the most. Change them first when it stutters.
 
 | Setting | What it does |
 |---|---|
+| Stop the music | After this song, or in 15 minutes up to 2 hours. Good for the evening |
 | Listen to the music | Beats, drops, the band, the games and Auto sync need it. Only the sound that is playing is used, never the microphone |
 | Auto sync | Listens to the singing and puts every line where it belongs |
 | What it hears now | The instruments and the beat, right at this moment. Good to see whether anything arrives |
@@ -122,6 +123,7 @@ The first two cost the most. Change them first when it stutters.
 | Small window in a corner | |
 | Stay on top of other windows | Not on Wayland, where no program may do that by itself |
 | Display | Moves to the next one, when there are several |
+| Keep the screen on | When plugged in, always, off. While a song plays and the show can be seen, the screen does not go dark |
 | Open when music starts | |
 | Open when I log in | |
 | Save what you see | A picture of the show. On a Mac also a clip with sound |
@@ -132,13 +134,21 @@ What the system does not allow is not shown.
 
 | Button | What it does |
 |---|---|
+| Save to a file | Settings, scores, timings, songs and mods in one file. Your accounts for music are not in it |
+| Choose the file | Brings all of it back, here or on another computer. You can also drop the file onto the window |
 | Clear the list | The songs on the home screen |
 | Bring them back | Everything that you have left out under **Styles** |
 | Back to the start | All settings. Scores, saved timings, songs and mods stay |
 
 ## About
 
-The version, what is new in it, whether there is a newer one, and the way to report a problem. The daily look for a new version can be switched off here.
+The version, what is new in it, and the way to report a problem. When there is a newer version, **Update** [gets and installs it](INSTALL.md#new-versions).
+
+| Look for new versions | |
+|---|---|
+| Off | never asks GitHub |
+| Tell me | looks once a day, and you decide |
+| By themselves | installs them while nothing plays and nobody uses the app. Only there where no password is needed |
 
 ## Where all of this is kept
 

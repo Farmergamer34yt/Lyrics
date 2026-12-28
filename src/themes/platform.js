@@ -47,6 +47,7 @@ Ways.put("platform", {
       blocks = [],
       x1 = 40,
       cam = 0,
+      hills = [],
       me = { x: 20, y: 100, a: [20, 100], b: [20, 100], t: 1 },
       coins = 0,
       score = H("b", {}, "0"),
@@ -137,10 +138,20 @@ Ways.put("platform", {
             let r0 = 40 - k * 12,
               cx = q + 30 + k * 40,
               cy = H0 - 14;
-            for (let y = 0; y < r0; y++) {
-              let w = Math.round(Math.sqrt(r0 * r0 - y * y) * 0.9);
-              g.fillRect(cx - w, cy - y, w * 2, 1);
-            }
+            // (drawn line by line, but only once. Hundreds of thin lines in every picture were most of the work here)
+            let hill = (hills[k] =
+              hills[k] ||
+              ((c) => {
+                ((c.width = 80), (c.height = 40));
+                let h = c.getContext("2d");
+                h.fillStyle = k ? P.hill : P.hill2;
+                for (let y = 0; y < r0; y++) {
+                  let w = Math.round(Math.sqrt(r0 * r0 - y * y) * 0.9);
+                  h.fillRect(40 - w, 39 - y, w * 2, 1);
+                }
+                return c;
+              })(document.createElement("canvas")));
+            g.drawImage(hill, cx - 40, cy - 39);
           }
         }
         // the ground

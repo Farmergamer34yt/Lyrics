@@ -153,6 +153,10 @@ mods/page.js
 mods/editor.js
 mods/maker.js
 mods/songs-page.js
+app/awake.js
+app/whole-text.js
+app/backup.js
+app/find.js
 landscapes/seasons.js
 app/gate.js
 app/styles.js

@@ -30,7 +30,8 @@ GUIDES = [
     ]),
     ("About", [
         ("CHANGELOG.md", "changes", "What is new", "Every version so far."),
-        ("SECURITY.md", "security", "Safety and privacy", "What the app does, and what it does not do."),
+        ("docs/PRIVACY.md", "privacy", "Privacy", "What stays on your device, what is sent, and to whom."),
+        ("SECURITY.md", "security", "Safety", "How the app protects you, and how to report a problem."),
         ("docs/EVERYTHING.md", "everything", "Everything on one page", "All guides in one, to search or to print."),
     ]),
 ]

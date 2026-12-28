@@ -26,6 +26,12 @@ var listedGenre = (list, key, max) => {
   let l = (Store(list) || []).filter((k) => k !== key);
   (l.push(key), l.length > max && Store(l.shift(), null), Store(list, l));
 };
+// (older versions kept a note about every song here, and nobody ever read it)
+setTimeout(() => {
+  try {
+    for (let k of Object.keys(localStorage)) k.startsWith("hud_song:") && localStorage.removeItem(k);
+  } catch {}
+}, 2e4);
 var GenreFind = {
   // what is known without asking anyone: { g, by: "you" | "store", name }
   known(artist, track) {

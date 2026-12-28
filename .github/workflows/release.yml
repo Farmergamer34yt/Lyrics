@@ -90,6 +90,15 @@ jobs:
       - name: The line for the terminal
         continue-on-error: true
         run: LYRICS_FROM="file://$PWD/dist" bash site/install.sh
+      # what happens when somebody presses Update, with the disk image that was just made
+      - name: Update from inside the app
+        continue-on-error: true
+        timeout-minutes: 6
+        run: |
+          python3 -m venv "$RUNNER_TEMP/py"
+          "$RUNNER_TEMP/py/bin/pip" install --quiet playwright
+          "$RUNNER_TEMP/py/bin/playwright" install chromium
+          "$RUNNER_TEMP/py/bin/python" tests/check.py updates
       - uses: actions/upload-artifact@v7
         with:
           name: macos
@@ -289,6 +298,25 @@ jobs:
           Start-Process $app -ArgumentList '--quit' -Wait
           Get-Content window.log -ErrorAction SilentlyContinue
           Copy-Item "$([Environment]::GetFolderPath('MyPictures'))\Lyrics\*.png" window.png
+      # what the app does when somebody presses Update: the installer closes the program that runs, puts the new one in its
+      # place and opens it. (Not with -Wait: that would also wait for the program that is opened)
+      - name: Install it over the one that runs
+        continue-on-error: true
+        timeout-minutes: 3
+        shell: pwsh
+        run: |
+          $app = "$env:LOCALAPPDATA\Programs\Lyrics\Lyrics.exe"
+          Start-Process $app
+          Start-Sleep 12
+          $before = @(Get-Process Lyrics | ForEach-Object Id)
+          $p = Start-Process .\Lyrics-Windows-setup.exe -ArgumentList '/S', '/AGAIN=1' -PassThru
+          if (-not $p.WaitForExit(90000)) { throw 'The installer did not come to an end' }
+          if ($p.ExitCode -ne 0) { throw "The installer stopped with the number $($p.ExitCode)" }
+          Start-Sleep 5
+          $after = @(Get-Process Lyrics | ForEach-Object Id)
+          Write-Host "before: $before  after: $after"
+          if (-not $after) { throw 'It was not opened again' }
+          if ($before | Where-Object { $after -contains $_ }) { throw 'The old one still runs' }
       - uses: actions/upload-artifact@v7
         if: always()
         with:

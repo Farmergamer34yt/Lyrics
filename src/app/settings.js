@@ -285,6 +285,8 @@ var SettingsTabs = {
         "Listens to the singing and puts every line where it belongs.",
         segments(["Off", "On"], Q.auto ? 1 : 0, () => (SYNC.toggle(), setTimeout(Menu.again, 60))),
       ),
+      H("h2", {}, "In the evening"),
+      Nap.row(),
       H("h2", {}, "What it hears now"),
       settingRow("Instruments", b && b.list.length ? playerNames(b) : n ? "Not sure yet" : "Nothing yet. Play a song."),
       settingRow("Beat", (window.__audio || {}).on ? Math.round(window.__audio.bpm) + " beats per minute" : "Nothing yet"),
@@ -322,6 +324,7 @@ var SettingsTabs = {
               : document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(),
           ),
         ),
+      Awake.row(),
       sh && H("h2", {}, "Starting"),
       sw("Open when music starts", null, "autoShow", "autoshow"),
       sw("Open when I log in", null, "login", "login"),
@@ -344,6 +347,7 @@ var SettingsTabs = {
     ];
   },
   Data: () => [
+    Backup.rows(),
     H("h2", {}, "What the app remembers"),
     settingRow(
       "Songs shown before",
@@ -381,6 +385,11 @@ var SettingsTabs = {
 // what is new in this version, on the page About and once on the home screen
 var News = {
   list: [
+    ["Updates from inside the app", "One button gets a new version, checks it, installs it and opens Lyrics again."],
+    ["Find anything", "Ctrl K, or Command K on a Mac: settings, pages, games, themes, songs from before."],
+    ["All the words", "A opens the whole text. Choose a line to go there, or sing a part again and again."],
+    ["Everything in one file", "Settings, scores, songs and mods, to take along to another computer. It is on the page Data."],
+    ["Good for the evening", "The music stops after this song or after a while, and the screen stays on for as long as it plays."],
     [
       "Link your players",
       "Spotify, Apple Music, YouTube Music and eight more, the same way on every system. With an account also on your phone or TV.",

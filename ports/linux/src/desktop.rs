@@ -4,6 +4,7 @@ use gtk::prelude::*;
 use lyrics_shared::stage::{Done, Page, Stage};
 use lyrics_shared::tao::platform::unix::WindowExtUnix;
 use lyrics_shared::tao::window::Window;
+use lyrics_shared::update::{silent, trouble, Kind, Then, Trouble};
 use lyrics_shared::wry::{Result as Wry, WebView, WebViewBuilder, WebViewBuilderExtUnix, WebViewExtUnix};
 use lyrics_shared::{log, serde_json, Can, Extra, Folders, Platform, Players, Settings, Sink};
 use serde_json::{json, Value};
@@ -23,6 +24,8 @@ pub struct Linux {
     door: Mutex<Option<(TcpListener, u16)>>,
     /// a name for who stores things for the page at the moment
     keeper: String,
+    /// the wish that the screen stays on, and its number
+    awake: Mutex<Option<(dbus::blocking::Connection, u32)>>,
     data: PathBuf,
     pick: String,
 }
@@ -112,6 +115,19 @@ fn programs() -> Vec<(&'static str, gtk::gio::AppInfo)> {
         .collect()
 }
 
+fn root() -> bool {
+    // SAFETY: only asks for a number
+    unsafe { libc::geteuid() == 0 }
+}
+
+/// May this person change what is in the folder?
+fn writable(d: &Path) -> bool {
+    use std::os::unix::ffi::OsStrExt;
+    // SAFETY: the text lives until the call is over
+    let may = |d: &Path| std::ffi::CString::new(d.as_os_str().as_bytes()).is_ok_and(|c| unsafe { libc::access(c.as_ptr(), libc::W_OK) == 0 });
+    may(d) && d.parent().is_some_and(may)
+}
+
 fn autostart() -> Option<PathBuf> {
     let d = std::env::var_os("XDG_CONFIG_HOME").map(PathBuf::from).or_else(|| Some(PathBuf::from(std::env::var_os("HOME")?).join(".config")))?;
     Some(d.join("autostart/lyrics.desktop"))
@@ -190,6 +206,25 @@ impl Platform for Linux {
     fn start(&self, service: &str) -> bool {
         let Some((_, a)) = programs().into_iter().find(|p| p.0 == service) else { return false };
         a.launch(&[], gtk::gio::AppLaunchContext::NONE).map_err(|e| log(&format!("{service}: {e}"))).is_ok()
+    }
+    // (every desktop has this service. The connection has to stay open, or the desktop forgets about it)
+    fn awake(&self, on: bool) {
+        let mut a = self.awake.lock().unwrap();
+        if on == a.is_some() {
+            return;
+        }
+        let ask = |c: &dbus::blocking::Connection| {
+            let p = c.with_proxy("org.freedesktop.ScreenSaver", "/org/freedesktop/ScreenSaver", std::time::Duration::from_millis(600));
+            p.method_call("org.freedesktop.ScreenSaver", "Inhibit", ("Lyrics", "A show of words is running")).map(|(n,): (u32,)| n)
+        };
+        *a = match a.take() {
+            None => dbus::blocking::Connection::new_session().and_then(|c| ask(&c).map(|n| (c, n))).map_err(|e| log(&format!("awake: {e}"))).ok(),
+            Some((c, n)) => {
+                let p = c.with_proxy("org.freedesktop.ScreenSaver", "/org/freedesktop/ScreenSaver", std::time::Duration::from_millis(600));
+                let _: Result<(), _> = p.method_call("org.freedesktop.ScreenSaver", "UnInhibit", (n,));
+                None
+            }
+        };
     }
     fn power(&self) -> bool {
         let mut mains = vec![];
@@ -271,8 +306,8 @@ impl Platform for Linux {
         if self.program.is_some() {
             storage::fetch_from_before(data);
         }
-        // (a browser has a clipboard of its own, and it is the one with the window)
-        let not = if self.program.is_some() { vec!["copy", "paste"] } else { vec![] };
+        // (a browser has a clipboard of its own, and it is the one with the window. It also keeps the screen on by itself)
+        let not = if self.program.is_some() { vec!["copy", "paste", "awake"] } else { vec![] };
         Extra { watch: self.program.is_none(), keep: true, not, stored: storage::from_the_other(data, &self.keeper), ..Extra::default() }
     }
     fn drawing(&self) -> Value {
@@ -299,11 +334,67 @@ impl Platform for Linux {
         s.set("browserWay", Value::Null);
         graphics::forget(&self.data);
     }
-    fn again(&self) {
+    fn again(&self, quiet: bool) {
         use std::os::unix::process::CommandExt;
         let me = std::env::current_exe().map(|p| p.to_string_lossy().trim_end_matches(" (deleted)").to_string()).unwrap_or("lyrics".into());
-        let e = Command::new(me).env_remove("LYRICS_TRY").exec();
+        let e = Command::new(me).args(quiet.then_some("--quiet")).env_remove("LYRICS_TRY").exec();
         log(&format!("again: {e}"));
+    }
+    // (every package says in a small file what it is, see package.py)
+    fn kind(&self, home: &Path) -> Kind {
+        let none = Kind { name: "own", file: String::new(), asks: false };
+        let made = fs::read_to_string(home.join("made")).unwrap_or_default();
+        let Some((name, end)) = [("deb", "deb"), ("rpm", "rpm"), ("arch", "pkg.tar.zst"), ("tar", "tar.gz")].into_iter().find(|k| k.0 == made.trim())
+        else {
+            return none;
+        };
+        let chip = if std::env::consts::ARCH == "aarch64" { "arm64" } else { std::env::consts::ARCH };
+        Kind { name, file: format!("Lyrics-Linux-{chip}.{end}"), asks: !(name == "tar" && writable(home)) && !root() }
+    }
+    fn install(&self, kind: &Kind, file: &Path, home: &Path, _: bool) -> Result<Then, Trouble> {
+        let has = |p: &str| ["/usr/bin", "/bin", "/usr/sbin"].iter().any(|d| Path::new(d).join(p).exists());
+        let file_name = file.to_string_lossy().to_string();
+        let mut what: Vec<String> = match kind.name {
+            "deb" => vec!["apt-get", "-o", "DPkg::Lock::Timeout=60", "install", "-y"],
+            "rpm" if has("dnf") => vec!["dnf", "install", "-y"],
+            "rpm" => vec!["zypper", "--non-interactive", "install", "--allow-unsigned-rpm"],
+            "arch" => vec!["pacman", "-U", "--noconfirm"],
+            _ => vec![],
+        }
+        .into_iter()
+        .map(String::from)
+        .collect();
+        if what.is_empty() {
+            // the archive brings its own script. It goes to the place where this one lies: <prefix>/lib/lyrics
+            let to = file.parent().unwrap_or(Path::new("/tmp")).join("files");
+            let prefix = home.parent().and_then(Path::parent).ok_or_else(|| trouble("The folder of the app looks different", true))?;
+            fs::create_dir_all(&to).map_err(|e| trouble(e.to_string(), true))?;
+            let good = silent("tar").arg("-xzf").arg(file).arg("-C").arg(&to).status().is_ok_and(|s| s.success());
+            let script = fs::read_dir(&to).ok().and_then(|l| l.flatten().map(|e| e.path().join("install.sh")).find(|p| p.is_file()));
+            let Some(script) = script.filter(|_| good) else { return Err(trouble("The file could not be unpacked. Is the disk full?", false)) };
+            what = vec!["env".into(), format!("PREFIX={}", prefix.display()), "sh".into(), script.to_string_lossy().to_string()];
+        } else {
+            what.push(file_name);
+        }
+        if kind.asks {
+            if !has("pkexec") {
+                return Err(trouble("This system cannot ask for your password in a window.", true));
+            }
+            what.insert(0, "pkexec".into());
+        }
+        let r = Command::new(&what[0]).args(&what[1..]).stdin(Stdio::null()).output().map_err(|e| trouble(format!("{}: {e}", what[0]), true))?;
+        match r.status.code() {
+            Some(0) => Ok(Then::Again),
+            Some(126) if kind.asks => Err(Trouble::default()),
+            Some(127) if kind.asks => Err(trouble("This desktop has no window that asks for your password.", true)),
+            _ => {
+                let all = [r.stdout, r.stderr].concat();
+                let all = String::from_utf8_lossy(&all);
+                log(&format!("update: {all}"));
+                let last = all.lines().map(str::trim).rfind(|l| !l.is_empty()).unwrap_or("nothing").chars().take(200).collect::<String>();
+                Err(trouble(format!("The new version could not be installed. The last thing the installer said: {last}"), true))
+            }
+        }
     }
     fn more(&self) -> Vec<String> {
         let mut l = vec![match &self.program {

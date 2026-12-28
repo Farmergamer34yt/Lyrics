@@ -287,12 +287,20 @@ var Ways = (() => {
             // (a block is as wide as its box, whatever stands in it; anything else has to stay below w)
             el.style.fontSize = min + "px";
             w = Math.max(Math.min(w, box.offsetWidth * 0.95), el.clientWidth);
-            for (let k = 0; k < 7; k++) {
-              let m = (lo + hi) / 2;
-              el.style.fontSize = m + "px";
-              el.scrollWidth <= w + 1 && el.clientWidth <= w + 1 && el.scrollHeight <= h + 1 ? (lo = m) : (hi = m);
+            // Every try makes the browser lay out the words again, so there should be few of them. Short lines fit as they are,
+            // and for the others the first try at full size already says about how much too large it is
+            let last = 0,
+              fits = (m) => {
+                el.style.fontSize = (last = m) + "px";
+                return el.scrollWidth <= w + 1 && el.clientWidth <= w + 1 && el.scrollHeight <= h + 1;
+              };
+            if (fits(max)) return max;
+            let m = Math.max(min, max * Math.min(1, w / el.scrollWidth, Math.sqrt(h / Math.max(h, el.scrollHeight))));
+            for (let k = 0; k < 7 && hi - lo > Math.max((max - min) / 90, lo * 0.018); k++) {
+              fits(m) ? (lo = m) : (hi = m);
+              m = k ? (lo + hi) / 2 : lo === m ? Math.min(hi, m * 1.07) : Math.max(lo, m * 0.93);
             }
-            el.style.fontSize = lo + "px";
+            last === lo || (el.style.fontSize = lo + "px");
             return lo;
           },
           // a canvas of w x h units, sharp enough for the level

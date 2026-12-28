@@ -23,6 +23,15 @@ The version in the browser does, with files of your own or with what it hears in
 **Is it safe?**
 The code is open, and GitHub builds the files from it. [What the app does and does not do](../SECURITY.md)
 
+**How do I get a new version?**
+Settings, About, **Update**. Lyrics gets it, checks it, installs it and opens again. [More about it](INSTALL.md#new-versions)
+
+**Can I take everything along to another computer?**
+Yes. Settings, Data, **Save to a file** puts settings, scores, timings, songs and mods into one file. On the other computer drop it onto the window of Lyrics.
+
+**What does Lyrics know about me?**
+Nothing leaves your device about you. To find words and covers it asks public services for the song. [The whole privacy statement](PRIVACY.md)
+
 **Why do macOS and Windows warn about the download?**
 Because its maker has no certificate that costs money every year, not because something was found. [Installing with one line](INSTALL.md#with-one-line) goes without the warning, and [this part](INSTALL.md#why-macos-and-windows-warn) explains it.
 
@@ -48,7 +57,7 @@ Not by itself. Songs in Korean show how they sound in Latin letters. A [mod](MOD
 ## About speed
 
 **Which computer do I need?**
-Any. There are six levels, and *Potato* needs no graphics chip.
+Nearly any from the last ten years. There are six levels, and *Potato* needs no graphics chip. [What is needed at least, and what is better](INSTALL.md#what-your-computer-needs) has the details.
 
 **It is slow on Linux.**
 1. Install a browser it can use. Arch: `sudo pacman -S --needed chromium`. Debian: `sudo apt install chromium`. Fedora: `sudo dnf install chromium`. Ubuntu: the `.deb` from [google.com/chrome](https://www.google.com/chrome/). Browsers from Snap and Flatpak don't count.

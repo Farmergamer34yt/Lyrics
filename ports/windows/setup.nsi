@@ -1,10 +1,12 @@
 ; The installer for Windows. package.py starts it with
 ;   makensis -DVERSION=7.1 -DFILES=<folder with the app> -DOUT=<setup.exe> setup.nsi
 ; It installs for one person, so it needs no administrator. /S installs without questions.
+; The app updates itself with /S /AGAIN=1: then the new one is opened at the end. /AGAIN=quiet opens it without its window.
 Unicode true
 !include "MUI2.nsh"
 !include "FileFunc.nsh"
 !include "LogicLib.nsh"
+!include "WinMessages.nsh"
 
 !define NAME "Lyrics"
 !define GONE "Software\Microsoft\Windows\CurrentVersion\Uninstall\Lyrics"
@@ -46,18 +48,51 @@ VIAddVersionKey "OriginalFilename" "Lyrics-Windows-setup.exe"
 !insertmacro MUI_UNPAGE_INSTFILES
 !insertmacro MUI_LANGUAGE "English"
 
-; a program that runs cannot be written over
+; A program that runs cannot be written over. It is asked to end, and then it gets up to 20 seconds to do so.
+; $1 is "yes" when its file is free
 !macro Close
+  StrCpy $1 "yes"
   ${If} ${FileExists} "$INSTDIR\Lyrics.exe"
     nsExec::Exec /TIMEOUT=8000 '"$INSTDIR\Lyrics.exe" --quit'
     Pop $0
-    Sleep 1200
+    StrCpy $1 "no"
+    ${For} $2 1 80
+      Sleep 250
+      ClearErrors
+      FileOpen $0 "$INSTDIR\Lyrics.exe" a
+      ${IfNot} ${Errors}
+        FileClose $0
+        StrCpy $1 "yes"
+        ${Break}
+      ${EndIf}
+    ${Next}
+  ${EndIf}
+!macroend
+
+; Opens the app when it was the app that has started this
+!macro Again
+  ${GetParameters} $0
+  ClearErrors
+  ${GetOptions} $0 "/AGAIN=" $1
+  ${IfNot} ${Errors}
+    ${If} $1 == "quiet"
+      Exec '"$INSTDIR\Lyrics.exe" --quiet'
+    ${Else}
+      Exec '"$INSTDIR\Lyrics.exe"'
+    ${EndIf}
   ${EndIf}
 !macroend
 
 Section "Lyrics" Main
   SectionIn RO
   !insertmacro Close
+  ${If} $1 == "no"
+    ; nothing was touched yet, so the old one still works
+    !insertmacro Again
+    SetErrorLevel 3
+    MessageBox MB_OK|MB_ICONEXCLAMATION "Lyrics is still open. Close it, and start this once more." /SD IDOK
+    Abort "Lyrics is still open"
+  ${EndIf}
   ; files of the version before that are not part of this one
   RMDir /r "$INSTDIR\web"
   RMDir /r "$INSTDIR\sync"
@@ -88,6 +123,7 @@ Section "Lyrics" Main
   IntFmt $0 "0x%08X" $0
   WriteRegDWORD HKCU "${GONE}" "EstimatedSize" "$0"
   ${RefreshShellIcons}
+  !insertmacro Again
 SectionEnd
 
 Section /o "Shortcut on the desktop" Desk

@@ -5,6 +5,25 @@ There are two ways. Both end with the same app.
 - **One line for the terminal.** The quickest way, and macOS and Windows do not warn.
 - **A file from the page [Releases](../../../releases/latest).** You open it like any other download.
 
+## What your computer needs
+
+| | At least | Better | For *Ultra* in 4K |
+|---|---|---|---|
+| System | macOS 15, Windows 10 (64-bit, version 1809), Ubuntu 22.04, Debian 12, or a current Fedora or Arch | macOS 15 or newer, Windows 11, a current Linux | the same |
+| Processor | 2 cores, 64-bit | 4 cores from about 2018 on: Core i5 of the 8th generation, Ryzen 5 2600, any Apple M chip | 6 cores: Ryzen 5 5600, Core i5 of the 12th generation, Apple M Pro |
+| Graphics | none, with the level *Potato* | what is built into a processor from 2018 on, or any Apple M chip | RTX 3060, RX 6600 XT or better |
+| Memory | 4 GB | 8 GB | 16 GB |
+| Free disk space | 300 MB | 1 GB | 1 GB |
+| Internet | to find the words | the same | the same |
+
+On Windows it also needs Microsoft WebView2. Windows 11 and most computers with Windows 10 have it, and where it is missing, Lyrics offers the free download. There is no version for Windows on ARM chips.
+
+With the first column expect the levels *Potato* or *Low*, with the second *Medium* or *High* on a Full HD screen. You do not have to know any of this: [Auto](SETTINGS.md#graphics) tests the computer and picks the level.
+
+These are estimates. They come from how much every level draws and from tests on a computer without a graphics card, where the app took about 600 MB of memory. If yours does better or worse, [tell us](TROUBLESHOOTING.md#tell-us-about-it) what **Settings**, **Graphics** says.
+
+The version in the browser runs on any computer or phone from the last few years with an up-to-date browser. Only Chrome and Edge on a computer can listen to another tab.
+
 ## With one line
 
 **Mac**: open **Terminal** (press `Cmd` and `Space`, type `terminal`, press Enter), paste this line and press Enter:
@@ -185,11 +204,23 @@ What a browser cannot do: see what other apps play, stay on top of other windows
 
 ## New versions
 
-Lyrics looks once a day whether there is a new version and tells you on the home screen and under Settings, About. Nothing is installed by itself.
+Lyrics looks once a day whether there is a new version. When there is one, a dot stands next to **Settings** in the menu, and the home screen has a button.
 
-1. Quit Lyrics (on Linux `lyrics --quit`).
-2. Take the new file from the page Releases.
-3. Install it over the old one, the same way as the first time. Settings, mods, songs and scores stay.
+1. Open **Settings**, **About**.
+2. Press **Update**. Lyrics gets the file, compares it with the published checksum and installs it.
+3. It closes and opens again by itself. Settings, mods, songs and scores stay.
+
+| | Good to know |
+|---|---|
+| macOS | macOS may ask once more whether Lyrics may hear the sound and control your players. That is because the app has changed. Lyrics has to be in the folder *Applications*. When macOS says that it *was prevented from modifying apps*, [allow it](TROUBLESHOOTING.md#the-update-does-not-work) |
+| Windows | Works for the version from the installer. The one from the zip file and the one from the Microsoft Store get theirs the usual way |
+| Linux, `.deb`, `.rpm` and Arch | Your desktop asks for your password, because the package belongs to the system |
+| Linux, `.tar.gz` | No password, when it was installed for you alone |
+| Browser | It loads new versions by itself. When one is ready while you use it, **Settings**, **About** has a button |
+
+**Without asking.** With **Look for new versions**, **By themselves**, Lyrics installs new versions while nothing plays and nobody uses it. That works wherever no password is needed. **Off** never asks GitHub at all.
+
+**The other way** always works: use [the line](#with-one-line) again, or take the new file from the page Releases and install it over the old one. Versions up to 7.5 only have this way.
 
 ## Is the file real?
 

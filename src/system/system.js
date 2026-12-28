@@ -190,6 +190,15 @@ done`,
         return l.length ? sh(`cd "${dirs.dir}" && rm -f ${l.join(" ")}`) : Promise.resolve("");
       },
       window: (m) => pipe("ui") && pipe("ui").postMessage(m),
+      get update() {
+        return macUpdate;
+      },
+      // (the program of the system for this ends together with the app)
+      awake: (on) =>
+        sh(
+          'f="${TMPDIR:-/tmp}/lyrics-awake"; p=$(cat "$f" 2>/dev/null); case "$(ps -o comm= -p "${p:-0}" 2>/dev/null)" in *caffeinate) kill "$p";; esac; rm -f "$f"' +
+            (on ? '; caffeinate -d -w $PPID </dev/null >/dev/null 2>&1 & echo $! > "${TMPDIR:-/tmp}/lyrics-awake"' : ""),
+        ),
       // mods and songs are kept in a folder that can be opened. No path leads out of it
       files: {
         kind: "folder",
@@ -231,12 +240,112 @@ done`,
           return l;
         }),
     },
+    // A newer version, in place of this one. The page only says which version, and only a newer one gets through.
+    // (LYRICS_FROM: a folder with the files of a release, to try it out)
+    macUpdate = (() => {
+      let D = '"${TMPDIR:-/tmp}/lyrics-update"',
+        FILE = "Lyrics-macOS.dmg",
+        repo = REPO,
+        app = "",
+        WHY = {
+          none: "This version is still being put together. Try again in half an hour.",
+          quiet: "GitHub does not answer. Is this computer online?",
+          wrong: "The file is not the one that was published, so nothing was installed. Try again later.",
+          disk: "The file could not be opened. Is the disk full?",
+          copy: "The new version could not be put next to the old one. Is the disk full?",
+        },
+        newer = (a) => {
+          let [x, y] = [a, VERSION].map((v) => v.split(".").map(Number));
+          for (let i = 0; i < 6; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0);
+          return !1;
+        };
+      return {
+        async how() {
+          let r = await Mac.clock();
+          app = String((r && r.res) || "").replace(/\/Contents\/Resources\/?$/, "");
+          let o = await sh(
+              `a=${quote(app)}; [ -w "$a" ] && [ -w "$(dirname "$a")" ] && echo ok || echo no; head -c 200 ${BASE}/origin 2>/dev/null`,
+            ),
+            [ok, from = ""] = o.split("\n"),
+            moved = /\/AppTranslocation\//.test(app);
+          repo = repo || (/^[\w.-]+\/[\w.-]+$/.test(from.trim()) ? from.trim() : "");
+          return {
+            kind: "mac",
+            file: FILE,
+            asks: !1,
+            repo,
+            can: ok === "ok" && !moved && /\.app$/.test(app),
+            why: moved ? "Move Lyrics to the folder Applications first, then it can update itself." : "",
+          };
+        },
+        async get(v) {
+          v = String(v);
+          if (!/^\d+(\.\d+){0,4}$/.test(v) || !newer(v) || !/^[\w.-]+\/[\w.-]+$/.test(repo)) throw Error("That is not a newer version");
+          await sh(`d=${D}; [ -f "$d/pid" ] && { pkill -P "$(cat "$d/pid")"; kill "$(cat "$d/pid")"; } 2>/dev/null; rm -rf "$d"; mkdir -m 700 "$d" || exit
+u=https://github.com/${repo}/releases/download/v${v}; p==https
+case "\${LYRICS_FROM:-}" in file://*) u=$LYRICS_FROM; p==https,file;; esac
+( cd "$d" || exit
+  get() { curl -fsSL --retry 2 --connect-timeout 20 --speed-limit 1000 --speed-time 45 --proto "$p" --proto-redir "$p" -A Lyrics -o "$2" "$u/$1"; r=$?
+    case $r in 0) return 0;; 22|37) echo none > why;; 23) echo disk > why;; *) echo quiet > why;; esac; return 1; }
+  get SHA256SUMS.txt sums && get ${FILE} ${FILE} || exit
+  echo > checking
+  awk '$2 == "${FILE}" || $2 == "*${FILE}" { print $1; exit }' sums > want
+  [ -s want ] || { echo none > why; exit; }
+  if [ "$(shasum -a 256 < ${FILE} | cut -d' ' -f1)" = "$(cat want)" ]; then echo > ready; else echo wrong > why; fi
+) </dev/null >/dev/null 2>&1 &
+echo $! > "$d/pid"`);
+        },
+        async state() {
+          let o = await sh(
+              `cd ${D} 2>/dev/null || exit; printf '%s\n%s\n' "$(cat why 2>/dev/null)" "$(stat -f %z ${FILE} 2>/dev/null)"; [ -f checking ] && echo checking; [ -f ready ] && echo ready`,
+            ),
+            [why = "", got = "", ...more] = o.trimEnd().split("\n");
+          if (!o) return { step: "" };
+          return why
+            ? { step: "failed", why: WHY[why] || why, line: !1 }
+            : { step: more.includes("ready") ? "ready" : more.includes("checking") ? "checking" : "getting", got: +got || 0 };
+        },
+        stop: () => sh(`d=${D}; p=$(cat "$d/pid" 2>/dev/null) && { pkill -P "$p"; kill "$p"; }; rm -rf "$d"`),
+        // Everything that can go wrong happens while the old one still runs. Only then it closes, and a small script puts the new one in its place
+        async install() {
+          let o = await sh(`d=${D}; app=${quote(app)}; up=$(dirname "$app"); cd "$d" || exit
+fail() { hdiutil detach -quiet "$d/disk" 2>/dev/null; rm -rf "$up/.Lyrics.new"; echo "$1"; exit; }
+[ -f ready ] && [ "$(shasum -a 256 < ${FILE} | cut -d' ' -f1)" = "$(cat want)" ] || fail wrong
+case "$(ps -o comm= -p $PPID)" in *"/$(basename "$app")/Contents/MacOS/"*) ;; *) fail place;; esac
+mkdir -p disk; hdiutil attach -quiet -nobrowse -readonly -mountpoint "$d/disk" "$d/${FILE}" || fail disk
+codesign --verify --deep --strict disk/Lyrics.app || fail wrong
+rm -rf "$up/.Lyrics.new"; ditto disk/Lyrics.app "$up/.Lyrics.new" || fail copy
+hdiutil detach -quiet disk
+cat > swap.sh <<'LYRICS_END'
+app=$1; pid=$2; quiet=$3; up=$(dirname "$app")
+sleep 0.5; kill "$pid"
+for i in $(seq 60); do kill -0 "$pid" 2>/dev/null || break; sleep 0.25; done
+if ! kill -0 "$pid" 2>/dev/null; then
+  rm -rf "$up/.Lyrics.old"
+  if mv "$app" "$up/.Lyrics.old"; then
+    if mv "$up/.Lyrics.new" "$app"; then rm -rf "$up/.Lyrics.old"; else rm -rf "$app"; mv "$up/.Lyrics.old" "$app"; fi
+  fi
+fi
+rm -rf "$up/.Lyrics.new"
+for i in 1 2 3 4; do
+  if [ "$quiet" = 1 ]; then open -g "$app" --args --quiet && break; else open "$app" && break; fi
+  sleep 1
+done
+cd /; rm -rf "$(dirname "$0")"
+LYRICS_END
+nohup bash "$d/swap.sh" "$app" $PPID ${showOpen ? 0 : 1} </dev/null >/dev/null 2>&1 &
+echo ok`);
+          if (/^ok/m.test(o)) return "";
+          throw Error(WHY[o.trim()] || "This copy cannot be exchanged from here.");
+        },
+      };
+    })(),
     // a shell made for another system answers questions as data: LyricsHost.ask(what, details) gives a promise.
     // LyricsHost.ops lists the questions it answers itself. The page takes care of all others, the way it does in a browser.
     Host = (h) => {
       let ask = async (op, d) => h.ask(op, d || {}),
         // (a shell that names nothing answers everything, except for what came later)
-        mine = (op) => (h.ops ? h.ops.includes(op) : !/^(give|inbox|files)$/.test(op)),
+        mine = (op) => (h.ops ? h.ops.includes(op) : !/^(give|inbox|files|update)$/.test(op)),
         // (videos in a browser carry more in their names than the song, and a tab in a name would mix up the row)
         tidy = (n) =>
           (n.browser ? tidyVideo(n.title, n.artist) : [n.title, n.artist]).map((x) => String(x || "").replace(/[\t\n\x01]/g, " ")),
@@ -313,6 +422,15 @@ done`,
           return m ? "spotify:track:" + m[1] : "";
         };
       if (mine("files")) api.files = folder;
+      if (h.ops && mine("awake")) api.awake = (on) => ask("awake", { on: !!on });
+      if (mine("update"))
+        api.update = {
+          how: () => ask("update", { do: "how" }),
+          get: (v) => ask("update", { do: "get", v: String(v) }),
+          state: () => ask("update", { do: "state" }),
+          stop: () => ask("update", { do: "stop" }),
+          install: () => ask("update", { do: "install" }),
+        };
       // the page listens by itself: the shell only has to let it hear the computer
       if (!mine("heard")) {
         api.pageSound = WebPlayer.own;

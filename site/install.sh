@@ -47,6 +47,9 @@ main() {
   if [ "$system" = Darwin ]; then mac; else linux; fi
 }
 
+# (so that the app knows where its next version comes from)
+remember() { { mkdir -p "$1" && printf '%s\n' "$repo" > "$1/origin"; } 2>/dev/null || true; }
+
 mac() {
   local to=/Applications
   disk="$work/disk"
@@ -61,6 +64,7 @@ mac() {
   ditto "$disk/Lyrics.app" "$to/.Lyrics.new"
   rm -rf "$to/Lyrics.app"
   mv "$to/.Lyrics.new" "$to/Lyrics.app"
+  remember "$HOME/Library/Application Support/LyricsApp"
   say "Done. Lyrics is in $to"
   open "$to/Lyrics.app"
 }
@@ -76,6 +80,7 @@ linux() {
     *.zst) $up pacman -U --noconfirm "$work/$file" ;;
     *) tar -xzf "$work/$file" -C "$work" && (cd "$work"/Lyrics-*/ && ./install.sh) ;;
   esac
+  remember "${XDG_DATA_HOME:-$HOME/.local/share}/lyrics"
   say "Done. Lyrics is in the menu of your desktop, and the command is: lyrics"
 }
 

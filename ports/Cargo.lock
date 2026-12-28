@@ -1357,6 +1357,7 @@ dependencies = [
  "png",
  "realfft",
  "serde_json",
+ "sha2",
  "tao",
  "tray-icon",
  "wry",

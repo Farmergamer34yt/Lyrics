@@ -1,5 +1,32 @@
 # What is new
 
+## 7.6
+
+**Updates from inside the app**
+- *Settings, About, Update* gets a new version, compares it with its checksum, installs it, and opens Lyrics again. On macOS, Windows and Linux. Settings, mods, songs and scores stay.
+- It shows what is new before you decide, and says in plain words when something goes wrong. The old version stays complete until the new one is in its place.
+- *By themselves* installs new versions while nothing plays and nobody uses the app, wherever no password is needed.
+- The version in the browser says when a newer one is ready. Before, it showed the old one until it was opened twice.
+
+**New and handy**
+- **Find anything:** `Ctrl K`, on a Mac `⌘K`. Settings, pages, games, themes, songs from before, and things to do.
+- **All the words:** `A` opens the whole text on one side. Choose a line to go there, or sing a part again and again.
+- **Everything in one file:** *Settings, Data* saves settings, scores, timings, songs and mods, and brings them back on another computer.
+- **Stop the music** after this song or after a while, in *Settings, Sound*.
+- **The screen stays on** while a song plays, in *Settings, Window*.
+- `F` and `F11` for the full screen.
+
+**Smoother**
+- Every visit to the page *Now playing* left a small drawing loop behind that never ended. After five visits that made about 97,000 drawing steps per second for nothing, until the app was closed. It is gone.
+- The listener also went on working as if that page was still open. It rests again.
+- On a Mac, Spotify and Apple Music now tell Lyrics when something changes. So it asks them less often while the music is paused, while the window is hidden, and once a song is synced.
+- When nothing plays and nobody is there for three minutes, the home screen draws at a third of its speed.
+- Words are fitted into the themes with fewer tries.
+
+**Privacy and what your computer needs**
+- A [privacy statement](docs/PRIVACY.md), also on the website and under *Settings, About*.
+- [What your computer needs](docs/INSTALL.md#what-your-computer-needs), at least and better.
+
 ## 7.5
 
 **Link your players, in every version**

@@ -44,8 +44,12 @@ var Menu = {
         "nav.mn4-nav",
         {},
         Menu.nav,
-        !Browser.own() &&
-          H("div.mn4-foot", {}, H("button", { type: "button", onClick: () => (Menu.close(), setWindow("hide")) }, "Close the show")),
+        H(
+          "div.mn4-foot",
+          {},
+          H("button", { type: "button", onClick: () => Finder.open() }, AppleMusic ? "Find anything (\u2318K)" : "Find anything (Ctrl K)"),
+          !Browser.own() && H("button", { type: "button", onClick: () => (Menu.close(), setWindow("hide")) }, "Close the show"),
+        ),
       ),
       Menu.scroll,
       H("button.mn4-x", {
@@ -57,6 +61,13 @@ var Menu = {
       }),
     );
     document.body.appendChild(Menu.el);
+    Object.keys(Menu.dots).forEach((p) => Menu.dot(p, Menu.dots[p]));
+  },
+  // a small dot next to a page where something new waits
+  dots: {},
+  dot(page, on) {
+    Menu.dots[page] = on;
+    Menu.nav && Menu.nav.forEach((b) => b.classList.toggle("dot76", !!Menu.dots[b.dataset.page]));
   },
   // a mod has added a page, or took one away
   rebuild() {

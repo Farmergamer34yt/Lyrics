@@ -2,7 +2,9 @@
 const NAME = "lyrics-__STAMP__";
 const IN = "lyrics-in"; // packs that somebody has shared with the app, until the page picks them up
 const MORE = __MORE__;
-self.addEventListener("install", (e) => e.waitUntil(caches.open(NAME).then((c) => c.addAll(["./", "index.html", "app.js", "mods.js", "icon-192.png"]).then(() => Promise.all(MORE.map((f) => c.add(f).catch(() => {}))))).then(() => self.skipWaiting())));
+// (asks the website whether a file has changed, and does not take what the browser still has from the version before)
+const fresh = (f) => new Request(f, { cache: "no-cache" });
+self.addEventListener("install", (e) => e.waitUntil(caches.open(NAME).then((c) => c.addAll(["./", "index.html", "app.js", "mods.js", "icon-192.png"].map(fresh)).then(() => Promise.all(MORE.map((f) => c.add(fresh(f)).catch(() => {}))))).then(() => self.skipWaiting())));
 self.addEventListener("activate", (e) => e.waitUntil(caches.keys().then((l) => Promise.all(l.filter((k) => k !== NAME && k !== IN).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
 const keep = async (request) => {
   const c = await caches.open(IN);

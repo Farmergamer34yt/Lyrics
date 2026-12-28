@@ -38,4 +38,5 @@ New here? Begin with [First steps](FIRST-STEPS.md). Looking for one thing? [Ever
 | [How it all fits together](ARCHITECTURE.md) | from a song to a show, part by part |
 | [How it sits on a system](PORTING.md) | the windows for macOS, Windows and Linux |
 | [What is new](../CHANGELOG.md) | |
-| [Safety and privacy](../SECURITY.md) | |
+| [Privacy](PRIVACY.md) | What stays on your device, what is sent, and to whom |
+| [Safety](../SECURITY.md) | How the app protects you, and how to report a problem |

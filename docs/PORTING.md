@@ -30,6 +30,8 @@ Windows and Linux share nearly everything: `ports/shared` has the window, the ke
 | `seen`, `tend` | the window is seen or not; twice a minute a look at the programs behind the web view |
 | `has` | which of the extras work here: symbol, keys, staying on top |
 | `tell` | a message without the window |
+| `kind`, `install` | how this copy was installed, and what puts a newer version in its place |
+| `awake` | keeps the screen on |
 | `stage` | another kind of window, if there is a better one than a web view. Linux has one: `browser.rs` |
 
 `shared/src/stage.rs` is the line between the app and its window: show, hide, place, picture, screens, and what happens in it. `own.rs` is the window with the web view of the system.
@@ -48,7 +50,7 @@ cargo run -p lyrics -- --check
 cargo run -p lyrics -- --try    # opens the window, plays the demo, and measures
 ```
 
-`LYRICS_LOG=1` prints what happens, `LYRICS_DATA` puts settings and mods into another folder, `LYRICS_HOME` takes the page from another folder. On Linux `LYRICS_ENGINE` picks the engine for one start, `LYRICS_BROWSER` is the path of another browser, and `LYRICS_BROWSER_ARGS` are switches for it.
+`LYRICS_FROM=file:///some/folder` takes new versions from a folder with the files of a release, to try the update. `LYRICS_LOG=1` prints what happens, `LYRICS_DATA` puts settings and mods into another folder, `LYRICS_HOME` takes the page from another folder. On Linux `LYRICS_ENGINE` picks the engine for one start, `LYRICS_BROWSER` is the path of another browser, and `LYRICS_BROWSER_ARGS` are switches for it.
 
 ## A window of your own: three answers
 
@@ -124,6 +126,8 @@ For the beat the shell calls `window.__audioIn({ on, bpm, bass, level, beatAge, 
 | `ownLyrics` | `artist`, `track` | lyrics from somewhere else in LRC form, or an empty text |
 | `files` | `do`: `list`, `read`, `write`, `remove`, `reveal`; `path`, `data` (base64) | mods in a folder that people can open. `list` gives `[{ path, size, at }]`. The page checks every path, and the shell has to check it once more |
 | `give` | `name`, `data` (base64) | takes a finished `.lyrpack` file and puts it where people find it, or opens a window for sending things. Gives the name of the place, such as `Downloads` |
+| `awake` | `on` | keeps the screen from going dark while `on` is true. Without it the page asks the browser |
+| `update` | `do`: `how`, `get` (with `v`), `state`, `stop`, `install` | a newer version of the app in place of this one. `how` gives `{ kind, file, can, asks, repo }`: the file in a release that this copy needs, whether it can do it by itself, and whether the system asks for a password. `get` begins to load version `v` and comes back at once, `state` gives `{ step, got, why, line }` with the steps `getting`, `checking`, `ready`, `installing` and `failed`. The shell only takes higher versions, only from the releases of its own project, and only when the checksum is right. `ports/shared/src/update.rs` does all of it, and a port adds how a file is installed |
 | `playSong`, `songLink`, `playlists`, `playlist` | see `Host` in `src/system/system.js` | only useful with one certain player |
 
 The page tells nobody about its window. A shell with a window of its own calls `window.__shell({ full, mini, onTop, autoShow, login, audio, displays, recording, pictures, audioTrouble })` after start and after every change, and the settings show a switch for every one of these that is there. `audioTrouble` is a sentence that says why nothing can be heard. A shell with more than one engine adds `engine: { kind, name, way, used, chip, pick, browser, get }`, and the page about graphics shows it. `window.__power(true)` means the computer is plugged in, `false` that it runs on battery, and the automatic graphics level stays lower then.

@@ -26,6 +26,9 @@ Play a song in any player. Lyrics finds out what is on, looks up the words, list
 | `T` | tap the beat, four times or more |
 | `V` | the next visualizer |
 | `C` | the crowd in front |
+| `A` | all the words on one side, [see below](#all-the-words) |
+| `F` | full screen. `F11` does the same in the app |
+| `Ctrl K`, on a Mac `⌘K` | find anything: a setting, a page, a game, a theme, a song from before, or something to do |
 | `1` to `8` | classic pictures. `0` is Auto |
 | `\` | Auto sync on or off |
 | <code>&#124;</code> | listen to this song again |
@@ -47,6 +50,15 @@ You can also drag a word through the picture, or hold the mouse and let go. Mods
 | the shoulder buttons | other songs, and other pages in the menu |
 
 The names on the screen are the ones of your controller.
+
+## All the words
+
+`A` opens the whole text of the song on the right side. It follows the song, and the line that is sung stands out.
+
+- **Choose a line** to go there.
+- **Sing it again and again:** press the two arrows next to a line. Press them on a later line as well, and everything from the first to the second one is repeated. Press them once more inside of that part, or **Go on with the song**, and it ends. This is good for learning a verse.
+
+`A` or `Esc` closes it.
 
 ## Keys that work everywhere
 

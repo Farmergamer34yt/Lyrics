@@ -56,6 +56,24 @@ var litGlow = (s, E) => {
   let id = s.old && s.k < 0.5 ? s.old : s.now;
   return !!id && !E.landOn && !window.__songOwn && (Styles[id] || {}).tone === "light";
 };
+// A small picture of one sign (a heart, a note, a star) in one color. Dozens of them fly at a time, and drawing a letter means
+// looking up fonts and styles every time, while a picture costs next to nothing.
+var glyphPics = new Map();
+var glyphArt = (sign, color, size) => {
+  let z = Math.max(8, Math.ceil(size / 8) * 8),
+    key = sign + color + z,
+    c = glyphPics.get(key);
+  if (c) return c;
+  glyphPics.size > 160 && glyphPics.clear();
+  c = document.createElement("canvas");
+  c.width = c.height = z * 2;
+  let g = c.getContext("2d");
+  g.fillStyle = color;
+  g.font = `${z}px "Apple Symbols", "Arial Unicode MS", sans-serif`;
+  g.fillText(sign, z - z / 3, z + z / 3);
+  glyphPics.set(key, c);
+  return c;
+};
 var coinArt = (g, x, y, w, s, front) => {
   let el = (dx, dy, a, b) => (g.beginPath(), g.ellipse(x + dx, y + dy, Math.max(0.4, a), b, 0, 0, 6.3));
   g.globalCompositeOperation = "source-over";

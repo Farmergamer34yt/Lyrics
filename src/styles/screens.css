@@ -19,6 +19,8 @@
 .mn4,
 .gen4,
 .hm4-lists,
+.tx76,
+.fd76,
 .tip4 {
   font-family: -apple-system, "SF Pro Text", system-ui, "Segoe UI", sans-serif;
   color: #fff3e2;
@@ -27,6 +29,7 @@
 .bar4 button,
 .mn4 button,
 .hm4-lists button,
+.tx76 button,
 .mn4 select,
 .mn4 input {
   font: inherit;
@@ -34,6 +37,7 @@
 }
 .bar4 button,
 .mn4 button,
+.tx76 button,
 .hm4-lists button {
   background: none;
   border: 0;
@@ -43,6 +47,7 @@
 }
 .bar4 :focus-visible,
 .mn4 :focus-visible,
+.tx76 :focus-visible,
 .hm4-lists :focus-visible {
   outline: 2px solid #ffd23f;
   outline-offset: 3px;
@@ -1747,6 +1752,295 @@ body.menu4 #w :is(.cam, .hm4, .nm4, .tow, .titleseq) {
 }
 .about9 span {
   opacity: 0.7;
+}
+/* find anything */
+.fd76 {
+  position: fixed;
+  inset: 0;
+  z-index: 100025;
+  display: grid;
+  justify-items: center;
+  align-items: start;
+  padding: min(14vh, 120px) 16px 16px;
+  background: rgba(10, 5, 14, 0.62);
+  color: #fff3e2;
+}
+.fd76 > div {
+  width: min(600px, 100%);
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #241a2c;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+}
+.fd76 input {
+  width: 100%;
+  padding: 19px 22px;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 18px;
+}
+.fd76 input::placeholder {
+  color: rgba(255, 243, 226, 0.5);
+}
+.fd76 input::-webkit-search-cancel-button {
+  display: none;
+}
+.fd76 ul {
+  margin: 0;
+  padding: 6px 8px 10px;
+  list-style: none;
+  overflow-y: auto;
+  border-top: 1px solid rgba(255, 243, 226, 0.1);
+}
+.fd76 li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 10px 14px;
+  border-radius: 9px;
+  cursor: pointer;
+}
+.fd76 li.cur {
+  background: #ff4f8b;
+}
+.fd76 li b {
+  font-size: 15px;
+  font-weight: 550;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fd76 li span {
+  flex: none;
+  max-width: 45%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12.5px;
+  color: rgba(255, 243, 226, 0.6);
+}
+.fd76 li.cur span {
+  color: #fff;
+}
+.fd76 li.none {
+  cursor: default;
+  color: rgba(255, 243, 226, 0.6);
+  font-size: 14px;
+}
+.set4.here76 {
+  animation: here76 2.2s ease-out;
+}
+@keyframes here76 {
+  0%,
+  40% {
+    background: rgba(255, 79, 139, 0.32);
+    box-shadow: 0 0 0 10px rgba(255, 79, 139, 0.32);
+    border-radius: 2px;
+  }
+}
+/* all the words of a song, on one side */
+.tx76 {
+  position: fixed;
+  inset: 0 0 0 auto;
+  z-index: 100001;
+  width: min(430px, 100vw);
+  display: flex;
+  flex-direction: column;
+  background: rgba(16, 9, 21, 0.93);
+  color: #fff3e2;
+  transform: translateX(100%);
+  transition: transform 0.24s cubic-bezier(0.2, 0.8, 0.3, 1);
+  cursor: default;
+}
+.tx76.on {
+  transform: none;
+}
+.tx76.off {
+  visibility: hidden;
+}
+.tx76-h {
+  padding: 26px 64px 16px 28px;
+}
+.tx76-h b {
+  display: block;
+  font-size: 19px;
+  font-weight: 650;
+}
+.tx76-h span {
+  display: block;
+  margin-top: 3px;
+  font-size: 13px;
+  color: rgba(255, 243, 226, 0.65);
+}
+.tx76-h span button {
+  color: #fff3e2;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.tx76-x {
+  position: absolute;
+  top: 22px;
+  right: 20px;
+  width: 34px;
+  height: 34px;
+  padding: 10px !important;
+}
+.tx76-x svg {
+  display: block;
+  width: 100%;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  fill: none;
+}
+.tx76-l {
+  position: relative;
+  flex: 1;
+  margin: 0;
+  padding: 4px 16px 45vh;
+  list-style: none;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 243, 226, 0.25) transparent;
+}
+.tx76-l li {
+  display: flex;
+  align-items: flex-start;
+  border-radius: 9px;
+}
+.tx76-l li.in {
+  background: rgba(255, 79, 139, 0.2);
+  border-radius: 0;
+}
+.tx76-l .t {
+  flex: 1;
+  padding: 8px 12px;
+  text-align: left;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: rgba(255, 243, 226, 0.78);
+}
+.tx76-l .was .t {
+  color: rgba(255, 243, 226, 0.45);
+}
+.tx76-l .cur .t {
+  color: #fff;
+  font-weight: 650;
+}
+.tx76-l .r {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  padding: 10px;
+  opacity: 0;
+}
+.tx76-l .r svg {
+  display: block;
+  width: 100%;
+}
+.tx76-l li:hover .r,
+.tx76-l li:focus-within .r,
+.tx76-l .in .r {
+  opacity: 0.75;
+}
+.tx76-l .r:hover,
+.tx76-l .r:focus-visible {
+  opacity: 1;
+}
+.tx76-l button:hover {
+  color: #fff;
+}
+@media (hover: none) {
+  .tx76-l .r {
+    opacity: 0.55;
+  }
+}
+/* a newer version: a dot in the menu, and the card in About that gets it */
+.mn4-nav > button.dot76::after {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-left: 9px;
+  border-radius: 50%;
+  background: #ff4f8b;
+  vertical-align: 0.55em;
+}
+.up76 {
+  margin: 4px 0 14px;
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: rgba(255, 243, 226, 0.08);
+}
+.up76 > b {
+  display: block;
+  font-size: 19px;
+  font-weight: 650;
+}
+.up76 > p {
+  margin: 5px 0 0;
+  max-width: 62ch;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: rgba(255, 243, 226, 0.72);
+}
+.up76 .row4 {
+  margin-top: 14px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.up76 details {
+  margin-top: 14px;
+  font-size: 13.5px;
+}
+.up76 summary {
+  cursor: pointer;
+  font-weight: 550;
+}
+.up76 details h4 {
+  margin: 14px 0 0;
+  font-size: 13.5px;
+  font-weight: 650;
+}
+.up76 details p {
+  margin: 6px 0 0;
+  max-width: 68ch;
+  line-height: 1.45;
+  color: rgba(255, 243, 226, 0.72);
+}
+.bar76 {
+  height: 8px;
+  margin-top: 14px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: rgba(255, 243, 226, 0.14);
+}
+.bar76 i {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: #ff4f8b;
+  transform-origin: left;
+  transition: transform 0.35s linear;
+}
+.bar76.wait i {
+  animation: wait76 1.3s ease-in-out infinite alternate;
+}
+@keyframes wait76 {
+  from {
+    translate: 0;
+  }
+  to {
+    translate: 70%;
+  }
 }
 /* ---------- a controller in the menus: the mark, and the buttons in the corner ---------- */
 .on9.on9.on9 {

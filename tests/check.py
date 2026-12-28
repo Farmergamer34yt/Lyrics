@@ -320,19 +320,222 @@ def versions(play):
     p.close()
 
 
+# a window that can exchange itself, like the ones for Windows and Linux. window.__up says how it goes
+UPDATER = """(() => {
+  const ask = window.LyricsHost.ask, U = (window.__up = { how: { repo: "someone/Lyrics", kind: "setup", file: "Lyrics-Windows-setup.exe", asks: false, can: true }, state: { step: "" }, log: [], body: "" });
+  window.LyricsHost.name = "windows";
+  window.LyricsHost.ops.push("update");
+  window.LyricsHost.ask = async (op, d) => {
+    if (op === "get" && /api.github/.test(d.url)) return JSON.stringify({ tag_name: "v99.1", body: U.body, assets: ["SHA256SUMS.txt", "Lyrics-Windows-setup.exe"].map((name) => ({ name, size: 2e7 })) });
+    if (op !== "update") return ask(op, d);
+    d.do === "state" || d.do === "how" || U.log.push(d.do + (d.v ? " " + d.v : ""));
+    if (d.do === "how") return U.how;
+    if (d.do === "get") U.state = { step: "getting", got: 5e6 };
+    if (d.do === "stop") U.state = { step: "" };
+    if (d.do === "install") { if (U.no) { U.state = U.no; throw Error(U.no.why || "no"); } return ""; }
+    return U.state;
+  };
+})();"""
+
+# the programs of a Mac that an update needs, and one that is called Lyrics and does what the window does: it runs commands
+MAC = {
+    "hdiutil": '[ "$1" = attach ] || exit 0; while [ $# -gt 0 ]; do [ "$1" = -mountpoint ] && d=$2; f=$1; shift; done; tar -xf "$f" -C "$d"',
+    "codesign": '[ -f "$4/Contents/sealed" ]',
+    "ditto": 'cp -R "$1" "$2"',
+    "open": 'echo "$*" >> "$TMPDIR/opened"',
+    "ps": 'echo "$APP/Contents/MacOS/Lyrics"',
+    "stat": 'exec /usr/bin/stat -c %s "$3"',
+}
+
+
+def until_card(p, text, seconds=12):
+    for _ in range(seconds * 10):
+        t = p.do("() => (document.querySelector('.up76') || { innerText: '' }).innerText")
+        if text in t:
+            return t
+        p.wait(0.1)
+    raise AssertionError(f"the card does not say {text!r}, but {t!r}")
+
+
 def updates(play):
-    """a newer version is noticed, and problems can be reported"""
-    p = Page(play)
-    got = p.do("""async () => { const U = window.__in.Updates, l = U.later;
-      const order = l("7.10", "7.9") && l("8", "7.9.9") && !l("7.1", "7.1.0") && !l("7.0", "7.1");
-      if (!U.at) return { order };
-      const f = await U.look(true); window.__menu("Settings"); window.__in.Menu.tab5 = "About"; window.__in.Menu.again();
-      await new Promise((r) => setTimeout(r, 300)); const text = document.querySelector(".mn4-in").innerText; U.report();
-      return { order, v: f.v, text: /Lyrics 99.1 is out/.test(text) && /Report a problem/.test(text), url: window.__opened }; }""")
-    assert got["order"], "versions are compared the wrong way"
-    if len(got) > 1:  # (only when the app was built for a project on GitHub)
-        assert got["v"] == "99.1" and got["text"] and "template=problem.yml" in got["url"], got
+    """a newer version is noticed and installed from inside of the app"""
+    press = "(t) => [...document.querySelectorAll('.up76 button')].find((b) => b.textContent === t).click()"
+    p = Page(play, host=PLAYER % dict(title='""', artist='""', dur=100, lrc='""') + UPDATER)
+    order = p.do("""async () => { const l = window.__in.Updates.later;
+      window.__up.body = "**Better**\\n- One *thing* and [a link](https://example.com)\\n- <b>Two</b>\\n\\n## Which file?\\n- not this";
+      return l("7.10", "7.9") && l("8", "7.9.9") && !l("7.1", "7.1.0") && !l("7.0", "7.1"); }""")
+    assert order, "versions are compared the wrong way"
+    found = p.do("async () => { const U = window.__in.Updates; await U.look(true); U.show(); return [U.found.v, U.found.text.length]; }")
+    assert found == ["99.1", 3], found
+    until_card(p, "Lyrics 99.1 is out")
+    assert p.do("() => !!document.querySelector('.mn4-nav .dot76')"), "no dot in the menu"
+    news = p.do("() => { document.querySelector('.up76 details').open = true; return document.querySelector('.up76').innerText; }")
+    assert "One thing and a link" in news and "<b>Two</b>" in news and "not this" not in news, news
+    p.do(press, "Update")
+    until_card(p, "5.0 of 20 MB")
+    p.do(press, "Stop")
+    until_card(p, "Lyrics 99.1 is out")
+    p.do(press, "Update")
+    p.do("() => { window.__up.no = { step: 'ready' }; window.__up.state = { step: 'ready' }; }")
+    until_card(p, "is ready")  # (as if somebody had closed the question for the password)
+    p.do("() => { window.__up.no = { step: 'failed', why: 'The disk is full', line: true }; }")
+    p.do(press, "Install it")
+    t = until_card(p, "The disk is full")
+    assert "Copy the line" in t, t
+    assert p.do("() => localStorage.getItem('lyr_up')") in (None, "null"), "it thinks that it was updated"
+    p.do("() => { window.__up.no = null; }")
+    p.do(press, "Try again")
+    p.do("() => { window.__up.state = { step: 'ready' }; }")
+    until_card(p, "Installing Lyrics 99.1")
+    log = p.do("() => window.__up.log")
+    assert log == ["get 99.1", "stop", "get 99.1", "install", "install", "get 99.1", "install"], log
+    p.do("() => window.__in.Updates.report()")
+    assert "template=problem.yml" in p.do("() => window.__opened"), "problems cannot be reported"
     p.close()
+    if os.name != "nt":
+        mac_update(play)
+
+
+def mac_update(play):
+    """the same on a Mac, with a real shell and pretend programs. On a real Mac with a finished disk image, with that and its own programs"""
+    import tarfile, tempfile
+
+    top = tempfile.mkdtemp(prefix="lyrics-mac-")
+    app, new, tools = top + "/Apps/Lyrics.app", top + "/new/Lyrics.app", top + "/bin"
+    image = ROOT + "/dist/Lyrics-macOS.dmg"
+    real = sys.platform == "darwin" and os.path.exists(image)
+    os.makedirs(tools)
+    for d in (app, new):
+        os.makedirs(d + "/Contents/MacOS")
+        os.makedirs(d + "/Contents/Resources")
+        open(d + "/Contents/sealed", "w").close()
+    open(app + "/Contents/old", "w").close()
+    for n, text in MAC.items():
+        if real and n not in ("ps", "open"):
+            continue
+        with open(f"{tools}/{n}", "w") as f:
+            f.write("#!/bin/bash\n" + text + "\n")
+        os.chmod(f"{tools}/{n}", 0o755)
+    os.makedirs(top + "/release")
+    if real:
+        shutil.copy(image, top + "/release/")
+    else:
+        with tarfile.open(top + "/release/Lyrics-macOS.dmg", "w") as t:
+            t.add(new, "Lyrics.app")
+    good = hashlib.sha256(open(top + "/release/Lyrics-macOS.dmg", "rb").read()).hexdigest()
+    sums = lambda x: open(top + "/release/SHA256SUMS.txt", "w").write(f"{x}  Lyrics-macOS.dmg\n")
+    env = dict(os.environ, PATH=tools + ":" + os.environ["PATH"], APP=app, TMPDIR=top, HOME=top, LYRICS_FROM="file://" + top + "/release")
+    window = """import json, subprocess, sys
+for l in sys.stdin:
+    r = subprocess.run(["/bin/bash", "-c", json.loads(l)], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
+    print(json.dumps(r.stdout), flush=True)"""
+    w = subprocess.Popen([sys.executable, "-c", window], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, env=env)
+
+    def run(c):
+        if c == "__CLOCK__":
+            return json.dumps({"lat": 0, "on": False, "from": 0, "res": app + "/Contents/Resources", "dir": top, "t": 0})
+        if c.startswith("__"):
+            return ""
+        if "api.github" in c:
+            return json.dumps({"tag_name": "v99.1", "assets": [{"name": n, "size": 1000} for n in ("SHA256SUMS.txt", "Lyrics-macOS.dmg")]})
+        if not re.search("lyrics-update|/origin", c):
+            return ""
+        try:
+            w.stdin.write(json.dumps(c) + "\n")
+            w.stdin.flush()
+            return json.loads(w.stdout.readline() or '""')
+        except (OSError, ValueError):
+            return ""
+
+    host = """window.__LYRICS_TEST = 1; window.webkit = { messageHandlers: { run: { postMessage: (c) => window.__bash(c) }, ui: { postMessage() {} } } };"""
+    os.makedirs(top + "/Library/Application Support/LyricsApp")
+    open(top + "/Library/Application Support/LyricsApp/origin", "w").write("someone/Lyrics\n")
+    press = "(t) => void [...document.querySelectorAll('.up76 button')].find((b) => b.textContent === t).click()"
+    p = Page(play, host=host, shell=run)
+    try:
+        sums("0" * 64)
+        p.do("async () => { const U = window.__in.Updates; await U.look(true); U.show(); }")
+        until_card(p, "Lyrics 99.1 is out")
+        p.do(press, "Update")
+        until_card(p, "not the one that was published")
+        assert os.path.exists(app + "/Contents/old") and w.poll() is None, "a wrong file was installed"
+        sums(good)
+        p.do(press, "Try again")
+        until_card(p, "Installing Lyrics 99.1", 30)
+        w.wait(60)
+        for _ in range(200):
+            if os.path.exists(top + "/opened"):
+                break
+            time.sleep(0.1)
+        time.sleep(0.5)
+        assert os.path.isdir(app + "/Contents/MacOS") and not os.path.exists(app + "/Contents/old"), "the new version is not in its place"
+        assert app in open(top + "/opened").read(), "the new version was not opened"
+        assert sorted(os.listdir(top + "/Apps")) == ["Lyrics.app"] and not os.path.exists(top + "/lyrics-update"), "something was left behind"
+    finally:
+        w.kill()
+        shutil.rmtree(top, ignore_errors=True)
+    p.wrong = [x for x in p.wrong if "__bash" not in x]
+    p.close()
+
+
+# keeps what the app wants to save as a file
+GIVES = """(() => { const ask = window.LyricsHost.ask; window.LyricsHost.ops.push("give");
+  window.LyricsHost.ask = async (op, d) => (op === "give" ? ((window.__given = d), "Downloads") : ask(op, d)); })();"""
+
+
+def handy(play):
+    """find anything, all the words with a part again and again, the evening, and everything in one file"""
+    p = Page(play)
+    rows = "() => [...document.querySelectorAll('.fd76 li b')].map((e) => e.textContent)"
+    p.page.keyboard.press("Control+k")
+    for text, want in (("frame rate", "Frame rate"), ("texting", "Texting"), ("sleep timer", "Stop the music after this song"), ("resolution", "Graphics"), ("cut word", "Cut the words")):
+        p.page.fill(".fd76 input", text)
+        got = p.do(rows)
+        assert want in got[:3], f"{text!r} finds {got}"
+    p.page.fill(".fd76 input", "frame rate")
+    p.page.keyboard.press("Enter")
+    p.wait(0.5)
+    assert p.do("() => [window.__in.Menu.page, window.__in.Menu.tab5, !!document.querySelector('.here76')]") == ["Settings", "Graphics", True], "the setting is not shown"
+    p.page.keyboard.press("Escape")
+    p.go(4)
+    p.page.keyboard.press("a")
+    p.wait(0.6)
+    n = p.do("() => [...document.querySelectorAll('.tx76-l .t')].map((e) => e.textContent)")
+    assert n == [w for w in WORDS if w], n
+    p.do("() => document.querySelectorAll('.tx76-l .r')[1].click()")
+    p.wait(0.3)
+    a, b = p.do("() => [window.__in.WholeText.all[1].t, window.__in.WholeText.all[2].t]")
+    for _ in range(12):
+        p.wait(0.5)
+        t = p.do("() => window.__player_.now()")
+        assert a - 0.6 < t < b + 0.8, f"the line from {a} to {b} is not repeated: {t}"
+    p.page.keyboard.press("a")
+    p.wait(0.4)
+    assert not p.do("() => document.querySelector('.tx76')"), "the words do not close"
+    p.do("() => { const N = window.__in.Nap; N.set(2); N.at = performance.now() + 300; }")
+    p.wait(1)
+    assert not p.do("() => window.__player_.on"), "the music does not stop"
+    p.close()
+
+    host = PLAYER % dict(title='""', artist='""', dur=100, lrc='""') + GIVES
+    p = Page(play, host=host, lyr_accounts='{"spotify":{"token":"not-for-others"}}', lyr_me='"Kim"')
+    p.do("""async () => { const I = window.__in, M = I.Mods, add = async (id, files) => { await M.put(id, files); M.take(id, await M.files(id), {}); M.state(id, { on: 1, mine: 1 }); M.turn(M.find(id), true); };
+      while (!M.ready) await new Promise((r) => setTimeout(r, 50));
+      await add("plain", { "mod.json": '{"name":"Plain"}' }); await add("coded", { "mod.json": '{"name":"Coded"}', "main.js": "window.__ran = 1" });
+      window.dispatchEvent(new CustomEvent("lyrics-set", { detail: { power: 140 } })); await new Promise((r) => setTimeout(r, 200)); await I.Backup.save(); }""")
+    data = p.do("() => window.__given.data")
+    p.close()
+    assert b"not-for-others" not in base64.b64decode(data), "the key of an account is in the file"
+    for trust in (True, False):
+        p = Page(play, host=host)
+        p.do("(b) => { const I = window.__in; I.Packs.open(new Blob([I.Depot.bytes(b)]), 'x.lyrpack'); }", data)
+        p.page.wait_for_selector(".pk7in button")
+        # (the page begins again when everything is in its place)
+        p.do("(i) => { window.__before = 1; setTimeout(() => document.querySelectorAll('.pk7in button')[i].click(), 50); }", 0 if trust else 1)
+        p.page.wait_for_function("() => !window.__before && window.__in && window.__in.Mods.ready && window.__in.Mods.find('coded')", timeout=30000)
+        got = p.do("() => { const M = window.__in.Mods; return [localStorage.lyr_me, JSON.parse(localStorage.hud_stage).power, M.find('plain').on, M.find('coded').on, localStorage.lyr_accounts || null]; }")
+        assert got == ['"Kim"', 140, True, trust, None], got
+        p.close()
 
 
 # a controller as the browser shows it
@@ -685,7 +888,7 @@ def linking(play):
     p.close()
 
 
-CHECKS = [words, menu, controller, games, speed, engine, linking, styles, shows, mods, additions, mistakes, packs, versions, updates]
+CHECKS = [words, menu, controller, games, speed, engine, linking, styles, shows, mods, additions, mistakes, packs, versions, updates, handy]
 
 if __name__ == "__main__":
     wanted = [a for a in sys.argv[1:] if not a.startswith("-")]

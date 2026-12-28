@@ -158,10 +158,11 @@ var Home = {
         H("h2", {}, "No music at hand?"),
         button("Play the demo", () => Demo.start(), !0),
         button("Play the K-pop demo", () => Demo.start("kpop")),
+        Updates.found && button(`Update to Lyrics ${Updates.found.v}`, Updates.show),
+        Updates.fresh && button("Open the newer version", () => location.reload()),
         fillBar("button", "Look through the styles", { type: "button", onClick: () => Menu.open("Styles") }),
         fillBar("button", "Games", { type: "button", onClick: () => Menu.open("Games") }),
         fillBar("button", "Settings", { type: "button", onClick: () => Menu.open("Settings") }),
-        Updates.found && fillBar("button", `Get Lyrics ${Updates.found.v}`, { type: "button", onClick: Updates.open }),
         News.fresh() && fillBar("button", "See what is new", { type: "button", onClick: News.open }),
         H(
           "p.now5",
