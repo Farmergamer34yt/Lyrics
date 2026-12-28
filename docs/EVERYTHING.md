@@ -3702,6 +3702,13 @@ You may change it, give it another name and publish it ([LICENSE](../LICENSE)). 
 
 ## What is new
 
+### Website, December 28, 2026
+
+Only the website has changed. The app is still version 7.8, so nobody has to update.
+
+- Three new videos with sound: how Lyrics works, Hit the beat in 3D, and singing along in Korean.
+- Each of them names a song that is good to try it with.
+
 ### 7.8
 
 **Hit the beat in three dimensions**

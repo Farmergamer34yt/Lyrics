@@ -414,6 +414,9 @@ def show_plan(full, repo, d, public, packages):
         if d["over"]:
             say(f"      These were changed on GitHub after the last time and are replaced by the ones here: {few(d['over'])}")
     say(f"    - The website: {site_of(full)}" if public else "    - No website: for a private project GitHub wants a paid account")
+    if repo and not lacking(full):
+        say(f"    - Version {build.version()} is out already and stays as it is. Only the code and the website change.")
+        return
     say(f"    - The page Releases gets version {build.version()}:")
     for system, mark in SYSTEMS.items():
         files = few(n for n in packages if n.startswith(mark))
@@ -845,7 +848,10 @@ def main():
     release(full, {n: p for n, p in packages.items() if not n.startswith(SYSTEMS["macOS"])})
     for l in left:
         say(f"  One thing is left for you: {l}.")
-    if MAC:
+    if MAC and not lacking(full):
+        step(5, "The version for macOS")
+        say("  It is online already.")
+    elif MAC:
         step(5, "The version for macOS")
         mac_version(full)
         release(full, ready.packages())
