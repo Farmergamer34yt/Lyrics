@@ -60,6 +60,8 @@ pictures/kpop.js
 show/kpop.js
 show/plan.js
 system/sources.js
+system/services.js
+system/accounts.js
 lyrics/finder.js
 app/kit.js
 app/menu.js

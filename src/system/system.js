@@ -80,6 +80,55 @@ var Sys = (() => {
         ).then((o) => (/1743|not authori[sz]ed/i.test(o) ? "no" : o.trim()));
       },
       openApp: (k) => sh(`open -a "${BUNDLE[k][1]}"`),
+      players: async () => [],
+      services: async () => [],
+      // a question with a ticket. Only to Spotify, whatever somebody asks for
+      send(url, o = {}) {
+        let q = (s) => '"' + String(s).replace(/[\\"]/g, "\\$&") + '"',
+          m = String(o.method || "GET"),
+          l = [`url = ${q(url)}`, `request = ${q(m)}`, 'write-out = "\\n%{http_code}"'];
+        o.token && l.push(`header = ${q("Authorization: Bearer " + o.token)}`);
+        o.json && l.push('header = "Content-Type: application/json"', `data = ${q(o.json)}`);
+        o.form && l.push(`data = ${q(o.form)}`);
+        m === "GET" || o.json || o.form || l.push('header = "Content-Length: 0"');
+        if (
+          !/^https:\/\/(accounts|api)\.spotify\.com\/[^\s]*$/.test(url) ||
+          !/^(GET|POST|PUT)$/.test(m) ||
+          l.some((x) => /[\r\n\0]/.test(x))
+        )
+          return Promise.reject(Error("not allowed"));
+        return sh(`curl -s --max-time 9 -K - <<'LYRICS_END'\n${l.join("\n")}\nLYRICS_END`).then((t) => {
+          let m = /^([\s\S]*)\n(\d{3})\s*$/.exec(t) || [0, "", 0];
+          return { text: m[1], status: +m[2], wait: 0 };
+        });
+      },
+      // the way back after signing in on a page of the browser: answers one address on this computer, for ten minutes at most
+      door(what) {
+        let turn = Date.now(),
+          t = "${TMPDIR:-/tmp}/lyrics-door",
+          page =
+            "<!doctype html><meta charset=utf-8><title>Lyrics</title><body style='margin:0;min-height:100vh;display:grid;place-content:center;background:#17131f;color:#fff;font:600 28px system-ui;text-align:center'>Done. You can close this page and go back to Lyrics.",
+          head = (s, n) =>
+            `HTTP/1.1 ${s}\\r\\nContent-Type: text/html; charset=utf-8\\r\\nContent-Length: ${n}\\r\\nCache-Control: no-store\\r\\nReferrer-Policy: no-referrer\\r\\nConnection: close\\r\\n\\r\\n`;
+        if (what === "close") return sh(`echo ${turn} > "${t}.turn"`);
+        return sh(
+          `t="${t}"; echo ${turn} > "$t.turn"; mine() { [ "$(cat "$t.turn" 2>/dev/null)" = ${turn} ] && [ $SECONDS -lt 600 ]; }
+while mine; do
+  rm -rf "$t.${turn}"; mkdir -m 700 "$t.${turn}" || exit; f="$t.${turn}"; mkfifo "$f/in"; : > "$f/out"
+  nc -l 127.0.0.1 8943 <>"$f/in" >"$f/out" 2>/dev/null & p=$!
+  while mine && kill -0 $p 2>/dev/null && ! grep -q . "$f/out"; do sleep 0.2; done
+  l=$(head -1 "$f/out" | tr -d '\r'); q=
+  case "$l" in
+    "GET /callback?"*) q=\${l#GET /callback?}; q=\${q%% *}; printf '${head("200 OK", page.length)}' > "$f/r"; printf %s ${quote(page)} >> "$f/r";;
+    *) printf '${head("404 Not Found", 0)}' > "$f/r";;
+  esac
+  [ -n "$l" ] && { cat "$f/r" > "$f/in" & w=$!; sleep 0.7; kill $w 2>/dev/null; }
+  kill $p 2>/dev/null; wait $p 2>/dev/null; rm -rf "$f"
+  [ -n "$q" ] && { printf %s "$q"; exit; }
+  [ -n "$l" ] || sleep 0.3
+done`,
+        ).then((o) => (o ? o : Promise.reject(Error("nobody came back"))));
+      },
       playlists: () =>
         sh(`pgrep -x Music >/dev/null && ${js('JSON.stringify(Application("Music").userPlaylists.name())')} 2>/dev/null`).then((o) =>
           JSON.parse(o || "[]"),
@@ -188,11 +237,20 @@ var Sys = (() => {
       let ask = async (op, d) => h.ask(op, d || {}),
         // (a shell that names nothing answers everything, except for what came later)
         mine = (op) => (h.ops ? h.ops.includes(op) : !/^(give|inbox|files)$/.test(op)),
+        // (videos in a browser carry more in their names than the song, and a tab in a name would mix up the row)
+        tidy = (n) =>
+          (n.browser ? tidyVideo(n.title, n.artist) : [n.title, n.artist]).map((x) => String(x || "").replace(/[\t\n\x01]/g, " ")),
+        link = "",
         all = {
           now: () =>
-            ask("now").then((n) =>
-              n ? [n.state, n.title, n.artist, n.cover || "", n.pos, n.dur].join("\t") + "\x01" + (n.app || "app") : "\x01",
-            ),
+            ask("now", Links.wish()).then((n) => {
+              link = (n && n.link) || "";
+              Sys.from = n ? { name: n.name || "", browser: !!n.browser } : null;
+              return n ? [n.state, ...tidy(n), n.cover || "", n.pos, n.dur].join("\t") + "\x01" + (n.app || "app") : "\x01";
+            }),
+          players: () => ask("players"),
+          services: () => ask("services"),
+          door: (what) => ask("door", { do: what }).then(text),
           player: (e, app) => ask("player", Object.assign({ app }, e)),
           get: (url, args = {}, wait = 9) =>
             ask("get", {
@@ -247,6 +305,13 @@ var Sys = (() => {
           can: Object.assign({ sound: 1, apps: 0, tabs: 0, window: mine("window") ? 1 : 0, own: 0, follow: 1 }, h.can),
         };
       Object.keys(all).forEach((k) => (api[k] = mine(k) ? all[k] : WebPlayer[k]));
+      api.send = WebPlayer.send;
+      // (some players say where their song lives on the web)
+      if (mine("now") && !mine("songLink"))
+        api.songLink = async () => {
+          let m = /^https:\/\/open\.spotify\.com\/(?:intl-[a-z-]+\/)?track\/([A-Za-z0-9]+)/.exec(link);
+          return m ? "spotify:track:" + m[1] : "";
+        };
       if (mine("files")) api.files = folder;
       // the page listens by itself: the shell only has to let it hear the computer
       if (!mine("heard")) {

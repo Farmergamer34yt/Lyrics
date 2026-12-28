@@ -87,6 +87,9 @@ jobs:
           xcrun lipo /tmp/lyrics/Lyrics.app/Contents/MacOS/Lyrics -verify_arch arm64 x86_64
           test -f /tmp/lyrics/Lyrics.app/Contents/Resources/web/app.js
           hdiutil detach /tmp/lyrics
+      - name: The line for the terminal
+        continue-on-error: true
+        run: LYRICS_FROM="file://$PWD/dist" bash site/install.sh
       - uses: actions/upload-artifact@v7
         with:
           name: macos
@@ -106,12 +109,79 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends gcc-mingw-w64-x86-64 nsis
           rustup target add x86_64-pc-windows-gnu
-      - run: python3 ports/windows/package.py
+      - run: python3 ports/windows/package.py --keep
       - uses: actions/upload-artifact@v7
         with:
           name: windows
           path: dist/Lyrics-*
           if-no-files-found: error
+      - uses: actions/upload-artifact@v7
+        if: vars.SIGN_ACCOUNT != ''
+        with:
+          name: app-windows
+          path: dist/app-windows
+          retention-days: 3
+
+  # Only for projects with a certificate at Microsoft, see docs/PUBLISHING.md ("python3 publish.py --sign" fills everything in).
+  # First the program is signed, then the installer is packed once more around it, and then that is signed, too
+  sign-windows:
+    name: Sign for Windows
+    needs: windows
+    if: vars.SIGN_ACCOUNT != ''
+    runs-on: windows-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: app-windows
+          path: app/Lyrics
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - uses: azure/artifact-signing-action@v2
+        with:
+          endpoint: ${{ vars.SIGN_ENDPOINT }}
+          signing-account-name: ${{ vars.SIGN_ACCOUNT }}
+          certificate-profile-name: ${{ vars.SIGN_PROFILE }}
+          files-folder: ${{ github.workspace }}\app\Lyrics
+          files-folder-filter: exe,dll
+          file-digest: SHA256
+          timestamp-rfc3161: http://timestamp.acs.microsoft.com
+          timestamp-digest: SHA256
+      - name: Pack it again
+        run: |
+          choco install nsis -y --no-progress
+          python ports/windows/package.py --from app/Lyrics
+      - uses: azure/artifact-signing-action@v2
+        with:
+          endpoint: ${{ vars.SIGN_ENDPOINT }}
+          signing-account-name: ${{ vars.SIGN_ACCOUNT }}
+          certificate-profile-name: ${{ vars.SIGN_PROFILE }}
+          files-folder: ${{ github.workspace }}\dist
+          files-folder-filter: exe
+          file-digest: SHA256
+          timestamp-rfc3161: http://timestamp.acs.microsoft.com
+          timestamp-digest: SHA256
+      - name: Is the signature good?
+        shell: pwsh
+        run: |
+          foreach ($f in 'app\Lyrics\Lyrics.exe', 'dist\Lyrics-Windows-setup.exe') {
+            $s = Get-AuthenticodeSignature $f
+            Write-Host "$f  $($s.Status)  $($s.SignerCertificate.Subject)"
+            if ($s.Status -ne 'Valid') { throw "$f is not signed" }
+          }
+      - uses: actions/upload-artifact@v7
+        with:
+          name: windows
+          path: dist/Lyrics-*
+          if-no-files-found: error
+          overwrite: true
 
   linux:
     name: Build for Linux (${{ matrix.chip }})
@@ -149,10 +219,15 @@ jobs:
 
   try-windows:
     name: Try it on Windows
-    needs: windows
+    needs: [windows, sign-windows]
+    # (when signing has failed, there still is the version without a signature)
+    if: ${{ !cancelled() && needs.windows.result == 'success' }}
     runs-on: windows-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
+      - uses: actions/checkout@v7
+        with:
+          path: code
       - uses: actions/download-artifact@v8
         with:
           name: windows
@@ -166,6 +241,38 @@ jobs:
           foreach ($line in 'Page: +complete', 'Auto sync: +works', 'Band: +works') {
             if (-not (Select-String -Path check.txt -Pattern $line -Quiet)) { throw "This is missing: $line" }
           }
+      # the real window plays the demo for ten seconds and says how it went. (These machines have no graphics card, so the number
+      # of pictures says little. That the page is there, answers quickly and gets the sound as data says a lot)
+      - name: Play the demo in the real window
+        continue-on-error: true
+        timeout-minutes: 3
+        shell: pwsh
+        env:
+          LYRICS_LOG: "1"
+        run: |
+          $app = "$env:LOCALAPPDATA\Programs\Lyrics\Lyrics.exe"
+          $p = Start-Process $app -ArgumentList '--try' -RedirectStandardOutput try.txt -RedirectStandardError try.log -Wait -PassThru
+          Get-Content 'try.txt', 'try.log' -ErrorAction SilentlyContinue
+          '### The real window on Windows', '```', (Get-Content try.txt), '```' | Out-File -Append -Encoding utf8 $env:GITHUB_STEP_SUMMARY
+          if ($p.ExitCode -ne 0) { throw 'It did not go well' }
+      - name: The line for the terminal
+        continue-on-error: true
+        timeout-minutes: 3
+        shell: powershell
+        env:
+          LYRICS_QUIET: "1"
+        run: |
+          $env:LYRICS_FROM = (Get-Location).Path
+          Get-ChildItem Lyrics-* | ForEach-Object { "$((Get-FileHash $_).Hash.ToLower())  $($_.Name)" } | Set-Content -Encoding ascii SHA256SUMS.txt
+          Get-Content -Raw code\site\install.ps1 | Invoke-Expression
+      - name: The package for the Microsoft Store
+        continue-on-error: true
+        timeout-minutes: 4
+        shell: pwsh
+        run: |
+          python code\ports\windows\store.py Lyrics-Windows-portable.zip --try
+          Get-AppxPackage Lyrics.Trial | Format-List Name, Version, Status
+          Get-AppxPackage Lyrics.Trial | Remove-AppxPackage
       # a picture of the window, to look at. A machine without a screen of its own may not be able to do it, and that is fine
       - name: Open the window
         continue-on-error: true
@@ -195,6 +302,31 @@ jobs:
           Start-Sleep 10
           if (Test-Path "$env:LOCALAPPDATA\Programs\Lyrics\Lyrics.exe") { throw 'It is still there' }
 
+  # Only when the app has a name in the Microsoft Store, see docs/PUBLISHING.md. The file waits on the page of this run
+  store:
+    name: Package for the Microsoft Store
+    needs: try-windows
+    if: vars.STORE_NAME != ''
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: windows
+      - run: python ports/windows/store.py Lyrics-Windows-portable.zip
+        env:
+          STORE_NAME: ${{ vars.STORE_NAME }}
+          STORE_PUBLISHER: ${{ vars.STORE_PUBLISHER }}
+          STORE_SELLER: ${{ vars.STORE_SELLER }}
+          STORE_TITLE: ${{ vars.STORE_TITLE }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: microsoft-store
+          path: dist/Lyrics-Windows-store.msix
+          if-no-files-found: error
+          retention-days: 90
+
   try-linux:
     name: Try it on ${{ matrix.system }}
     needs: linux
@@ -208,6 +340,9 @@ jobs:
     continue-on-error: ${{ endsWith(matrix.system, 'latest') }}
     timeout-minutes: 15
     steps:
+      - uses: actions/checkout@v7
+        with:
+          path: code
       - uses: actions/download-artifact@v8
         with:
           name: linux-x86_64
@@ -222,6 +357,13 @@ jobs:
           else export DEBIAN_FRONTEND=noninteractive; apt-get update; apt-get install -y ./Lyrics-Linux-x86_64.deb xvfb xauth dbus; fi
           dbus-run-session -- xvfb-run -a lyrics --check | tee check.txt
           for line in 'Page: +complete' 'Auto sync: +works' 'Band: +works'; do grep -Eq "$line" check.txt; done
+      - name: The line for the terminal
+        continue-on-error: true
+        shell: bash
+        run: |
+          command -v curl || apt-get install -y curl
+          sha256sum Lyrics-* > SHA256SUMS.txt
+          LYRICS_FROM="file://$PWD" bash code/site/install.sh
 
   publish:
     name: Put it online

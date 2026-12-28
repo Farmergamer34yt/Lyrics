@@ -393,6 +393,8 @@ Menu.pages.Songs = () => {
 window.__LYRICS_TEST &&
   (window.__in = {
     Mods,
+    Accounts,
+    Links,
     Packs,
     Editor,
     Maker,

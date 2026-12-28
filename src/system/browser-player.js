@@ -614,6 +614,24 @@ var WebPlayer = (() => {
         clearTimeout(t);
       }
     },
+    // a question with a ticket in it, or with something to hand over
+    send: async (url, o = {}) => {
+      let c = new AbortController(),
+        t = setTimeout(() => c.abort(), 9000),
+        h = {};
+      o.token && (h.Authorization = "Bearer " + o.token);
+      o.json && (h["Content-Type"] = "application/json");
+      o.form && (h["Content-Type"] = "application/x-www-form-urlencoded");
+      try {
+        let r = await fetch(url, { method: o.method || "GET", headers: h, body: o.json || o.form || undefined, signal: c.signal });
+        return { status: r.status, text: await r.text(), wait: +r.headers.get("retry-after") || 0 };
+      } finally {
+        clearTimeout(t);
+      }
+    },
+    door: async () => "",
+    players: async () => [],
+    services: async () => [],
     open: async (url) => (/^https?:\/\//.test(url || "") && window.open(url, "_blank", "noopener"), ""),
     search: async (t, a) => api.open("https://open.spotify.com/search/" + encodeURIComponent(t + " " + a)),
     allow: async () => "",
@@ -626,7 +644,7 @@ var WebPlayer = (() => {
     playSong: async (t, a) => {
       let i = list.findIndex((s) => s.t === t && s.a === a);
       i >= 0 && start(i);
-      return "";
+      return i >= 0 ? "ok" : "";
     },
     playLink: async (uri) => api.open(String(uri).replace(/^spotify:(\w+):(\w+)$/, "https://open.spotify.com/$1/$2")),
     songLink: async () => "",

@@ -124,6 +124,8 @@ The computer: players, sound, files, storage.
 | `system.js` | Everything that talks to the computer goes through here: what is playing, play and pause, files, window, translation |
 | `offsets.js` | How early or late the words come, per song |
 | `sources.js` | Where the music comes from: players on this computer, players in the browser, the demo |
+| `services.js` | The music services: what they are called, where their web players are, and which of them are linked |
+| `accounts.js` | Accounts that say what plays on another device: Spotify, Last.fm, ListenBrainz |
 
 ### `src/sync/`
 

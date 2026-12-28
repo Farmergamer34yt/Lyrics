@@ -120,6 +120,15 @@ figcaption { margin-top: .6rem; color: var(--soft); font-size: 1rem; line-height
 .files dd { margin: 0; }
 .files dd > a { display: inline-block; margin-right: 1.2rem; font-weight: 800; font-size: 1.15rem; }
 .files dd p { margin: .2rem 0 0; color: var(--soft); }
+.lines { margin: 1rem 0 2.6rem; }
+.files h3 { margin: 0 0 .4rem; font-size: 1.6rem; }
+.lines > p { max-width: 44rem; }
+.lines dl { margin: 1.2rem 0 0; border: 0; display: grid; grid-template-columns: auto 1fr; gap: .8rem 1.4rem; align-items: center; }
+.lines dt { font-size: 1.15rem; font-weight: 750; }
+.lines dd { display: flex; gap: .7rem; align-items: center; min-width: 0; }
+.lines code { flex: 0 1 auto; padding: .55rem .9rem; border-radius: 4px; background: #17131f; color: #fff; overflow-x: auto; white-space: nowrap; }
+.lines .copy { position: static; opacity: 1; flex: none; background: var(--ink); color: var(--paper); font-size: 1rem; padding: .4rem .9rem; }
+@media (max-width: 720px) { .lines dl { grid-template-columns: minmax(0, 1fr); gap: .3rem; } .lines dd { margin-bottom: .8rem; } }
 
 .all { columns: 3 17rem; column-gap: 3rem; margin-top: 1.5rem; }
 .all > div { break-inside: avoid; margin-bottom: 1.8rem; }

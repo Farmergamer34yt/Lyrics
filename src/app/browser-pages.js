@@ -28,11 +28,13 @@ var Browser = {
     try {
       await Browser.own().open(kind);
       Menu.isOpen && Menu.close();
-      Browser.ask(true);
+      // (an account that is linked says by itself which song it is)
+      Browser.known() || Browser.ask(true);
     } catch (e) {
       toast(e.message);
     }
   },
+  known: () => ModShelf.players.some((p) => p.state && p.state.on),
   row: (name, text, ...b) =>
     H("div.pl4", {}, H("div.ic", {}, name[0]), H("div", {}, H("b", {}, name), H("span", {}, text)), H("div.row4", {}, b)),
   canTab: () => !!(navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia),
@@ -149,17 +151,12 @@ var Browser = {
       !l.t && (say.textContent = heard ? "" : l.kind === "tab" ? "No sound yet. Play something in the tab you shared." : "No sound yet.");
     }, 120);
   },
-  page() {
+  // files, any tab, the room: three ways in that need no service
+  rows() {
     let o = Browser.own(),
       l = o.list(),
       L = o.live();
     return [
-      H("h1", {}, "Your music"),
-      H(
-        "p",
-        {},
-        "Play your own files here, or let the app listen to whatever plays on this computer. Nothing is recorded and nothing leaves this computer.",
-      ),
       Browser.row(
         "Song files",
         l.length ? `${l.length} in the list` : "MP3, M4A, FLAC, OGG or WAV. You can also drop them anywhere in this window.",
@@ -172,8 +169,10 @@ var Browser = {
               ? L.t
                 ? "Listening to " + L.t
                 : "Listening"
-              : "Spotify, YouTube Music, SoundCloud or any other site. Switch on the sound in the window that opens.",
-            L && L.kind === "tab" ? button("Stop", () => (o.stop(), Menu.again())) : button("Listen to a tab", () => Browser.listen("tab")),
+              : "Any site that plays music. Switch on the sound in the window that opens.",
+            L && L.kind === "tab"
+              ? button("Stop", () => (o.stop(), Menu.again()))
+              : button("Listen to a tab", () => ((ServiceCard.tab = ""), Browser.listen("tab"))),
           )
         : Browser.row("Another tab", "This browser cannot share the sound of a tab. Chrome and Edge on a computer can."),
       Browser.row(
@@ -191,6 +190,12 @@ var Browser = {
           { style: { margin: "14px 0" } },
           button("Tell it what is playing", () => (Menu.close(), Browser.ask(true)), true),
         ),
+    ];
+  },
+  songs() {
+    let o = Browser.own(),
+      l = o.list();
+    return [
       l.length > 0 && [
         H("h2", {}, "The list"),
         H(
@@ -198,7 +203,7 @@ var Browser = {
           { style: { gridTemplateColumns: "repeat(auto-fill, minmax(250px, 1fr))" } },
           l.map((s, i) =>
             H(
-              "li" + (i === o.at() && !L ? ".cur" : ""),
+              "li" + (i === o.at() && !o.live() ? ".cur" : ""),
               {},
               H(
                 "button",
@@ -214,7 +219,7 @@ var Browser = {
       H(
         "p",
         {},
-        "Words come from LRCLIB, an open library. A .lrc file with the same name as the song is used first. Auto sync then listens and puts every line in its place.",
+        "Words come from LRCLIB, an open library. A .lrc file with the same name as the song is used first. Auto sync then listens and puts every line in its place. Nothing is recorded and nothing you play leaves this computer.",
       ),
     ];
   },
@@ -242,43 +247,30 @@ var Browser = {
         )
       : null;
   },
-  followPage: () => [
-    H("h1", {}, "Players"),
-    H(
-      "p",
-      {},
-      "Lyrics follows whatever this computer plays, in any app or browser. You stay signed in where you already are, so it never needs a password.",
-    ),
-    H(
-      "div.pl4",
-      {},
-      H("div.ic", {}, "L"),
-      H(
-        "div",
-        {},
-        H("b", {}, nowInfo() ? nowInfo().meta.track : "Nothing is playing"),
-        H("span" + (nowInfo() ? ".ok" : ""), {}, nowInfo() ? nowInfo().meta.artist : "Press play in any app."),
+  followHome: () => {
+    let l = Object.keys(Links.all()),
+      show = l.concat(["spotify", "music", "ytmusic"].filter((k) => !l.includes(k))).slice(0, 3);
+    return [
+      H("h2", {}, "Where do you listen?"),
+      show.map((k) =>
+        H(
+          "div.hm4-p",
+          {},
+          H("div", {}, H("b", {}, Services[k].n), H("span", {}, Links.is(k) ? "Linked. Press play." : ServiceCard.say(k)[0])),
+          Links.is(k) ? button("Open", () => Links.open(k)) : button("Link", () => Menu.open("Players"), !l.length),
+        ),
       ),
-      H("div"),
-    ),
-    Browser.listening(),
-    pastRow(12).length > 0 && [
-      H("h2", {}, "Shown before"),
-      H("ul.lst4", { style: { gridTemplateColumns: "repeat(auto-fill, minmax(250px, 1fr))" } }, pastRow(12)),
-    ],
-  ],
-  followHome: () => [
-    H("h2", {}, "Where do you listen?"),
-    H("div.hm4-p", {}, H("div", {}, H("b", {}, "Any app"), H("span", {}, "Press play and the words appear here"))),
-    Sys.pageSound &&
-      !Sys.pageSound.live() &&
-      H(
-        "div.hm4-p",
-        {},
-        H("div", {}, H("b", {}, "Listening is off"), H("span", {}, "Beats, the band and Auto sync need it")),
-        button("Listen", () => Sys.pageSound.open("tab").catch((e) => toast(e.message)), true),
-      ),
-  ],
+      H("p.now5", {}, "Any other player works, too. ", H("button", { type: "button", onClick: () => Menu.open("Players") }, "All players")),
+      Sys.pageSound &&
+        !Sys.pageSound.live() &&
+        H(
+          "div.hm4-p",
+          {},
+          H("div", {}, H("b", {}, "Listening is off"), H("span", {}, "Beats, the band and Auto sync need it")),
+          button("Listen", () => Sys.pageSound.open("tab").catch((e) => toast(e.message)), true),
+        ),
+    ];
+  },
   home: () => [
     H("h2", {}, "Where is your music?"),
     H(
@@ -291,8 +283,8 @@ var Browser = {
       H(
         "div.hm4-p",
         {},
-        H("div", {}, H("b", {}, "Another tab"), H("span", {}, "Spotify, YouTube Music and more")),
-        button("Listen", () => Browser.listen("tab")),
+        H("div", {}, H("b", {}, "Another tab"), H("span", {}, "Spotify, Apple Music, YouTube Music and more")),
+        button("Link", () => Menu.open("Players")),
       ),
     H(
       "div.hm4-p",
@@ -327,7 +319,7 @@ var Browser = {
     window.addEventListener("players", () => {
       let L = Browser.own().live(),
         t = L ? L.t : "";
-      was && L && !t && Browser.ask(true);
+      was && L && !t && !Browser.known() && Browser.ask(true);
       was = t;
     });
     Sys.sound5 = () =>

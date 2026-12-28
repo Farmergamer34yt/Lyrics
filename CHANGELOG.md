@@ -1,5 +1,34 @@
 # What is new
 
+## 7.5
+
+**Link your players, in every version**
+- *Menu, Players* is the same page on macOS, Windows, Linux and in the browser now. Spotify, Apple Music, YouTube Music, YouTube, TIDAL, Deezer, Amazon Music, SoundCloud, Qobuz, Pandora and Bandcamp each have their own row with a button that opens and links them.
+- Linked players come first when several play at once. *Only linked ones* leaves videos and games alone.
+- **Music on another device.** A Spotify account follows and controls your phone, your TV or a speaker, and brings your playlists along. Last.fm and ListenBrainz tell which song plays. They work in every version, and no password ever goes to Lyrics.
+- Pause, play and the next song show up at once on Windows and Linux, not only in the next second.
+- [Link your players](docs/PLAYERS.md) explains it step by step.
+
+**Windows, rebuilt**
+- Apple Music for Windows works. It was not recognized before, and because it writes artist and album into one field, its songs never got their words.
+- The window is quiet when it is small in the task bar or hidden: it stops drawing and gives memory back. Before, it went on drawing at full speed.
+- Windows no longer slows the show down while you work in another window.
+- The sound reaches the page as data. Before, the page had to read a new little program about thirty times a second.
+- Players tell Lyrics when something changes, so it no longer asks for every title and cover all over again.
+- The graphics driver gets the pictures ready while nothing plays, and keeps them for the next start.
+- Covers show up in the bar and in the list of the last songs.
+
+**Safe downloads**
+- One line for the terminal installs the newest version on a Mac, on Windows and on Linux, checks it against its checksum, and does not lead to a warning. It is on the website and in the README.
+- `python3 publish.py --sign` prepares downloads without any warning: a certificate from Apple, the Microsoft Store, or a signature for Windows.
+- [Why macOS and Windows warn](docs/INSTALL.md#why-macos-and-windows-warn), and how to be sure about a file.
+
+**For testers:** `lyrics --try` opens the window, plays the demo, and says how fast this computer draws.
+
+**Fixed**
+- Names of videos in a browser lose *(Official Video)* and the like, so that their words are found.
+- *Play again* also works for songs that did not come from Spotify.
+
 ## 7.4
 
 **The project on GitHub**

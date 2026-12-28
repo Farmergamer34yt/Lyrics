@@ -4,6 +4,9 @@
     dist/Lyrics-Windows-portable.zip   the same without installing: unpack it anywhere and start Lyrics.exe
 
 What it needs is in docs/INSTALL.md.
+
+    --keep           also leaves the app as a folder: dist/app-windows
+    --from FOLDER    packs an app that is finished, for example one that was signed in between
 """
 import glob, os, shutil, subprocess, sys, zipfile
 
@@ -21,16 +24,16 @@ def nsis():
     return shutil.which("makensis") or next((p for p in places if os.path.isfile(p)), None)
 
 
-def ready():
+def ready(packs_only=False):
     windows = os.name == "nt"
-    if not shutil.which(GCC):
+    if not packs_only and not shutil.which(GCC):
         sys.exit(
             "The C compiler MinGW-w64 is needed.\n  "
             + ("winget install BrechtSanders.WinLibs.POSIX.UCRT   (then open a new window)" if windows else "sudo apt install gcc-mingw-w64-x86-64 nsis")
         )
     if not nsis():
         sys.exit("NSIS makes the installer, and it is missing.\n  " + ("winget install NSIS.NSIS" if windows else "sudo apt install nsis"))
-    if shutil.which("rustup") and TARGET not in subprocess.run(["rustup", "target", "list", "--installed"], capture_output=True, text=True).stdout:
+    if not packs_only and shutil.which("rustup") and TARGET not in subprocess.run(["rustup", "target", "list", "--installed"], capture_output=True, text=True).stdout:
         # (a compiler that knows Windows without being asked, like one from another source, is fine as well)
         root = subprocess.run(["rustc", "--print", "sysroot"], cwd=common.PORTS, capture_output=True, text=True).stdout.strip()
         if not os.path.isdir(os.path.join(root, "lib", "rustlib", TARGET, "lib")):
@@ -51,11 +54,19 @@ def stage(folder):
 
 
 def main():
-    ready()
-    common.page()
+    given = os.path.abspath(sys.argv[sys.argv.index("--from") + 1]) if "--from" in sys.argv else ""
+    ready(packs_only=bool(given))
     os.makedirs(common.DIST, exist_ok=True)
     work = common.fresh(os.path.join(common.DIST, "work-windows"))
-    files = stage(os.path.join(work, "Lyrics"))
+    if given:
+        files = shutil.copytree(given, os.path.join(work, "Lyrics"))
+    else:
+        common.page()
+        files = stage(os.path.join(work, "Lyrics"))
+    if "--keep" in sys.argv:
+        keep = os.path.join(common.DIST, "app-windows")
+        shutil.rmtree(keep, ignore_errors=True)
+        shutil.copytree(files, keep)
     zipped = os.path.join(common.DIST, "Lyrics-Windows-portable.zip")
     with zipfile.ZipFile(zipped, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
         for n in common.build.files_in(files):

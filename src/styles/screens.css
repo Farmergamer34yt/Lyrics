@@ -636,6 +636,73 @@ body.menu4 .bar4 {
   color: rgba(255, 243, 226, 0.7);
   display: block;
 }
+.pl4 .ic.linked9 {
+  background: #7df0b0;
+}
+.pl4 > .row4 {
+  justify-content: flex-end;
+}
+.pl4.now9 {
+  padding: 14px 16px;
+  margin: 18px 0 8px;
+  border-radius: 14px;
+  background: rgba(255, 243, 226, 0.09);
+  grid-template-columns: 58px 1fr auto;
+}
+.pl4.now9 .cov4 {
+  width: 58px;
+  height: 58px;
+  border-radius: 9px;
+  object-fit: cover;
+}
+.pl4.now9 b {
+  font-size: 19px;
+}
+/* the steps to link an account */
+.how9 {
+  grid-column: 1 / -1;
+  padding: 6px 0 10px 62px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.how9 p {
+  margin: 0 0 10px;
+}
+.how9 ol {
+  margin: 0 0 10px;
+  padding-left: 20px;
+}
+.how9 li {
+  margin: 0 0 12px;
+}
+.how9 li .row4,
+.how9 p .row4 {
+  margin-top: 8px;
+}
+.how9 code {
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.35);
+  user-select: all;
+  overflow-wrap: anywhere;
+}
+.how9 input {
+  flex: 1 1 220px;
+  max-width: 380px;
+}
+@media (max-width: 620px) {
+  .pl4 {
+    grid-template-columns: 46px 1fr;
+  }
+  .pl4 > .row4,
+  .pl4 > div:last-child:empty {
+    grid-column: 2;
+    justify-content: flex-start;
+  }
+  .how9 {
+    padding-left: 0;
+  }
+}
 .pl4 .ok {
   color: #7df0b0;
 }

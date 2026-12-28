@@ -22,6 +22,8 @@ VIAddVersionKey "FileDescription" "Installs Lyrics"
 VIAddVersionKey "FileVersion" "${VERSION}"
 VIAddVersionKey "ProductVersion" "${VERSION}"
 VIAddVersionKey "LegalCopyright" "MIT License"
+VIAddVersionKey "CompanyName" "The Lyrics authors"
+VIAddVersionKey "OriginalFilename" "Lyrics-Windows-setup.exe"
 
 !define MUI_ICON "lyrics.ico"
 !define MUI_UNICON "lyrics.ico"

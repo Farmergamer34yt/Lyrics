@@ -65,6 +65,15 @@
   const here = $(".list [aria-current]");
   here && wide.matches && here.offsetTop > innerHeight * 0.6 && ($(".list").scrollTop = here.offsetTop - innerHeight * 0.4);
 
+  // ----- the lines for the terminal
+  $$(".lines .copy").forEach((b) => {
+    b.onclick = () =>
+      navigator.clipboard.writeText(b.previousElementSibling.textContent).then(
+        () => ((b.textContent = "Copied"), setTimeout(() => (b.textContent = "Copy"), 1500)),
+        () => getSelection().selectAllChildren(b.previousElementSibling),
+      );
+  });
+
   // ----- copy buttons
   $$(".code").forEach((c) => {
     if (!navigator.clipboard) return;

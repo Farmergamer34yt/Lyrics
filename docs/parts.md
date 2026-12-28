@@ -14,7 +14,7 @@ The list is taken from the source by `tools/names.py`.
 | `menu.js` | The menu and its rows | `Menu`, `OPTION_NAMES`, `settingRow`, `segments`, `dropdown`, `PrefRow`, `SliderRow` |
 | `tongue.js` | The app in another language: exchanges the texts of menus and games, never the words of a song | `Tongue` |
 | `gallery.js` | Page: Styles | `smallHead`, `wordTile`, `lookCss`, `modsHere`, `galleryItem`, `liveScene`, `sceneTile`, `sceneName`, `niceName` |
-| `players.js` | Page: Players | `playerState`, `linkButton`, `webState`, `pastRow` |
+| `players.js` | Page: Players | `playerState`, `linkButton`, `webState`, `pastRow`, `ServiceCard`, `AccountCard` |
 | `help.js` | Page: Help | `HelpTabs`, `tabRow` |
 | `bar.js` | The bar at the bottom | `Bar` |
 | `generator-card.js` | The card that says what is being made while a song starts | `GeneratorCard` |

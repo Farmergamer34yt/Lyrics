@@ -26,6 +26,14 @@ var Home = {
     ["nebula", "scifi", "zoomin"],
   ],
   i: 0,
+  // the first time on this computer, or with a new version: see bake in pictures/draw.js. Gives the time of the next step
+  bake(gen, now) {
+    let what = VERSION + " " + Gfx.chip();
+    if (Home.baked || !gen.bake || !Gfx.v.pic || document.hidden || Store("lyr_baked") === what) return now + 6e4;
+    if (gen.bake(Object.keys(Styles))) return now + 250;
+    ((Home.baked = !0), Store("lyr_baked", what));
+    return now + 6e4;
+  },
   tick() {
     let L = window.__lyr,
       root = document.querySelector("#w .ls"),
@@ -36,7 +44,14 @@ var Home = {
       Home.at = 0;
       Home.lists.classList.toggle("on", idle);
       idle
-        ? (Home.draw(), Browser.own() || Browser.follow() || ["spotify", "music"].forEach((k) => Apps.check(k)))
+        ? (Home.draw(),
+          Browser.own() ||
+            (Browser.follow()
+              ? Links.look().then(
+                  () => Home.on && Home.draw(),
+                  () => {},
+                )
+              : ["spotify", "music"].forEach((k) => Apps.check(k))))
         : (Home.cam && (Home.cam.classList.add("bye"), setTimeout((c) => c.remove(), 700, Home.cam), (Home.cam = null)),
           L && (L.idleStyle = null));
     }

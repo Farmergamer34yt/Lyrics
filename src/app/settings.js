@@ -382,6 +382,16 @@ var SettingsTabs = {
 var News = {
   list: [
     [
+      "Link your players",
+      "Spotify, Apple Music, YouTube Music and eight more, the same way on every system. With an account also on your phone or TV.",
+      "Players",
+    ],
+    ["Quiet when nobody looks", "On Windows a window that is hidden or small in the task bar stops drawing, and gives memory back."],
+    [
+      "Install it with one line",
+      "A line for the terminal gets the newest version, checks it and installs it, without a warning from the system.",
+    ],
+    [
       "Linux on the graphics card",
       "The show draws on the card, on Wayland and with NVIDIA too, and uses Chromium or another browser when one is installed.",
     ],

@@ -6,7 +6,7 @@ Play a song in any player. Lyrics finds out what is on, looks up the words, list
 
 ## The first song
 
-1. Only on a Mac: open **Menu**, **Players** once and press **Link** for the apps and the browser you use. On Windows and Linux there is nothing to link.
+1. Open **Menu**, **Players** once and press **Link** next to the service you use. [Link your players](PLAYERS.md) has the details for every system.
 2. Start a song. After a few seconds the title appears, and then the first line.
 3. Move the mouse: a bar with the controls comes up at the bottom. **Menu** has everything else.
 4. Let it play to the end. The first time, Lyrics listens to all of it and learns when each word is sung. The next time every word sits exactly.
@@ -86,6 +86,7 @@ lyrics --playpause  --next  --previous
 lyrics --snapshot          save a picture of the show
 lyrics --page Games        open a page of the menu
 lyrics --check             look for players, sound and graphics, and say what was found
+lyrics --try               play the demo for some seconds, and say how fast this computer draws
 lyrics --engine browser    what draws the show on Linux: auto, browser or own
 lyrics --quit
 lyrics song.lyrpack        add a song or a mod
@@ -116,7 +117,7 @@ The same song always gets the same show. **Surprise me** makes another one.
 | Games | [six games](GAMES.md) made from the song that plays |
 | Songs | [your own songs and notes](SHARING.md), and files from friends |
 | Mods | [changes to the app](MODDING.md), made by others or by you |
-| Players | what plays, and the last songs |
+| Players | link Spotify, Apple Music and others, choose which ones count, and the last songs |
 | Settings | [everything that can be changed](SETTINGS.md). The field at the top finds any setting |
 | Help | keys and answers |
 

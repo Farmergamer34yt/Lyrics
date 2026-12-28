@@ -119,6 +119,7 @@ var Gfx = (() => {
       api.scale = Math.min(v.res, Math.max(api.Q.res[0], api.scale));
       ((api.pace = 1), (paceAt = 0), (before = null), ease());
       api.rev = (api.rev || 0) + 1;
+      document.documentElement.dataset.gfx = level;
       let c = document.documentElement.classList;
       KEYS.forEach((k, i) => {
         for (let q = 0; q < 6; q++) c.toggle("g5-" + k + q, row[i] === q);

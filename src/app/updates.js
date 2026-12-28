@@ -17,7 +17,7 @@ var Updates = (() => {
       at,
       site: at && (name === owner + ".github.io" ? `https://${name}/` : `https://${owner}.github.io/${name}/`),
       // the version in the browser is always the newest one, and a build of your own is your own business
-      can: !!at && Sys.name !== "web",
+      can: !!at && Sys.name !== "web" && !Sys.can.store,
       on: () => Store("lyr_look") !== !1,
       found: null,
       later,
@@ -40,6 +40,8 @@ var Updates = (() => {
         me.found = was.v && later(was.v, VERSION) ? { v: was.v, url: `${at}/releases/latest` } : null;
         return me.found;
       },
+      // what installs the newest version, see site/install.sh and install.ps1
+      line: () => (Sys.name === "windows" ? `irm ${me.site}install.ps1 | iex` : `curl -fsSL ${me.site}install.sh | bash`),
       open: () => Sys.open(me.found ? me.found.url : at + "/releases"),
       report: () =>
         Sys.open(
@@ -52,7 +54,27 @@ var Updates = (() => {
       row: () =>
         me.can && [
           H("h2", {}, "New versions"),
-          me.found && settingRow(`Lyrics ${me.found.v} is out`, "Your settings, mods and scores stay.", button("Get it", me.open, !0)),
+          me.found &&
+            settingRow(
+              `Lyrics ${me.found.v} is out`,
+              Sys.name === "windows"
+                ? "The quickest way: copy the line, open Terminal, paste it and press Enter. Your settings, mods and scores stay."
+                : "The quickest way: copy the line, open the Terminal, paste it and press Enter. Your settings, mods and scores stay.",
+              H(
+                "div.row4",
+                {},
+                button(
+                  "Copy the line",
+                  () =>
+                    Sys.copy(me.line()).then(
+                      () => toast("Copied"),
+                      () => toast(me.line()),
+                    ),
+                  !0,
+                ),
+                button("Open the page", me.open),
+              ),
+            ),
           settingRow(
             "Look for new versions",
             "Asks GitHub once a day. Nothing is installed by itself.",

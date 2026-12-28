@@ -140,7 +140,7 @@ When one system fails, the others get their files all the same. **Re-run failed 
 
 1. Change what you want. `python3 build.py --serve` shows it.
 2. Write what is new into `CHANGELOG.md`, under a heading with the new number.
-3. Put the same number into the file `VERSION`, for example `7.5`.
+3. Put the same number into the file `VERSION`, for example `7.6`.
 4. Type `python3 publish.py` once more. In GitHub Desktop: **Commit to main**, then **Push origin**.
 
 A number without a release makes a release. Everybody who has the app sees that there is a new version. Without a new number, everything is tried and the website is brought up to date, and nothing else.
@@ -154,15 +154,32 @@ When something was changed on the website of GitHub in the meantime, `publish.py
 3. **Discussions**: Settings, General, Features. A good place for mods that people have made.
 4. **Protect the main branch**: Settings, Rules, when more people work on it.
 
-## Without the warnings of macOS and Windows
+## Downloads without a warning
 
-The app is built without a certificate, so macOS and Windows ask once whether you trust it. [Install](INSTALL.md) tells people where to click. A certificate takes the question away.
+macOS and Windows warn about a file from a browser when its maker is new to them. That has nothing to do with GitHub, and no setting there takes it away. This table says what does:
 
-**macOS** needs a membership in the [Apple Developer Program](https://developer.apple.com/programs/), which costs money every year.
+| | macOS | Windows | Costs | Work for you |
+|---|---|---|---|---|
+| [The lines for the terminal](INSTALL.md#with-one-line) | no warning | no warning | nothing | none: they are on the website and in the README already |
+| [Microsoft Store](#windows-the-microsoft-store) | | no warning | nothing for one person | an evening, and a review by Microsoft |
+| [Certificate from Apple](#macos-a-certificate-from-apple) | no warning | | 99 dollars a year | an hour |
+| [Azure Artifact Signing](#windows-a-signature-for-the-files-on-github) | | your name instead of *Unknown publisher*. The blue window goes away when enough people have installed it | about 10 dollars a month | an evening |
 
-1. Create a *Developer ID Application* certificate, and export it from Keychain Access as a `.p12` file.
-2. Open **Settings**, **Secrets and variables**, **Actions** of your project.
-3. Press **New repository secret** and add these, one after the other:
+Linux does not warn.
+
+`python3 publish.py --sign` shows what is filled in already, asks for the values below, and hands them to GitHub. Secret ones go straight from you to the tool of GitHub. After that every release is signed by itself, and nothing else has to be changed. Never put any of these values into a file of the project.
+
+### macOS: a certificate from Apple
+
+1. Join the [Apple Developer Program](https://developer.apple.com/programs/enroll/). Apple looks at it for a day or two.
+2. Open **Xcode**, **Settings**, **Accounts**. Add your Apple account, choose your team, then **Manage Certificates**, **+**, **Developer ID Application**.
+3. Open **Keychain Access**, **My Certificates**. Right-click *Developer ID Application*, **Export**, and give the file a password.
+4. On [account.apple.com](https://account.apple.com) open **Sign-In and Security**, **App-Specific Passwords**, and make one.
+5. Start `python3 publish.py --sign`, choose **1**, and answer the questions.
+
+GitHub then signs the app and lets Apple check it before every release.
+
+*By hand:* Settings, Secrets and variables, Actions, **New repository secret**:
 
 | Secret | What goes in |
 |---|---|
@@ -171,11 +188,53 @@ The app is built without a certificate, so macOS and Windows ask once whether yo
 | `APPLE_SIGN_IDENTITY` | the name of the certificate, `Developer ID Application: Your Name (ABCDE12345)` |
 | `APPLE_ID` | the address of your Apple account |
 | `APPLE_TEAM_ID` | the ten letters and numbers of your team |
-| `APPLE_APP_PASSWORD` | an [app-specific password](https://support.apple.com/102654), not the one of your account |
+| `APPLE_APP_PASSWORD` | the app-specific password, not the one of your account |
 
-The next release is signed and checked by Apple. Nothing else has to be changed. These values are only in the settings of GitHub. Never put them into a file.
+### Windows: the Microsoft Store
 
-**Windows** stops asking by itself when enough people have installed a file. For a signature from the start, look at [Azure Trusted Signing](https://learn.microsoft.com/azure/trusted-signing/) or, for open projects, at [SignPath](https://signpath.org).
+The Store signs every app by itself, so people who get Lyrics there never see a warning. The version there also brings itself up to date.
+
+1. Sign up as a developer on [storedeveloper.microsoft.com](https://storedeveloper.microsoft.com). For one person it is free.
+2. In the [Partner Center](https://partner.microsoft.com/dashboard), **Apps and games**, **New product**, **MSIX or PWA app**, reserve a name. *Lyrics* alone is probably taken, so think of one of your own.
+3. Open **Product management**, **Product identity**. The first three values below are there.
+4. Start `python3 publish.py --sign`, choose **2**, and paste them.
+5. Make a release. The page of the run (**Actions**, **Release**) has a file `microsoft-store` at the bottom. Unpack it: inside is `Lyrics-Windows-store.msix`.
+6. In the Partner Center press **Start submission**, upload that file under **Packages**, and fill in the rest: text, pictures (`docs/pictures`), age rating. When it asks why the app needs *runFullTrust*, write that it is a desktop app that reads the media controls and the sound of Windows.
+7. For every new version, upload the new file in the same place.
+
+*By hand:* Settings, Secrets and variables, Actions, **Variables**, **New repository variable**:
+
+| Variable | What goes in |
+|---|---|
+| `STORE_NAME` | Package/Identity/Name |
+| `STORE_PUBLISHER` | Package/Identity/Publisher, begins with `CN=` |
+| `STORE_SELLER` | Package/Properties/PublisherDisplayName |
+| `STORE_TITLE` | the name that you have reserved |
+
+### Windows: a signature for the files on GitHub
+
+Microsoft signs files for people in the USA and Canada, and for companies in more countries. Before you pay: the signature shows your name right away, but the blue window only goes away when enough people have installed a file with it.
+
+1. Make an account on [portal.azure.com](https://portal.azure.com) with a paid subscription. Your legal name and address have to stand in its billing account.
+2. Search for **Artifact Signing Accounts**, press **Create**, and choose the plan *Basic*.
+3. In the new account, **Access control (IAM)**, give yourself the role *Artifact Signing Identity Verifier*. Then **Identity validations**, **New**, **Public**, and follow the check of your ID.
+4. **Certificate profiles**, **Create**, **Public Trust**, with the validated name.
+5. Search for **App registrations**, **New registration**, any name. In it, **Certificates & secrets**, **Federated credentials**, **Add**, **GitHub Actions**: your name, the name of the project, *Branch*, `main`. So GitHub needs no password.
+6. Back in the signing account, **Access control (IAM)**, give this app the role *Artifact Signing Certificate Profile Signer*.
+7. Start `python3 publish.py --sign`, choose **3**, and paste the values.
+
+*By hand,* in the same place:
+
+| Variable | What goes in |
+|---|---|
+| `AZURE_TENANT_ID` | Directory (tenant) ID, from the page of the app registration |
+| `AZURE_CLIENT_ID` | Application (client) ID, from the same page |
+| `AZURE_SUBSCRIPTION_ID` | the ID of your subscription |
+| `SIGN_ENDPOINT` | the account URI, for example `https://eus.codesigning.azure.net/` |
+| `SIGN_ACCOUNT` | the name of the signing account |
+| `SIGN_PROFILE` | the name of the certificate profile |
+
+Projects with a free license can also ask [SignPath](https://signpath.org) for a signature that costs nothing. They look at every project by hand, and prefer those that many people use already.
 
 ## Nothing private
 

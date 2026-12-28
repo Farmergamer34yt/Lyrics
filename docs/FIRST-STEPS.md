@@ -6,6 +6,8 @@ From nothing to your first game, step by step. It takes about ten minutes.
 
 ## 1. Install Lyrics
 
+The quickest way is [one line for the terminal](INSTALL.md#with-one-line). With a file it goes like this:
+
 1. Open the page **Releases** of this project. It is on the right side of the front page.
 2. Take the file for your computer: `Lyrics-macOS.dmg`, `Lyrics-Windows-setup.exe`, or one of the files with `Linux` in the name.
 3. Open it and follow what it says. [Install](INSTALL.md) has every step for every system.
@@ -20,9 +22,11 @@ On Linux, also install Chromium, Chrome, Brave, Edge or Vivaldi if none of them 
 
 ## 3. Play a song of your own
 
-1. Start a song in the player you always use: Spotify, Apple Music, a tab in the browser.
-2. **Only on a Mac:** open **Menu**, **Players**, and press **Link** next to that player. macOS asks once whether Lyrics may read it. Press **OK**.
+1. Open **Menu**, **Players**, and press **Link** next to the service you always use: Spotify, Apple Music, YouTube Music or another one. On a Mac, macOS asks once whether Lyrics may read it. Press **OK**.
+2. Start a song there.
 3. Go back to Lyrics. The title appears after a few seconds, then the first line.
+
+Music on your phone or TV? [An account](PLAYERS.md#music-on-another-device) tells Lyrics about it.
 
 Nothing happens? [This page](TROUBLESHOOTING.md#nothing-happens-when-a-song-plays) has the answer for every system.
 

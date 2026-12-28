@@ -1,20 +1,25 @@
 //! Everything around the window on Windows.
-use crate::{players::Controls, sound};
+use crate::{apps, players::Controls, sound, store};
 use lyrics_shared::tao::window::Window;
-use lyrics_shared::wry::{self, Result as Wry, WebView, WebViewBuilder, WebViewBuilderExtWindows, WebViewExtWindows};
-use lyrics_shared::{log, Can, Platform, Players, Sink};
+use lyrics_shared::wry::{self, MemoryUsageLevel, Result as Wry, WebView, WebViewBuilder, WebViewBuilderExtWindows, WebViewExtWindows};
+use lyrics_shared::{log, Can, Extra, Platform, Players, Sink};
 use std::path::{Path, PathBuf};
-use std::sync::Arc;
+use std::sync::{Arc, Mutex};
 use webview2_com::CapturePreviewCompletedHandler;
-use webview2_com::Microsoft::Web::WebView2::Win32::COREWEBVIEW2_CAPTURE_PREVIEW_IMAGE_FORMAT_PNG;
-use windows::core::{w, HSTRING, PCWSTR};
-use windows::Win32::Foundation::ERROR_SUCCESS;
+use webview2_com::Microsoft::Web::WebView2::Win32::{ICoreWebView2Environment8, COREWEBVIEW2_CAPTURE_PREVIEW_IMAGE_FORMAT_PNG};
+use windows::core::{w, Interface, HSTRING, PCWSTR};
+use windows::Win32::Foundation::{CloseHandle, ERROR_SUCCESS, HANDLE};
 use windows::Win32::Graphics::Dxgi::{CreateDXGIFactory1, IDXGIFactory1, DXGI_ADAPTER_FLAG_SOFTWARE};
 use windows::Win32::Graphics::Gdi::{EnumDisplaySettingsW, DEVMODEW, ENUM_CURRENT_SETTINGS};
 use windows::Win32::System::Com::{STGM_CREATE, STGM_READWRITE};
 use windows::Win32::System::Console::{AttachConsole, ATTACH_PARENT_PROCESS};
 use windows::Win32::System::Power::{GetSystemPowerStatus, SYSTEM_POWER_STATUS};
 use windows::Win32::System::Registry::{RegDeleteKeyValueW, RegGetValueW, RegSetKeyValueW, HKEY_CURRENT_USER, REG_SZ, RRF_RT_REG_SZ};
+use windows::Win32::System::Threading::{
+    GetCurrentProcess, OpenProcess, ProcessPowerThrottling, SetProcessInformation, PROCESS_POWER_THROTTLING_CURRENT_VERSION,
+    PROCESS_POWER_THROTTLING_EXECUTION_SPEED, PROCESS_POWER_THROTTLING_IGNORE_TIMER_RESOLUTION, PROCESS_POWER_THROTTLING_STATE,
+    PROCESS_SET_INFORMATION,
+};
 use windows::Win32::UI::Shell::{SHCreateStreamOnFileEx, ShellExecuteW};
 use windows::Win32::UI::WindowsAndMessaging::{MessageBoxW, IDOK, MB_ICONERROR, MB_OK, MB_OKCANCEL, SW_SHOWNORMAL};
 
@@ -23,11 +28,13 @@ const RUN: PCWSTR = w!(r"Software\Microsoft\Windows\CurrentVersion\Run");
 #[derive(Default)]
 pub struct Windows {
     speakers: Arc<sound::Speakers>,
+    /// the programs behind the web view that were told to run at full speed
+    awake: Mutex<Vec<u32>>,
 }
 
 /// Things that have to be decided before the window opens.
 pub fn prepare() {
-    let talks = std::env::args().any(|a| matches!(a.as_str(), "--help" | "--version" | "--check" | "--quit"));
+    let talks = std::env::args().any(|a| matches!(a.as_str(), "--help" | "--version" | "--check" | "--try" | "--quit"));
     if talks {
         // a program with a window has no console of its own, so it writes into the one it was started from
         // SAFETY: a plain call
@@ -35,6 +42,8 @@ pub fn prepare() {
             let _ = AttachConsole(ATTACH_PARENT_PROCESS);
         }
     }
+    // SAFETY: a name for this program that is always valid
+    speed(unsafe { GetCurrentProcess() }, true);
     if wry::webview_version().is_err() && !talks {
         Windows::default().tell(
             "Lyrics needs one more thing",
@@ -45,12 +54,33 @@ pub fn prepare() {
     }
 }
 
-fn shell(what: &str, args: &str) {
+/// Windows runs programs slower that are not in front, to save power: a show on the second screen would begin to stutter as
+/// soon as somebody works on the first one. `full`: this one keeps its speed. Otherwise Windows decides, as always.
+fn speed(p: HANDLE, full: bool) {
+    let all = PROCESS_POWER_THROTTLING_EXECUTION_SPEED | PROCESS_POWER_THROTTLING_IGNORE_TIMER_RESOLUTION;
+    // SAFETY: the struct lives until the call is over. Windows 10 does not know the second part, so it gets the first one alone
+    unsafe {
+        for mask in [all, PROCESS_POWER_THROTTLING_EXECUTION_SPEED] {
+            let s = PROCESS_POWER_THROTTLING_STATE {
+                Version: PROCESS_POWER_THROTTLING_CURRENT_VERSION,
+                ControlMask: if full { mask } else { 0 },
+                StateMask: 0,
+            };
+            if SetProcessInformation(p, ProcessPowerThrottling, &raw const s as *const _, size_of_val(&s) as u32).is_ok() {
+                return;
+            }
+        }
+    }
+}
+
+fn shell(what: &str, args: &str) -> bool {
     // SAFETY: the texts live until the call is over
     let r = unsafe { ShellExecuteW(None, w!("open"), &HSTRING::from(what), &HSTRING::from(args), None, SW_SHOWNORMAL) };
     if r.0 as isize <= 32 {
         log(&format!("{what} could not be opened"));
+        return false;
     }
+    true
 }
 
 impl Platform for Windows {
@@ -72,16 +102,28 @@ impl Platform for Windows {
     fn reveal(&self, file: &Path) {
         shell("explorer.exe", &format!("/select,\"{}\"", file.display()));
     }
+    fn installed(&self) -> Vec<&'static str> {
+        apps::installed()
+    }
+    fn start(&self, service: &str) -> bool {
+        apps::door(service).is_some_and(|d| shell(&d, ""))
+    }
     fn power(&self) -> bool {
         let mut s = SYSTEM_POWER_STATUS::default();
         // SAFETY: only fills in the struct
         unsafe { GetSystemPowerStatus(&mut s).is_err() || s.ACLineStatus != 0 }
     }
     fn login(&self) -> bool {
+        if store::is() {
+            return store::login();
+        }
         // SAFETY: only asks if the value is there
         unsafe { RegGetValueW(HKEY_CURRENT_USER, RUN, w!("Lyrics"), RRF_RT_REG_SZ, None, None, None) == ERROR_SUCCESS }
     }
     fn set_login(&self, on: bool) -> Result<(), String> {
+        if store::is() {
+            return store::set_login(on);
+        }
         // SAFETY: the texts live until the calls are over, and the size counts the zero at the end
         let r = unsafe {
             if on {
@@ -102,13 +144,54 @@ impl Platform for Windows {
             // and keep it running while something else is in front. The keys for music belong to the players, not to the show:
             // without that part the show would turn up in the list of players itself. CalculateNativeWinOcclusion slows a window
             // down that Windows takes for hidden, also when it is not.)
+            // The caches keep what the graphics driver has made of the pictures: there are over a hundred, more than usually fit.
             // force_high_performance_gpu: a computer with two graphics chips would use the small one
             .with_additional_browser_args(
                 "--disable-features=msWebOOUI,msPdfOOUI,msSmartScreenProtection,HardwareMediaKeyHandling,CalculateNativeWinOcclusion \
                  --autoplay-policy=no-user-gesture-required --disable-backgrounding-occluded-windows \
-                 --force_high_performance_gpu --enable-gpu-rasterization",
+                 --disable-renderer-backgrounding --disable-background-timer-throttling \
+                 --force_high_performance_gpu --enable-gpu-rasterization \
+                 --gpu-program-cache-size-kb=65536 --gpu-disk-cache-size-kb=131072",
             )
             .build(w)
+    }
+    fn post(&self, v: &WebView, json: &str) -> bool {
+        // SAFETY: called on the thread of the window, and the text lives until the call is over
+        unsafe { v.webview().PostWebMessageAsJson(&HSTRING::from(json)).is_ok() }
+    }
+    /// A window that nobody sees does not draw, and it gives memory back.
+    fn seen(&self, v: &WebView, on: bool) {
+        // SAFETY: called on the thread of the window
+        let r = unsafe { v.controller().SetIsVisible(on) };
+        if let Err(e) = r {
+            log(&format!("seen: {e}"));
+        }
+        let _ = v.set_memory_usage_level(if on { MemoryUsageLevel::Normal } else { MemoryUsageLevel::Low });
+    }
+    fn tend(&self, v: &WebView) {
+        let full = self.power();
+        // SAFETY: called on the thread of the window; every handle is closed again
+        unsafe {
+            speed(GetCurrentProcess(), full);
+            let Ok(l) = v.environment().cast::<ICoreWebView2Environment8>().and_then(|e| e.GetProcessInfos()) else { return };
+            let mut n = 0;
+            let _ = l.Count(&mut n);
+            let mut now = vec![];
+            for i in 0..n {
+                let mut id = 0;
+                if l.GetValueAtIndex(i).and_then(|p| p.ProcessId(&mut id)).is_ok() && id > 0 {
+                    now.push(id as u32);
+                }
+            }
+            let mut awake = self.awake.lock().unwrap();
+            for id in now.iter().filter(|id| awake.contains(id) != full) {
+                if let Ok(h) = OpenProcess(PROCESS_SET_INFORMATION, false, *id) {
+                    speed(h, full);
+                    let _ = CloseHandle(h);
+                }
+            }
+            *awake = if full { now } else { vec![] };
+        }
     }
     fn picture(&self, v: &WebView, to: PathBuf, done: lyrics_shared::stage::Done) {
         // SAFETY: called on the thread of the window, as WebView2 wants it
@@ -130,6 +213,12 @@ impl Platform for Windows {
     }
     fn has(&self, _: Can) -> bool {
         true
+    }
+    fn quiet(&self) -> bool {
+        store::by_itself()
+    }
+    fn extra(&self, _: &Path) -> Extra {
+        Extra { store: store::is(), ..Extra::default() }
     }
     fn graphics(&self) -> lyrics_shared::serde_json::Value {
         let mut cards = Vec::new();

@@ -8,7 +8,7 @@ import json, os, sys
 
 from playwright.sync_api import sync_playwright
 
-from check import ROOT, Page
+from check import PC, ROOT, Page
 
 FOLDER = os.path.join(ROOT, "docs", "pictures")
 SIZE = (1280, 720)
@@ -159,7 +159,17 @@ def maker(play):
     save(p, "maker")
 
 
-ALL = [show, theme, together, ride, cut, song, mods, styles, home, beat, maker, menu_page("menu", "Now playing"), menu_page("games", "Games"), menu_page("graphics", "Settings", "Graphics")]
+def players(play):
+    """the page Players the way it looks on Windows and Linux"""
+    p = Page(play, host=PC, size=SIZE, lyr_seen=json.dumps(open(os.path.join(ROOT, "VERSION")).read().strip()), lyr_hint6="1", lyr_slow="99999999", lyr_gfx=json.dumps(dict(t=dict(name="test", hz=60), a="ultra")), lyr_linked=json.dumps(dict(spotify="app", ytmusic="web")))
+    p.do("() => __pc.players.push({ app: 'spotify', name: 'Spotify', browser: false, playing: true, title: 'Paper Lanterns', artist: 'The Testers' }, { app: 'chrome', name: 'Chrome', browser: true, playing: false, title: '', artist: '' })")
+    p.wait(3)
+    p.do("() => window.__menu('Players')")
+    p.wait(1.5)
+    save(p, "players")
+
+
+ALL = [show, theme, together, ride, cut, song, mods, styles, home, beat, maker, players, menu_page("menu", "Now playing"), menu_page("games", "Games"), menu_page("graphics", "Settings", "Graphics")]
 if __name__ == "__main__":
     os.makedirs(FOLDER, exist_ok=True)
     want = sys.argv[1:]

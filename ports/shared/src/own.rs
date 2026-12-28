@@ -15,6 +15,8 @@ pub struct Own {
     window: Window,
     view: WebView,
     _context: WebContext,
+    /// what the web view was told last: does anybody see it?
+    seen: Option<bool>,
 }
 
 pub fn is_web(u: &str) -> bool {
@@ -76,7 +78,10 @@ impl Own {
             .map_err(|e| format!("The window could not be opened: {e}"))?;
         let mut context = WebContext::new(Some(page.data.join("Web")));
         let view = p.view(builder(page, &mut context), &window).map_err(|e| format!("The page could not be opened: {e}"))?;
-        Ok(Own { p, window, view, _context: context })
+        let mut me = Own { p, window, view, _context: context, seen: None };
+        // (started by the system, it may wait for music for hours before anybody sees it)
+        me.look();
+        Ok(me)
     }
 
     /// The place from the last time, if there still is a screen.
@@ -98,9 +103,29 @@ impl Stage for Own {
         }
     }
 
+    fn news(&self, json: &str) {
+        // (nobody looks at the bars of a window that is not there)
+        if self.seen != Some(false) && !self.p.post(&self.view, json) {
+            self.js(&format!("window.__audioIn&&window.__audioIn({json})"));
+        }
+    }
+
+    fn tend(&self) {
+        self.p.tend(&self.view);
+    }
+
+    fn look(&mut self) {
+        let seen = self.window.is_visible() && !self.window.is_minimized();
+        if self.seen != Some(seen) {
+            self.seen = Some(seen);
+            self.p.seen(&self.view, seen);
+        }
+    }
+
     fn show(&mut self, want: &Want) {
         let w = &self.window;
         w.set_visible(true);
+        w.set_minimized(false);
         if want.mode == Mode::Full {
             let to = want.display.as_ref().and_then(|n| w.available_monitors().find(|m| m.name().as_ref() == Some(n)));
             w.set_decorations(true);
@@ -133,10 +158,12 @@ impl Stage for Own {
         w.set_focus();
         let _ = self.view.focus();
         self.p.shown();
+        self.look();
     }
 
     fn hide(&mut self) {
         self.window.set_visible(false);
+        self.look();
     }
 
     fn place(&self) -> Option<[f64; 4]> {

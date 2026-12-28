@@ -14,6 +14,7 @@ All guides in one file, to read from the start to the end, to print, or to searc
 **Use**
 
 - [The show](#the-show)
+- [Link your players](#link-your-players)
 - [Every setting](#every-setting)
 - [Games](#games)
 - [Songs and mods for others: .lyrpack](#songs-and-mods-for-others-lyrpack)
@@ -47,6 +48,8 @@ From nothing to your first game, step by step. It takes about ten minutes.
 
 ### 1. Install Lyrics
 
+The quickest way is [one line for the terminal](#with-one-line). With a file it goes like this:
+
 1. Open the page **Releases** of this project. It is on the right side of the front page.
 2. Take the file for your computer: `Lyrics-macOS.dmg`, `Lyrics-Windows-setup.exe`, or one of the files with `Linux` in the name.
 3. Open it and follow what it says. [Install](#install-lyrics) has every step for every system.
@@ -61,9 +64,11 @@ On Linux, also install Chromium, Chrome, Brave, Edge or Vivaldi if none of them 
 
 ### 3. Play a song of your own
 
-1. Start a song in the player you always use: Spotify, Apple Music, a tab in the browser.
-2. **Only on a Mac:** open **Menu**, **Players**, and press **Link** next to that player. macOS asks once whether Lyrics may read it. Press **OK**.
+1. Open **Menu**, **Players**, and press **Link** next to the service you always use: Spotify, Apple Music, YouTube Music or another one. On a Mac, macOS asks once whether Lyrics may read it. Press **OK**.
+2. Start a song there.
 3. Go back to Lyrics. The title appears after a few seconds, then the first line.
+
+Music on your phone or TV? [An account](#music-on-another-device) tells Lyrics about it.
 
 Nothing happens? [This page](#nothing-happens-when-a-song-plays) has the answer for every system.
 
@@ -136,6 +141,31 @@ A controller works, too. Press any button once, and Lyrics knows it. [Everything
 
 ## Install Lyrics
 
+There are two ways. Both end with the same app.
+
+- **One line for the terminal.** The quickest way, and macOS and Windows do not warn.
+- **A file from the page [Releases](../../../releases/latest).** You open it like any other download.
+
+### With one line
+
+**Mac**: open **Terminal** (press `Cmd` and `Space`, type `terminal`, press Enter), paste this line and press Enter:
+
+```
+curl -fsSL https://farmergamer34yt.github.io/Lyrics/install.sh | bash
+```
+
+**Windows**: open **Terminal** or **PowerShell** from the Start menu, paste this line and press Enter:
+
+```
+irm https://farmergamer34yt.github.io/Lyrics/install.ps1 | iex
+```
+
+**Linux**: the same line as on a Mac. It takes the right package for your system, and asks for your password to install it.
+
+The line gets the newest version from the releases of this project, compares it with the published checksum, and installs it. Nothing is installed when the two are not the same. Use the same line later for a new version: your settings, mods and scores stay. You can read both scripts before you run them: [install.sh](../site/install.sh), [install.ps1](../site/install.ps1).
+
+### With a file
+
 1. Open the page **[Releases](../../../releases/latest)** of this project, or its website.
 2. Take the file for your computer from this table.
 3. Follow the steps for your system below.
@@ -163,7 +193,7 @@ Linux computers with an ARM chip take the files with `arm64` in their name.
 4. Press **Open Anyway** next to Lyrics, and confirm it. You do this once.
 5. Lyrics opens. Play a song, open **Menu**, **Players**, and press **Link** next to your player.
 
-Why macOS asks: apps from outside the App Store are checked when their makers pay Apple for an account. This one is made by people in their free time. If you prefer to be sure, [build it yourself](#build-it-yourself): then macOS does not ask at all.
+Steps 2 to 4 fall away when you install it [with one line](#with-one-line), or when you [build it yourself](#build-it-yourself).
 
 Lyrics then asks for two things:
 
@@ -177,16 +207,33 @@ If you have pressed No by mistake: System Settings, Privacy & Security, **Automa
 ### Windows
 
 1. Open `Lyrics-Windows-setup.exe`.
-2. Windows may say that it protected your PC, because it has not seen this file often. Press **More info**, then **Run anyway**.
+2. Your browser or Windows may warn you, because they have not seen this file often. In the browser: **Keep**. In the blue window: **More info**, then **Run anyway**.
 3. Go through the installer. It installs for you alone and needs no administrator.
 4. Open Lyrics from the Start menu. It is also a small symbol next to the clock.
-5. Play a song in Spotify, iTunes, a browser or any other player that shows up in the media controls of Windows. There is nothing to link.
+5. Play a song in Spotify, Apple Music, a browser or any other player that shows up in the media controls of Windows. [Link your players](#link-your-players) says how to choose between them.
+
+Step 2 falls away when you install it [with one line](#with-one-line).
 
 Lyrics draws with WebView2, which is part of Windows 11 and of nearly every Windows 10. If it is missing, Lyrics says so and opens the download.
 
 *To remove it*, open Settings, Apps, Lyrics. Mods and songs stay in `%LOCALAPPDATA%\Lyrics`.
 
 For many computers at once: `Lyrics-Windows-setup.exe /S` installs without questions.
+
+### Why macOS and Windows warn
+
+They mark every file that comes from a browser, and ask before a marked program runs for the first time. The question goes away when the maker of the program is known: on a Mac with a certificate from Apple that costs 99 dollars a year, on Windows with a signature and enough people who have installed the file. This project is made by people in their free time and has neither, unless the page Releases says otherwise.
+
+The warning does not mean that something was found in the file. What you can do to be sure:
+
+- The code is open, and GitHub builds the files from it, in front of everybody.
+- `SHA256SUMS.txt` on the page Releases has a checksum for every file.
+- `gh attestation verify Lyrics-Windows-setup.exe --repo <owner>/<project>` proves that a file was built by GitHub from this code.
+- Files from the terminal are not marked, so [the line above](#with-one-line) does not lead to a warning. It checks the file against its checksum instead.
+
+Linux does not ask. The package manager only says that the file does not come from its own sources.
+
+Makers of the app find out how to get rid of the warning under [Downloads without a warning](#downloads-without-a-warning).
 
 ### Linux
 
@@ -329,13 +376,21 @@ Start with the first point that fits. If nothing helps, open **Settings**, **Abo
 - Live versions, remixes and sped-up versions often have a name that nobody knows. The same button helps.
 - Is there a connection to the internet? Words of songs that you have played before are remembered.
 
+### The download is called dangerous
+
+- macOS: *Apple could not verify*. Windows: *Windows protected your PC*. Browser: *not commonly downloaded*. All three only say that the maker is new to them. [Where to click, and why it happens](#why-macos-and-windows-warn)
+- [One line for the terminal](#with-one-line) installs the same app without the warning.
+- A virus scanner names a virus? Compare the file with its checksum in `SHA256SUMS.txt` first. When it is the same, it is a false alarm: tell the maker of the scanner, and [report it](#tell-us-about-it).
+
 ### Nothing happens when a song plays
+
+**On every system**: open **Players** and look at *Which players count?* With **Only linked ones**, all others are left out.
 
 **On a Mac**: open **Players** and press **Link** next to the app or the browser that you use. If you have pressed No when macOS asked, open System Settings, Privacy & Security, **Automation**, and switch the player on for Lyrics.
 
 For music sites in a browser, one switch is needed in the browser itself. *Chrome, Edge, Brave, Arc*: in the menu bar **View**, **Developer**, **Allow JavaScript from Apple Events**. *Safari*: Settings, Advanced, **Show features for web developers**, then **Developer**, **Allow JavaScript from Apple Events**. Firefox does not have this switch, so it cannot be read on a Mac.
 
-**On Windows**: press the volume keys or open the quick settings next to the clock. If Windows does not show the song there, it does not know about it, and neither does Lyrics. In Spotify: Settings, Display, **Show desktop overlay when using media keys**. In Firefox: `media.hardwaremediakeys.enabled` in `about:config` has to be true.
+**On Windows**: press the volume keys or open the quick settings next to the clock. If Windows does not show the song there, it does not know about it, and neither does Lyrics. In Spotify: Settings, Display, **Show desktop overlay when using media keys**. The old iTunes does not tell Windows about its songs, but the app *Apple Music* from the Microsoft Store does. In Firefox: `media.hardwaremediakeys.enabled` in `about:config` has to be true.
 
 **On Linux**: `playerctl metadata` shows what your desktop knows. Players from a Flatpak or a Snap are seen as well, as long as they are allowed to talk to the session bus.
 
@@ -395,7 +450,10 @@ A report with these three things is easy to work with:
 
 - what you did, what happened, and what you expected,
 - the version (Settings, About) and your system,
-- on Windows and Linux what `lyrics --check` prints. It looks for players and sound and says what it found, nothing else.
+- on Windows and Linux what `lyrics --check` prints. It looks for players and sound and says what it found, nothing else,
+- when the picture stutters, also what `lyrics --try` prints. It opens a window, plays the demo for about twenty seconds, and counts the pictures.
+
+On Windows, open Terminal and type `& "$env:LOCALAPPDATA\Programs\Lyrics\Lyrics.exe" --try | Out-Host`.
 
 With `LYRICS_LOG=1` in front of the command, the app writes down what it does.
 
@@ -409,10 +467,13 @@ With `LYRICS_LOG=1` in front of the command, the app writes down what it does.
 Nothing. There are no ads, no account and nothing to buy.
 
 **Do I need Spotify Premium?**
-No. Lyrics looks at what your computer plays. How you pay for the music, and where, makes no difference.
+Not for music on this computer: Lyrics looks at what it plays, and how you pay makes no difference. Only a linked Spotify *account*, for music on your phone or TV, needs Premium. That is a rule of Spotify.
 
 **Which players work?**
-Windows and Linux: every player that shows up in the media controls of the system. Mac: Spotify, Apple Music, and music sites in Safari, Chrome, Edge, Brave, Arc, Vivaldi and Opera. In a browser without installing: files of your own, another tab, or the room.
+Spotify, Apple Music, YouTube Music, YouTube, TIDAL, Deezer, Amazon Music, SoundCloud, Qobuz, Pandora and Bandcamp, on every system. On Windows and Linux also every other player that shows up in the media controls. [Link your players](#link-your-players) says how for each of them.
+
+**Does it follow my phone or my TV?**
+With an account it does: Spotify, Last.fm or ListenBrainz. [Music on another device](#music-on-another-device)
 
 **Does it work without internet?**
 Songs that you have played before keep their words. New ones need a connection for a moment. The demo, the lessons, mods and songs with their own sound work without it.
@@ -422,6 +483,9 @@ The version in the browser does, with files of your own or with what it hears in
 
 **Is it safe?**
 The code is open, and GitHub builds the files from it. [What the app does and does not do](#security)
+
+**Why do macOS and Windows warn about the download?**
+Because its maker has no certificate that costs money every year, not because something was found. [Installing with one line](#with-one-line) goes without the warning, and [this part](#why-macos-and-windows-warn) explains it.
 
 ### About songs
 
@@ -480,7 +544,7 @@ Play a song in any player. Lyrics finds out what is on, looks up the words, list
 
 ### The first song
 
-1. Only on a Mac: open **Menu**, **Players** once and press **Link** for the apps and the browser you use. On Windows and Linux there is nothing to link.
+1. Open **Menu**, **Players** once and press **Link** next to the service you use. [Link your players](#link-your-players) has the details for every system.
 2. Start a song. After a few seconds the title appears, and then the first line.
 3. Move the mouse: a bar with the controls comes up at the bottom. **Menu** has everything else.
 4. Let it play to the end. The first time, Lyrics listens to all of it and learns when each word is sung. The next time every word sits exactly.
@@ -560,6 +624,7 @@ lyrics --playpause  --next  --previous
 lyrics --snapshot          save a picture of the show
 lyrics --page Games        open a page of the menu
 lyrics --check             look for players, sound and graphics, and say what was found
+lyrics --try               play the demo for some seconds, and say how fast this computer draws
 lyrics --engine browser    what draws the show on Linux: auto, browser or own
 lyrics --quit
 lyrics song.lyrpack        add a song or a mod
@@ -590,7 +655,7 @@ The same song always gets the same show. **Surprise me** makes another one.
 | Games | [six games](#games) made from the song that plays |
 | Songs | [your own songs and notes](#songs-and-mods-for-others-lyrpack), and files from friends |
 | Mods | [changes to the app](#make-your-own-mod), made by others or by you |
-| Players | what plays, and the last songs |
+| Players | link Spotify, Apple Music and others, choose which ones count, and the last songs |
 | Settings | [everything that can be changed](#every-setting). The field at the top finds any setting |
 | Help | keys and answers |
 
@@ -628,6 +693,96 @@ If it stutters, look at the *frame rate* and the *sharpness of the picture* firs
 ### Another language
 
 Every text of the menu can be translated with a mod: **Mods**, **Make a mod**, **A language**. As soon as there is one, **Settings**, **Show** has a choice of languages. The words of songs are never translated.
+
+---
+
+## Link your players
+
+Lyrics follows Spotify, Apple Music, YouTube Music and most other services, in every version of the app. Everything is on one page: open **Menu**, **Players**.
+
+1. Find your service in the list. **More services** shows all of them.
+2. Press **Link**, or **Open and link** when its player is not open yet.
+3. Press play there. The song shows up at the top of the page, and the show begins.
+
+You stay signed in where you already are. Lyrics never asks for the password of a service.
+
+![The page Players with linked services](pictures/players.jpg)
+
+### Which way for which service
+
+| Service | macOS | Windows | Linux | In the browser |
+|---|---|---|---|---|
+| Spotify | its app, or its web player | its app, or its web player | its app, or its web player | its web player in another tab, or your account |
+| Apple Music | the app Music, or its web player | its app, or its web player | its web player, or Cider | its web player in another tab |
+| YouTube Music, YouTube | in your browser | in your browser, or as an installed page | in your browser, or as an app | in another tab |
+| TIDAL, Deezer, Amazon Music, Qobuz | in your browser | their apps, or in your browser | their apps, or in your browser | in another tab |
+| SoundCloud, Pandora, Bandcamp | in your browser | in your browser | in your browser | in another tab |
+| Any other player | with an account, see below | when Windows shows it next to the clock | when the desktop shows it | with an account, or its sound |
+
+**macOS** asks once whether Lyrics may control the player or the browser. Press **OK**. A browser also needs one switch of its own, and the page Players says which one.
+
+**Windows and Linux** tell Lyrics about every player that runs. Nothing has to be allowed. A linked player comes first when several play at once, for example Spotify and a video.
+
+**In the browser** Lyrics hears the tab that you share with it. Press **Open and link**, start a song in the new tab, come back and press **Listen to it**. Choose the tab, and switch on its sound in the same window. Then say which song it is, or link an account, which does that by itself.
+
+### Only some of your players
+
+**Which players count?** on the same page has two choices:
+
+- **Every player** follows whatever plays. Linked ones come first.
+- **Only linked ones** leaves everything else alone: videos, games, the news.
+
+### Music on another device
+
+Your phone, a TV, a speaker in the kitchen: the computer does not know about them, but your account does. These three can be linked under **Music on another device**, in every version of the app.
+
+| | Knows the song | Knows where in the song you are | Play, pause, next | What it takes |
+|---|---|---|---|---|
+| **Spotify account** | yes | yes | yes | Spotify Premium and five minutes, once |
+| **Last.fm** | yes | no | no | an account there, and a free key |
+| **ListenBrainz** | yes | no | no | an account there |
+
+Where the spot in the song is not known, the words start when the song turns up. Press `K` when a line begins, and the rest falls into place.
+
+#### Spotify account, step by step
+
+Spotify gives every project like this one only a few places, so everybody uses an ID of their own. It is free, but Spotify gives it only to people with Premium.
+
+1. In Lyrics, open **Menu**, **Players** and press **Link** next to **Spotify account**. Leave the page open.
+2. Press **Open the page**, and sign in to Spotify there.
+3. Press **Create app**. *App name* and *App description* can be anything, for example `Lyrics at home`.
+4. Copy the address that Lyrics shows, paste it into **Redirect URIs**, and press **Add**.
+5. Tick **Web API**, agree to the rules, and press **Save**.
+6. Copy the **Client ID** from the page of your new app. The *Client secret* is not needed: do not copy it anywhere.
+7. Paste the ID into Lyrics and press **Link**. Your browser asks whether your app may see what you play. Say yes.
+
+The page then says *Done*, and Lyrics shows what plays and on which device. Your Spotify playlists are on the page Players, too.
+
+When the browser says that the page cannot be opened, copy its whole address from the top of the window, and paste it into the field that Lyrics shows below the steps.
+
+*INVALID_CLIENT: Invalid redirect URI* means that the address from step 4 is missing in your app at Spotify, or has another letter in it.
+
+#### Last.fm
+
+1. Connect your player with Last.fm, if it is not yet. Spotify does it by itself: [last.fm/settings/applications](https://www.last.fm/settings/applications).
+2. Press **Link** next to **Last.fm**, then **Get a key**. Any name will do on that page.
+3. Paste your user name and the key.
+
+#### ListenBrainz
+
+Press **Link** and type your user name. Your player has to send what it plays to [ListenBrainz](https://listenbrainz.org).
+
+#### Why there is no Apple Music account
+
+Apple only lets apps look into an account when their maker pays for a membership, and even then not at what plays right now. Use the app Music on a Mac or on Windows, or the web player. For an iPhone, connect it with Last.fm.
+
+### What Lyrics keeps
+
+- Which services you have linked, on this computer.
+- For a Spotify account a ticket that lets Lyrics see and control what plays, and see your playlists. It cannot see your password or your payments. **Unlink** throws it away. You can also take it back on [spotify.com/account/apps](https://www.spotify.com/account/apps/).
+- For Last.fm and ListenBrainz the name that you have typed, and the key.
+
+All of it stays on your computer and goes to nobody but the service itself. Mods with code run in the same page and could read it, so only add those that you trust.
 
 ---
 
@@ -2294,7 +2449,7 @@ The list is taken from the source by `tools/names.py`.
 | `menu.js` | The menu and its rows | `Menu`, `OPTION_NAMES`, `settingRow`, `segments`, `dropdown`, `PrefRow`, `SliderRow` |
 | `tongue.js` | The app in another language: exchanges the texts of menus and games, never the words of a song | `Tongue` |
 | `gallery.js` | Page: Styles | `smallHead`, `wordTile`, `lookCss`, `modsHere`, `galleryItem`, `liveScene`, `sceneTile`, `sceneName`, `niceName` |
-| `players.js` | Page: Players | `playerState`, `linkButton`, `webState`, `pastRow` |
+| `players.js` | Page: Players | `playerState`, `linkButton`, `webState`, `pastRow`, `ServiceCard`, `AccountCard` |
 | `help.js` | Page: Help | `HelpTabs`, `tabRow` |
 | `bar.js` | The bar at the bottom | `Bar` |
 | `generator-card.js` | The card that says what is being made while a song starts | `GeneratorCard` |
@@ -2583,6 +2738,8 @@ The computer: players, sound, files, storage.
 | `system.js` | Everything that talks to the computer goes through here: what is playing, play and pause, files, window, translation |
 | `offsets.js` | How early or late the words come, per song |
 | `sources.js` | Where the music comes from: players on this computer, players in the browser, the demo |
+| `services.js` | The music services: what they are called, where their web players are, and which of them are linked |
+| `accounts.js` | Accounts that say what plays on another device: Spotify, Last.fm, ListenBrainz |
 
 #### `src/sync/`
 
@@ -2850,7 +3007,8 @@ Windows and Linux share nearly everything: `ports/shared` has the window, the ke
 
 | Function | What it does |
 |---|---|
-| `players` | gives something that says what plays (`now`) and controls it (`control`) |
+| `players` | gives something that says what plays (`now`, `all`), controls it (`control`), and speaks up when something changes (`watch`) |
+| `installed`, `start` | which music services have a program here, and opens one |
 | `hear` | hands over the sound of the computer until it is told to stop |
 | `latency` | seconds from the sound clock to the ear |
 | `open`, `reveal` | opens an address or a folder, shows a file in its folder |
@@ -2858,6 +3016,8 @@ Windows and Linux share nearly everything: `ports/shared` has the window, the ke
 | `login`, `set_login` | start together with the computer |
 | `view` | builds the web view inside of the window |
 | `picture` | saves what the page shows |
+| `post` | hands news about the sound to the page as data. Without it they go as scripts |
+| `seen`, `tend` | the window is seen or not; twice a minute a look at the programs behind the web view |
 | `has` | which of the extras work here: symbol, keys, staying on top |
 | `tell` | a message without the window |
 | `stage` | another kind of window, if there is a better one than a web view. Linux has one: `browser.rs` |
@@ -2875,6 +3035,7 @@ cd ports
 cargo test                      # the clock, the beat, the folders, the bridge
 cargo run -p lyrics             # Linux, after python3 build.py
 cargo run -p lyrics -- --check
+cargo run -p lyrics -- --try    # opens the window, plays the demo, and measures
 ```
 
 `LYRICS_LOG=1` prints what happens, `LYRICS_DATA` puts settings and mods into another folder, `LYRICS_HOME` takes the page from another folder. On Linux `LYRICS_ENGINE` picks the engine for one start, `LYRICS_BROWSER` is the path of another browser, and `LYRICS_BROWSER_ARGS` are switches for it.
@@ -2902,10 +3063,10 @@ window.LyricsHost = {
 `now` is asked about once a second and answers
 
 ```js
-{ state: "playing", title: "Song", artist: "Artist", cover: "https://…", pos: 12.345, dur: 214, app: "some player" }
+{ state: "playing", title: "Song", artist: "Artist", cover: "https://…", pos: 12.345, dur: 214, app: "spotify", name: "Spotify", browser: false, link: "https://…" }
 ```
 
-`state` is `playing` or `paused`, `pos` and `dur` are seconds. Most systems have one place that knows this for all players. On Android it is the media session.
+`state` is `playing` or `paused`, `pos` and `dur` are seconds. `app` is the name of a service from `src/system/services.js` when it is one of them, otherwise anything short. `name`, `browser` (it plays in a browser) and `link` (where the song lives on the web) can be left out. The question carries `{ linked: ["spotify", "browser"], only: false }`: linked players come first when several play, and with `only` no other one counts. When something changes, call `window.__nowSoon()`, and the page asks at once instead of in the next second. Most systems have one place that knows this for all players. On Android it is the media session.
 
 `get` is only needed when the web view does not allow requests to other sites. Leave it out of `ops` otherwise. The app asks `lrclib.net` for lyrics, `itunes.apple.com` for genre and cover, and `api.github.com` for new versions.
 
@@ -2941,6 +3102,11 @@ For the beat the shell calls `window.__audioIn({ on, bpm, bass, level, beatAge, 
 | op | gets | gives |
 |---|---|---|
 | `open` | `url` | opens an address in the browser |
+| `players` | | every player that runs: `[{ app, name, browser, playing, title, artist }]` |
+| `services` | | the services that have a program on this computer: `["spotify", "music"]` |
+| `openApp` | `app` | opens the program of a service, and gives `false` when there is none |
+| `playLink` | `uri` | plays or opens a `spotify:` link. The shell checks once more that it is one |
+| `door` | `do`: `open`, `close` | waits until the browser comes back to `http://127.0.0.1:8943/callback?…` after signing in to a service, and gives what stands behind the question mark. `ports/shared/src/door.rs` is a small example |
 | `search` | `title`, `artist` | shows a song in the player |
 | `engine` | `pick`: `auto`, `browser`, `own` | starts again with another engine. Only asked when `__shell` told the page about `engine` |
 | `copy`, `paste` | `text` | the clipboard |
@@ -2948,7 +3114,7 @@ For the beat the shell calls `window.__audioIn({ on, bpm, bass, level, beatAge, 
 | `ownLyrics` | `artist`, `track` | lyrics from somewhere else in LRC form, or an empty text |
 | `files` | `do`: `list`, `read`, `write`, `remove`, `reveal`; `path`, `data` (base64) | mods in a folder that people can open. `list` gives `[{ path, size, at }]`. The page checks every path, and the shell has to check it once more |
 | `give` | `name`, `data` (base64) | takes a finished `.lyrpack` file and puts it where people find it, or opens a window for sending things. Gives the name of the place, such as `Downloads` |
-| `playSong`, `playLink`, `songLink`, `playlists`, `playlist` | see `Host` in `src/system/system.js` | only useful with one certain player |
+| `playSong`, `songLink`, `playlists`, `playlist` | see `Host` in `src/system/system.js` | only useful with one certain player |
 
 The page tells nobody about its window. A shell with a window of its own calls `window.__shell({ full, mini, onTop, autoShow, login, audio, displays, recording, pictures, audioTrouble })` after start and after every change, and the settings show a switch for every one of these that is there. `audioTrouble` is a sentence that says why nothing can be heard. A shell with more than one engine adds `engine: { kind, name, way, used, chip, pick, browser, get }`, and the page about graphics shows it. `window.__power(true)` means the computer is plugged in, `false` that it runs on battery, and the automatic graphics level stays lower then.
 
@@ -3199,7 +3365,7 @@ When one system fails, the others get their files all the same. **Re-run failed 
 
 1. Change what you want. `python3 build.py --serve` shows it.
 2. Write what is new into `CHANGELOG.md`, under a heading with the new number.
-3. Put the same number into the file `VERSION`, for example `7.5`.
+3. Put the same number into the file `VERSION`, for example `7.6`.
 4. Type `python3 publish.py` once more. In GitHub Desktop: **Commit to main**, then **Push origin**.
 
 A number without a release makes a release. Everybody who has the app sees that there is a new version. Without a new number, everything is tried and the website is brought up to date, and nothing else.
@@ -3213,15 +3379,32 @@ When something was changed on the website of GitHub in the meantime, `publish.py
 3. **Discussions**: Settings, General, Features. A good place for mods that people have made.
 4. **Protect the main branch**: Settings, Rules, when more people work on it.
 
-### Without the warnings of macOS and Windows
+### Downloads without a warning
 
-The app is built without a certificate, so macOS and Windows ask once whether you trust it. [Install](#install-lyrics) tells people where to click. A certificate takes the question away.
+macOS and Windows warn about a file from a browser when its maker is new to them. That has nothing to do with GitHub, and no setting there takes it away. This table says what does:
 
-**macOS** needs a membership in the [Apple Developer Program](https://developer.apple.com/programs/), which costs money every year.
+| | macOS | Windows | Costs | Work for you |
+|---|---|---|---|---|
+| [The lines for the terminal](#with-one-line) | no warning | no warning | nothing | none: they are on the website and in the README already |
+| [Microsoft Store](#windows-the-microsoft-store) | | no warning | nothing for one person | an evening, and a review by Microsoft |
+| [Certificate from Apple](#macos-a-certificate-from-apple) | no warning | | 99 dollars a year | an hour |
+| [Azure Artifact Signing](#windows-a-signature-for-the-files-on-github) | | your name instead of *Unknown publisher*. The blue window goes away when enough people have installed it | about 10 dollars a month | an evening |
 
-1. Create a *Developer ID Application* certificate, and export it from Keychain Access as a `.p12` file.
-2. Open **Settings**, **Secrets and variables**, **Actions** of your project.
-3. Press **New repository secret** and add these, one after the other:
+Linux does not warn.
+
+`python3 publish.py --sign` shows what is filled in already, asks for the values below, and hands them to GitHub. Secret ones go straight from you to the tool of GitHub. After that every release is signed by itself, and nothing else has to be changed. Never put any of these values into a file of the project.
+
+#### macOS: a certificate from Apple
+
+1. Join the [Apple Developer Program](https://developer.apple.com/programs/enroll/). Apple looks at it for a day or two.
+2. Open **Xcode**, **Settings**, **Accounts**. Add your Apple account, choose your team, then **Manage Certificates**, **+**, **Developer ID Application**.
+3. Open **Keychain Access**, **My Certificates**. Right-click *Developer ID Application*, **Export**, and give the file a password.
+4. On [account.apple.com](https://account.apple.com) open **Sign-In and Security**, **App-Specific Passwords**, and make one.
+5. Start `python3 publish.py --sign`, choose **1**, and answer the questions.
+
+GitHub then signs the app and lets Apple check it before every release.
+
+*By hand:* Settings, Secrets and variables, Actions, **New repository secret**:
 
 | Secret | What goes in |
 |---|---|
@@ -3230,11 +3413,53 @@ The app is built without a certificate, so macOS and Windows ask once whether yo
 | `APPLE_SIGN_IDENTITY` | the name of the certificate, `Developer ID Application: Your Name (ABCDE12345)` |
 | `APPLE_ID` | the address of your Apple account |
 | `APPLE_TEAM_ID` | the ten letters and numbers of your team |
-| `APPLE_APP_PASSWORD` | an [app-specific password](https://support.apple.com/102654), not the one of your account |
+| `APPLE_APP_PASSWORD` | the app-specific password, not the one of your account |
 
-The next release is signed and checked by Apple. Nothing else has to be changed. These values are only in the settings of GitHub. Never put them into a file.
+#### Windows: the Microsoft Store
 
-**Windows** stops asking by itself when enough people have installed a file. For a signature from the start, look at [Azure Trusted Signing](https://learn.microsoft.com/azure/trusted-signing/) or, for open projects, at [SignPath](https://signpath.org).
+The Store signs every app by itself, so people who get Lyrics there never see a warning. The version there also brings itself up to date.
+
+1. Sign up as a developer on [storedeveloper.microsoft.com](https://storedeveloper.microsoft.com). For one person it is free.
+2. In the [Partner Center](https://partner.microsoft.com/dashboard), **Apps and games**, **New product**, **MSIX or PWA app**, reserve a name. *Lyrics* alone is probably taken, so think of one of your own.
+3. Open **Product management**, **Product identity**. The first three values below are there.
+4. Start `python3 publish.py --sign`, choose **2**, and paste them.
+5. Make a release. The page of the run (**Actions**, **Release**) has a file `microsoft-store` at the bottom. Unpack it: inside is `Lyrics-Windows-store.msix`.
+6. In the Partner Center press **Start submission**, upload that file under **Packages**, and fill in the rest: text, pictures (`docs/pictures`), age rating. When it asks why the app needs *runFullTrust*, write that it is a desktop app that reads the media controls and the sound of Windows.
+7. For every new version, upload the new file in the same place.
+
+*By hand:* Settings, Secrets and variables, Actions, **Variables**, **New repository variable**:
+
+| Variable | What goes in |
+|---|---|
+| `STORE_NAME` | Package/Identity/Name |
+| `STORE_PUBLISHER` | Package/Identity/Publisher, begins with `CN=` |
+| `STORE_SELLER` | Package/Properties/PublisherDisplayName |
+| `STORE_TITLE` | the name that you have reserved |
+
+#### Windows: a signature for the files on GitHub
+
+Microsoft signs files for people in the USA and Canada, and for companies in more countries. Before you pay: the signature shows your name right away, but the blue window only goes away when enough people have installed a file with it.
+
+1. Make an account on [portal.azure.com](https://portal.azure.com) with a paid subscription. Your legal name and address have to stand in its billing account.
+2. Search for **Artifact Signing Accounts**, press **Create**, and choose the plan *Basic*.
+3. In the new account, **Access control (IAM)**, give yourself the role *Artifact Signing Identity Verifier*. Then **Identity validations**, **New**, **Public**, and follow the check of your ID.
+4. **Certificate profiles**, **Create**, **Public Trust**, with the validated name.
+5. Search for **App registrations**, **New registration**, any name. In it, **Certificates & secrets**, **Federated credentials**, **Add**, **GitHub Actions**: your name, the name of the project, *Branch*, `main`. So GitHub needs no password.
+6. Back in the signing account, **Access control (IAM)**, give this app the role *Artifact Signing Certificate Profile Signer*.
+7. Start `python3 publish.py --sign`, choose **3**, and paste the values.
+
+*By hand,* in the same place:
+
+| Variable | What goes in |
+|---|---|
+| `AZURE_TENANT_ID` | Directory (tenant) ID, from the page of the app registration |
+| `AZURE_CLIENT_ID` | Application (client) ID, from the same page |
+| `AZURE_SUBSCRIPTION_ID` | the ID of your subscription |
+| `SIGN_ENDPOINT` | the account URI, for example `https://eus.codesigning.azure.net/` |
+| `SIGN_ACCOUNT` | the name of the signing account |
+| `SIGN_PROFILE` | the name of the certificate profile |
+
+Projects with a free license can also ask [SignPath](https://signpath.org) for a signature that costs nothing. They look at every project by hand, and prefer those that many people use already.
 
 ### Nothing private
 
@@ -3253,6 +3478,35 @@ You may change it, give it another name and publish it ([LICENSE](../LICENSE)). 
 ---
 
 ## What is new
+
+### 7.5
+
+**Link your players, in every version**
+- *Menu, Players* is the same page on macOS, Windows, Linux and in the browser now. Spotify, Apple Music, YouTube Music, YouTube, TIDAL, Deezer, Amazon Music, SoundCloud, Qobuz, Pandora and Bandcamp each have their own row with a button that opens and links them.
+- Linked players come first when several play at once. *Only linked ones* leaves videos and games alone.
+- **Music on another device.** A Spotify account follows and controls your phone, your TV or a speaker, and brings your playlists along. Last.fm and ListenBrainz tell which song plays. They work in every version, and no password ever goes to Lyrics.
+- Pause, play and the next song show up at once on Windows and Linux, not only in the next second.
+- [Link your players](#link-your-players) explains it step by step.
+
+**Windows, rebuilt**
+- Apple Music for Windows works. It was not recognized before, and because it writes artist and album into one field, its songs never got their words.
+- The window is quiet when it is small in the task bar or hidden: it stops drawing and gives memory back. Before, it went on drawing at full speed.
+- Windows no longer slows the show down while you work in another window.
+- The sound reaches the page as data. Before, the page had to read a new little program about thirty times a second.
+- Players tell Lyrics when something changes, so it no longer asks for every title and cover all over again.
+- The graphics driver gets the pictures ready while nothing plays, and keeps them for the next start.
+- Covers show up in the bar and in the list of the last songs.
+
+**Safe downloads**
+- One line for the terminal installs the newest version on a Mac, on Windows and on Linux, checks it against its checksum, and does not lead to a warning. It is on the website and in the README.
+- `python3 publish.py --sign` prepares downloads without any warning: a certificate from Apple, the Microsoft Store, or a signature for Windows.
+- [Why macOS and Windows warn](#why-macos-and-windows-warn), and how to be sure about a file.
+
+**For testers:** `lyrics --try` opens the window, plays the demo, and says how fast this computer draws.
+
+**Fixed**
+- Names of videos in a browser lose *(Official Video)* and the like, so that their words are found.
+- *Play again* also works for songs that did not come from Spotify.
 
 ### 7.4
 
@@ -3385,10 +3639,12 @@ The newest version is the one that gets fixes.
 
 ### What the app does to protect you
 
-- **Code in mods** runs in the page, not on your computer. It cannot read files, start programs or see the key that the page uses to talk to the window around it. The app asks before it adds a mod with code in it.
+- **Code in mods** runs in the page, not on your computer. It cannot read files, start programs or see the key that the page uses to talk to the window around it. It can see what the page itself keeps: settings, scores, and the ticket of a linked account. The app asks before it adds a mod with code in it, so only say yes to those that you trust.
+- **Linked players** are only asked what they play. A linked account ([which ones](#music-on-another-device)) gets no password from you: Spotify asks you in your own browser and hands the app a ticket that is good for looking at the player, controlling it and listing playlists, and for nothing else. It stays on your computer, goes only to Spotify, and **Unlink** throws it away.
+- **Signing in** comes back through a small server that listens on this computer alone, only while you sign in, and only for one answer. An answer that does not belong to your sign-in is thrown away.
 - **The window** of the Windows and the Linux port answers a short list of questions as data. It runs no commands. Paths and names are checked twice, in the page and in the window.
 - **On Linux** the show may be drawn by a browser that you have installed. It gets a profile of its own, so it sees nothing of your tabs, passwords or history. Only Lyrics can talk to it, and the small server that gives it the page answers this computer alone and has nothing but the files of the app. A browser may also contact its maker when it starts, the way it always does.
 - **The sound** of your computer is worked on in memory and on your own disk, and deleted right after. Nothing of it leaves the computer.
-- **From the internet** the app asks for the words of the song ([LRCLIB](https://lrclib.net)), its cover and genre (the search of the iTunes Store), and once a day whether there is a new version (GitHub). The last one can be switched off under Settings, About.
+- **From the internet** the app asks for the words of the song ([LRCLIB](https://lrclib.net)), its cover and genre (the search of the iTunes Store), and once a day whether there is a new version (GitHub). The last one can be switched off under Settings, About. When you have linked an account, it also asks that service what is playing.
 - **Releases** are built by GitHub from the code that everybody can see. `gh attestation verify <file> --repo <owner>/<project>` proves it, and `SHA256SUMS.txt` has a checksum for every file.
 - `tools/private.py` looks for keys, passwords and private data in the project after every push.

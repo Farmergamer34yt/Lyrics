@@ -2,7 +2,8 @@
 use dbus::arg::{prop_cast, PropMap, RefArg};
 use dbus::blocking::stdintf::org_freedesktop_dbus::Properties;
 use dbus::blocking::{Connection, Proxy};
-use lyrics_shared::{log, Cover, Do, Players, Song};
+use dbus::message::MatchRule;
+use lyrics_shared::{log, services, Cover, Do, Players, Seen, Song, Soon, Wish};
 use std::collections::HashMap;
 use std::time::Duration;
 
@@ -17,6 +18,8 @@ pub struct Mpris {
     last: String,
     /// covers that lie on this computer, by their address
     covers: HashMap<String, Vec<u8>>,
+    /// how the players call themselves, by their name on the bus
+    names: HashMap<String, (String, String)>,
 }
 
 fn short(bus: &str) -> String {
@@ -72,6 +75,9 @@ fn song(bus: &str, all: &PropMap) -> Option<(Song, String)> {
         pos: pos.max(0.0),
         dur: number("mpris:length").unwrap_or(0).max(0) as f64 / 1e6,
         app: short(bus),
+        name: String::new(),
+        browser: false,
+        link: Some(text("xesam:url")).filter(|u| u.starts_with("https://")).unwrap_or_default(),
     };
     Some((s, art))
 }
@@ -91,10 +97,29 @@ impl Mpris {
         r.map(|l| l.0.into_iter().filter(|n| n.starts_with(PREFIX) && ours(n)).collect()).unwrap_or_default()
     }
 
-    fn look(&self, name: &str) -> Option<(Song, String)> {
+    fn look(&mut self, name: &str) -> Option<(Song, String)> {
+        let (own, file) = self.called(name);
         let p = Proxy::new(name, "/org/mpris/MediaPlayer2", PATIENCE, self.bus.as_ref()?);
         let all: PropMap = p.get_all(PLAYER).ok()?;
-        song(name, &all)
+        let (mut s, art) = song(name, &all)?;
+        who(&mut s, &own, &file);
+        Some((s, art))
+    }
+
+    /// What a player calls itself, and the name of its entry in the menu. It is asked once.
+    fn called(&mut self, bus: &str) -> (String, String) {
+        if let Some(n) = self.names.get(bus) {
+            return n.clone();
+        }
+        let Some(b) = &self.bus else { return Default::default() };
+        let p = Proxy::new(bus, "/org/mpris/MediaPlayer2", PATIENCE, b);
+        let get = |k: &str| p.get::<String>("org.mpris.MediaPlayer2", k).unwrap_or_default();
+        let n = (get("Identity"), get("DesktopEntry"));
+        if self.names.len() > 60 {
+            self.names.clear();
+        }
+        self.names.insert(bus.into(), n.clone());
+        n
     }
 
     /// A cover on this computer: the page cannot read it by itself.
@@ -118,6 +143,18 @@ impl Mpris {
     }
 }
 
+/// Which service it is. A browser says what it plays only by the address of the page.
+fn who(s: &mut Song, own: &str, file: &str) {
+    let browser = services::browser(&s.app).or_else(|| services::browser(file));
+    let host = s.link.split('/').nth(2).unwrap_or("");
+    let service = [s.app.as_str(), file, own, host].into_iter().find_map(services::service);
+    s.browser = browser.is_some();
+    s.name = service.and_then(services::label).map(String::from).unwrap_or_else(|| if own.is_empty() { s.app.clone() } else { own.into() });
+    if let Some(x) = service {
+        s.app = x.into();
+    }
+}
+
 /// Not the show itself, and not the helper that only repeats what others play.
 fn ours(n: &str) -> bool {
     let s = short(n);
@@ -136,7 +173,7 @@ fn percent(s: &str) -> String {
 }
 
 impl Players for Mpris {
-    fn now(&mut self) -> Option<Song> {
+    fn now(&mut self, wish: &Wish) -> Option<Song> {
         if !self.connect() {
             return None;
         }
@@ -152,20 +189,21 @@ impl Players for Mpris {
             }
             return None;
         }
-        // the one from before comes first, so that two players do not take turns
+        // the one that plays; when several do, the linked one, then the one from before, so that two players do not take turns
         names.sort_by_key(|n| *n != self.last);
-        let mut best: Option<(String, Song, String)> = None;
+        let mut best: Option<(u8, String, Song, String)> = None;
         for n in names {
             let Some((s, art)) = self.look(&n) else { continue };
-            let playing = s.playing;
-            if best.as_ref().is_none_or(|b| playing && !b.1.playing) {
-                best = Some((n, s, art));
+            let Some(r) = wish.rank(&s.app, s.browser, s.playing, n == self.last) else { continue };
+            if best.as_ref().is_none_or(|b| r > b.0) {
+                best = Some((r, n, s, art));
             }
-            if playing {
+            // (nothing can be better than this)
+            if r >= if wish.linked.is_empty() { 4 } else { 6 } {
                 break;
             }
         }
-        let (n, mut s, art) = best?;
+        let (_, n, mut s, art) = best?;
         self.last = n;
         if s.cover == Cover::None {
             s.cover = self.cover(&art);
@@ -178,7 +216,7 @@ impl Players for Mpris {
             return;
         }
         if self.last.is_empty() {
-            self.now();
+            self.now(&Wish::default());
         }
         let Some(b) = &self.bus else { return };
         let p = Proxy::new(self.last.as_str(), "/org/mpris/MediaPlayer2", PATIENCE, b);
@@ -212,6 +250,63 @@ impl Players for Mpris {
             log(&format!("{} {what:?}: {e}", self.last));
         }
     }
+
+    fn all(&mut self) -> Vec<Seen> {
+        if !self.connect() {
+            return vec![];
+        }
+        let mut l = vec![];
+        for n in self.names() {
+            let s = match self.look(&n) {
+                Some((s, _)) => s,
+                // (open, but it does not play anything)
+                None => {
+                    let (own, file) = self.called(&n);
+                    let mut s = Song { app: short(&n), ..Song::default() };
+                    who(&mut s, &own, &file);
+                    s
+                }
+            };
+            l.push(Seen { app: s.app, name: s.name, browser: s.browser, playing: s.playing, title: s.title, artist: s.artist });
+        }
+        l
+    }
+
+    /// Listens on a line of its own, because this one waits for questions.
+    fn watch(&mut self, soon: Soon) {
+        let _ = std::thread::Builder::new().name("news of players".into()).spawn(move || loop {
+            let r = (|| -> Result<(), dbus::Error> {
+                let c = Connection::new_session()?;
+                let changes = MatchRule::new_signal("org.freedesktop.DBus.Properties", "PropertiesChanged").with_path("/org/mpris/MediaPlayer2");
+                let jumps = MatchRule::new_signal(PLAYER, "Seeked");
+                for m in [changes, jumps] {
+                    let soon = soon.clone();
+                    c.add_match(m, move |(): (), _, _| {
+                        soon();
+                        true
+                    })?;
+                }
+                loop {
+                    c.process(Duration::from_secs(600))?;
+                }
+            })();
+            if let Err(e) = r {
+                log(&format!("news of players: {e}"));
+            }
+            std::thread::sleep(Duration::from_secs(20));
+        });
+    }
+
+    /// Spotify plays a link when it is asked on the bus. The system would only open its page.
+    fn link(&mut self, link: &str) -> bool {
+        if link.starts_with("spotify:search:") || !self.connect() {
+            return false;
+        }
+        let Some(n) = self.names().into_iter().find(|n| short(n) == "spotify") else { return false };
+        let Some(b) = &self.bus else { return false };
+        let r: Result<(), dbus::Error> = Proxy::new(n, "/org/mpris/MediaPlayer2", PATIENCE, b).method_call(PLAYER, "OpenUri", (link,));
+        r.is_ok()
+    }
 }
 
 #[cfg(test)]
@@ -223,5 +318,23 @@ mod tests {
         assert_eq!(short("org.mpris.MediaPlayer2.chromium.instance99"), "chromium");
         assert!(!ours("org.mpris.MediaPlayer2.playerctld") && ours("org.mpris.MediaPlayer2.spotify"));
         assert_eq!(percent("/tmp/a%20b%C3%A9.png"), "/tmp/a bé.png");
+    }
+
+    #[test]
+    fn services_by_program_and_by_page() {
+        let get = |bus: &str, own: &str, file: &str, link: &str| {
+            let mut s = Song { app: short(bus), link: link.into(), ..Song::default() };
+            who(&mut s, own, file);
+            (s.app, s.name, s.browser)
+        };
+        let is = |a: &str, n: &str, b| (a.to_string(), n.to_string(), b);
+        assert_eq!(get("org.mpris.MediaPlayer2.spotify", "Spotify", "spotify", ""), is("spotify", "Spotify", false));
+        assert_eq!(get("org.mpris.MediaPlayer2.tidal-hifi", "TIDAL Hi-Fi", "tidal-hifi", ""), is("tidal", "TIDAL", false));
+        assert_eq!(
+            get("org.mpris.MediaPlayer2.firefox.instance_1_9", "Mozilla Firefox", "firefox", "https://music.youtube.com/watch?v=spotify"),
+            is("ytmusic", "YouTube Music", true)
+        );
+        assert_eq!(get("org.mpris.MediaPlayer2.chromium.instance7", "Chrome", "", ""), is("chromium", "Chrome", true));
+        assert_eq!(get("org.mpris.MediaPlayer2.vlc", "VLC media player", "vlc", ""), is("vlc", "VLC media player", false));
     }
 }

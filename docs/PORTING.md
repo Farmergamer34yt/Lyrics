@@ -17,7 +17,8 @@ Windows and Linux share nearly everything: `ports/shared` has the window, the ke
 
 | Function | What it does |
 |---|---|
-| `players` | gives something that says what plays (`now`) and controls it (`control`) |
+| `players` | gives something that says what plays (`now`, `all`), controls it (`control`), and speaks up when something changes (`watch`) |
+| `installed`, `start` | which music services have a program here, and opens one |
 | `hear` | hands over the sound of the computer until it is told to stop |
 | `latency` | seconds from the sound clock to the ear |
 | `open`, `reveal` | opens an address or a folder, shows a file in its folder |
@@ -25,6 +26,8 @@ Windows and Linux share nearly everything: `ports/shared` has the window, the ke
 | `login`, `set_login` | start together with the computer |
 | `view` | builds the web view inside of the window |
 | `picture` | saves what the page shows |
+| `post` | hands news about the sound to the page as data. Without it they go as scripts |
+| `seen`, `tend` | the window is seen or not; twice a minute a look at the programs behind the web view |
 | `has` | which of the extras work here: symbol, keys, staying on top |
 | `tell` | a message without the window |
 | `stage` | another kind of window, if there is a better one than a web view. Linux has one: `browser.rs` |
@@ -42,6 +45,7 @@ cd ports
 cargo test                      # the clock, the beat, the folders, the bridge
 cargo run -p lyrics             # Linux, after python3 build.py
 cargo run -p lyrics -- --check
+cargo run -p lyrics -- --try    # opens the window, plays the demo, and measures
 ```
 
 `LYRICS_LOG=1` prints what happens, `LYRICS_DATA` puts settings and mods into another folder, `LYRICS_HOME` takes the page from another folder. On Linux `LYRICS_ENGINE` picks the engine for one start, `LYRICS_BROWSER` is the path of another browser, and `LYRICS_BROWSER_ARGS` are switches for it.
@@ -69,10 +73,10 @@ window.LyricsHost = {
 `now` is asked about once a second and answers
 
 ```js
-{ state: "playing", title: "Song", artist: "Artist", cover: "https://…", pos: 12.345, dur: 214, app: "some player" }
+{ state: "playing", title: "Song", artist: "Artist", cover: "https://…", pos: 12.345, dur: 214, app: "spotify", name: "Spotify", browser: false, link: "https://…" }
 ```
 
-`state` is `playing` or `paused`, `pos` and `dur` are seconds. Most systems have one place that knows this for all players. On Android it is the media session.
+`state` is `playing` or `paused`, `pos` and `dur` are seconds. `app` is the name of a service from `src/system/services.js` when it is one of them, otherwise anything short. `name`, `browser` (it plays in a browser) and `link` (where the song lives on the web) can be left out. The question carries `{ linked: ["spotify", "browser"], only: false }`: linked players come first when several play, and with `only` no other one counts. When something changes, call `window.__nowSoon()`, and the page asks at once instead of in the next second. Most systems have one place that knows this for all players. On Android it is the media session.
 
 `get` is only needed when the web view does not allow requests to other sites. Leave it out of `ops` otherwise. The app asks `lrclib.net` for lyrics, `itunes.apple.com` for genre and cover, and `api.github.com` for new versions.
 
@@ -108,6 +112,11 @@ For the beat the shell calls `window.__audioIn({ on, bpm, bass, level, beatAge, 
 | op | gets | gives |
 |---|---|---|
 | `open` | `url` | opens an address in the browser |
+| `players` | | every player that runs: `[{ app, name, browser, playing, title, artist }]` |
+| `services` | | the services that have a program on this computer: `["spotify", "music"]` |
+| `openApp` | `app` | opens the program of a service, and gives `false` when there is none |
+| `playLink` | `uri` | plays or opens a `spotify:` link. The shell checks once more that it is one |
+| `door` | `do`: `open`, `close` | waits until the browser comes back to `http://127.0.0.1:8943/callback?…` after signing in to a service, and gives what stands behind the question mark. `ports/shared/src/door.rs` is a small example |
 | `search` | `title`, `artist` | shows a song in the player |
 | `engine` | `pick`: `auto`, `browser`, `own` | starts again with another engine. Only asked when `__shell` told the page about `engine` |
 | `copy`, `paste` | `text` | the clipboard |
@@ -115,7 +124,7 @@ For the beat the shell calls `window.__audioIn({ on, bpm, bass, level, beatAge, 
 | `ownLyrics` | `artist`, `track` | lyrics from somewhere else in LRC form, or an empty text |
 | `files` | `do`: `list`, `read`, `write`, `remove`, `reveal`; `path`, `data` (base64) | mods in a folder that people can open. `list` gives `[{ path, size, at }]`. The page checks every path, and the shell has to check it once more |
 | `give` | `name`, `data` (base64) | takes a finished `.lyrpack` file and puts it where people find it, or opens a window for sending things. Gives the name of the place, such as `Downloads` |
-| `playSong`, `playLink`, `songLink`, `playlists`, `playlist` | see `Host` in `src/system/system.js` | only useful with one certain player |
+| `playSong`, `songLink`, `playlists`, `playlist` | see `Host` in `src/system/system.js` | only useful with one certain player |
 
 The page tells nobody about its window. A shell with a window of its own calls `window.__shell({ full, mini, onTop, autoShow, login, audio, displays, recording, pictures, audioTrouble })` after start and after every change, and the settings show a switch for every one of these that is there. `audioTrouble` is a sentence that says why nothing can be heard. A shell with more than one engine adds `engine: { kind, name, way, used, chip, pick, browser, get }`, and the page about graphics shows it. `window.__power(true)` means the computer is plugged in, `false` that it runs on battery, and the automatic graphics level stays lower then.
 

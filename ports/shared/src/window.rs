@@ -7,13 +7,13 @@ macro_rules! say {
     }};
 }
 
-use crate::bridge::{self, Call};
+use crate::bridge::{self, Call, Extra};
 use crate::ears::{log, Ears};
 use crate::own::{is_web, Own};
 use crate::page::{self, Covers};
 use crate::stage::{Heard, Mode, Page, Stage, Want};
 use crate::store::{self, Folders, Settings};
-use crate::{listen, Can, Cover, Do, Platform, VERSION};
+use crate::{door, listen, services, trial, Can, Cover, Do, Platform, Wish, VERSION};
 use global_hotkey::{hotkey::HotKey, GlobalHotKeyEvent, GlobalHotKeyManager, HotKeyState};
 use interprocess::local_socket::{prelude::*, ListenerOptions, Stream};
 use serde_json::{json, Value};
@@ -50,6 +50,7 @@ pub const HELP: &str = "Lyrics turns the music you play into a show of words.
   lyrics --page Games        open a page of the menu
   lyrics --devtools          open the tools for people who write mods
   lyrics --engine own        what draws the show on Linux: auto, browser or own (the one that is built in)
+  lyrics --try               play the demo for some seconds and say how fast this computer draws
   lyrics --check             look for players and sound, and say what was found (for a report)
   lyrics --version
 
@@ -64,10 +65,16 @@ enum News {
     State,
     Stage(Heard),
     Power,
+    /// what the page should know about the sound, as JSON
+    Sound(String),
+    /// a trial takes too long
+    Late,
 }
 
 enum Ask {
-    Now(u64),
+    Now(u64, Wish),
+    All(u64),
+    Link(u64, String),
     Control(Option<u64>, String, Do),
     Look,
 }
@@ -103,6 +110,9 @@ struct App {
     /// where the window was in every mode, to find it there again
     frame: Option<[f64; 4]>,
     settling: std::time::Instant,
+    trying: bool,
+    /// when the page was there, in seconds since the start of the program
+    began: f64,
 }
 
 fn script(out: &EventLoopProxy<News>, s: impl Into<String>) {
@@ -183,19 +193,31 @@ pub fn run(p: Arc<dyn Platform>) -> ! {
         check(&*p);
         std::process::exit(0);
     }
-    if tell_the_first(&args) {
+    let trying = trial::wanted();
+    if !trying && tell_the_first(&args) {
         std::process::exit(0);
     }
     let stop = |e: String| -> ! {
         eprintln!("{e}");
-        p.tell("Lyrics cannot start", &e, "");
+        // (nobody is there to close a box when a machine tries it)
+        if !trial::wanted() {
+            p.tell("Lyrics cannot start", &e, "");
+        }
         std::process::exit(1)
     };
     let f = Arc::new(Folders::find().unwrap_or_else(|e| stop(e)));
     let s = Arc::new(Settings::load(f.data.join("window.json")));
     let el: EventLoop<News> = EventLoopBuilder::with_user_event().build();
     let out = el.create_proxy();
-    wait_for_others(out.clone());
+    if trying {
+        let out = out.clone();
+        std::thread::spawn(move || {
+            std::thread::sleep(Duration::from_secs(trial::PATIENCE));
+            let _ = out.send_event(News::Late);
+        });
+    } else {
+        wait_for_others(out.clone());
+    }
 
     let mode = match (s.on("mini", false), s.on("full", false)) {
         (true, _) => Mode::Mini,
@@ -209,7 +231,7 @@ pub fn run(p: Arc<dyn Platform>) -> ! {
     let (web, shelf, say) = (f.web.clone(), covers.clone(), out.clone());
     let page = Page {
         script: {
-            let (k, name, graphics, extra) = (key.clone(), p.name(), p.graphics(), p.extra(&f.data));
+            let (k, name, graphics, extra) = (key.clone(), p.name(), p.graphics(), Extra { tries: trying, ..p.extra(&f.data) });
             Arc::new(move |host| bridge::start_script(&k, name, host, &graphics, &extra))
         },
         files: Arc::new(move |path| page::answer(&web, &shelf, path)),
@@ -225,7 +247,7 @@ pub fn run(p: Arc<dyn Platform>) -> ! {
     // ----- the ears and the players work at the side
     let ears = Arc::new(Ears::default());
     let (o1, o2) = (out.clone(), out.clone());
-    ears.start(p.clone(), move |s| script(&o1, format!("window.__audioIn&&window.__audioIn({s})")), move || drop(o2.send_event(News::State)));
+    ears.start(p.clone(), move |s| drop(o1.send_event(News::Sound(s.into()))), move || drop(o2.send_event(News::State)));
     let ask = players(p.clone(), covers, out.clone());
 
     let mut app = App {
@@ -243,6 +265,8 @@ pub fn run(p: Arc<dyn Platform>) -> ! {
         song: String::new(),
         frame: None,
         settling: std::time::Instant::now(),
+        trying,
+        began: 0.0,
         s,
         f,
         p: p.clone(),
@@ -263,7 +287,7 @@ pub fn run(p: Arc<dyn Platform>) -> ! {
                 app.symbol = app.make_symbol();
                 keys = app.make_keys();
                 // started by the system after logging in: it waits for music, if it was told to
-                if !(args.iter().any(|a| a == "--quiet") && app.s.on("autoShow", false) && app.symbol.is_some()) {
+                if !((args.iter().any(|a| a == "--quiet") || app.p.quiet()) && app.s.on("autoShow", false) && app.symbol.is_some()) {
                     app.show();
                 }
                 if !app.arguments(&args) {
@@ -282,7 +306,10 @@ pub fn run(p: Arc<dyn Platform>) -> ! {
                         *flow = ControlFlow::Exit;
                     }
                 }
-                WindowEvent::Moved(_) | WindowEvent::Resized(_) => app.moved(),
+                WindowEvent::Moved(_) | WindowEvent::Resized(_) => {
+                    app.stage.look();
+                    app.moved();
+                }
                 _ => {}
             },
             _ => {}
@@ -321,7 +348,9 @@ fn check(p: &dyn Platform) {
     }
     let has = |c| if p.has(c) { "yes" } else { "no" };
     say!("Symbol:     {}\nKeys:       {}\nOn top:     {}", has(Can::Tray), has(Can::Keys), has(Can::OnTop));
-    match p.players().now() {
+    let l = p.installed().into_iter().filter_map(services::label).collect::<Vec<_>>().join(", ");
+    say!("Music apps: {}", if l.is_empty() { "none that this program knows" } else { &l });
+    match p.players().now(&Wish::default()) {
         Some(s) => say!(
             "Player:     {}, {}, at {:.1} of {:.1} seconds, {}",
             s.app,
@@ -372,6 +401,16 @@ fn players(p: Arc<dyn Platform>, covers: Arc<Covers>, out: EventLoopProxy<News>)
     let _ = std::thread::Builder::new().name("players".into()).spawn(move || {
         let mut l = p.players();
         let mut last = (false, String::new());
+        let mut wish = Wish::default();
+        // something has changed: the page may ask right away, and does not have to wait for its next second
+        let (o, before) = (out.clone(), Mutex::new(None::<std::time::Instant>));
+        l.watch(Arc::new(move || {
+            let mut b = before.lock().unwrap();
+            if b.is_none_or(|t| t.elapsed() > Duration::from_millis(150)) {
+                *b = Some(std::time::Instant::now());
+                script(&o, "window.__nowSoon&&window.__nowSoon()");
+            }
+        }));
         for a in rx {
             match a {
                 Ask::Control(id, app, what) => {
@@ -380,17 +419,35 @@ fn players(p: Arc<dyn Platform>, covers: Arc<Covers>, out: EventLoopProxy<News>)
                         script(&out, bridge::answer(id, Ok("".into())));
                     }
                 }
-                Ask::Now(_) | Ask::Look => {
-                    let n = l.now();
+                Ask::All(id) => {
+                    let all: Vec<_> = l
+                        .all()
+                        .into_iter()
+                        .map(|s| json!({ "app": s.app, "name": s.name, "browser": s.browser, "playing": s.playing, "title": s.title, "artist": s.artist }))
+                        .collect();
+                    script(&out, bridge::answer(id, Ok(all.into())));
+                }
+                Ask::Link(id, u) => {
+                    if !l.link(&u) {
+                        p.open(&u);
+                    }
+                    script(&out, bridge::answer(id, Ok("".into())));
+                }
+                Ask::Now(..) | Ask::Look => {
+                    if let Ask::Now(_, w) = &a {
+                        wish.clone_from(w);
+                    }
+                    let n = l.now(&wish);
                     let is = n.as_ref().map_or((false, String::new()), |s| (s.playing, format!("{} \u{2014} {}", s.title, s.artist)));
                     if is != last {
                         last = is.clone();
                         let _ = out.send_event(News::Song(is.0, is.1));
                     }
-                    if let Ask::Now(id) = a {
+                    if let Ask::Now(id, _) = a {
                         let v = n.map_or(Value::Null, |s| {
                             json!({
                                 "state": if s.playing { "playing" } else { "paused" }, "title": s.title, "artist": s.artist, "pos": s.pos, "dur": s.dur, "app": s.app,
+                                "name": s.name, "browser": s.browser, "link": s.link,
                                 "cover": match s.cover { Cover::None => String::new(), Cover::Address(a) => a, Cover::Picture(d) => covers.keep(d) },
                             })
                         });
@@ -408,6 +465,13 @@ impl App {
     fn news(&mut self, n: News) -> bool {
         match n {
             News::Script(s) => self.js(&s),
+            News::Sound(s) => self.stage.news(&s),
+            News::Late => {
+                say!("The page did not answer within {} seconds.", trial::PATIENCE);
+                self.stage.end();
+                trial::clean();
+                std::process::exit(1);
+            }
             News::Do(w) => return self.act(&w),
             News::Args(a) => {
                 let quiet = a.iter().all(|x| x.starts_with("--")) && !a.is_empty();
@@ -456,10 +520,12 @@ impl App {
                 if self.shown {
                     self.js("window.__show&&window.__show()");
                 }
+                self.stage.tend();
                 self.power();
                 self.state();
             }
             News::Power => {
+                self.stage.tend();
                 self.power();
                 if !self.shown {
                     let _ = self.ask.send(Ask::Look);
@@ -515,7 +581,27 @@ impl App {
             std::thread::spawn(move || script(&out, bridge::answer(id, w())));
         };
         match c.op.as_str() {
-            "now" => drop(self.ask.send(Ask::Now(id))),
+            "now" => drop(self.ask.send(Ask::Now(id, c.wish()))),
+            "players" => drop(self.ask.send(Ask::All(id))),
+            // which services have a program here, and one of them, opened
+            "services" => {
+                let p = self.p.clone();
+                at_the_side(Box::new(move || Ok(p.installed().into())));
+            }
+            "openApp" => {
+                let p = self.p.clone();
+                at_the_side(Box::new(move || Ok(p.start(&c.text("app")).into())));
+            }
+            "playLink" => {
+                let u = c.text("uri");
+                if services::spotify_link(&u) {
+                    let _ = self.ask.send(Ask::Link(id, u));
+                } else {
+                    done(Err("that is not a link to Spotify".into()));
+                }
+            }
+            // somebody signs in on a page of the browser, and that page comes back to this computer with the answer
+            "door" => at_the_side(Box::new(move || door::wait(&c.text("do")).map(Value::from))),
             "player" => {
                 let what = match c.text("do").as_str() {
                     "playpause" => Some(Do::PlayPause),
@@ -606,6 +692,24 @@ impl App {
             "alive" => {
                 self.p.alive();
                 done(Ok("".into()));
+            }
+            // a trial: the page is there, it wants a hundred pieces of news, and it tells what it has measured
+            "ready" => {
+                self.began = crate::clock::now();
+                done(Ok("".into()));
+            }
+            "echo" if self.trying => {
+                for _ in 0..c.number("n").min(200.0) as usize {
+                    self.stage.news(crate::beat::SILENT);
+                }
+                done(Ok("".into()));
+            }
+            "tried" if self.trying => {
+                let (text, good) = trial::words(&c.d, self.began);
+                say!("{text}");
+                self.stage.end();
+                trial::clean();
+                std::process::exit(if good { 0 } else { 1 });
             }
             // everything the page has stored, for the day when another engine shows it
             "keep" => {

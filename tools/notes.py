@@ -14,13 +14,38 @@ def new(version):
     return m.group(1).strip() if m else "Small improvements."
 
 
+def lines():
+    """The lines for the terminal, when it is known where the website is."""
+    owner, _, name = build.repo().partition("/")
+    if not name:
+        return ""
+    site = f"https://{owner.lower()}.github.io/" + ("" if name.lower() == f"{owner.lower()}.github.io" else f"{name}/")
+    return f"""## With one line, and without a warning
+
+Open the terminal, paste the line for your computer, and press Enter. It gets the newest version, compares it with `SHA256SUMS.txt` and installs it.
+
+**Mac and Linux**
+
+```
+curl -fsSL {site}install.sh | bash
+```
+
+**Windows** (Terminal or PowerShell)
+
+```
+irm {site}install.ps1 | iex
+```
+
+"""
+
+
 def main():
     v = build.version()
     # (publish.py puts a few finished packages online right away, until GitHub has built all of them)
     first = "**GitHub is building all of these files once more, and a few for other systems.** The ones that are here already were built at home. In about half an hour the ones from GitHub take their place.\n\n" if "--first" in sys.argv else ""
     print(f"""{first}{new(v)}
 
-## Which file?
+{lines()}## Which file?
 
 | Your computer | File |
 |---|---|
@@ -33,7 +58,7 @@ def main():
 
 `arm64` is for Linux computers with an ARM chip.
 
-The first time, macOS and Windows ask whether you trust the app, because it is not signed with a certificate that costs money every year. [How to open it](docs/INSTALL.md) takes two clicks.""".replace("(docs/INSTALL.md)", f"({'https://github.com/' + build.repo() + '/blob/main/' if build.repo() else ''}docs/INSTALL.md)"))
+macOS and Windows warn about files from a browser when their maker is new to them. [Why that is, and where to click](docs/INSTALL.md#why-macos-and-windows-warn).""".replace("(docs/", f"({'https://github.com/' + build.repo() + '/blob/main/' if build.repo() else ''}docs/"))
 
 
 if __name__ == "__main__":

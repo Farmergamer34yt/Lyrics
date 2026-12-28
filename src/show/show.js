@@ -544,9 +544,10 @@ var Show = ({ close: close }) => {
     }),
     React.useEffect(() => {
       let C = !1,
-        I,
+        I = 0,
         Q = () => {
           let Y = performance.now();
+          I = 0;
           nowRow()
             .then((q) => {
               if (C) return;
@@ -586,13 +587,17 @@ var Show = ({ close: close }) => {
             })
             .catch(() => {})
             .then(() => {
-              C || (I = setTimeout(Q, 1e3));
+              C || (I = setTimeout(Q, again ? 30 : 1e3));
+              again = !1;
             });
-        };
+        },
+        again = !1;
+      // the window says that a player has changed something: no waiting for the next second
+      window.__nowSoon = () => (I ? (clearTimeout(I), (I = setTimeout(Q, 10))) : (again = !0));
       return (
         Q(),
         () => {
-          ((C = !0), clearTimeout(I));
+          ((C = !0), clearTimeout(I), (window.__nowSoon = null));
         }
       );
     }, []),
@@ -1477,7 +1482,7 @@ var Show = ({ close: close }) => {
             ),
             Hint.seen || (playing && Hint.frame(E, now)),
             Ways.covers !== box.classList.contains("way-full") && box.classList.toggle("way-full", Ways.covers),
-            now > warmAt && ((warmAt = now + 1200), E.warm && gen.warm(E.warm)),
+            now > warmAt && ((warmAt = now + 1200), E.warm ? gen.warm(E.warm) : E.idleStyle && (warmAt = Home.bake(gen, now))),
             (E.light4 = litGlow(gen.styles(), E)),
             E.light4 !== box.classList.contains("light") && box.classList.toggle("light", E.light4),
             (work5 =

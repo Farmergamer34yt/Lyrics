@@ -6,6 +6,7 @@ already is repaired.
     python3 publish.py my-name     the same, for the project with this name
     python3 publish.py --status    says what works on GitHub and what is missing. It changes nothing
     python3 publish.py --again     starts the parts once more that have failed on GitHub
+    python3 publish.py --sign      downloads without a warning from macOS and Windows: what it takes, and where to fill it in
 
 The finished packages in dist/ go into the release right away. On a Mac the version for macOS is built on the spot and goes
 along. GitHub then builds all of them once more on its own machines.
@@ -14,7 +15,7 @@ It uses git and the command line tool of GitHub (https://cli.github.com). When o
 sign-in of GitHub in your browser. It never sees your password. Nothing on GitHub is ever deleted: what was in a project
 before stays in its history. The way without a terminal, and every step in words: docs/PUBLISHING.md
 """
-import hashlib, json, os, platform, re, shlex, shutil, subprocess, sys, time
+import base64, hashlib, json, os, platform, re, shlex, shutil, subprocess, sys, time
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.dont_write_bytecode = True
@@ -324,6 +325,25 @@ def together(base, mine):
     return commit_of("HEAD")
 
 
+# the lines that install the app, in the guides. They have to carry the address of this website
+LINES = re.compile(r"https://[\w.-]+\.github\.io/(?:[\w.-]+/)?(?=install\.(?:sh|ps1))")
+
+
+def lines_in_guides(full):
+    changed = False
+    for n in ["README.md"] + ["docs/" + n for n in sorted(os.listdir(os.path.join(ROOT, "docs"))) if n.endswith(".md") and n != "EVERYTHING.md"]:
+        path = os.path.join(ROOT, n)
+        with open(path, encoding="utf-8", newline="") as f:
+            old = f.read()
+        new = LINES.sub(site_of(full), old)
+        if new != old:
+            changed = True
+            with open(path, "w", encoding="utf-8", newline="") as f:
+                f.write(new)
+    if changed:
+        subprocess.run([sys.executable, os.path.join(ROOT, "tools", "everything.py")], cwd=ROOT, stdout=subprocess.DEVNULL)
+
+
 def prepare(me, full, repo):
     """Everything on this computer: a commit with exactly this folder, on top of what GitHub has. Returns what is different."""
     bad = [n for n in NEEDED if not os.path.isfile(os.path.join(ROOT, n))]
@@ -334,6 +354,7 @@ def prepare(me, full, repo):
     except build.Trouble as e:
         raise Stop(f"The app cannot be put together: {e}")
     folder(me, full)
+    lines_in_guides(full)
     if subprocess.run([sys.executable, os.path.join(ROOT, "tools", "private.py")], cwd=ROOT).returncode:
         raise Stop("There is something private in the folder (see above). Take it out and start again. Nothing was published.")
     base = ""  # what GitHub has. Empty for a new project, and for one without anything in it
@@ -663,6 +684,108 @@ def finish(full, commit, public, old=(), want=("Release", "Website")):
     return good
 
 
+# ----- downloads without a warning
+def ask(text, looks, example):
+    """A value that is not secret. looks: what it has to look like."""
+    while True:
+        a = input(f"  {text}: ").strip().strip("\"'")
+        if not a:
+            raise Stop("Stopped. What was filled in before stays.")
+        if re.fullmatch(looks, a):
+            return a
+        say(f"    That does not look right. It looks like this: {example}")
+
+
+def keep(full, name, value=None, secret=True):
+    """Hands a value to GitHub. Without one, the tool of GitHub asks for it: it is typed blind, and this program never sees it."""
+    if value is None:
+        say(f"  {name}: GitHub asks for it now. Paste it and press Enter. You will not see it.")
+        ok = run("gh", "secret", "set", name, "--repo", full, live=True)[0]
+        said = ""
+    else:
+        r = subprocess.run(["gh", "secret" if secret else "variable", "set", name, "--repo", full], input=value, capture_output=True, text=True, encoding="utf-8")
+        ok, said = r.returncode == 0, r.stderr
+    if not ok:
+        raise Stop(f"GitHub did not take {name}. {said.strip()[-300:]}")
+    say(f"    {name} is filled in.")
+
+
+def certificates(full):
+    names = lambda kind: {l.split("\t")[0].split()[0] for l in run("gh", kind, "list", "--repo", full)[1].splitlines() if l.strip()}
+    secrets, plain = names("secret"), names("variable")
+    apple, shop, azure = "APPLE_CERTIFICATE" in secrets, "STORE_NAME" in plain, "SIGN_ACCOUNT" in plain
+    say(f"""
+  macOS and Windows warn about a file from a browser when its maker is new to them. Three things change that:
+
+    1  macOS: a certificate from Apple. The warning is gone completely.
+       Costs 99 dollars a year: https://developer.apple.com/programs/enroll/{"      (filled in)" if apple else ""}
+    2  Windows: the Microsoft Store. The warning is gone completely, for the version from the Store.
+       Free for one person: https://storedeveloper.microsoft.com{"      (filled in)" if shop else ""}
+    3  Windows: a signature for the files on GitHub, with Azure Artifact Signing. The file then carries your name, and
+       Windows stops warning after enough people have installed it. About 10 dollars a month.{"      (filled in)" if azure else ""}
+
+  Until then there are the lines for the terminal, without a warning: {site_of(full)}#one-line
+  Every step in words: {HUB}/{full}/blob/main/docs/PUBLISHING.md#downloads-without-a-warning""")
+    pick = input("\n  Which one do you want to fill in? Type the number, or only Enter to stop. ").strip()
+    if pick == "1":
+        apple_values(full)
+    elif pick == "2":
+        say("\n  These four stand in the Partner Center, on the page of your app: Product management, Product identity.")
+        keep(full, "STORE_NAME", ask("Package/Identity/Name", r"[A-Za-z0-9.-]{3,50}", "12345Someone.LyricsShow"), secret=False)
+        keep(full, "STORE_PUBLISHER", ask("Package/Identity/Publisher", r"CN=.+", "CN=01234567-89AB-CDEF-0123-456789ABCDEF"), secret=False)
+        keep(full, "STORE_SELLER", ask("Package/Properties/PublisherDisplayName", r".{1,256}", "Someone"), secret=False)
+        keep(full, "STORE_TITLE", ask("The name that you have reserved", r".{1,256}", "Lyrics Show"), secret=False)
+        say("\n  With every release there now also is a package for the Store: microsoft-store, at the bottom of the page of the run.")
+    elif pick == "3":
+        number = r"[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}"
+        say("\n  The guide says where each of these comes from. None of them is a password.")
+        for name, text in (("AZURE_TENANT_ID", "Directory (tenant) ID"), ("AZURE_SUBSCRIPTION_ID", "Subscription ID"), ("AZURE_CLIENT_ID", "Application (client) ID")):
+            keep(full, name, ask(text, number, "01234567-89ab-cdef-0123-456789abcdef"), secret=False)
+        keep(full, "SIGN_ENDPOINT", ask("Account URI of the signing account", r"https://[a-z0-9]+\.codesigning\.azure\.net/?", "https://eus.codesigning.azure.net/"), secret=False)
+        keep(full, "SIGN_PROFILE", ask("Name of the certificate profile", r"[A-Za-z0-9-]{5,100}", "lyrics-profile"), secret=False)
+        # (this one comes last: it switches signing on)
+        keep(full, "SIGN_ACCOUNT", ask("Name of the signing account", r"[A-Za-z][A-Za-z0-9-]{2,23}", "lyricssigning"), secret=False)
+    else:
+        return say("  Nothing was changed.")
+    v = "v" + build.version()
+    if assets(full) and yes(f"\n  Version {build.version()} is online already. Build it once more now, with this?", True):
+        # (a release without its list of checksums counts as not finished, so everything is built again. The files stay until then)
+        run("gh", "release", "delete-asset", v, "SHA256SUMS.txt", "--repo", full, "--yes")
+        ok, said = run("gh", "workflow", "run", "release.yml", "--repo", full, "--ref", "main")
+        say(f"  GitHub is building it, in about half an hour. Look at it with:  {CALL} --status" if ok else f"  That did not work: {said[-300:]}")
+    else:
+        say("  It counts from the next release on.")
+
+
+def apple_values(full):
+    say("""
+  You need a certificate of the kind Developer ID Application, as a .p12 file:
+    a. Xcode, Settings, Accounts, your team, Manage Certificates, +, Developer ID Application
+    b. Keychain Access, My Certificates, right-click the certificate, Export, and give the file a password""")
+    path = os.path.expanduser(input("  Drag the .p12 file into this window and press Enter: ").strip().strip("\"'").replace("\\ ", " "))
+    if not os.path.isfile(path):
+        raise Stop("There is no such file. Nothing was filled in.")
+    with open(path, "rb") as f:
+        data = f.read()
+    if data[:1] != b"\x30" or len(data) > 40000:
+        raise Stop("That is not a .p12 file. Nothing was filled in.")
+    found = re.findall(r'"(Developer ID Application: .+? \([A-Z0-9]{10}\))"', run("security", "find-identity", "-v", "-p", "codesigning")[1]) if MAC else []
+    if len(set(found)) == 1:
+        who = found[0]
+        say(f"  The certificate is: {who}")
+    else:
+        who = ask("The name of the certificate", r"Developer ID Application: .+ \([A-Z0-9]{10}\)", "Developer ID Application: Your Name (ABCDE12345)")
+    keep(full, "APPLE_CERTIFICATE_PASSWORD")
+    keep(full, "APPLE_ID", ask("The address of your Apple account", r"[^@\s]+@[^@\s]+\.\w+", "you@example.com"))
+    keep(full, "APPLE_TEAM_ID", who[-11:-1])
+    say("  Now an app-specific password, not the one of your account. https://account.apple.com, Sign-In and Security, App-Specific Passwords")
+    keep(full, "APPLE_APP_PASSWORD")
+    keep(full, "APPLE_CERTIFICATE", base64.b64encode(data).decode())
+    # (this one comes last: it switches signing on)
+    keep(full, "APPLE_SIGN_IDENTITY", who)
+    say("\n  You can delete the .p12 file now, or keep it in a safe place. It must never go into the project.")
+
+
 def main():
     if sys.version_info < (3, 8):
         raise Stop("Python 3.8 or newer is needed.")
@@ -671,9 +794,11 @@ def main():
     tools()
     me = account()
     full, repo = choose(me)
-    if "--status" in sys.argv or "--again" in sys.argv:
+    if {"--status", "--again", "--sign"} & set(sys.argv):
         if not repo:
             raise Stop(f"There is no project {full} yet. This makes it: {CALL}")
+        if "--sign" in sys.argv:
+            return certificates(full)
         if "--again" in sys.argv:
             if not again(full):
                 return say("  Nothing has failed. There is nothing to start again.")

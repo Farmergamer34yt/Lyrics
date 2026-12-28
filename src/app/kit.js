@@ -29,7 +29,7 @@ var setPref = (o) => window.dispatchEvent(new CustomEvent("lyrics-set", { detail
 var nowInfo = () => (window.__lyr && window.__lyr.meta && window.__lyr.meta.track ? window.__lyr : null);
 var fillBar = (tag, text, p) => H(tag + ".kf4", Object.assign({}, p), text);
 var coverBox = (src) =>
-  /^(https?:|blob:|data:image\/)/.test(src || "")
+  /^(https?:|blob:|data:image\/|\/cover\/\w+$)/.test(src || "")
     ? H("img.cov4", { src, alt: "", onerror: (e) => e.target.replaceWith(H("span.cov4")) })
     : H("span.cov4");
 // "Midnight Drive" reads "Midnight drive" here

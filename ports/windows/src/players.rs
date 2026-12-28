@@ -1,7 +1,13 @@
 //! What is playing. Windows knows it for every player and every browser that shows up in its media controls.
-use lyrics_shared::{log, Cover, Do, Players, Song};
+//!
+//! Windows calls us when something changes, so between two changes nothing has to be asked and nothing has to be read again.
+use crate::apps;
+use lyrics_shared::{log, services, Cover, Do, Players, Seen, Song, Soon, Wish};
+use std::sync::atomic::{AtomicBool, Ordering::Relaxed};
+use std::sync::Arc;
 use std::time::{Duration, Instant};
 use windows::core::RuntimeType;
+use windows::Foundation::TypedEventHandler;
 use windows::Media::Control::{
     GlobalSystemMediaTransportControlsSession as Session, GlobalSystemMediaTransportControlsSessionManager as Manager,
     GlobalSystemMediaTransportControlsSessionPlaybackStatus as Status,
@@ -12,13 +18,60 @@ use windows::Win32::System::SystemInformation::GetSystemTimePreciseAsFileTime;
 use windows_future::{AsyncStatus, IAsyncOperation};
 
 const SECOND: f64 = 1e7; // Windows counts in tenths of a microsecond
+/// Everything is read again after this time, for the case that a player forgets to say what has changed.
+const TRUST: Duration = Duration::from_secs(5);
 
 #[derive(Default)]
 pub struct Controls {
-    all: Option<Manager>,
+    manager: Option<Manager>,
+    list: Vec<One>,
+    /// a player has come or gone
+    moved: Arc<AtomicBool>,
+    /// does Windows tell us about that?
+    told: bool,
+    seen: Option<Instant>,
+    soon: Option<Soon>,
     /// the one that played last
     last: String,
+}
+
+/// One player.
+struct One {
+    id: String,
+    app: String,
+    name: String,
+    browser: bool,
+    s: Session,
+    /// another song, and: play, pause or another place in the song
+    song: Flag,
+    state: Flag,
+    tokens: [Option<i64>; 3],
+    info: Option<Info>,
+    time: Option<Time>,
     cover: Picture,
+}
+
+/// Something that Windows tells us about. Without that it has to be read again every time.
+struct Flag {
+    changed: Arc<AtomicBool>,
+    told: bool,
+    at: Option<Instant>,
+}
+
+#[derive(Clone)]
+struct Info {
+    title: String,
+    artist: String,
+    thumb: Option<IRandomAccessStreamReference>,
+}
+
+#[derive(Clone, Copy)]
+struct Time {
+    status: Status,
+    pos: f64,
+    dur: f64,
+    rate: f64,
+    seen: i64,
 }
 
 #[derive(Default)]
@@ -46,16 +99,19 @@ fn wait<T: RuntimeType + 'static>(op: windows::core::Result<IAsyncOperation<T>>,
     }
 }
 
-/// "Spotify.exe" and "SpotifyAB.SpotifyMusic_zpdnekdrzrea0!Spotify" are both just "spotify".
+/// A short name for a program that is none of the known services: "Microsoft.ZuneMusic_8wekyb3d8bbwe!Microsoft.ZuneMusic" is "zunemusic".
 fn short(id: &str) -> String {
-    let s = id.rsplit('!').next().unwrap_or(id).to_lowercase();
-    let s = s.trim_end_matches(".exe").rsplit(['\\', '.']).next().unwrap_or("app").to_string();
-    // the name under which Firefox shows up
-    if s == "308046b0af4a39cb" {
-        "firefox".into()
-    } else {
-        s
+    let id = id.split('!').next().unwrap_or(id).split('_').next().unwrap_or(id).to_lowercase();
+    id.trim_end_matches(".exe").rsplit(['\\', '.']).next().filter(|s| !s.is_empty()).unwrap_or("app").to_string()
+}
+
+/// Apple Music for Windows writes the artist and the album into one field, and it calls silence "Not Playing".
+fn apple(title: &str, artist: &str) -> Option<(String, String)> {
+    let artist = artist.split(" \u{2014} ").next().unwrap_or("").trim();
+    if artist.is_empty() && matches!(title, "Not Playing" | "Connecting\u{2026}" | "Connecting...") {
+        return None;
     }
+    Some((title.to_string(), artist.to_string()))
 }
 
 /// Windows only says where the song was when something changed last. From there it is counted on.
@@ -92,50 +148,108 @@ fn read(r: &IRandomAccessStreamReference) -> Option<Vec<u8>> {
     (!b.is_empty()).then_some(b)
 }
 
-impl Controls {
-    fn sessions(&mut self) -> Vec<(String, Session)> {
-        if self.all.is_none() {
-            // SAFETY: this thread belongs to us
-            unsafe {
-                let _ = CoInitializeEx(None, COINIT_MULTITHREADED);
+impl Flag {
+    fn new(told: bool, changed: Arc<AtomicBool>) -> Flag {
+        Flag { changed, told, at: None }
+    }
+    /// Has it to be read (again)?
+    fn old(&mut self) -> bool {
+        let old = self.changed.swap(false, Relaxed) || !self.told || self.at.is_none_or(|t| t.elapsed() > TRUST);
+        if old {
+            self.at = Some(Instant::now());
+        }
+        old
+    }
+}
+
+impl One {
+    fn new(id: String, s: Session, soon: Option<Soon>) -> One {
+        let (song, state) = (Arc::new(AtomicBool::new(true)), Arc::new(AtomicBool::new(true)));
+        let tell = |f: &Arc<AtomicBool>| {
+            let (f, soon) = (f.clone(), soon.clone());
+            move || {
+                f.store(true, Relaxed);
+                if let Some(s) = &soon {
+                    s();
+                }
             }
-            self.all = wait(Manager::RequestAsync(), 3000);
+        };
+        let (a, b, c) = (tell(&song), tell(&state), tell(&state));
+        fn call(f: &impl Fn()) -> windows::core::Result<()> {
+            f();
+            Ok(())
         }
-        let l = self.all.as_ref().and_then(|m| m.GetSessions().ok());
-        if l.is_none() {
-            self.all = None;
+        let tokens = [
+            s.MediaPropertiesChanged(&TypedEventHandler::new(move |_, _| call(&a))).ok(),
+            s.PlaybackInfoChanged(&TypedEventHandler::new(move |_, _| call(&b))).ok(),
+            s.TimelinePropertiesChanged(&TypedEventHandler::new(move |_, _| call(&c))).ok(),
+        ];
+        let browser = services::browser(&id);
+        let mut service = services::service(&id);
+        // (a page that was installed out of a browser as a program of its own only has a number there)
+        let own = if service.is_none() && (browser.is_none() || id.contains("_crx_")) { apps::name_of(&id) } else { None };
+        service = service.or_else(|| own.as_deref().and_then(services::service));
+        One {
+            app: service.map_or_else(|| browser.map_or_else(|| short(&id), str::to_lowercase), String::from),
+            name: service.and_then(services::label).map(String::from).or(own).or(browser.map(String::from)).unwrap_or_else(|| capital(&short(&id))),
+            browser: browser.is_some(),
+            song: Flag::new(tokens[0].is_some(), song),
+            state: Flag::new(tokens[1].is_some() && tokens[2].is_some(), state),
+            tokens,
+            info: None,
+            time: None,
+            cover: Picture::default(),
+            id,
+            s,
         }
-        l.into_iter()
-            .flatten()
-            .filter_map(|s| Some((s.SourceAppUserModelId().ok()?.to_string(), s)))
-            // (not the show itself, when it plays the sound of a song from a pack)
-            .filter(|s| short(&s.0) != "lyrics")
-            .collect()
     }
 
-    fn playing(s: &Session) -> bool {
-        s.GetPlaybackInfo().and_then(|i| i.PlaybackStatus()).is_ok_and(|x| x == Status::Playing)
+    fn time(&mut self) -> Option<Time> {
+        if self.state.old() || self.time.is_none() {
+            self.time = (|| {
+                let i = self.s.GetPlaybackInfo().ok()?;
+                let t = self.s.GetTimelineProperties().ok()?;
+                let secs = |x: windows::core::Result<windows::Foundation::TimeSpan>| x.map(|x| x.Duration as f64 / SECOND).unwrap_or(0.0);
+                Some(Time {
+                    status: i.PlaybackStatus().ok()?,
+                    pos: secs(t.Position()),
+                    dur: (secs(t.EndTime()) - secs(t.StartTime())).max(0.0),
+                    rate: i.PlaybackRate().and_then(|r| r.Value()).ok().filter(|r| *r > 0.0).unwrap_or(1.0),
+                    seen: t.LastUpdatedTime().map(|x| x.UniversalTime).unwrap_or(0),
+                })
+            })();
+        }
+        self.time
     }
 
-    fn look(&mut self, id: &str, s: &Session) -> Option<Song> {
-        let i = s.GetPlaybackInfo().ok()?;
-        let status = i.PlaybackStatus().ok()?;
-        if status == Status::Closed || status == Status::Stopped {
+    fn playing(&mut self) -> bool {
+        self.time().is_some_and(|t| t.status == Status::Playing)
+    }
+
+    fn info(&mut self) -> Option<&Info> {
+        if self.song.old() || self.info.is_none() {
+            let new = wait(self.s.TryGetMediaPropertiesAsync(), 900).and_then(|m| {
+                let title = m.Title().ok()?.to_string();
+                let artist = [m.Artist(), m.AlbumArtist()].into_iter().flatten().map(|a| a.to_string()).find(|a| !a.is_empty()).unwrap_or_default();
+                let (title, artist) = if self.app == "music" { apple(&title, &artist)? } else { (title, artist) };
+                (!title.is_empty()).then(|| Info { title, artist, thumb: m.Thumbnail().ok() })
+            });
+            // (an answer that did not come in time is not the end of the song. The next question tries again)
+            if new.is_none() {
+                self.song.at = None;
+            }
+            self.info = new;
+        }
+        self.info.as_ref()
+    }
+
+    fn song(&mut self) -> Option<Song> {
+        let t = self.time()?;
+        if t.status == Status::Closed || t.status == Status::Stopped {
             return None;
         }
-        let m = wait(s.TryGetMediaPropertiesAsync(), 900)?;
-        let title = m.Title().ok()?.to_string();
-        if title.is_empty() {
-            return None;
-        }
-        let artist = [m.Artist(), m.AlbumArtist()].into_iter().flatten().map(|a| a.to_string()).find(|a| !a.is_empty()).unwrap_or_default();
-        let t = s.GetTimelineProperties().ok()?;
-        let secs = |x: windows::core::Result<windows::Foundation::TimeSpan>| x.map(|x| x.Duration as f64 / SECOND).unwrap_or(0.0);
-        let dur = (secs(t.EndTime()) - secs(t.StartTime())).max(0.0);
-        let playing = status == Status::Playing;
-        let rate = i.PlaybackRate().and_then(|r| r.Value()).ok().filter(|r| *r > 0.0).unwrap_or(1.0);
-        let seen = t.LastUpdatedTime().map(|x| x.UniversalTime).unwrap_or(0);
-        let song = format!("{title}\n{artist}");
+        let i = self.info()?.clone();
+        let song = format!("{}\n{}", i.title, i.artist);
         if self.cover.song != song {
             self.cover = Picture { song, since: Some(Instant::now()), ..Picture::default() };
         }
@@ -144,42 +258,124 @@ impl Controls {
         let age = c.since.map_or(0.0, |x| x.elapsed().as_secs_f64());
         if c.tries < 4 && age >= [0.0, 1.5, 4.0, 9.0][c.tries as usize] {
             c.tries += 1;
-            if let Some(d) = m.Thumbnail().ok().as_ref().and_then(read) {
+            if let Some(d) = i.thumb.as_ref().and_then(read) {
                 c.data = Some(d);
             }
         }
+        let playing = t.status == Status::Playing;
         Some(Song {
             playing,
-            title,
-            artist,
+            title: i.title,
+            artist: i.artist,
             cover: c.data.clone().map_or(Cover::None, Cover::Picture),
-            pos: where_now(secs(t.Position()), seen, time(), rate, playing, dur),
-            dur,
-            app: short(id),
+            pos: where_now(t.pos, t.seen, time(), t.rate, playing, t.dur),
+            dur: t.dur,
+            app: self.app.clone(),
+            name: self.name.clone(),
+            browser: self.browser,
+            link: String::new(),
         })
     }
 }
 
+impl Drop for One {
+    fn drop(&mut self) {
+        let [a, b, c] = self.tokens;
+        a.map(|t| self.s.RemoveMediaPropertiesChanged(t));
+        b.map(|t| self.s.RemovePlaybackInfoChanged(t));
+        c.map(|t| self.s.RemoveTimelinePropertiesChanged(t));
+    }
+}
+
+fn capital(s: &str) -> String {
+    let mut c = s.chars();
+    c.next().map_or(String::new(), |f| f.to_uppercase().chain(c).collect())
+}
+
+impl Controls {
+    /// Brings the list of players up to date.
+    fn refresh(&mut self) {
+        if self.manager.is_none() {
+            // SAFETY: this thread belongs to us
+            unsafe {
+                let _ = CoInitializeEx(None, COINIT_MULTITHREADED);
+            }
+            self.manager = wait(Manager::RequestAsync(), 3000);
+            let Some(m) = &self.manager else { return };
+            let (moved, soon) = (self.moved.clone(), self.soon.clone());
+            self.told = m
+                .SessionsChanged(&TypedEventHandler::new(move |_, _| {
+                    moved.store(true, Relaxed);
+                    if let Some(s) = &soon {
+                        s();
+                    }
+                    Ok(())
+                }))
+                .is_ok();
+            self.seen = None;
+        }
+        let old = self.moved.swap(false, Relaxed) || self.seen.is_none_or(|t| t.elapsed() > if self.told { TRUST * 4 } else { Duration::ZERO });
+        if !old {
+            return;
+        }
+        let Some(new) = self.manager.as_ref().and_then(|m| m.GetSessions().ok()) else {
+            self.manager = None;
+            self.list.clear();
+            return;
+        };
+        self.seen = Some(Instant::now());
+        let new: Vec<_> = new
+            .into_iter()
+            .filter_map(|s| Some((s.SourceAppUserModelId().ok()?.to_string(), s)))
+            // (not the show itself, when it plays the sound of a song from a pack)
+            .filter(|s| short(&s.0) != "lyrics")
+            .collect();
+        // the same players as before: nothing to do. Otherwise all of them are looked at again, and only their covers are kept
+        if self.told && new.len() == self.list.len() && new.iter().zip(&self.list).all(|(a, b)| a.0 == b.id && a.1 == b.s) {
+            return;
+        }
+        let mut before: Vec<_> = self.list.drain(..).map(|mut o| (o.id.clone(), std::mem::take(&mut o.cover))).collect();
+        self.list = new
+            .into_iter()
+            .map(|(id, s)| {
+                let cover = before.iter().position(|b| b.0 == id).map(|i| before.swap_remove(i).1).unwrap_or_default();
+                let mut o = One::new(id, s, self.soon.clone());
+                o.cover = cover;
+                o
+            })
+            .collect();
+    }
+}
+
 impl Players for Controls {
-    fn now(&mut self) -> Option<Song> {
-        let l = self.sessions();
+    fn now(&mut self, wish: &Wish) -> Option<Song> {
+        self.refresh();
         let last = self.last.clone();
-        // the one that plays; when several do, the one from before; when none does, the one that was last
-        let i = l
-            .iter()
-            .position(|s| s.0 == last && Self::playing(&s.1))
-            .or_else(|| l.iter().position(|s| Self::playing(&s.1)))
-            .or_else(|| l.iter().position(|s| s.0 == last))
-            .or(if l.is_empty() { None } else { Some(0) })?;
-        let (id, s) = &l[i];
-        let song = self.look(id, s)?;
-        self.last = id.clone();
-        Some(song)
+        // the one that plays; when several do, the linked one, then the one from before; when none does, the one that was last
+        let mut order: Vec<(u8, usize)> = self
+            .list
+            .iter_mut()
+            .enumerate()
+            .filter_map(|(i, o)| {
+                let playing = o.playing();
+                Some((wish.rank(&o.app, o.browser, playing, o.id == last)?, i))
+            })
+            .collect();
+        order.sort_by_key(|x| std::cmp::Reverse(x.0));
+        // (a player can say that it plays and still not know what)
+        for (_, i) in order {
+            if let Some(song) = self.list[i].song() {
+                self.last = self.list[i].id.clone();
+                return Some(song);
+            }
+        }
+        None
     }
 
     fn control(&mut self, _: &str, what: Do) {
-        let l = self.sessions();
-        let Some((id, s)) = l.iter().find(|s| s.0 == self.last).or(l.first()) else { return };
+        self.refresh();
+        let Some(o) = self.list.iter().find(|o| o.id == self.last).or(self.list.first()) else { return };
+        let s = &o.s;
         let ok = wait(
             match what {
                 Do::PlayPause => s.TryTogglePlayPauseAsync(),
@@ -190,8 +386,24 @@ impl Players for Controls {
             900,
         );
         if ok != Some(true) {
-            log(&format!("{id} did not do {what:?}"));
+            log(&format!("{} did not do {what:?}", o.id));
         }
+    }
+
+    fn all(&mut self) -> Vec<Seen> {
+        self.refresh();
+        self.list
+            .iter_mut()
+            .map(|o| {
+                let playing = o.playing();
+                let (title, artist) = o.info().map(|i| (i.title.clone(), i.artist.clone())).unwrap_or_default();
+                Seen { app: o.app.clone(), name: o.name.clone(), browser: o.browser, playing, title, artist }
+            })
+            .collect()
+    }
+
+    fn watch(&mut self, soon: Soon) {
+        self.soon = Some(soon);
     }
 }
 
@@ -201,10 +413,17 @@ mod tests {
 
     #[test]
     fn names() {
-        assert_eq!(short("Spotify.exe"), "spotify");
-        assert_eq!(short("SpotifyAB.SpotifyMusic_zpdnekdrzrea0!Spotify"), "spotify");
-        assert_eq!(short("308046B0AF4A39CB"), "firefox");
-        assert_eq!(short("Chrome"), "chrome");
+        assert_eq!(short("Microsoft.ZuneMusic_8wekyb3d8bbwe!Microsoft.ZuneMusic"), "zunemusic");
+        assert_eq!(short("foobar2000.exe"), "foobar2000");
+        assert_eq!(short(r"C:\Programs\Lyrics.exe"), "lyrics");
+        assert_eq!(short(""), "app");
+    }
+
+    #[test]
+    fn apple_music_for_windows() {
+        assert_eq!(apple("Paper City", "The Demo \u{2014} Neon Album"), Some(("Paper City".into(), "The Demo".into())));
+        assert_eq!(apple("Paper City", "The Demo"), Some(("Paper City".into(), "The Demo".into())));
+        assert_eq!(apple("Not Playing", ""), None);
     }
 
     #[test]

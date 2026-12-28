@@ -11,6 +11,7 @@ GUIDES = [
     ]),
     ("Use", [
         ("docs/USING.md", "show", "The show", "Keys, commands, the menu, and how a show is made."),
+        ("docs/PLAYERS.md", "players", "Link your players", "Spotify, Apple Music, YouTube Music and more, on this computer and on your phone."),
         ("docs/SETTINGS.md", "settings", "Every setting", "What each of them does."),
         ("docs/GAMES.md", "games", "Games", "Controls, levels, controllers, up to four players."),
         ("docs/SHARING.md", "songs", "Songs for others", "Your own notes for a song, and files that friends open."),

@@ -1,5 +1,30 @@
 # Install Lyrics
 
+There are two ways. Both end with the same app.
+
+- **One line for the terminal.** The quickest way, and macOS and Windows do not warn.
+- **A file from the page [Releases](../../../releases/latest).** You open it like any other download.
+
+## With one line
+
+**Mac**: open **Terminal** (press `Cmd` and `Space`, type `terminal`, press Enter), paste this line and press Enter:
+
+```
+curl -fsSL https://farmergamer34yt.github.io/Lyrics/install.sh | bash
+```
+
+**Windows**: open **Terminal** or **PowerShell** from the Start menu, paste this line and press Enter:
+
+```
+irm https://farmergamer34yt.github.io/Lyrics/install.ps1 | iex
+```
+
+**Linux**: the same line as on a Mac. It takes the right package for your system, and asks for your password to install it.
+
+The line gets the newest version from the releases of this project, compares it with the published checksum, and installs it. Nothing is installed when the two are not the same. Use the same line later for a new version: your settings, mods and scores stay. You can read both scripts before you run them: [install.sh](../site/install.sh), [install.ps1](../site/install.ps1).
+
+## With a file
+
 1. Open the page **[Releases](../../../releases/latest)** of this project, or its website.
 2. Take the file for your computer from this table.
 3. Follow the steps for your system below.
@@ -27,7 +52,7 @@ Linux computers with an ARM chip take the files with `arm64` in their name.
 4. Press **Open Anyway** next to Lyrics, and confirm it. You do this once.
 5. Lyrics opens. Play a song, open **Menu**, **Players**, and press **Link** next to your player.
 
-Why macOS asks: apps from outside the App Store are checked when their makers pay Apple for an account. This one is made by people in their free time. If you prefer to be sure, [build it yourself](#build-it-yourself): then macOS does not ask at all.
+Steps 2 to 4 fall away when you install it [with one line](#with-one-line), or when you [build it yourself](#build-it-yourself).
 
 Lyrics then asks for two things:
 
@@ -41,16 +66,33 @@ If you have pressed No by mistake: System Settings, Privacy & Security, **Automa
 ## Windows
 
 1. Open `Lyrics-Windows-setup.exe`.
-2. Windows may say that it protected your PC, because it has not seen this file often. Press **More info**, then **Run anyway**.
+2. Your browser or Windows may warn you, because they have not seen this file often. In the browser: **Keep**. In the blue window: **More info**, then **Run anyway**.
 3. Go through the installer. It installs for you alone and needs no administrator.
 4. Open Lyrics from the Start menu. It is also a small symbol next to the clock.
-5. Play a song in Spotify, iTunes, a browser or any other player that shows up in the media controls of Windows. There is nothing to link.
+5. Play a song in Spotify, Apple Music, a browser or any other player that shows up in the media controls of Windows. [Link your players](PLAYERS.md) says how to choose between them.
+
+Step 2 falls away when you install it [with one line](#with-one-line).
 
 Lyrics draws with WebView2, which is part of Windows 11 and of nearly every Windows 10. If it is missing, Lyrics says so and opens the download.
 
 *To remove it*, open Settings, Apps, Lyrics. Mods and songs stay in `%LOCALAPPDATA%\Lyrics`.
 
 For many computers at once: `Lyrics-Windows-setup.exe /S` installs without questions.
+
+## Why macOS and Windows warn
+
+They mark every file that comes from a browser, and ask before a marked program runs for the first time. The question goes away when the maker of the program is known: on a Mac with a certificate from Apple that costs 99 dollars a year, on Windows with a signature and enough people who have installed the file. This project is made by people in their free time and has neither, unless the page Releases says otherwise.
+
+The warning does not mean that something was found in the file. What you can do to be sure:
+
+- The code is open, and GitHub builds the files from it, in front of everybody.
+- `SHA256SUMS.txt` on the page Releases has a checksum for every file.
+- `gh attestation verify Lyrics-Windows-setup.exe --repo <owner>/<project>` proves that a file was built by GitHub from this code.
+- Files from the terminal are not marked, so [the line above](#with-one-line) does not lead to a warning. It checks the file against its checksum instead.
+
+Linux does not ask. The package manager only says that the file does not come from its own sources.
+
+Makers of the app find out how to get rid of the warning under [Downloads without a warning](PUBLISHING.md#downloads-without-a-warning).
 
 ## Linux
 

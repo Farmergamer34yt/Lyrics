@@ -6,8 +6,10 @@
 use serde_json::Value;
 
 /// What this program answers. The page takes care of everything that is not in this list.
-pub const OPS: &[&str] =
-    &["now", "player", "clock", "forget", "heard", "listen", "drop", "open", "copy", "paste", "window", "give", "inbox", "files"];
+pub const OPS: &[&str] = &[
+    "now", "player", "players", "services", "openApp", "playLink", "door", "clock", "forget", "heard", "listen", "drop", "open", "copy", "paste",
+    "window", "give", "inbox", "files",
+];
 
 pub struct Call {
     pub id: u64,
@@ -35,6 +37,10 @@ pub struct Extra {
     pub keep: bool,
     /// questions that the page answers better by itself here
     pub not: Vec<&'static str>,
+    /// it came out of a store, and that looks after new versions
+    pub store: bool,
+    /// a trial: the page measures itself and reports (`trial.rs`)
+    pub tries: bool,
     /// what it had stored in the other engine. It replaces what is there, once per start of the program
     pub stored: Option<Value>,
 }
@@ -64,7 +70,17 @@ pub fn start_script(key: &str, name: &str, host: &str, graphics: &Value, extra: 
       good ? w[0](v) : w[1](Error(String(v)));
     }},
   }});
-  window.LyricsHost = {{ name: {name}, ops: {ops}, can: {{ window: 1 }}, graphics: {graphics}, ask: send }};
+  // news about the sound comes about thirty times a second. Where the window can hand over data, it comes this way,
+  // and the page does not have to read a new little program every time
+  const news = {{ data: 0, scripts: 0, last: 0 }},
+    door = window.chrome && window.chrome.webview;
+  if (door && door.addEventListener) door.addEventListener("message", (e) => {{
+    if (!e.data || typeof e.data !== "object" || !("beatAge" in e.data)) return;
+    news.data++;
+    news.last = performance.now();
+    window.__audioIn && window.__audioIn(e.data);
+  }});
+  window.LyricsHost = {{ name: {name}, ops: {ops}, can: {{ window: 1, store: {store} }}, graphics: {graphics}, ask: send }};
   if ({watch}) {{
     let n = 0;
     const count = () => (++n < 24 ? requestAnimationFrame(count) : send("alive"));
@@ -88,6 +104,7 @@ pub fn start_script(key: &str, name: &str, host: &str, graphics: &Value, extra: 
     Object.defineProperty(window, "__lyricsKeep", {{ value: now }});
     addEventListener("pagehide", () => wait && now());
   }}
+{tries}
   // the small window has no title bar: it moves when its upper edge is dragged
   addEventListener("mousedown", (e) => {{
     if (e.button === 0 && e.isTrusted && window.__mode === "mini" && e.clientY < 34 && !e.target.closest("button, a, input, select"))
@@ -100,6 +117,8 @@ pub fn start_script(key: &str, name: &str, host: &str, graphics: &Value, extra: 
         graphics = safe(graphics),
         watch = extra.watch,
         keep = extra.keep,
+        store = extra.store as u8,
+        tries = if extra.tries { crate::trial::SCRIPT } else { "" },
         stored = extra.stored.as_ref().map_or("null".into(), safe),
     )
 }
@@ -130,6 +149,14 @@ impl Call {
     }
     pub fn number(&self, k: &str) -> f64 {
         self.d.get(k).and_then(Value::as_f64).unwrap_or(0.0)
+    }
+    /// The players that the page has linked.
+    pub fn wish(&self) -> crate::Wish {
+        let l = self.d.get("linked").and_then(Value::as_array);
+        crate::Wish {
+            linked: l.into_iter().flatten().filter_map(Value::as_str).take(40).map(String::from).collect(),
+            only: self.d.get("only").and_then(Value::as_bool).unwrap_or(false),
+        }
     }
 }
 

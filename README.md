@@ -16,6 +16,24 @@ Play a song and its words become a show. Lyrics finds the words, listens to the 
 
 ## Get started
 
+### The quick way
+
+Open the terminal of your computer, paste one line, press Enter. It gets the newest version, checks it and installs it, and there is no warning from macOS or Windows.
+
+**Mac and Linux**
+
+```
+curl -fsSL https://farmergamer34yt.github.io/Lyrics/install.sh | bash
+```
+
+**Windows** (Terminal or PowerShell)
+
+```
+irm https://farmergamer34yt.github.io/Lyrics/install.ps1 | iex
+```
+
+Then go on with [Play a song](#3-play-a-song). If you would rather have a file, take these steps:
+
 ### 1. Download it
 
 Open **[Releases](../../releases/latest)** and take the file for your computer.
@@ -39,7 +57,7 @@ Open **[Releases](../../releases/latest)** and take the file for your computer.
 
 **Windows**
 
-1. Open the file. If Windows warns you, press **More info**, then **Run anyway**.
+1. Open the file. If Windows warns you, press **More info**, then **Run anyway**. [Why is that?](docs/INSTALL.md#why-macos-and-windows-warn)
 2. Go through the installer.
 
 **Arch and its relatives**
@@ -72,7 +90,7 @@ On Linux the show runs two to four times as fast when Chromium, Chrome, Brave, E
 
 ### 3. Play a song
 
-1. Open Lyrics, and start a song in Spotify, Apple Music, a browser or any other player. On a Mac, press **Link** next to the player once, under **Menu**, **Players**.
+1. Open Lyrics, then **Menu**, **Players**, and press **Link** next to the service you use: Spotify, Apple Music, YouTube Music, TIDAL, Deezer and more. Start a song there.
 2. Switch on **Listen to the music** under **Menu**, **Settings**, **Sound**. The beat, the band and the games are made from it.
 3. Press `M` for the menu, `G` for the games, `R` for another show, `Esc` to leave.
 
@@ -81,7 +99,7 @@ On Linux the show runs two to four times as fast when Chromium, Chrome, Brave, E
 ## What it can do
 
 - **The show.** More than 100 moving pictures, 28 themes in which the words turn into a chat, a newspaper or a karaoke room, scenes for about 1,900 words, landscapes, rides, and a band that plays the instruments that are heard. It follows the mood when a song changes.
-- **Every player.** Spotify, Apple Music, a tab in the browser, a file: whatever this computer plays.
+- **Your players.** Link Spotify, Apple Music, YouTube Music and eight more services, in every version. With an account it also follows your phone, your TV or a speaker.
 - **Auto sync.** Listens to the singing and puts every word at the right moment. Everything happens on the computer itself.
 - **Six games.** Hit the beat with five lanes for one to four players, Cut the words, Night ride, Fill the gaps, Name that song and Finish the lyric. Any controller works.
 - **Mods for everything.** Pictures, letters, effects, rides, musicians, kinds of music, songs, games, whole languages. There is a template for each of them and an editor in the app.
@@ -95,6 +113,7 @@ On Linux the show runs two to four times as fast when Chromium, Chrome, Brave, E
 | **[First steps](docs/FIRST-STEPS.md)** | from nothing to your first game, in ten minutes |
 | [Install](docs/INSTALL.md) | every step for every system, updates, building it yourself |
 | [The show](docs/USING.md) | keys, commands, the menu |
+| [Link your players](docs/PLAYERS.md) | Spotify, Apple Music, YouTube Music and more, here and on your phone |
 | [Every setting](docs/SETTINGS.md) | what each of them does |
 | [Games](docs/GAMES.md) | rules, controls, points, playing together |
 | [Songs for others](docs/SHARING.md) | your own notes, and `.lyrpack` files |

@@ -59,6 +59,14 @@ pub type Done = Box<dyn FnOnce(Option<PathBuf>) + Send>;
 
 pub trait Stage {
     fn js(&self, s: &str);
+    /// News about the sound, as JSON. It comes often, so a window that can hand over data does better than this.
+    fn news(&self, json: &str) {
+        self.js(&format!("window.__audioIn&&window.__audioIn({json})"));
+    }
+    /// The page is there, and again twice a minute.
+    fn tend(&self) {}
+    /// Something about the window has changed. Is it still seen?
+    fn look(&mut self) {}
     /// Opens the window, or brings it to the front and puts it where it should be.
     fn show(&mut self, w: &Want);
     fn hide(&mut self);

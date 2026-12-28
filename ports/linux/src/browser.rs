@@ -296,7 +296,8 @@ impl All {
             .arg("--remote-debugging-pipe")
             .arg(format!("--ozone-platform={}", k.way))
             // a list of old drivers makes the browser draw with the processor. We look ourselves whether it works
-            .args(["--ignore-gpu-blocklist", "--enable-gpu-rasterization"])
+            // (what the graphics driver has made of the pictures is kept for the next start. There are more of them than usual)
+            .args(["--ignore-gpu-blocklist", "--enable-gpu-rasterization", "--gpu-program-cache-size-kb=65536", "--gpu-disk-cache-size-kb=131072"])
             .args(["--no-first-run", "--no-default-browser-check", "--disable-sync", "--disable-extensions", "--disable-component-update"])
             .args(["--disable-background-networking", "--no-pings", "--disable-domain-reliability", "--password-store=basic", "--hide-crash-restore-bubble", "--disable-breakpad"])
             .args(["--autoplay-policy=no-user-gesture-required", "--disable-background-timer-throttling", "--disable-renderer-backgrounding"])
@@ -881,6 +882,7 @@ mod tests {
         );
         let ask = |host: &str, how: &str| {
             let mut c = TcpStream::connect(("127.0.0.1", port)).unwrap();
+            c.set_read_timeout(Some(std::time::Duration::from_secs(2))).unwrap();
             write!(c, "{how} /app.js HTTP/1.1\r\nHost: {host}\r\n\r\n").unwrap();
             let mut b = [0u8; 4096];
             let n = c.read(&mut b).unwrap();

@@ -102,6 +102,16 @@ fn tray_library() -> bool {
     })
 }
 
+/// The entries of the menu that belong to a music service, from packages, Flatpak and Snap alike.
+fn programs() -> Vec<(&'static str, gtk::gio::AppInfo)> {
+    use lyrics_shared::services::service;
+    gtk::gio::AppInfo::all()
+        .into_iter()
+        .filter(|a| a.should_show())
+        .filter_map(|a| Some((service(&a.name()).or_else(|| service(&a.id()?))?, a)))
+        .collect()
+}
+
 fn autostart() -> Option<PathBuf> {
     let d = std::env::var_os("XDG_CONFIG_HOME").map(PathBuf::from).or_else(|| Some(PathBuf::from(std::env::var_os("HOME")?).join(".config")))?;
     Some(d.join("autostart/lyrics.desktop"))
@@ -170,6 +180,16 @@ impl Platform for Linux {
     }
     fn paste(&self) -> Option<String> {
         Some(clipboard()?.wait_for_text().map(|t| t.to_string()).unwrap_or_default())
+    }
+    fn installed(&self) -> Vec<&'static str> {
+        let mut l: Vec<_> = programs().into_iter().map(|p| p.0).collect();
+        l.sort_unstable();
+        l.dedup();
+        l
+    }
+    fn start(&self, service: &str) -> bool {
+        let Some((_, a)) = programs().into_iter().find(|p| p.0 == service) else { return false };
+        a.launch(&[], gtk::gio::AppLaunchContext::NONE).map_err(|e| log(&format!("{service}: {e}"))).is_ok()
     }
     fn power(&self) -> bool {
         let mut mains = vec![];
@@ -253,7 +273,7 @@ impl Platform for Linux {
         }
         // (a browser has a clipboard of its own, and it is the one with the window)
         let not = if self.program.is_some() { vec!["copy", "paste"] } else { vec![] };
-        Extra { watch: self.program.is_none(), keep: true, not, stored: storage::from_the_other(data, &self.keeper) }
+        Extra { watch: self.program.is_none(), keep: true, not, stored: storage::from_the_other(data, &self.keeper), ..Extra::default() }
     }
     fn drawing(&self) -> Value {
         let way = graphics::way().unwrap_or_default();

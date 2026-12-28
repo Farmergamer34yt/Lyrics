@@ -2,7 +2,7 @@
 """Opens the app in a browser with a pretend player behind it and tries everything once.
 
     pip install playwright && playwright install chromium
-    python3 build.py && python3 tests/check.py            all checks (about four minutes)
+    python3 build.py && python3 tests/check.py            all checks (about five minutes)
     python3 tests/check.py menu games                     only some of them
     python3 tests/check.py --show                         watch it happen
     python3 tests/check.py --webkit                       in WebKit, the engine of Safari, of the Mac window and of Linux
@@ -10,7 +10,7 @@
 
 Any mistake on the page makes a check fail. The song is made up, and nothing is loaded from the internet.
 """
-import base64, json, os, sys, time
+import base64, hashlib, json, os, re, shutil, subprocess, sys, threading, time, types, urllib.parse, urllib.request
 
 from playwright.sync_api import sync_playwright
 
@@ -54,7 +54,9 @@ PLAYER = """(() => {
 
 
 class Page:
-    def __init__(self, play, title="Paper Lanterns", artist="The Testers", size=(1180, 720), **store):
+    # host: another window around the page than the usual one. at: an address for it, instead of the file.
+    # net: what sites answer, as {part of the address: function(request) -> (status, text)}. shell: runs commands, as on a Mac
+    def __init__(self, play, title="Paper Lanterns", artist="The Testers", size=(1180, 720), host=None, at=None, net=None, shell=None, **store):
         lines, t = [], 3.0
         for w in WORDS:
             lines.append("[%02d:%05.2f]%s" % (t // 60, t % 60, w))
@@ -64,15 +66,37 @@ class Page:
         if os.environ.get("CHROME"):
             args["executable_path"] = os.environ["CHROME"]
         self.browser = kind.launch(headless="--show" not in sys.argv, **args)
-        self.page = self.browser.new_page(viewport=dict(width=size[0], height=size[1]))
+        self.page = self.browser.new_page(viewport=dict(width=size[0], height=size[1]), service_workers="block")
         self.wrong = []
         self.page.on("pageerror", lambda e: self.wrong.append(str(e)[:300]))
         self.page.on("console", lambda m: self.wrong.append(m.text[:300]) if m.type == "error" and "ERR_" not in m.text and "Failed to load" not in m.text else None)
         self.page.add_init_script("(()=>{const s=%s;for(const k in s)localStorage.getItem(k)===null&&localStorage.setItem(k,s[k])})()" % json.dumps(store))
-        self.page.add_init_script(PLAYER % dict(title=json.dumps(title), artist=json.dumps(artist), dur=round(t + 6), lrc=json.dumps("\n".join(lines))))
-        self.page.route("**/*", lambda r: r.continue_() if r.request.url.startswith(("file:", "blob:", "data:")) else r.abort())
-        self.page.goto("file://" + ROOT + "/web/index.html")
-        self.page.wait_for_function("() => window.__lyr && window.__lyr.lines && window.__lyr.lines.length > 5", timeout=40000)
+        usual = PLAYER % dict(title=json.dumps(title), artist=json.dumps(artist), dur=round(t + 6), lrc=json.dumps("\n".join(lines)))
+        if shell:
+            self.page.expose_function("__bash", shell)
+        self.page.add_init_script(usual if host is None else host)
+        self.page.route("**/*", lambda r: self.answer(r, at, net or {}))
+        self.page.goto(at or "file://" + ROOT + "/web/index.html")
+        if host is None:
+            self.page.wait_for_function("() => window.__lyr && window.__lyr.lines && window.__lyr.lines.length > 5", timeout=40000)
+        else:
+            self.page.wait_for_function("() => window.__in && document.querySelector('.hm4-lists')", timeout=40000)
+
+    def answer(self, r, at, net):
+        u = r.request.url
+        if u.startswith(("file:", "blob:", "data:")):
+            return r.continue_()
+        for part, f in net.items():
+            if part in u:
+                # (a browser asks first whether it may send a ticket)
+                status, text = (204, "") if r.request.method == "OPTIONS" else f(r.request)
+                h = {"access-control-allow-origin": "*", "access-control-allow-headers": "*", "access-control-allow-methods": "*", "content-type": "text/html" if text.startswith("<") else "application/json"}
+                return r.fulfill(status=status, body=text, headers=h)
+        if at and u.startswith(at):
+            f = os.path.join(ROOT, "web", u[len(at):].split("?")[0].split("#")[0] or "index.html")
+            if os.path.isfile(f):
+                return r.fulfill(path=f)
+        r.abort()
 
     def do(self, js, arg=None):
         return self.page.evaluate(js, arg)
@@ -417,7 +441,251 @@ def speed(play):
     b.close()
 
 
-CHECKS = [words, menu, controller, games, speed, engine, styles, shows, mods, additions, mistakes, packs, versions, updates]
+# a window like the ones on Windows and Linux. __pc is the computer: its players, its programs, and what was opened
+PC = """(() => {
+  window.__LYRICS_TEST = 1;
+  const S = (window.__pc = { players: [], services: ["spotify", "music"], opened: [], links: [], wishes: [], door: null, song: null });
+  window.LyricsHost = {
+    name: "windows", ops: ["now", "player", "players", "services", "openApp", "playLink", "door", "open"], can: {},
+    async ask(op, d) {
+      if (op === "now") {
+        S.wishes.push(d);
+        const l = S.players.filter((p) => !d.only || d.linked.includes(p.app) || (p.browser && d.linked.includes("browser"))),
+          p = l.find((p) => p.playing && d.linked.includes(p.app)) || l.find((p) => p.playing);
+        return p ? { state: "playing", title: p.title, artist: p.artist, cover: "", pos: 5, dur: 200, app: p.app, name: p.name, browser: p.browser, link: p.link || "" } : null;
+      }
+      if (op === "players") return S.players;
+      if (op === "services") return S.services;
+      if (op === "openApp") { S.opened.push(d.app); setTimeout(() => S.players.push({ app: d.app, name: d.app, browser: false, playing: false, title: "", artist: "" }), 300); return true; }
+      if (op === "playLink") return S.links.push(d.uri), "";
+      if (op === "open") return S.opened.push(d.url), "";
+      if (op === "door") return d.do === "close" ? "" : new Promise((ok) => (S.door = ok));
+      return "";
+    },
+  };
+})();"""
+
+
+class Spotify:
+    """Pretends to be the site of Spotify, for one person with a phone."""
+
+    def __init__(self):
+        self.calls, self.playing, self.code, self.fresh, self.known = [], True, None, 0, "ticket-1"
+
+    def token(self, r):
+        q = dict(urllib.parse.parse_qsl(r.post_data))
+        if q["grant_type"] == "authorization_code":
+            # the secret has to be the one whose picture was sent before
+            want = base64.urlsafe_b64encode(hashlib.sha256(q["code_verifier"].encode()).digest()).decode().rstrip("=")
+            assert want == self.code and q["code"] == "the-code", q
+        else:
+            assert q["refresh_token"] == "again-%d" % self.fresh, q
+        self.fresh += 1
+        self.known = "ticket-%d" % self.fresh
+        return 200, json.dumps(dict(access_token=self.known, refresh_token="again-%d" % self.fresh, expires_in=3600))
+
+    def api(self, r):
+        if r.headers.get("authorization") != "Bearer " + self.known:
+            return 401, "{}"
+        path = r.url.split("/v1/")[1]
+        self.calls.append(r.method + " " + path)
+        if path.startswith("me/playlists"):
+            return 200, json.dumps(dict(items=[dict(name="Songs for the train", uri="spotify:playlist:abcdefgh12345678")]))
+        if r.method != "GET":
+            self.playing = {"me/player/pause": False, "me/player/play": True}.get(path, self.playing)
+            return 204, ""
+        song = dict(name="Paper Rocket", artists=[dict(name="The Template Band"), dict(name="A Guest")], duration_ms=180000, uri="spotify:track:abcdefgh12345678", album=dict(images=[]))
+        return 200, json.dumps(dict(is_playing=self.playing, progress_ms=42000, currently_playing_type="track", device=dict(name="My phone"), item=song))
+
+    def net(self):
+        return {"accounts.spotify.com/api/token": self.token, "api.spotify.com/v1/": self.api}
+
+    def sent(self, url):
+        """The page of Spotify was opened: what does the app ask for?"""
+        q = dict(urllib.parse.parse_qsl(url.split("?", 1)[1]))
+        self.code = q["code_challenge"]
+        assert q["code_challenge_method"] == "S256" and len(q["state"]) > 20 and "secret" not in url, url
+        return q
+
+
+ROWS = """() => [...document.querySelectorAll('.mn4-in .pl4')].map((e) => [e.querySelector('b').textContent, e.querySelector('b + span').textContent, [...e.querySelectorAll(':scope > .row4 button')].map((b) => b.textContent).join('|')])"""
+PRESS = """([row, text]) => { const e = [...document.querySelectorAll('.mn4-in .pl4')].find((e) => e.querySelector('b').textContent === row), b = [...e.querySelectorAll('button')].find((b) => b.textContent === text); if (!b) throw Error(row + " has no button " + text); b.click(); }"""
+
+
+def linking(play):
+    """services and accounts can be linked in every version"""
+    ID = "0123456789abcdef0123456789abcdef"
+
+    def rows(p):
+        return {r[0]: r[1:] for r in p.do(ROWS)}
+
+    def until(p, name, part, seconds=12):
+        end = time.time() + seconds
+        while time.time() < end:
+            r = rows(p).get(name) or ["", ""]
+            if part in r[0]:
+                return r
+            p.wait(0.25)
+        raise AssertionError("%s should say %r: %s" % (name, part, rows(p)))
+
+    song = "() => window.__lyr && window.__lyr.meta && window.__lyr.meta.track + ' / ' + window.__lyr.meta.artist"
+
+    def shows(p, what, seconds=15):
+        p.page.wait_for_function("(w) => (%s)() === w" % song, arg=what, timeout=seconds * 1000)
+
+    # ----- Windows and Linux: every player shows up by itself, the linked one comes first, and it can be the only one
+    s = Spotify()
+    p = Page(play, host=PC, net=s.net())
+    p.do("() => __pc.players.push({ app: 'chrome', name: 'Chrome', browser: true, playing: true, title: 'The Testers - Paper Kite (Official Video)', artist: 'TheTestersVEVO' })")
+    shows(p, "Paper Kite / The Testers")
+    p.do("() => window.__menu('Players')")
+    r = rows(p)
+    assert r["Spotify"] == ["Installed", "Open and link"] and "in your browser" in r["YouTube Music"][0] and "Chrome (playing)" in r["Other players"][0], r
+    p.do(PRESS, ["Spotify", "Open and link"])
+    until(p, "Spotify", "Linked and open")
+    assert p.do("() => __pc.opened") == ["spotify"]
+    p.do("() => Object.assign(__pc.players[1], { playing: true, title: 'Paper Boat', artist: 'The Testers', link: 'https://open.spotify.com/track/abcdefgh12345678' })")
+    shows(p, "Paper Boat / The Testers")
+    assert p.do("() => __pc.wishes.at(-1)") == dict(linked=["spotify"], only=False)
+    p.do("() => { [...document.querySelectorAll('.seg4 button')].find((b) => b.textContent === 'Only linked ones').click(); __pc.players[1].playing = false; }")
+    p.page.wait_for_function("() => { const n = window.__lyr.meta.track; return n !== 'Paper Kite' && __pc.wishes.at(-1).only; }", timeout=8000)
+    assert "Not followed" in rows(p)["Other players"][0]
+    p.do(PRESS, ["Spotify", "Unlink"])
+    until(p, "Spotify", "Press play and it shows up here")
+    p.page.wait_for_function("() => __pc.wishes.at(-1).only === false", timeout=5000)
+    # the account: the ID, the page of Spotify, and the way back to this computer
+    p.do("() => { __pc.players.length = 0; __pc.opened.length = 0; }")
+    p.do(PRESS, ["Spotify account", "Link"])
+    p.page.fill('.how9 input[aria-label="Client ID"]', ID)
+    assert "http://127.0.0.1:8943/callback" in p.do("() => document.querySelector('.how9 code').textContent")
+    p.do("() => [...document.querySelectorAll('.how9 button')].find((b) => b.textContent === 'Link').click()")
+    p.page.wait_for_function("() => __pc.door && __pc.opened.length", timeout=8000)
+    q = s.sent(p.do("() => __pc.opened[0]"))
+    assert q["redirect_uri"] == "http://127.0.0.1:8943/callback" and q["client_id"] == ID, q
+    p.do("(t) => __pc.door(t)", "code=the-code&state=" + urllib.parse.quote(q["state"]))
+    until(p, "Spotify account", "Playing Paper Rocket on My phone")
+    shows(p, "Paper Rocket / The Template Band, A Guest")
+    # play and pause on the phone, a playlist, and a ticket that has run out
+    p.do("() => window.__lyr.playpause()")
+    for _ in range(40):
+        if s.playing:
+            p.wait(0.25)
+    assert "PUT me/player/pause" in s.calls and not s.playing, s.calls
+    s.known = "something else"
+    for _ in range(100):
+        if s.fresh < 2:
+            p.wait(0.25)
+    assert s.fresh == 2 and until(p, "Spotify account", "Playing Paper Rocket")
+    p.do("() => window.__menu('Players')")
+    p.page.wait_for_function("() => [...document.querySelectorAll('.mn4-in button')].some((b) => b.textContent === 'Songs for the train')", timeout=8000)
+    p.do(PRESS, ["Spotify account", "Unlink"])
+    until(p, "Spotify account", "Follows and controls")
+    assert p.do("() => localStorage.getItem('lyr_accounts')") is None
+    # a wrong answer does not get in
+    p.do("(id) => void window.__in.Accounts.connect(id).catch((e) => (window.__no = e.message))", ID)
+    p.wait(0.5)
+    p.do("() => __pc.door('code=x&state=y')")
+    p.wait(0.5)
+    assert "does not belong" in p.do("() => window.__no")
+    # (the sum that proves the secret is written by hand)
+    for t in ("", "abc", "x" * 55, "y" * 56, "z" * 200):
+        assert bytes(p.do("(t) => window.__in.Accounts.sha(t)", t)) == hashlib.sha256(t.encode()).digest(), len(t)
+    p.close()
+
+    net = {
+        "api.listenbrainz.org/1/user/someone/playing-now": lambda r: (200, json.dumps(dict(payload=dict(listens=[dict(track_metadata=dict(track_name="Paper Moon", artist_name="The Testers", additional_info=dict(duration_ms=200000)))])))),
+        "api.listenbrainz.org": lambda r: (404, json.dumps(dict(code=404, error="no"))),
+        "ws.audioscrobbler.com": lambda r: (200, json.dumps({"recenttracks": {"track": [{"name": "Paper Sun", "artist": {"#text": "The Testers"}, "image": [], "@attr": {"nowplaying": "true"}}]}})),
+    }
+    # ----- a browser: web players in other tabs, and accounts that come back to the same page
+    s = Spotify()
+    site = "https://lyrics.test/play/"
+    p = Page(play, host="window.__LYRICS_TEST = 1; window.__opened = []; window.open = (u) => (window.__opened.push(u), null);", at=site, net=dict(net, **s.net()))
+    p.do("() => window.__menu('Players')")
+    assert "Song files" in rows(p) and rows(p)["Apple Music"][1] == "Open and link", rows(p)
+    p.do(PRESS, ["Apple Music", "Open and link"])
+    until(p, "Apple Music", "let Lyrics hear it")
+    assert p.do("() => window.__opened") == ["https://music.apple.com/"]
+    for name, fields, track in (("ListenBrainz", ["nobody"], ""), ("ListenBrainz", ["someone"], "Paper Moon"), ("Last.fm", ["someone", ID], "Paper Sun")):
+        rows(p)[name][1] == "Link" and p.do(PRESS, [name, "Link"])
+        for i, f in enumerate(fields):
+            p.page.fill(".how9 input >> nth=%d" % i, f)
+        p.page.press(".how9 input >> nth=0", "Enter")
+        if not track:
+            p.page.wait_for_function("() => /does not know that name/.test((document.querySelector('.tip4') || {}).textContent)", timeout=8000)
+            continue
+        until(p, name, "Playing " + track)
+        shows(p, track + " / The Testers")
+        p.do(PRESS, [name, "Unlink"])
+    where = []
+    p.page.route("https://accounts.spotify.com/authorize*", lambda r: (where.append(r.request.url), r.fulfill(body="<script>location.replace(%s)</script>" % json.dumps(site + "?code=the-code&state=" + urllib.parse.quote(s.sent(r.request.url)["state"])), content_type="text/html")))
+    p.do("(id) => void window.__in.Accounts.connect(id)", ID)
+    p.page.wait_for_function("() => window.__in && window.__in.Accounts.is('spotify')", timeout=20000)
+    assert "redirect_uri=" + urllib.parse.quote(site, safe="") in where[0] and p.do("() => location.search") == "", where
+    shows(p, "Paper Rocket / The Template Band, A Guest")
+    p.close()
+
+    # ----- the Mac: the window runs commands. Apps are asked by name, sites in a tab, and the account comes back through a small server
+    # (the Mac has the nc of BSD. The other one has the same name and other switches)
+    if not shutil.which("bash") or not shutil.which("nc") or "BSD" not in subprocess.run(["nc", "-h"], capture_output=True, text=True).stderr and sys.platform != "darwin":
+        return
+    s = Spotify()
+    told = []
+
+    def bash(c):
+        c = c["c"] if isinstance(c, dict) else c
+        told.append(c)
+        if c == "__NOWPLAYING__":
+            return "\x01"
+        if "mdfind" in c:
+            return "ask" if "osascript" not in c else "paused"
+        if c.startswith("open "):
+            url = c.split("'")[1] if "'" in c else ""
+            if "accounts.spotify.com" in url:
+                # the browser of the person, one second later
+                back = "/callback?code=the-code&state=" + urllib.parse.quote(s.sent(url)["state"])
+                threading.Thread(target=come_back, args=(back,), daemon=True).start()
+            return ""
+        if c.startswith("curl") and "spotify.com" in c:
+            conf = c.split("\n", 1)[1]
+            line = lambda k: json.loads((re.findall(k + r' = (".*")', conf) or ['""'])[0])
+            r = types.SimpleNamespace(url=line("url"), method=line("request"), post_data=line("data"), headers=dict(authorization=line("header").split(": ", 1)[-1]))
+            status, text = s.token(r) if "token" in r.url.split("/")[-1] else s.api(r)
+            return text + "\n%d" % status
+        # (this one takes as long as the person needs, so it runs at the side and the page asks again)
+        if "nc -l" in c:
+            servers.append(subprocess.Popen(["bash", "-c", c], stdout=subprocess.PIPE, text=True))
+            return "WAIT"
+        if c == "WAIT":
+            return "WAIT" if servers[-1].poll() is None else servers[-1].stdout.read()
+        return "[]" if "osascript" in c else ""
+
+    page, servers = [], []
+
+    def come_back(path):
+        for _ in range(40):
+            time.sleep(0.25)
+            try:
+                page.append(urllib.request.build_opener(urllib.request.ProxyHandler({})).open("http://127.0.0.1:8943" + path, timeout=3).read().decode())
+                return
+            except OSError:
+                pass
+
+    host = """window.__LYRICS_TEST = 1; window.webkit = { messageHandlers: { run: { async postMessage(c) { let r = await window.__bash(c); while (r === "WAIT") (await new Promise((f) => setTimeout(f, 200)), (r = await window.__bash("WAIT"))); return r; } }, ui: { postMessage() {} } } };"""
+
+    p = Page(play, host=host, shell=bash)
+    p.do("() => window.__menu('Players')")
+    until(p, "Spotify", "Open, not linked yet")
+    p.do(PRESS, ["Spotify", "Link"])
+    until(p, "Spotify", "Linked")
+    p.do("(id) => void window.__in.Accounts.connect(id)", ID)
+    until(p, "Spotify account", "Playing Paper Rocket", 25)
+    assert page and "close this page" in page[0], page
+    shows(p, "Paper Rocket / The Template Band, A Guest")
+    p.close()
+
+
+CHECKS = [words, menu, controller, games, speed, engine, linking, styles, shows, mods, additions, mistakes, packs, versions, updates]
 
 if __name__ == "__main__":
     wanted = [a for a in sys.argv[1:] if not a.startswith("-")]

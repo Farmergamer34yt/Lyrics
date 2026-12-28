@@ -237,6 +237,10 @@ def address():
     return f"https://{owner}.github.io{base()}" if REPO else ""
 
 
+# the lines that install the app, as they stand in the guides. The website knows its own address
+LINES = re.compile(r"https://[\w.-]+\.github\.io/(?:[\w.-]+/)?(?=install\.(?:sh|ps1))")
+
+
 def fill(name, **o):
     t = build.read(os.path.join(SITE, name))
     t = re.sub(r"\{\{(\w+)\}\}", lambda m: str(o[m.group(1)]), t)
@@ -275,7 +279,7 @@ def pages():
     out = []
     for f, a, n, about in ALL:
         p = Page(f)
-        out.append((f, a, n, about, p, p.render(build.read(os.path.join(ROOT, f)))))
+        out.append((f, a, n, about, p, p.render(LINES.sub(address(), build.read(os.path.join(ROOT, f))) if REPO else build.read(os.path.join(ROOT, f)))))
     return out
 
 
@@ -308,10 +312,14 @@ def make():
     lists = "".join(
         f'<div><h3>{g}</h3><ul>' + "".join(f'<li><a href="{a}/">{html.escape(n)}</a><p>{html.escape(t)}</p></li>' for _, a, n, t in l) + "</ul></div>" for g, l in GUIDES
     )
-    home = fill("home.html", guides=lists, version=build.version(), releases=f"{GITHUB}/releases" if GITHUB else "install/", **{k.replace("-", "_"): download(k) for k in FILES})
+    home = fill("home.html", guides=lists, version=build.version(), here=address() or "https://YOUR-NAME.github.io/Lyrics/", releases=f"{GITHUB}/releases" if GITHUB else "install/", **{k.replace("-", "_"): download(k) for k in FILES})
     write(os.path.join(OUT, "index.html"), frame("", "Lyrics: play a song, and watch the words", "Turns the music you play into a show of words, and into games. Free, for macOS, Windows, Linux and the browser.", body=home, kind="home"))
     lost = '<main class="lost" id="text"><h1 class="sung"><span>La la la</span></h1><p>Even singers forget a line. This page is not there.</p><p><a class="go" href="./">To the start</a></p></main>'
     write(os.path.join(OUT, "404.html"), frame(base(), "Not found | Lyrics", "This page is not there.", body=lost, kind="lost").replace('href="./"', f'href="{base()}"'))
+    # the lines for the terminal: they need to know which project they belong to
+    if REPO:
+        for n in ("install.sh", "install.ps1"):
+            write(os.path.join(OUT, n), build.read(os.path.join(SITE, n)).replace("{{repo}}", REPO).replace("{{address}}", address()))
     # the files that all pages share, and the app itself
     for n in ("style.css", "script.js"):
         shutil.copy2(os.path.join(SITE, n), OUT)

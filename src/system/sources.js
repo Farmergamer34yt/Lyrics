@@ -181,6 +181,12 @@ var tidyTitle = (t, a, u) => {
   }
   return [t.trim(), a.trim()];
 };
+// the same for a video in a browser when nobody says which site it is: only names that are clearly those of a video are changed
+var tidyVideo = (t, a) => {
+  let marks = /[\[(][^\])]*\b(official|lyrics?|visuali[sz]er|audio|video|mv|m\/v)\b[^\])]*[\])]/i.test(t || ""),
+    channel = /VEVO$|\s-\s*Topic$/.test(a || "");
+  return marks || channel ? tidyTitle(t, a, "https://www.youtube.com/watch") : [t, a];
+};
 var Webs = {
   state: null, // what the tab said last: { t, a, c, p, d, on, at, b, u }
   status: {}, // per browser: "ok", "off" (its one switch is off), "no" (macOS said no), "idle" (no music tab)
@@ -347,10 +353,13 @@ var Source = {
     Source.native = ok ? { on, t: row[1], a: row[2] } : null;
     // an app that says what it plays is linked; Music sometimes plays without saying what (a fault of some macOS 26 versions)
     let k = window.__player === "music" ? "music" : "spotify",
-      st = ok ? "ok" : row.length >= 6 && row[0] === "playing" ? "dumb" : "";
+      st = !Sys.can.apps ? "" : ok ? "ok" : row.length >= 6 && row[0] === "playing" ? "dumb" : "";
+    // (other systems leave out by themselves what is not linked)
+    if (ok && Sys.can.apps && Links.only && !Links.is(k)) ((ok = on = !1), (Source.native = null), (row.length = 0));
     if (st && Apps[k].state !== st)
       ((Apps[k].state = st), ok && Store("lyr_app_" + k, 1), window.dispatchEvent(new CustomEvent("players")));
     let w = Webs.state;
+    if (w && Links.only && !Links.is(serviceAt(w.u))) w = null;
     if (on && Demo.on) Demo.stop();
     if (Demo.on) {
       if (Demo.now() >= Demo.dur) Demo.stop();
@@ -446,33 +455,65 @@ var Apps = {
       /^spotify:(track|album|playlist|artist):([A-Za-z0-9]{8,40})$/.exec(String(s).trim());
     return m ? { kind: m[1], uri: `spotify:${m[1]}:${m[2]}` } : null;
   },
-  playLink: (uri) => (/^spotify:(track|album|playlist|artist):[A-Za-z0-9]+$/.test(uri) ? Sys.playLink(uri) : Promise.resolve("")),
+  // (on the device where the music plays, when the account is linked and the app on this computer is quiet)
+  async playLink(uri) {
+    if (!/^spotify:(track|album|playlist|artist):[A-Za-z0-9]+$/.test(uri)) return "";
+    let p = Accounts.player("spotify");
+    if (p && p.state && !(Source.native && window.__player === "spotify"))
+      try {
+        return await Accounts.play(uri);
+      } catch {}
+    return Sys.playLink(uri);
+  },
 };
 // songs that were shown before, newest first
 var Past = {
   list: () => Store("lyr_past") || [],
   async add(np, dur) {
     if (!np || !np.title || Source.kind === "demo") return;
-    let kind = Source.kind === "web" ? "web" : window.__player === "music" ? "music" : "spotify",
+    let mod = Source.kind === "mod" && Source.mod,
+      kind = Source.kind === "web" ? "web" : mod ? (mod.account === "spotify" ? "spotify" : "other") : window.__player || "spotify",
       e = {
         t: np.title,
         a: np.artist,
         c: /^https?:/.test(np.art || "") ? np.art : "",
         k: kind,
-        u: kind === "web" ? (Webs.state || {}).u : "",
+        u: kind === "web" ? (Webs.state || {}).u : (mod && mod.state && mod.state.u) || "",
         at: Date.now(),
         d: Math.round(dur || 0),
       };
-    if (kind === "spotify") {
+    // a cover that only this window has: a small copy is kept
+    if (/^\/cover\//.test(np.art || "")) e.c = await Past.small(np.art);
+    if (kind === "spotify" && !e.u) {
       let u = await Sys.songLink();
       (window.__np || {}).title === e.t && /^spotify:track:/.test(u) && (e.u = u);
     }
     let l = Past.list().filter((x) => x.t !== e.t || x.a !== e.a);
     (l.unshift(e), Store("lyr_past", l.slice(0, 60)), window.dispatchEvent(new CustomEvent("players")));
   },
-  play(e) {
-    if (e.k === "web") return /^https:\/\//.test(e.u || "") && Sys.open(e.u);
-    if (e.k === "music") return Sys.playSong(e.t, e.a);
-    return Apps.playLink(e.u);
+  small: (src) =>
+    new Promise((ok) => {
+      let i = new Image();
+      i.onerror = () => ok("");
+      i.onload = () => {
+        let c = document.createElement("canvas"),
+          s = Math.min(i.naturalWidth, i.naturalHeight);
+        c.width = c.height = 88;
+        try {
+          c.getContext("2d").drawImage(i, (i.naturalWidth - s) / 2, (i.naturalHeight - s) / 2, s, s, 0, 0, 88, 88);
+          ok(c.toDataURL("image/jpeg", 0.72));
+        } catch {
+          ok("");
+        }
+      };
+      i.src = src;
+    }),
+  async play(e) {
+    let go = (r) => (toast("Playing " + e.t), r);
+    if (/^https:\/\//.test(e.u || "")) return go(Sys.open(e.u));
+    if (/^spotify:/.test(e.u || "")) return go(Apps.playLink(e.u));
+    if (e.k === "music" && Sys.can.apps) return go(Sys.playSong(e.t, e.a));
+    if (Sys.can.web && (await Sys.playSong(e.t, e.a))) return go("");
+    return Links.search(e.k, e.t, e.a);
   },
 };

@@ -17,6 +17,8 @@ lyrics-shared = { path = "../shared" }
 webview2-com = "0.39"
 windows-future = "0.3"
 windows = { version = "0.62", features = [
+    "ApplicationModel",
+    "ApplicationModel_Activation",
     "Foundation",
     "Foundation_Collections",
     "Media_Control",
@@ -35,6 +37,7 @@ windows = { version = "0.62", features = [
     "Win32_System_Power",
     "Win32_System_Registry",
     "Win32_System_SystemInformation",
+    "Win32_System_Threading",
     "Win32_System_Variant",
     "Win32_UI_Shell",
     "Win32_UI_WindowsAndMessaging",

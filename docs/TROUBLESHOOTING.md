@@ -8,13 +8,21 @@ Start with the first point that fits. If nothing helps, open **Settings**, **Abo
 - Live versions, remixes and sped-up versions often have a name that nobody knows. The same button helps.
 - Is there a connection to the internet? Words of songs that you have played before are remembered.
 
+## The download is called dangerous
+
+- macOS: *Apple could not verify*. Windows: *Windows protected your PC*. Browser: *not commonly downloaded*. All three only say that the maker is new to them. [Where to click, and why it happens](INSTALL.md#why-macos-and-windows-warn)
+- [One line for the terminal](INSTALL.md#with-one-line) installs the same app without the warning.
+- A virus scanner names a virus? Compare the file with its checksum in `SHA256SUMS.txt` first. When it is the same, it is a false alarm: tell the maker of the scanner, and [report it](#tell-us-about-it).
+
 ## Nothing happens when a song plays
+
+**On every system**: open **Players** and look at *Which players count?* With **Only linked ones**, all others are left out.
 
 **On a Mac**: open **Players** and press **Link** next to the app or the browser that you use. If you have pressed No when macOS asked, open System Settings, Privacy & Security, **Automation**, and switch the player on for Lyrics.
 
 For music sites in a browser, one switch is needed in the browser itself. *Chrome, Edge, Brave, Arc*: in the menu bar **View**, **Developer**, **Allow JavaScript from Apple Events**. *Safari*: Settings, Advanced, **Show features for web developers**, then **Developer**, **Allow JavaScript from Apple Events**. Firefox does not have this switch, so it cannot be read on a Mac.
 
-**On Windows**: press the volume keys or open the quick settings next to the clock. If Windows does not show the song there, it does not know about it, and neither does Lyrics. In Spotify: Settings, Display, **Show desktop overlay when using media keys**. In Firefox: `media.hardwaremediakeys.enabled` in `about:config` has to be true.
+**On Windows**: press the volume keys or open the quick settings next to the clock. If Windows does not show the song there, it does not know about it, and neither does Lyrics. In Spotify: Settings, Display, **Show desktop overlay when using media keys**. The old iTunes does not tell Windows about its songs, but the app *Apple Music* from the Microsoft Store does. In Firefox: `media.hardwaremediakeys.enabled` in `about:config` has to be true.
 
 **On Linux**: `playerctl metadata` shows what your desktop knows. Players from a Flatpak or a Snap are seen as well, as long as they are allowed to talk to the session bus.
 
@@ -74,6 +82,9 @@ A report with these three things is easy to work with:
 
 - what you did, what happened, and what you expected,
 - the version (Settings, About) and your system,
-- on Windows and Linux what `lyrics --check` prints. It looks for players and sound and says what it found, nothing else.
+- on Windows and Linux what `lyrics --check` prints. It looks for players and sound and says what it found, nothing else,
+- when the picture stutters, also what `lyrics --try` prints. It opens a window, plays the demo for about twenty seconds, and counts the pictures.
+
+On Windows, open Terminal and type `& "$env:LOCALAPPDATA\Programs\Lyrics\Lyrics.exe" --try | Out-Host`.
 
 With `LYRICS_LOG=1` in front of the command, the app writes down what it does.

@@ -54,13 +54,22 @@
 
 <section class="files" id="get-it">
 <h2>Get it</h2>
+<div class="lines" id="one-line">
+<h3>With one line, and without a warning</h3>
+<p>Copy the line for your computer, paste it into the terminal and press Enter. It gets the newest version, compares it with the published checksum and installs it. macOS and Windows warn about files from a browser when their maker is new to them, and this way there is no such file. <a href="install/#why-macos-and-windows-warn">Why is that?</a></p>
+<dl>
+<dt>Mac and Linux</dt><dd><code>curl -fsSL {{here}}install.sh | bash</code><button type="button" class="copy">Copy</button></dd>
+<dt>Windows</dt><dd><code>irm {{here}}install.ps1 | iex</code><button type="button" class="copy">Copy</button></dd>
+</dl>
+</div>
+<h3>Or as a file</h3>
 <dl>
 <div><dt>macOS</dt><dd><a href="{{mac}}">Disk image</a><p>macOS 15 or newer, Apple chip or Intel</p></dd></div>
 <div><dt>Windows</dt><dd><a href="{{windows}}">Installer</a> <a href="{{portable}}">Without installing</a><p>Windows 10 or 11</p></dd></div>
 <div><dt>Linux</dt><dd><a href="{{deb}}">deb</a> <a href="{{rpm}}">rpm</a> <a href="{{arch}}">Arch</a> <a href="{{tar}}">tar.gz</a><p>Ubuntu 22.04, Debian 12, Fedora, Arch, or newer. For ARM: <a href="{{deb_arm}}">deb</a>, <a href="{{rpm_arm}}">rpm</a>, <a href="{{tar_arm}}">tar.gz</a></p></dd></div>
 <div><dt>Browser</dt><dd><a href="play/">Open it</a><p>On anything else, and on phones</p></dd></div>
 </dl>
-<p>macOS and Windows ask once whether you trust the app. <a href="install/">Where to click</a>. <a href="{{releases}}">All versions</a>. On Linux, <a href="install/#get-it-fast">this makes it fast</a></p>
+<p><a href="{{releases}}">All versions</a>. On Linux, <a href="install/#get-it-fast">this makes it fast</a></p>
 </section>
 
 <section class="guides">

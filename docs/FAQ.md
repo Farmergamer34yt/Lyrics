@@ -6,10 +6,13 @@
 Nothing. There are no ads, no account and nothing to buy.
 
 **Do I need Spotify Premium?**
-No. Lyrics looks at what your computer plays. How you pay for the music, and where, makes no difference.
+Not for music on this computer: Lyrics looks at what it plays, and how you pay makes no difference. Only a linked Spotify *account*, for music on your phone or TV, needs Premium. That is a rule of Spotify.
 
 **Which players work?**
-Windows and Linux: every player that shows up in the media controls of the system. Mac: Spotify, Apple Music, and music sites in Safari, Chrome, Edge, Brave, Arc, Vivaldi and Opera. In a browser without installing: files of your own, another tab, or the room.
+Spotify, Apple Music, YouTube Music, YouTube, TIDAL, Deezer, Amazon Music, SoundCloud, Qobuz, Pandora and Bandcamp, on every system. On Windows and Linux also every other player that shows up in the media controls. [Link your players](PLAYERS.md) says how for each of them.
+
+**Does it follow my phone or my TV?**
+With an account it does: Spotify, Last.fm or ListenBrainz. [Music on another device](PLAYERS.md#music-on-another-device)
 
 **Does it work without internet?**
 Songs that you have played before keep their words. New ones need a connection for a moment. The demo, the lessons, mods and songs with their own sound work without it.
@@ -19,6 +22,9 @@ The version in the browser does, with files of your own or with what it hears in
 
 **Is it safe?**
 The code is open, and GitHub builds the files from it. [What the app does and does not do](../SECURITY.md)
+
+**Why do macOS and Windows warn about the download?**
+Because its maker has no certificate that costs money every year, not because something was found. [Installing with one line](INSTALL.md#with-one-line) goes without the warning, and [this part](INSTALL.md#why-macos-and-windows-warn) explains it.
 
 ## About songs
 

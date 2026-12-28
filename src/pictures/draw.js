@@ -42,6 +42,7 @@ makeGen = (cv, plain) => {
     span = 0,
     fbo = {},
     pics = {}, // pictures and films of mods, as textures
+    baked = { id: "", all: new Set() },
     lost = !1,
     flat = !1,
     last = !1, // is there a frame before this one, for the trail
@@ -187,6 +188,17 @@ makeGen = (cv, plain) => {
         : !lost && Styles[id] && !bad[id] && (id === now && !span ? !0 : ready(id, wait) ? ((now = id), (old = ""), (span = 0), !0) : !1),
     // get the next style ready while nobody is looking
     warm: (id) => !lost && Styles[id] && (build(id), build("*"), ready(id)),
+    // While nothing plays, the graphics driver translates one picture after the other. It keeps the result for the next start, and
+    // nothing has to be translated in the middle of a song. (On Windows this takes much longer than elsewhere.) Gives false when all are done
+    bake(list) {
+      if (lost || !par) return !1;
+      let id = baked.id;
+      if (id && progs[id] && !ready(id) && !bad[id] && performance.now() - progs[id].at < 2e4) return !0;
+      // (it only had to be translated once, and does not have to stay in the memory)
+      if (id && progs[id] && id !== now && id !== old) (gl.deleteProgram(progs[id].p), gl.deleteShader(progs[id].f), delete progs[id]);
+      baked.id = id = list.find((k) => !baked.all.has(k) && !progs[k] && !bad[k] && Styles[k] && Styles[k].glsl && !Styles[k].tex);
+      return !!id && (baked.all.add(id), build(id), !0);
+    },
     // x: { id, fx, ms, w, h (the size it is drawn at), post, sharp, fog, now, t, beat, energy, bass, n, seed, drop, cols, mx, my, px, py, pt, spec }
     draw(x) {
       if (lost || gl.isContextLost()) return !1;

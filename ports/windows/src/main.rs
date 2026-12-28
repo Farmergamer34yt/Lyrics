@@ -1,11 +1,15 @@
 //! Lyrics for Windows.
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #[cfg(windows)]
+mod apps;
+#[cfg(windows)]
 mod desktop;
 #[cfg(windows)]
 mod players;
 #[cfg(windows)]
 mod sound;
+#[cfg(windows)]
+mod store;
 
 #[cfg(windows)]
 fn main() {
