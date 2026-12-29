@@ -2,7 +2,7 @@
 
 Play a song and its words become a show. Lyrics finds the words, listens to the music, works out the mood, and builds pictures, letters, scenes and a band on stage around every line. Then it turns the same song into games.
 
-**[Download for macOS, Windows and Linux](../../releases/latest)**, or **[watch it first, with sound](https://YOUR-NAME.github.io/Lyrics/)**
+**[Download for macOS, Windows and Linux](../../releases/latest)**, or **[watch it first, with sound](https://farmergamer34yt.github.io/Lyrics/)**
 
 [![Release](../../actions/workflows/release.yml/badge.svg)](../../actions/workflows/release.yml)
 
