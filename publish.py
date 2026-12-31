@@ -461,21 +461,110 @@ def website_on(full):
     return ok
 
 
+def wants_pull(full):
+    """The rule for main that says: only through a pull request. None when there is no such rule (or none that applies to everybody)."""
+    ok, rules = api(f"repos/{full}/rules/branches/main")
+    found = [x.get("parameters") or {} for x in rules if x.get("type") == "pull_request"] if ok and isinstance(rules, list) else []
+    return found or None
+
+
 def push(full):
+    """Brings the folder to main. Returns the commit that main is at afterwards."""
+    if commit_of("refs/remotes/origin/main") == commit_of("HEAD"):
+        return commit_of("HEAD")
+    if wants_pull(full):
+        return pull(full)
     for way in ((), ("-c", "http.version=HTTP/1.1")):
         ok, said = git(*way, "push", "-q", "-u", "origin", "main", fine=True)
         if ok:
-            return
+            return commit_of("HEAD")
         if not re.search(r"RPC failed|HTTP 4\d\d|HTTP 5\d\d|unexpected disconnect|timed out|hung up", said):
             break
         say("  The upload broke off. Once more, in another way.")
     if "workflow" in said and "scope" in said:
         raise Stop("GitHub wants one more permission. Type this, follow it, and start again:\n  gh auth refresh --hostname github.com --scopes repo,workflow")
+    if "through a pull request" in said:
+        return pull(full)
     if "GH013" in said or "push protection" in said.lower():
         raise Stop(f"GitHub has a rule against this upload. It says:\n{said[-1500:]}")
     if "protected branch" in said:
         raise Stop(f"The branch main is protected. Open {HUB}/{full}/settings/rules and {HUB}/{full}/settings/branches, take the rule away, and start again.")
     raise Stop(f"The upload did not work:\n{said[-1500:]}")
+
+
+def pull(full):
+    """The way around by the front door: a branch, a pull request, and that one is merged into main. For projects with a rule for main."""
+    v, owner = build.version(), full.split("/")[0]
+    branch, title = f"lyrics-{v}", f"Lyrics {v}"
+    say(f"  The branch main only takes pull requests, so this goes by way of the branch {branch}.")
+    for way in ((), ("-c", "http.version=HTTP/1.1")):
+        # (the branch belongs to this command. One that was left over from the last try is replaced)
+        ok, said = git(*way, "push", "-q", "--force", "origin", f"HEAD:refs/heads/{branch}", fine=True)
+        if ok:
+            break
+    if "workflow" in said and "scope" in said:
+        raise Stop("GitHub wants one more permission. Type this, follow it, and start again:\n  gh auth refresh --hostname github.com --scopes repo,workflow")
+    if not ok:
+        raise Stop(f"The branch {branch} could not be uploaded:\n{said[-1500:]}")
+    ok, there = api(f"repos/{full}/pulls?state=open&base=main&head={owner}:{branch}")
+    p = there[0] if ok and isinstance(there, list) and there else None
+    if not p:
+        ok, p = api(f"repos/{full}/pulls", "POST", title=title, head=branch, base="main", body=MARK)
+        if not ok:
+            raise Stop(f"The pull request could not be made: {why(p)}\nThe branch {branch} is online. Make it here: {HUB}/{full}/compare/main...{branch}")
+    page = p.get("html_url") or f"{HUB}/{full}/pull/{p['number']}"
+    say(f"  The pull request: {page}")
+    rules = wants_pull(full) or []
+    ok, said = api(f"repos/{full}/pulls/{p['number']}/reviews")
+    approved = ok and isinstance(said, list) and any(x.get("state") == "APPROVED" for x in said)
+    if not approved and max([x.get("required_approving_review_count") or 0 for x in rules] or [0]) > 0:
+        raise Stop(f"""The rule for main also wants somebody else to approve the pull request, and GitHub does not let you approve your own.
+Two ways to go on:
+  - Somebody else with access opens {page} and approves it. Then start this again.
+  - Or open {HUB}/{full}/settings/rules, click the rule, set "Required approvals" to 0, press Save changes, and start this again.""")
+    hows = [m for m in ("merge", "squash", "rebase") if all(m in (x.get("allowed_merge_methods") or [m]) for x in rules)] or ["merge"]
+    waited, end = False, time.time() + 60 * 60
+    while True:
+        for how in list(hows):
+            texts = {} if how == "rebase" else {"commit_title": title, "commit_message": MARK}
+            ok, m = api(f"repos/{full}/pulls/{p['number']}/merge", "PUT", merge_method=how, **texts)
+            if ok:
+                break
+            if re.search(r"(merge commits|squash merges|rebase merges|linear history).*(not allowed|required|must not)|must not contain merge", why(m), re.I) and len(hows) > 1:
+                hows.remove(how)  # (the project does not want this kind)
+                continue
+            break
+        if ok:
+            break
+        ok, now = api(f"repos/{full}/pulls/{p['number']}")
+        if ok and now.get("merged"):
+            break
+        state = now.get("mergeable_state") if ok else ""
+        ok, tests = api(f"repos/{full}/commits/{commit_of('HEAD')}/check-runs?per_page=100")
+        tests = (tests.get("check_runs") or []) if ok and isinstance(tests, dict) else []
+        failed = [t["name"] for t in tests if t.get("conclusion") in ("failure", "timed_out", "cancelled")]
+        # GitHub thinks for a moment about every new pull request. And a rule can ask for the tests first
+        early = time.time() < end - 59 * 60
+        if state == "dirty" or time.time() > end or not (early or re.search(r"status check|expected|in progress", why(m), re.I)) or (failed and not early):
+            raise Stop(f"GitHub does not merge the pull request yet: {why(m)}" + (f"\nThese tests did not go well: {few(failed)}" if failed else "") + f"\nOpen {page}, look at what it says at the bottom, and press Merge there. Then start this again.")
+        if not waited and not early:
+            say("  The rule wants the tests to go well first. That takes up to half an hour. Leave this window open.")
+            waited = True
+        time.sleep(min(WAIT * 2, 15))
+    # main has the same files now, in a commit of its own
+    git("fetch", "-q", "--prune", "origin")
+    new = commit_of("refs/remotes/origin/main")
+    if tree_of(new) != tree_of("HEAD"):
+        raise Stop(f"The pull request is merged, but main is not the same as this folder. Somebody changed it meanwhile. Start again: {CALL}")
+    git("update-ref", "refs/heads/main", new)
+    git("reset", "-q")
+    api(f"repos/{full}/git/refs/heads/{branch}", "DELETE")
+    say("  It is merged into main.")
+    return new
+
+
+def why(answer):
+    return str(answer.get("message") if isinstance(answer, dict) else answer)[:400]
 
 
 def assets(full):
@@ -833,7 +922,8 @@ def main():
         if not ok:
             raise Stop(f"GitHub did not make it public. Do it here, at the bottom of the page, and start again: {HUB}/{full}/settings")
     left = settings(full, repo, public)
-    push(full)
+    now = push(full)
+    d["base"], d["new"] = (now if d["new"] == d["base"] else d["base"]), now
     say(f"  {d['files']} files are online.")
     if repo and repo["default_branch"] != "main":
         api(f"repos/{full}", "PATCH", default_branch="main")

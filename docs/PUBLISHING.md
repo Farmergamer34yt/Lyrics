@@ -152,7 +152,7 @@ When something was changed on the website of GitHub in the meantime, `publish.py
 1. **A line about it**: the gear next to *About* on the front page. Tick **Use your GitHub Pages website**. `publish.py` has filled in both.
 2. **A picture for links**: Settings, General, **Social preview**. `docs/pictures/show.jpg` fits.
 3. **Discussions**: Settings, General, Features. A good place for mods that people have made.
-4. **Protect the main branch**: Settings, Rules, when more people work on it.
+4. **Protect the main branch**: Settings, Rules, when more people work on it. When a rule there asks for a pull request, `publish.py` makes one by itself: it uploads a branch, opens the pull request and merges it. Leave *Required approvals* at 0 when you work alone, because GitHub does not let you approve your own.
 
 ## Downloads without a warning
 
