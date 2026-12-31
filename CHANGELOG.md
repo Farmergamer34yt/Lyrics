@@ -1,5 +1,28 @@
 # What is new
 
+## 7.8.2
+
+**After closing: a new show for FNAF songs**
+- The haunted fair and its machines are gone. These songs now play in a dark pizza parlor with a checkered floor.
+- **Pizza parlor:** the words on the menu board, a lamp that stutters, lines on which the power goes out, and a steel claw that steals pizza.
+- **Kitchen shutter:** it slams down with every line, and the claw tries to hold it open.
+- **Missing posters:** every line on a new notice, in the beam of a flashlight.
+- Steel doors slam between the scenes, and claws pull them open.
+- A new background, *Checkered parlor*, and the skin for Hit the beat is now called *After closing*.
+- That makes 53 themes. The band is made of people again.
+
+## 7.8.1
+
+**The haunted fair, for FNAF songs**
+- Lyrics recognizes fan songs about *Five Nights at Freddy's*: more than 180 by title and singer, and every title that names the games.
+- They play at a fair that closed long ago. A fortune-telling owl, a cracked carousel horse, an octopus at the organ and a moth in a lantern sing the lines in turns.
+- The band turns into the same four machines, with metal joints and eyes that flicker. In Hit the beat they play beside the road.
+- Two more new themes: on the *Talking board* a pointer moves over the letters by candlelight, and *Dead channel* shows the words between the noise of an old TV. That makes 51.
+- Dark pictures, colors, scenes and rides that suit it.
+- A skin for Hit the beat, *Haunted fair*, with colors of its own. With *Every song* these songs bring it along.
+- *Haunted fair* is also a kind of music in *Now playing*, so any song can have it.
+- All of it was drawn for Lyrics. The characters and logos of the games are not in the app.
+
 ## Website, December 28, 2026
 
 Only the website has changed. The app is still version 7.8, so nobody has to update.

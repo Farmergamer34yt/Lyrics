@@ -8,7 +8,7 @@ The lists are taken from the app by `tools/names.py`.
 
 `background` in settings, songs and `without`.
 
-Auto, Tunnel, Liquid, Sunset, Warp, Kaleido, Galaxy, Lava lamp, City, Rainy, Clouds, Neon road, Laser hall, Hex tunnel, Circuit, Spectrum wall, Light leaks, Liquid chrome, Broken signal, Old screen, Hologram foil, Toxic slime, Strobe room, Brick wall, Night city, Smoke and lights, Black and gold, Flashbulbs, Fast lane, Neon signs, Embers, Molten rock, Thunderhead, Halftone poster, Scratched film, Stage lights, Speaker stack, Comic burst, Confetti, Mirror ball, Candy waves, Kaleido bloom, Glass bubbles, Glitter, 8-bit sky, Fiesta lights, Golden hour, Cabin light, Open sky, Rain on glass, Spinning vinyl, Velvet curtain, Noir blinds, Lantern night, Silk lines, Northern lights, Deep water, Nebula, Paper cut, Watercolor, Ink in water, Newsprint, Pencil sketch, Blueprint, Chalkboard, Stained glass, Contour lines, Tile mosaic, Palm shade, Folded paper, Harp strings, Cherry blossom, Snowy night, Desert dunes, Cathedral light, Misty peaks, Clockwork, Night jungle, Heart lights, Star warp, Low fog, Soft bokeh, Sun rays, Comeback stage, Light stick ocean, Neon alley, Hanok night, Dancheong, Rainbow bridge, Photocard foil, Glitter rush, Color set, Light frames, Chrome hearts, Y2K stars, Cotton sky, Black roses, Butterflies, Laser cage, Pool party, Finale, Rainbow sleeves, City hill, Halftone pop, Checker dream, Color smoke, Crystal hall, Moon gate, Sticker wall
+Auto, Tunnel, Liquid, Sunset, Warp, Kaleido, Galaxy, Lava lamp, City, Rainy, Clouds, Neon road, Laser hall, Hex tunnel, Circuit, Spectrum wall, Light leaks, Liquid chrome, Broken signal, Old screen, Hologram foil, Toxic slime, Strobe room, Brick wall, Night city, Smoke and lights, Black and gold, Flashbulbs, Fast lane, Neon signs, Embers, Molten rock, Thunderhead, Halftone poster, Scratched film, Stage lights, Speaker stack, Comic burst, Confetti, Mirror ball, Candy waves, Kaleido bloom, Glass bubbles, Glitter, 8-bit sky, Fiesta lights, Golden hour, Cabin light, Open sky, Rain on glass, Spinning vinyl, Velvet curtain, Noir blinds, Lantern night, Silk lines, Northern lights, Deep water, Nebula, Paper cut, Watercolor, Ink in water, Newsprint, Pencil sketch, Blueprint, Chalkboard, Stained glass, Contour lines, Tile mosaic, Palm shade, Folded paper, Harp strings, Cherry blossom, Snowy night, Desert dunes, Cathedral light, Misty peaks, Clockwork, Night jungle, Heart lights, Star warp, Low fog, Soft bokeh, Sun rays, Comeback stage, Light stick ocean, Neon alley, Hanok night, Dancheong, Rainbow bridge, Photocard foil, Glitter rush, Color set, Light frames, Chrome hearts, Y2K stars, Cotton sky, Black roses, Butterflies, Laser cage, Pool party, Finale, Rainbow sleeves, City hill, Halftone pop, Checker dream, Color smoke, Crystal hall, Moon gate, Sticker wall, Checkered parlor
 
 ## Letterings
 
@@ -44,7 +44,7 @@ Often, Now and then, Every line, Off, Swipe up, Whip pan, Punch in, Snap back, S
 
 `theme`.
 
-Auto, Texting, Code, Letter, Breaking news, Adventure game, Movie, Cork board, Livestream, Typewriter, Departure board, Front page, Comic book, Neon sign, Karaoke room, End credits, Scrapbook, Home video, Posts, Search, Receipt, Chalkboard, Graffiti wall, Poster wall, Old computer, Jump and run, Metro map, Foggy window, Card section, Old television, Mixtape, Museum, Theater, Bus sign, Postcard, Treasure map, Building plan, Recipe, Ticket, Crossword, Skywriting, Beach, Paper lanterns, Space, Sheet music, Fridge magnets, Cross stitch, Magazine, Jukebox, Reels
+Auto, Texting, Code, Letter, Breaking news, Adventure game, Movie, Cork board, Livestream, Typewriter, Departure board, Front page, Comic book, Neon sign, Karaoke room, End credits, Scrapbook, Home video, Posts, Search, Receipt, Chalkboard, Graffiti wall, Poster wall, Old computer, Jump and run, Metro map, Foggy window, Card section, Old television, Mixtape, Museum, Theater, Bus sign, Postcard, Treasure map, Building plan, Recipe, Ticket, Crossword, Skywriting, Beach, Paper lanterns, Space, Sheet music, Fridge magnets, Cross stitch, Magazine, Jukebox, Pizza parlor, Talking board, Dead channel, Missing posters, Kitchen shutter, Reels
 
 ## Rides
 
@@ -68,7 +68,7 @@ Auto, Hyper, Melancholy, Dreamy, Romantic, Fierce, Chill, Nostalgic, Uplifting, 
 
 `genre`.
 
-Auto, Off, Hip-hop, R&B, Electronic, Bass music, Synthwave, Rock, Metal, Punk, Indie, Country, Folk, Jazz & blues, Soul & funk, Latin, Reggae & Afro, K-pop & J-pop, Pop, Classical & film, Lo-fi & ambient, Gospel & worship, Holiday, Kids
+Auto, Off, Hip-hop, R&B, Electronic, Bass music, Synthwave, Rock, Metal, Punk, Indie, Country, Folk, Jazz & blues, Soul & funk, Latin, Reggae & Afro, K-pop & J-pop, Pop, Classical & film, Lo-fi & ambient, Gospel & worship, Holiday, Kids, After closing
 
 ## Pictures of the sound
 
@@ -84,7 +84,7 @@ Auto, Condensed, Futura, System, Didot, Marker
 
 For `genres` in a mod there are short names:
 
-`hiphop` (Hip-hop), `rnb` (R&B), `edm` (Electronic), `bass` (Bass music), `synth` (Synthwave), `rock` (Rock), `metal` (Metal), `punk` (Punk), `indie` (Indie), `country` (Country), `folk` (Folk), `jazz` (Jazz & blues), `soul` (Soul & funk), `latin` (Latin), `reggae` (Reggae & Afro), `kpop` (K-pop & J-pop), `pop` (Pop), `classic` (Classical & film), `lofi` (Lo-fi & ambient), `gospel` (Gospel & worship), `holiday` (Holiday), `kids` (Kids)
+`hiphop` (Hip-hop), `rnb` (R&B), `edm` (Electronic), `bass` (Bass music), `synth` (Synthwave), `rock` (Rock), `metal` (Metal), `punk` (Punk), `indie` (Indie), `country` (Country), `folk` (Folk), `jazz` (Jazz & blues), `soul` (Soul & funk), `latin` (Latin), `reggae` (Reggae & Afro), `kpop` (K-pop & J-pop), `pop` (Pop), `classic` (Classical & film), `lofi` (Lo-fi & ambient), `gospel` (Gospel & worship), `holiday` (Holiday), `kids` (Kids), `haunt` (After closing)
 
 ## Other settings
 

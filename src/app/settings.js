@@ -398,6 +398,18 @@ var LOGO = () =>
 var News = {
   list: [
     [
+      "After closing",
+      "Songs about Five Nights at Freddy's play in a dark pizza parlor with a checkered floor. All of it was drawn for this app.",
+      "Styles",
+    ],
+    ["Doors and claws", "Steel doors slam between the scenes, a shutter comes down with the lines, and a claw tries to keep it open."],
+    ["Missing posters", "Every line on a new notice, in the beam of a flashlight.", "Styles"],
+    ["For any song", "More than 180 of these songs are recognized. For others choose After closing as the kind of music.", "Now playing"],
+    ["A new skin", "After closing, for Hit the beat.", "Games"],
+  ],
+  // from the versions before
+  past: [
+    [
       "Hit the beat in 3D",
       "Notes with a body, from cubes to rubber ducks. Roads that bend, climb and turn over, and a world beside them.",
       "Games",
@@ -424,9 +436,6 @@ var News = {
     ["A picture of a line", "P turns the words that are sung into a small poster, to keep or to send."],
     ["Always calm", "Leaves out flashes and shakes in the show, too. It is on the page Games, under Effects.", "Games"],
     ["A new icon", "Two marks of a quote. They are two notes as well."],
-  ],
-  // from the versions before
-  past: [
     [
       "A new look for everything around the show",
       "A quiet menu with a small player, cards, switches, and rare settings folded away. On phones, too.",

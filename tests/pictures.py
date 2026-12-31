@@ -47,6 +47,16 @@ def theme(play):
     save(p, "theme")
 
 
+def parlor(play):
+    p = page(play, "Paper Moon (FNAF Song)", quality=2)
+    choose(p, theme="Pizza parlor")
+    p.go(1)
+    p.wait(4)
+    p.go(4)
+    p.wait(1.9)
+    save(p, "parlor")
+
+
 def together(play):
     p = page(play, quality=2)
     p.set(party=2, players=1)
@@ -225,7 +235,7 @@ def players(play):
     save(p, "players")
 
 
-ALL = [show, theme, jukebox, together, ride, cut, tower, orbit, song, mods, styles, home, beat, beat_3d, picture, maker, players, menu_page("menu", "Now playing"), menu_page("games", "Games"), menu_page("graphics", "Settings", "Graphics")]
+ALL = [show, theme, parlor, jukebox, together, ride, cut, tower, orbit, song, mods, styles, home, beat, beat_3d, picture, maker, players, menu_page("menu", "Now playing"), menu_page("games", "Games"), menu_page("graphics", "Settings", "Graphics")]
 if __name__ == "__main__":
     os.makedirs(FOLDER, exist_ok=True)
     want = sys.argv[1:]

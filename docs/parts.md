@@ -164,6 +164,7 @@ The list is taken from the source by `tools/names.py`.
 |---|---|---|
 | `grunk.js` | The show for GRUNK | `isGrunk`, `stayOn`, `GFONT`, `JFONT`, `GP`, `GSEC`, `GHITS`, `GWORD`, `GSFX`, `eIO`, `makeGrunk` |
 | `videos.js` | Songs with a music video of their own, and the engine that plays them | `D2`, `D2WHO`, `showOf`, `makeShows` |
+| `night-songs.js` | Songs that fans have written about the games of Five Nights at Freddy's: how the app knows them, and the haunted look they get | `NightSongs` |
 
 ## src/sync
 
@@ -183,5 +184,6 @@ The list is taken from the source by `tools/names.py`.
 | `letters.js` | Small pictures the themes share | `personSvg`, `svgBox`, `clockText`, `HEART_SVG` |
 | `pixels.js` | Pixel figures for the two old video games | `Pixels` |
 | `more-objects.js` | Themes: Television, Mixtape, Museum, Theater, Bus sign | `WayLine`, `WayDots` |
+| `haunted.js` | Themes: Pizza parlor, Talking board, Dead channel, Missing posters, Kitchen shutter | `CLAW`, `NobodyShapes` |
 | `plan.js` | Which theme fits which song and which line | `WayTag`, `WaySay` |
 | `gallery.js` | The themes in the settings and in the styles page | `rollUp`, `Hint`, `themeDemo`, `themeSheet`, `themePicture`, `themesTab` |

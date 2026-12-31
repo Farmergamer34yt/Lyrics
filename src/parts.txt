@@ -59,7 +59,9 @@ show/colors.js
 rides/rides.js
 landscapes/lands.js
 show/genre-finder.js
+songs/night-songs.js
 pictures/kpop.js
+pictures/parlor.js
 show/kpop.js
 show/plan.js
 system/demo-songs.js
@@ -147,6 +149,7 @@ themes/more-objects.js
 themes/more-papers.js
 themes/more-skies.js
 themes/more-rooms.js
+themes/haunted.js
 themes/plan.js
 themes/gallery.js
 themes/styles.js

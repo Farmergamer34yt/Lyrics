@@ -4264,7 +4264,9 @@ var makeFest = (root, S, X, seat) => {
       o.recall && !seat && !les && k && recall();
       if (o.fresh && !seat && !les && k && run) {
         // another skin for another song
-        const i = Math.floor(Math.random() * SKINS.length);
+        // (a song for after closing time brings its own)
+        const its = (GenreFind.known(S.meta.artist, S.meta.track) || {}).g === "haunt",
+          i = its ? SKINS.findIndex((q) => q[0] === "After closing") : Math.floor(Math.random() * SKINS.length);
         (dressAs(i), say(SKINS[i][0].toUpperCase(), "#7fe0ff"));
       }
       fresh(k);

@@ -23,3 +23,14 @@
 #w .ls.way-on .lb { transform: scaleY(0); transition: transform .6s cubic-bezier(.4,0,.2,1); }
 #w .ls .lb { transition: transform .8s cubic-bezier(.2,.9,.3,1); } #w .ls .lb:nth-of-type(1) { transform-origin: 50% 0; }
 #w .ls.way-full > canvas:first-child, #w .ls.way-full .viz, #w .ls.way-full .vg, #w .ls.way-full .grade, #w .ls.way-full .bnd5, #w .ls.way-full .land, #w .ls.way-full .sgb { visibility: hidden !important; }
+
+.w6.in-doors { animation-name: w6doors; animation-duration: .4s; animation-timing-function: steps(1); } @keyframes w6doors { 0% { opacity: 0; } 62%, 100% { opacity: 1; } }
+.doors6 { position: absolute; inset: 0; overflow: hidden; z-index: 3; pointer-events: none; }
+.doors6 > i { position: absolute; top: 0; bottom: 0; width: 50.2%; background: linear-gradient(90deg, #0006, transparent 20% 80%, #0006), repeating-linear-gradient(90deg, #6a707c 0 11%, #4c515c 11% 12%), #5c616d; }
+.doors6 .dl6 { left: 0; box-shadow: inset -.5vw 0 0 #17161b, .6vw 0 2vw #000; animation: w6dl .95s both; } .doors6 .dr6 { right: 0; box-shadow: inset .5vw 0 0 #17161b, -.6vw 0 2vw #000; animation: w6dr .95s both; }
+.doors6 > i::after { content: ""; position: absolute; top: 0; bottom: 0; width: 7%; background: repeating-linear-gradient(-45deg, #e3a92c 0 2.6vh, #17161b 2.6vh 5.2vh); } .doors6 .dl6::after { right: 1%; } .doors6 .dr6::after { left: 1%; }
+.doors6 .cw6 { position: absolute; top: 34%; width: 20vh; height: 31vh; opacity: 0; animation: w6claw .95s steps(1) both; } .doors6 svg { display: block; width: 100%; height: 100%; } .doors6 .dl6 .cw6 { right: -14vh; rotate: -90deg; } .doors6 .dr6 .cw6 { left: -14vh; top: 48%; rotate: 90deg; }
+@keyframes w6dl { 0% { transform: translateX(-101%); animation-timing-function: cubic-bezier(.7,0,1,.6); } 22% { transform: none; } 26% { transform: translateX(-1.4%); } 30%, 44% { transform: none; } 52%, 58% { transform: translateX(-7%); animation-timing-function: cubic-bezier(.5,0,.3,1); } 100% { transform: translateX(-125%); } }
+@keyframes w6dr { 0% { transform: translateX(101%); animation-timing-function: cubic-bezier(.7,0,1,.6); } 22% { transform: none; } 26% { transform: translateX(1.4%); } 30%, 44% { transform: none; } 52%, 58% { transform: translateX(7%); animation-timing-function: cubic-bezier(.5,0,.3,1); } 100% { transform: translateX(125%); } }
+@keyframes w6claw { 0% { opacity: 0; } 40%, 100% { opacity: 1; } }
+.calm7 .doors6 { display: none; } .calm7 .w6.in-doors { animation: w6in .5s ease both; }

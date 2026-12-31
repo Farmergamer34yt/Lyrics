@@ -700,14 +700,41 @@ On Windows the program is `Lyrics.exe` in `%LOCALAPPDATA%\Programs\Lyrics`.
 ### How the show is made
 
 - **Mood.** Lyrics reads the words and listens to the sound. A song can start wild and turn dark: then the look turns with it. *Now playing* shows the moods of the song as a line, and lets you pick another one.
-- **Kind of music.** The music store says what kind of music it is. Each of the 22 kinds has pictures, letterings, rides and moves of its own. A fast rap gets fast cars, a folk song a campfire.
+- **Kind of music.** The music store says what kind of music it is. Each of the 23 kinds has pictures, letterings, rides and moves of its own. A fast rap gets fast cars, a folk song a campfire.
 - **Words that set something off.** About 1,900 words have a scene, and more make a single word move. Sing about rain and it rains. English works best, and there are many words in Korean and Spanish. [All of them](#lists-of-names) are in a list.
-- **Themes.** For one part of a song the words show up inside a little world: a chat, a newspaper, a jukebox, a treasure map, a crossword. There are 48.
+- **Themes.** For one part of a song the words show up inside a little world: a chat, a newspaper, a jukebox, a treasure map, a crossword. There are 53.
 - **Rides.** A car, a train, a dragon or a lift carries the lines past.
 - **The band.** Lyrics hears which instruments play and puts them on a stage behind the words: a pianist, strings, a big band. K-pop songs get a dance group instead.
+- **After closing.** Fan songs about *Five Nights at Freddy's* play in a pizza parlor that closed long ago. [More about it](#after-closing)
 - **Some songs have a show of their own**, drawn for just that song.
 
 The same song always gets the same show. **Surprise me** makes another one.
+
+#### After closing
+
+![A dark pizza parlor with a checkered floor, the words on the menu board](pictures/parlor.jpg)
+
+Songs about the *Five Nights at Freddy's* games are recognized, and get a show that suits them:
+
+- **Pizza parlor.** The words stand on the menu board above a checkered floor. The lamp stutters, on some lines the power goes out, and now and then a steel claw takes a slice of the pizza.
+- **Kitchen shutter.** A steel shutter comes down with every line. On some of them the claw holds it open, and slowly loses.
+- **Missing posters.** Every line is on a new notice, in the beam of a flashlight. The old ones come loose.
+- **Talking board** and **Dead channel**, an old TV between two stations.
+- **Doors** slam shut before most of these, and two claws pull them open again.
+- **The checkered parlor** is also a background, with lamps that flicker over an empty floor.
+- **In Hit the beat** there is the skin *After closing*. With *Every song* switched on, these songs bring it along.
+
+While a game is played, or with *Always calm*, the doors, shakes and flickers stay away.
+
+How a song is recognized:
+
+1. Lyrics knows more than 180 of these songs by their title and singer. Another song that only has the same title stays as it is.
+2. Every title that says FNAF, Five Nights at Freddy's or Sister Location counts, too. So do videos in the browser.
+3. One is missing? Open the menu, **Now playing**, and choose **After closing** as the kind of music. It works with any song, and Lyrics remembers it.
+
+To leave it out for a song, choose another kind of music there.
+
+The parlor, the claw and everything else in it were drawn for Lyrics. The posters show nobody: they are shapes without a face. The characters, logos and sounds of the games are not in the app. Lyrics is not made by, or connected to, the makers of Five Nights at Freddy's.
 
 ### The menu
 
@@ -870,12 +897,12 @@ What is changed most often is open. The rest is folded away under names like **M
 | Setting | Choices | What it does |
 |---|---|---|
 | Language of the app | English, and the languages of your mods | It is only there when a mod brings a language. The words of songs stay as they are |
-| Genre theme | Auto, off, or one of 22 kinds of music | Pictures, letters, rides and moves that suit the music |
+| Genre theme | Auto, off, or one of 23 kinds of music | Pictures, letters, rides and moves that suit the music |
 | Follow the mood | On, off | When a song turns quiet, dark or wild, the look turns with it |
 | Mood | Auto, or one of 33 | Auto reads it from the words and the sound |
 | Lines and rides | Mix, lines only, rides only | Rides carry the words past in a car, a train or a dragon |
 | Themes for the words | Often, now and then, all the time, when the words ask for it, never | For one part of a song the words show up inside a chat, a newspaper, a karaoke room |
-| Which theme | Auto, or one of 48 | *Styles, Themes* shows them all |
+| Which theme | Auto, or one of 53 | *Styles, Themes* shows them all |
 | Background | Auto, styles, landscapes | |
 | Scenes for words | On, off | Fire, rain, crown and thousands of other words set something off, in English, Korean and Spanish |
 | Word moves | On, off | Words that knock, sway or hop with the music |
@@ -1166,11 +1193,11 @@ Open **Settings, skins and more**, **Skins**. The road next to it shows every ch
 
 | Part | What is in it |
 |---|---|
-| Skins | 48 finished ones. **Surprise me** picks one, **Mix everything** throws the dice for every part. *Every song* gives you a new skin with every song |
+| Skins | 49 finished ones. **Surprise me** picks one, **Mix everything** throws the dice for every part. *Every song* gives you a new skin with every song |
 | 3D | notes with a body, how they turn, where the road goes, where you look from, what stands beside the road, and 3D glasses |
 | Notes | 25 flat shapes, 6 kinds of tails for long notes, the size, and words on the notes |
 | Road | 22 roads, 6 kinds of pads, width, slope, height and darkness |
-| Colors | 31 sets, and your own |
+| Colors | 32 sets, and your own |
 | Hits | 16 kinds of hits, what a long streak does to the road, and a sound for every hit |
 | Screen | 17 letterings, and what else is on the screen |
 | Saved | eight looks of your own. **Copy this look** turns yours into a short text for a friend |
@@ -2179,7 +2206,7 @@ The lists are taken from the app by `tools/names.py`.
 
 `background` in settings, songs and `without`.
 
-Auto, Tunnel, Liquid, Sunset, Warp, Kaleido, Galaxy, Lava lamp, City, Rainy, Clouds, Neon road, Laser hall, Hex tunnel, Circuit, Spectrum wall, Light leaks, Liquid chrome, Broken signal, Old screen, Hologram foil, Toxic slime, Strobe room, Brick wall, Night city, Smoke and lights, Black and gold, Flashbulbs, Fast lane, Neon signs, Embers, Molten rock, Thunderhead, Halftone poster, Scratched film, Stage lights, Speaker stack, Comic burst, Confetti, Mirror ball, Candy waves, Kaleido bloom, Glass bubbles, Glitter, 8-bit sky, Fiesta lights, Golden hour, Cabin light, Open sky, Rain on glass, Spinning vinyl, Velvet curtain, Noir blinds, Lantern night, Silk lines, Northern lights, Deep water, Nebula, Paper cut, Watercolor, Ink in water, Newsprint, Pencil sketch, Blueprint, Chalkboard, Stained glass, Contour lines, Tile mosaic, Palm shade, Folded paper, Harp strings, Cherry blossom, Snowy night, Desert dunes, Cathedral light, Misty peaks, Clockwork, Night jungle, Heart lights, Star warp, Low fog, Soft bokeh, Sun rays, Comeback stage, Light stick ocean, Neon alley, Hanok night, Dancheong, Rainbow bridge, Photocard foil, Glitter rush, Color set, Light frames, Chrome hearts, Y2K stars, Cotton sky, Black roses, Butterflies, Laser cage, Pool party, Finale, Rainbow sleeves, City hill, Halftone pop, Checker dream, Color smoke, Crystal hall, Moon gate, Sticker wall
+Auto, Tunnel, Liquid, Sunset, Warp, Kaleido, Galaxy, Lava lamp, City, Rainy, Clouds, Neon road, Laser hall, Hex tunnel, Circuit, Spectrum wall, Light leaks, Liquid chrome, Broken signal, Old screen, Hologram foil, Toxic slime, Strobe room, Brick wall, Night city, Smoke and lights, Black and gold, Flashbulbs, Fast lane, Neon signs, Embers, Molten rock, Thunderhead, Halftone poster, Scratched film, Stage lights, Speaker stack, Comic burst, Confetti, Mirror ball, Candy waves, Kaleido bloom, Glass bubbles, Glitter, 8-bit sky, Fiesta lights, Golden hour, Cabin light, Open sky, Rain on glass, Spinning vinyl, Velvet curtain, Noir blinds, Lantern night, Silk lines, Northern lights, Deep water, Nebula, Paper cut, Watercolor, Ink in water, Newsprint, Pencil sketch, Blueprint, Chalkboard, Stained glass, Contour lines, Tile mosaic, Palm shade, Folded paper, Harp strings, Cherry blossom, Snowy night, Desert dunes, Cathedral light, Misty peaks, Clockwork, Night jungle, Heart lights, Star warp, Low fog, Soft bokeh, Sun rays, Comeback stage, Light stick ocean, Neon alley, Hanok night, Dancheong, Rainbow bridge, Photocard foil, Glitter rush, Color set, Light frames, Chrome hearts, Y2K stars, Cotton sky, Black roses, Butterflies, Laser cage, Pool party, Finale, Rainbow sleeves, City hill, Halftone pop, Checker dream, Color smoke, Crystal hall, Moon gate, Sticker wall, Checkered parlor
 
 ### Letterings
 
@@ -2215,7 +2242,7 @@ Often, Now and then, Every line, Off, Swipe up, Whip pan, Punch in, Snap back, S
 
 `theme`.
 
-Auto, Texting, Code, Letter, Breaking news, Adventure game, Movie, Cork board, Livestream, Typewriter, Departure board, Front page, Comic book, Neon sign, Karaoke room, End credits, Scrapbook, Home video, Posts, Search, Receipt, Chalkboard, Graffiti wall, Poster wall, Old computer, Jump and run, Metro map, Foggy window, Card section, Old television, Mixtape, Museum, Theater, Bus sign, Postcard, Treasure map, Building plan, Recipe, Ticket, Crossword, Skywriting, Beach, Paper lanterns, Space, Sheet music, Fridge magnets, Cross stitch, Magazine, Jukebox, Reels
+Auto, Texting, Code, Letter, Breaking news, Adventure game, Movie, Cork board, Livestream, Typewriter, Departure board, Front page, Comic book, Neon sign, Karaoke room, End credits, Scrapbook, Home video, Posts, Search, Receipt, Chalkboard, Graffiti wall, Poster wall, Old computer, Jump and run, Metro map, Foggy window, Card section, Old television, Mixtape, Museum, Theater, Bus sign, Postcard, Treasure map, Building plan, Recipe, Ticket, Crossword, Skywriting, Beach, Paper lanterns, Space, Sheet music, Fridge magnets, Cross stitch, Magazine, Jukebox, Pizza parlor, Talking board, Dead channel, Missing posters, Kitchen shutter, Reels
 
 ### Rides
 
@@ -2239,7 +2266,7 @@ Auto, Hyper, Melancholy, Dreamy, Romantic, Fierce, Chill, Nostalgic, Uplifting, 
 
 `genre`.
 
-Auto, Off, Hip-hop, R&B, Electronic, Bass music, Synthwave, Rock, Metal, Punk, Indie, Country, Folk, Jazz & blues, Soul & funk, Latin, Reggae & Afro, K-pop & J-pop, Pop, Classical & film, Lo-fi & ambient, Gospel & worship, Holiday, Kids
+Auto, Off, Hip-hop, R&B, Electronic, Bass music, Synthwave, Rock, Metal, Punk, Indie, Country, Folk, Jazz & blues, Soul & funk, Latin, Reggae & Afro, K-pop & J-pop, Pop, Classical & film, Lo-fi & ambient, Gospel & worship, Holiday, Kids, After closing
 
 ### Pictures of the sound
 
@@ -2255,7 +2282,7 @@ Auto, Condensed, Futura, System, Didot, Marker
 
 For `genres` in a mod there are short names:
 
-`hiphop` (Hip-hop), `rnb` (R&B), `edm` (Electronic), `bass` (Bass music), `synth` (Synthwave), `rock` (Rock), `metal` (Metal), `punk` (Punk), `indie` (Indie), `country` (Country), `folk` (Folk), `jazz` (Jazz & blues), `soul` (Soul & funk), `latin` (Latin), `reggae` (Reggae & Afro), `kpop` (K-pop & J-pop), `pop` (Pop), `classic` (Classical & film), `lofi` (Lo-fi & ambient), `gospel` (Gospel & worship), `holiday` (Holiday), `kids` (Kids)
+`hiphop` (Hip-hop), `rnb` (R&B), `edm` (Electronic), `bass` (Bass music), `synth` (Synthwave), `rock` (Rock), `metal` (Metal), `punk` (Punk), `indie` (Indie), `country` (Country), `folk` (Folk), `jazz` (Jazz & blues), `soul` (Soul & funk), `latin` (Latin), `reggae` (Reggae & Afro), `kpop` (K-pop & J-pop), `pop` (Pop), `classic` (Classical & film), `lofi` (Lo-fi & ambient), `gospel` (Gospel & worship), `holiday` (Holiday), `kids` (Kids), `haunt` (After closing)
 
 ### Other settings
 
@@ -2789,6 +2816,7 @@ The list is taken from the source by `tools/names.py`.
 |---|---|---|
 | `grunk.js` | The show for GRUNK | `isGrunk`, `stayOn`, `GFONT`, `JFONT`, `GP`, `GSEC`, `GHITS`, `GWORD`, `GSFX`, `eIO`, `makeGrunk` |
 | `videos.js` | Songs with a music video of their own, and the engine that plays them | `D2`, `D2WHO`, `showOf`, `makeShows` |
+| `night-songs.js` | Songs that fans have written about the games of Five Nights at Freddy's: how the app knows them, and the haunted look they get | `NightSongs` |
 
 ### src/sync
 
@@ -2808,6 +2836,7 @@ The list is taken from the source by `tools/names.py`.
 | `letters.js` | Small pictures the themes share | `personSvg`, `svgBox`, `clockText`, `HEART_SVG` |
 | `pixels.js` | Pixel figures for the two old video games | `Pixels` |
 | `more-objects.js` | Themes: Television, Mixtape, Museum, Theater, Bus sign | `WayLine`, `WayDots` |
+| `haunted.js` | Themes: Pizza parlor, Talking board, Dead channel, Missing posters, Kitchen shutter | `CLAW`, `NobodyShapes` |
 | `plan.js` | Which theme fits which song and which line | `WayTag`, `WaySay` |
 | `gallery.js` | The themes in the settings and in the styles page | `rollUp`, `Hint`, `themeDemo`, `themeSheet`, `themePicture`, `themesTab` |
 
@@ -3009,6 +3038,7 @@ Moving pictures behind the words.
 | `pictures.js` | Moving pictures behind the words. One entry each |
 | `classics.js` | The ten first pictures |
 | `kpop.js` | Pictures for K-pop |
+| `parlor.js` | The checkered parlor |
 | `cost.js` | How heavy each picture is for the computer (measured) |
 | `draw.js` | Draws the moving pictures on the graphics card |
 
@@ -3108,6 +3138,7 @@ Themes for the words.
 | `more-papers.js` | Themes: Postcard, Treasure map, Building plan, Recipe, Ticket, Crossword |
 | `more-skies.js` | Themes: Skywriting, Beach, Paper lanterns, Space, Sheet music |
 | `more-rooms.js` | Themes: Fridge magnets, Cross stitch, Magazine, Jukebox |
+| `haunted.js` | Themes: Pizza parlor, Talking board, Dead channel, Missing posters, Kitchen shutter, and the claw |
 | `plan.js` | Which theme fits which song and which line |
 | `gallery.js` | The themes in the settings and in the styles page |
 | `styles.js` | The styles of the themes |
@@ -3119,6 +3150,7 @@ Songs with a show of their own.
 | File | |
 |---|---|
 | `grunk.js` | The show for GRUNK |
+| `night-songs.js` | The songs for the parlor after closing time: how they are recognized, and their kind of music |
 | `videos.js` | Songs with a music video of their own, and the engine that plays them |
 
 #### `src/games/`
@@ -3701,6 +3733,29 @@ You may change it, give it another name and publish it ([LICENSE](../LICENSE)). 
 ---
 
 ## What is new
+
+### 7.8.2
+
+**After closing: a new show for FNAF songs**
+- The haunted fair and its machines are gone. These songs now play in a dark pizza parlor with a checkered floor.
+- **Pizza parlor:** the words on the menu board, a lamp that stutters, lines on which the power goes out, and a steel claw that steals pizza.
+- **Kitchen shutter:** it slams down with every line, and the claw tries to hold it open.
+- **Missing posters:** every line on a new notice, in the beam of a flashlight.
+- Steel doors slam between the scenes, and claws pull them open.
+- A new background, *Checkered parlor*, and the skin for Hit the beat is now called *After closing*.
+- That makes 53 themes. The band is made of people again.
+
+### 7.8.1
+
+**The haunted fair, for FNAF songs**
+- Lyrics recognizes fan songs about *Five Nights at Freddy's*: more than 180 by title and singer, and every title that names the games.
+- They play at a fair that closed long ago. A fortune-telling owl, a cracked carousel horse, an octopus at the organ and a moth in a lantern sing the lines in turns.
+- The band turns into the same four machines, with metal joints and eyes that flicker. In Hit the beat they play beside the road.
+- Two more new themes: on the *Talking board* a pointer moves over the letters by candlelight, and *Dead channel* shows the words between the noise of an old TV. That makes 51.
+- Dark pictures, colors, scenes and rides that suit it.
+- A skin for Hit the beat, *Haunted fair*, with colors of its own. With *Every song* these songs bring it along.
+- *Haunted fair* is also a kind of music in *Now playing*, so any song can have it.
+- All of it was drawn for Lyrics. The characters and logos of the games are not in the app.
 
 ### Website, December 28, 2026
 

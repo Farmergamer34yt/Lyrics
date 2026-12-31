@@ -11,12 +11,12 @@ What is changed most often is open. The rest is folded away under names like **M
 | Setting | Choices | What it does |
 |---|---|---|
 | Language of the app | English, and the languages of your mods | It is only there when a mod brings a language. The words of songs stay as they are |
-| Genre theme | Auto, off, or one of 22 kinds of music | Pictures, letters, rides and moves that suit the music |
+| Genre theme | Auto, off, or one of 23 kinds of music | Pictures, letters, rides and moves that suit the music |
 | Follow the mood | On, off | When a song turns quiet, dark or wild, the look turns with it |
 | Mood | Auto, or one of 33 | Auto reads it from the words and the sound |
 | Lines and rides | Mix, lines only, rides only | Rides carry the words past in a car, a train or a dragon |
 | Themes for the words | Often, now and then, all the time, when the words ask for it, never | For one part of a song the words show up inside a chat, a newspaper, a karaoke room |
-| Which theme | Auto, or one of 48 | *Styles, Themes* shows them all |
+| Which theme | Auto, or one of 53 | *Styles, Themes* shows them all |
 | Background | Auto, styles, landscapes | |
 | Scenes for words | On, off | Fire, rain, crown and thousands of other words set something off, in English, Korean and Spanish |
 | Word moves | On, off | Words that knock, sway or hop with the music |

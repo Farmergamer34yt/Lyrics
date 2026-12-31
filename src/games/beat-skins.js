@@ -19,6 +19,7 @@ Fest.LOOKS.push(
   ["Gold and black", ["#ffcf40", "#8c8576", "#ffcf40", "#8c8576", "#ffcf40"], "#ffffff"],
   ["Traffic lights", ["#ff3b30", "#ff9500", "#ffcc00", "#a4de02", "#34c759"], "#eef3ff"],
 );
+Fest.LOOKS.push(["After closing", ["#e8e2d2", "#ff3f5e", "#ffb13d", "#ff3f5e", "#e8e2d2"], "#ff3f5e"]);
 Fest.OPT.look = Fest.LOOKS.map((q) => q[0]);
 
 // ----- shapes, on a picture of 240 by 124 with the middle at 120, 54
@@ -603,4 +604,14 @@ Fest.wear = (o, i) => Object.assign(o, { shape: 0, road: 0, look: 0, fxs: 0, fon
     heat: "Speed lines",
   });
   skin("Knight", { shape: "Shields", road: "Checkers", look: "Royal", stage: "Arches", pads: "Targets", fxs: "Sparks", font: "Old print" });
+  skin("After closing", {
+    shape: "Bars",
+    road: "Checkers",
+    look: "After closing",
+    stage: "Nothing",
+    pads: "Targets",
+    fxs: "Flames",
+    tail: "Lightning",
+    font: "Western",
+  });
 }

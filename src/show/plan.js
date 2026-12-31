@@ -166,6 +166,8 @@ var CastSong = (key, g, mood, p, s) => {
           : castFrom(Styles, c, mood + "|two", 1, [main, one])[0],
     kind = s.chorus ? "big" : "small" + ((s.nth || 1) % 2),
     land = "";
+  // the checkered floor is where these songs are at home
+  g === "haunt" && (s.chorus || (s.nth || 1) % 2) && (style = "parlor");
   if (s.piece) {
     let own =
       (Rides[s.piece] || {}).land || castFrom(Object.fromEntries((RideLand[s.piece] || []).map((k) => [k, Lands[k]])), c, "rl", 1)[0];

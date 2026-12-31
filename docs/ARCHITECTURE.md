@@ -194,6 +194,7 @@ Moving pictures behind the words.
 | `pictures.js` | Moving pictures behind the words. One entry each |
 | `classics.js` | The ten first pictures |
 | `kpop.js` | Pictures for K-pop |
+| `parlor.js` | The checkered parlor |
 | `cost.js` | How heavy each picture is for the computer (measured) |
 | `draw.js` | Draws the moving pictures on the graphics card |
 
@@ -293,6 +294,7 @@ Themes for the words.
 | `more-papers.js` | Themes: Postcard, Treasure map, Building plan, Recipe, Ticket, Crossword |
 | `more-skies.js` | Themes: Skywriting, Beach, Paper lanterns, Space, Sheet music |
 | `more-rooms.js` | Themes: Fridge magnets, Cross stitch, Magazine, Jukebox |
+| `haunted.js` | Themes: Pizza parlor, Talking board, Dead channel, Missing posters, Kitchen shutter, and the claw |
 | `plan.js` | Which theme fits which song and which line |
 | `gallery.js` | The themes in the settings and in the styles page |
 | `styles.js` | The styles of the themes |
@@ -304,6 +306,7 @@ Songs with a show of their own.
 | File | |
 |---|---|
 | `grunk.js` | The show for GRUNK |
+| `night-songs.js` | The songs for the parlor after closing time: how they are recognized, and their kind of music |
 | `videos.js` | Songs with a music video of their own, and the engine that plays them |
 
 ### `src/games/`

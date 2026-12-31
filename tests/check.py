@@ -1089,7 +1089,33 @@ def linking(play):
     p.close()
 
 
-CHECKS = [words, lyrics, themes, menu, controller, games, layout, looks, speed, engine, linking, styles, shows, mods, additions, mistakes, packs, versions, updates, handy]
+def parlor(play):
+    """songs for the parlor after closing time: the list, the titles, the show they get"""
+    p = Page(play, "Die In a Fire", "The Living Tombstone")
+    bad = p.do("""() => {
+  const N = window.__in.Mods.list[0].api.parts.NightSongs, bad = [];
+  // each song of the list is found by its singer and its title
+  const yes = [["The Living Tombstone", "It's Been So Long"], ["DAGames", "Break My Mind"], ["Somebody", "DAGames - Break My Mind (Lyrics)"], ["A Singer", "Night Shift (FNAF Song)"], ["A Singer", "Five Nights at Freddy's Remix"]];
+  // the same words by somebody else, and other songs by the same singers, are not
+  const no = [["Webb Pierce", "It's Been So Long"], ["The Living Tombstone", "My Ordinary Life"], ["The Template Band", "Nightmare"], ["The Template Band", "Home"], ["", ""]];
+  for (const [a, t] of yes) if (!N.find(a, t)) bad.push("missed " + a + " / " + t);
+  for (const [a, t] of no) if (N.find(a, t)) bad.push("took " + a + " / " + t);
+  for (const [who, l] of N.LIST) for (const t of l.split("|")) if (N.plain(t) !== t) bad.push("spelling: " + t);
+  // a video that says it only in the part that gets tidied away
+  const out = N.hear("Paper Moon (FNAF SONG) [Official Video]", ["Paper Moon", "A Singer"]);
+  if (!N.find(out[1], out[0])) bad.push("missed a tidied title");
+  if (N.find("Somebody Else", "Paper Moon")) bad.push("took another Paper Moon");
+  return bad; }""")
+    assert not bad, bad
+    p.go(6)
+    p.wait(1.5)
+    got = p.do("() => [window.__lyr.genre.g, window.__w6.on()]")
+    assert got == ["haunt", "parlor"], got
+    assert not p.wrong, p.wrong
+    p.close()
+
+
+CHECKS = [words, lyrics, themes, menu, controller, games, layout, looks, speed, engine, linking, styles, shows, mods, additions, mistakes, packs, versions, updates, handy, parlor]
 
 if __name__ == "__main__":
     wanted = [a for a in sys.argv[1:] if not a.startswith("-")]

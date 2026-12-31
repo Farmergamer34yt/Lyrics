@@ -1,0 +1,93 @@
+/* Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE. */
+.w6-parlor { background: #0b0a0e; } .w6-parlor i { display: block; } .w6-parlor svg { display: block; width: 100%; height: auto; overflow: visible; }
+.w6-parlor .rm6 { position: absolute; inset: 0; } .w6-parlor .rm6 > * { position: absolute; }
+.w6-parlor .ti6 { inset: 0 0 34%; background: radial-gradient(ellipse 60% 90% at 50% 40%, #ffdf9c40, transparent), linear-gradient(#1c272c, #35494c); }
+.w6-parlor .ck6 { left: 0; right: 0; bottom: 34%; height: 12u; background: repeating-conic-gradient(#e8e2d2 0 25%, #17151b 0 50%) 50% 0 / 8u 8u; box-shadow: 0 -1u 0 #7d1720, 0 1u 0 #7d1720, inset 0 0 0 100u #0000004d; }
+.w6-parlor .fl6 { left: 0; right: 0; bottom: 0; height: 34%; overflow: hidden; perspective: 60u; perspective-origin: 50% 0; background: #17151b; }
+.w6-parlor .fl6 i { position: absolute; left: 50%; top: 0; width: 480u; height: 190u; margin-left: -240u; transform-origin: 50% 0; transform: rotateX(64deg); background: repeating-conic-gradient(#ded8c8 0 25%, #131117 0 50%) 50% 0 / 26u 26u; }
+.w6-parlor .fl6::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 55% 100% at 50% 20%, transparent, #000c), linear-gradient(#000a, transparent 40%); }
+.w6-parlor .fg6 { left: -4u; right: -4u; top: 0; }
+.w6-parlor .bo6 { left: 50%; top: 17u; width: 112u; height: 47u; margin-left: -56u; box-sizing: border-box; border: 2.4u solid #6b6f78; border-radius: 1.6u; background: repeating-linear-gradient(#17161b 0 1.5u, #0c0b0f 1.5u 1.9u); box-shadow: 0 0 0 .5u #b9bec9, 0 2u 7u #000c, inset 0 0 6u #000; }
+.w6-parlor .tx6 { position: absolute; inset: 0; display: grid; place-items: center; }
+.w6-parlor .tx6 p { margin: 0; width: max-content; max-width: 100u; text-align: center; font: 400 15u/1.12 "LX Poster", "LK Fat", sans-serif; text-transform: uppercase; letter-spacing: .035em; }
+.w6-parlor .w { color: #4b4954; } .w6-parlor .w.on { color: #fff8e4; text-shadow: 0 .4u .3u #000; }
+.w6-parlor .ta6 { left: 50%; bottom: -8u; width: 178u; margin-left: -89u; }
+.w6-parlor .la6 { position: absolute; left: 50%; top: -3u; width: 0; height: 0; transform-origin: 0 0; } .w6-parlor .la6 i { position: absolute; }
+.w6-parlor .sh6 { left: -9u; top: 6u; width: 18u; height: 7u; background: linear-gradient(90deg, #5d1018, #b32834 45%, #5d1018); clip-path: polygon(36% 0, 64% 0, 100% 100%, 0 100%); }
+.w6-parlor .lb6 { left: -3u; top: 12u; width: 6u; height: 2.4u; border-radius: 0 0 3u 3u; background: #fff3cf; box-shadow: 0 0 9u 3u #ffdf9c88; }
+.w6-parlor .co6 { left: -70u; top: 12.6u; width: 140u; height: 88u; background: linear-gradient(#ffe6ad66, #ffe6ad14 85%, transparent); clip-path: polygon(44% 0, 56% 0, 100% 100%, 0 100%); }
+.w6-parlor .dk6 { position: absolute; inset: 0; background: #050408; opacity: .1; box-shadow: inset 0 0 50u #000; }
+.w6-parlor .ne6 { position: absolute; left: 7u; top: 24u; width: 19u; filter: drop-shadow(0 0 1.4u #ff3f5e) drop-shadow(0 0 4u #ff3f5e88); }
+.w6-parlor.q-out .la6 { display: none; } .w6-parlor.q-out .dk6 { opacity: 0 !important; } .w6-parlor.q-out .rm6 > :not(.bo6) { filter: brightness(.2) saturate(.6); }
+.w6-parlor.q-out .w.on { color: #ffd9dd; text-shadow: 0 0 1u #ff3f5e, 0 0 4u #ff3f5eaa; } .w6-parlor.q-out .bo6 { border-color: #24232a; box-shadow: 0 0 0 .5u #3a3942, inset 0 0 6u #000; }
+.w6-parlor.up .ti6 { bottom: 30%; } .w6-parlor.up .ck6 { bottom: 30%; } .w6-parlor.up .fl6 { height: 30%; } .w6-parlor.up .fg6 { left: -20u; right: -50u; }
+.w6-parlor.up .bo6 { width: 96u; margin-left: -48u; height: 62u; top: 30%; } .w6-parlor.up .tx6 p { max-width: 84u; } .w6-parlor.up .ta6 { left: 0; margin-left: -8u; bottom: 0; width: 170u; } .w6-parlor.up .ne6 { left: 8u; top: 16%; width: 20u; }
+.w6-missing { background: #0d0b0d; }
+.w6-missing .br6 { position: absolute; inset: 0; background: repeating-conic-gradient(#ffffff0d 0 25%, #0000 0 50%) 50% 50% / 26u 26u, linear-gradient(#4b4540, #2d2826); }
+.w6-missing .wa6 { position: absolute; inset: 0; } .w6-missing svg { display: block; width: 100%; height: 100%; }
+.w6-missing .pa6 { position: absolute; box-sizing: border-box; background: linear-gradient(100deg, #e9e0c9, #d6caae); color: #1b181d; box-shadow: 0 1u 3u #0009; }
+.w6-missing .hd6 { position: absolute; left: 0; right: 0; top: 2u; text-align: center; font: 400 17u/1 "LX Poster", "LK Fat", sans-serif; text-transform: uppercase; letter-spacing: .05em; color: #a5202b; }
+.w6-missing .ph6 { position: absolute; left: 6u; top: 21u; width: 34u; height: 40u; box-shadow: 0 0 0 .6u #1b181d; } .w6-missing .ph6 svg { object-fit: cover; }
+.w6-missing .new6 { left: 50%; top: 5u; width: 122u; height: 84u; margin-left: -61u; rotate: var(--r, 0deg); }
+.w6-missing .lh6 { position: absolute; left: 46u; top: 21u; font: 400 4.6u/1 "LX Typewriter", monospace; }
+.w6-missing .new6 .tx6 { position: absolute; left: 45u; top: 27u; width: 72u; height: 38u; display: flex; align-items: center; }
+.w6-missing .tx6 p { margin: 0; width: max-content; max-width: 70u; font: 400 13u/1.14 "LX Typewriter", monospace; } .w6-missing .w { opacity: .2; } .w6-missing .w.on { opacity: 1; }
+.w6-missing .tb6 { position: absolute; left: 0; right: 0; bottom: 0; height: 14u; display: flex; } .w6-missing .tb6 i { flex: 1; display: grid; place-items: center; writing-mode: vertical-rl; font: 400 4.4u/1 "LX Typewriter", monospace; border: solid #1b181d77; border-width: .3u .15u 0; border-style: dashed; } .w6-missing .tb6 .off { background: #332d2a; color: transparent; }
+.w6-missing .tp6 { position: absolute; left: -4u; top: -2u; width: 17u; height: 6u; rotate: -32deg; background: #cfc08a99; } .w6-missing .tp6.b6 { left: auto; right: -4u; rotate: 32deg; }
+.w6-missing .old6 { width: 46u; height: 60u; filter: brightness(.66) sepia(.3); } .w6-missing .old6 .hd6 { font-size: 9.500u; } .w6-missing .old6 .ph6 { top: 14u; left: 8u; width: 30u; height: 34u; }
+.w6-missing .o0 { left: -9u; top: 3u; rotate: -6deg; } .w6-missing .o1 { left: -3u; bottom: -21u; rotate: 5deg; } .w6-missing .o2 { right: -7u; top: -8u; rotate: 4deg; } .w6-missing .o3 { right: -6u; bottom: -12u; rotate: -4deg; }
+.w6-missing .li6 { position: absolute; inset: -20%; background: radial-gradient(ellipse 44% 46% at 50% 50%, #fff3cf26, #0000 60%, #050407d9 100%); }
+.w6-missing.up .new6 { width: 94u; margin-left: -47u; top: 50%; height: 124u; margin-top: -62u; } .w6-missing.up .ph6 { left: 32u; width: 30u; height: 34u; } .w6-missing.up .old6 .ph6 { left: 8u; }
+.w6-missing.up .lh6 { left: 6u; top: 59u; } .w6-missing.up .new6 .tx6 { left: 6u; top: 65u; width: 84u; height: 44u; } .w6-missing.up .tx6 p { max-width: 82u; } .w6-missing.up .li6 { background: radial-gradient(ellipse 52% 40% at 50% 50%, #fff3cf26, #0000 62%, #050407d9 100%); }
+.w6-talking { background: #120a08; }
+.w6-talking .tb6 { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 40%, #4a1f22, #12080a 78%); }
+.w6-talking .bd6 { position: absolute; left: 50%; top: 5u; width: 140u; height: 60u; margin-left: -70u; border-radius: 4u; box-shadow: 0 0 0 1u #3a2110, 0 0 0 1.6u #c9924a, 0 3u 9u #000c, inset 0 0 14u #2a1408; }
+.w6-talking .bd6 b { position: absolute; translate: -50% -50%; font: 400 9u/1 "LX Western", "LX Cinema", serif; color: #2a1408; } .w6-talking .bd6 .nu6 { font-size: 5.5u; }
+.w6-talking .ya6, .w6-talking .no6 { position: absolute; top: 45u; font: 400 6u/1 "LX Cinema", serif; color: #2a1408; } .w6-talking .ya6 { left: 9u; } .w6-talking .no6 { right: 9u; }
+.w6-talking .pt6 { position: absolute; left: 0; top: 0; width: 20u; filter: drop-shadow(.6u 1u .8u #0009); } .w6-talking svg { display: block; width: 100%; }
+.w6-talking .tx6 { position: absolute; left: 0; right: 0; bottom: 5u; height: 25u; display: grid; place-items: center; }
+.w6-talking .tx6 p { margin: 0; width: max-content; max-width: 150u; text-align: center; font: 400 12u/1.1 "LX Cinema", "LK Serif", serif; color: #ffe9b8; text-shadow: 0 0 2u #ff9a3c88; } .w6-talking .gh { opacity: 0; } .w6-talking .caret { display: none; }
+.w6-talking .cd6 { position: absolute; left: 5u; bottom: 0; width: 7u; height: 26u; border-radius: 1u 1u 0 0; background: linear-gradient(90deg, #cbb893, #fff3d6 45%, #a8926a); } .w6-talking .two6 { left: auto; right: 6u; height: 19u; }
+.w6-talking .cd6 i { position: absolute; left: 1.6u; bottom: 100%; width: 3.8u; height: 9u; border-radius: 50% 50% 46% 46% / 70% 70% 30% 30%; background: radial-gradient(ellipse at 50% 80%, #fff, #ffd76b 45%, #ff8a2e 85%); box-shadow: 0 0 12u 6u #ff9a3c3d; transform-origin: 50% 100%; animation: w6can 1.7s ease-in-out infinite alternate; } .w6-talking .two6 i { animation-duration: 1.2s; }
+@keyframes w6can { from { transform: scale(1, .92) skewX(-3deg); } to { transform: scale(.94, 1.06) skewX(4deg); } }
+.w6-talking .vg6 { position: absolute; inset: 0; box-shadow: inset 0 0 40u #000; }
+.w6-dead { background: #0c0a10; }
+.w6-dead .wl6 { position: absolute; inset: 0; background: repeating-linear-gradient(90deg, #1b1622 0 9u, #17131d 9u 18u); box-shadow: inset 0 0 50u #000; }
+.w6-dead .wl6::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 60% at 50% 48%, #8effd42b, transparent); }
+.w6-dead .an6 { position: absolute; left: 50%; top: -6u; width: 44u; margin-left: -28u; } .w6-dead svg { display: block; width: 100%; }
+.w6-dead .tv6 { position: absolute; left: 50%; top: 12u; width: 130u; height: 78u; margin-left: -65u; box-sizing: border-box; padding: 6u; border-radius: 6u; background: linear-gradient(#5a3a26, #2f1c12); box-shadow: inset 0 0 0 1u #7a5236, 0 3u 9u #000c; }
+.w6-dead .gl6 { position: relative; width: 98u; height: 66u; overflow: hidden; border-radius: 9u / 7u; background: #0a1714; box-shadow: 0 0 0 1.6u #14100e, 0 0 12u #8effd433; }
+.w6-dead .sn6 { position: absolute; left: -1u; top: 0; } .w6-dead .tx6 { position: absolute; inset: 9u 3u 5u; display: grid; place-items: center; }
+.w6-dead .tx6 p { margin: 0; width: max-content; max-width: 90u; text-align: center; font: 400 18u/1 "LX Terminal", "LK Tech", monospace; text-transform: uppercase; color: #eafff6; }
+.w6-dead .w { opacity: 0; } .w6-dead .w.on { opacity: 1; text-shadow: .5u 0 0 #ff2e5a99, -.5u 0 0 #2ec8ff99, 0 0 2u #0a1714, 0 0 1u #0a1714; }
+.w6-dead .ch6 { position: absolute; left: 6u; top: 4u; font: 400 6u/1 "LX Terminal", monospace; color: #7dffb0; text-shadow: 0 0 1u #000; }
+.w6-dead .sc6 { position: absolute; inset: 0; background: linear-gradient(118deg, #ffffff17 0 22%, transparent 22.4%), repeating-linear-gradient(#0000 0 .7u, #0004 .7u 1.2u); box-shadow: inset 0 0 12u #000c; border-radius: inherit; }
+.w6-dead .kn6 { position: absolute; right: 5u; top: 8u; width: 14u; } .w6-dead .kn6 i { display: block; width: 11u; height: 11u; margin: 0 auto 4u; border-radius: 50%; background: linear-gradient(90deg, transparent 46%, #e6d9c2 46% 54%, transparent 54%), radial-gradient(#4a4038, #1a1512); rotate: 38deg; } .w6-dead .kn6 i + i { rotate: -64deg; } .w6-dead .kn6 em { display: block; height: 22u; background: repeating-linear-gradient(#0000 0 1.4u, #140c08 1.4u 2.4u); }
+.w6-dead .ca6 { position: absolute; left: 50%; bottom: 0; width: 100%; height: 10u; margin-left: -50%; background: linear-gradient(#3a251a, #1a0f0a); }
+.w6-dead.up .tv6 { width: 106u; height: 118u; margin-left: -53u; top: 44u; padding: 4u; } .w6-dead.up .kn6 { top: auto; bottom: 5u; right: 8u; width: 90u; display: flex; gap: 5u; } .w6-dead.up .kn6 em { flex: 1; height: 11u; } .w6-dead.up .gl6 { height: 88u; } .w6-dead.up .sn6 { height: 90u !important; } .w6-dead.up .an6 { top: 12u; } .w6-dead.up .ca6 { height: calc(100% - 156u); }
+
+.w6-parlor .th6 { position: absolute; left: 0; bottom: 18u; width: 60u; height: 20u; transform: translateX(-75u); } .w6-parlor .th6 i { position: absolute; }
+.w6-parlor .ar6 { right: 28u; top: 7u; width: 60u; height: 6u; background: linear-gradient(#8d94a2, #33363f 60%, #1b1c22); border-radius: 1u; box-shadow: 0 0 0 .4u #0008; }
+.w6-parlor .th6 .cw6 { right: 9u; top: -6u; width: 20u; height: 31u; rotate: 100deg; } .w6-parlor .sl6 { right: 0; top: 7u; width: 11u; rotate: 62deg; opacity: 0; }
+.w6-parlor.q-grab .th6 { animation: w6thief 2.9s .5s cubic-bezier(.5,0,.3,1) both; } .w6-parlor.q-grab .sl6 { animation: w6slice 2.9s .5s steps(1) both; }
+@keyframes w6thief { 0% { transform: translateX(-75u); } 34%, 40% { transform: translateX(-8u); } 46%, 54% { transform: translate(-7u, 3u); } 60% { transform: translate(-9u, -4u) rotate(-4deg); } 100% { transform: translate(-80u, -4u); } }
+@keyframes w6slice { 0% { opacity: 0; } 54% { opacity: 1; } 100% { opacity: 1; } }
+.w6-parlor.up .th6 { bottom: 24u; }
+.w6-missing .old6 { transition: transform .9s cubic-bezier(.5, 0, .3, 1.5); transform-origin: 12% 4%; } .w6-missing .q-hang { transform: rotate(24deg); }
+.w6-shutter { background: #08070a; } .w6-shutter i { display: block; } .w6-shutter svg { display: block; width: 100%; height: 100%; }
+.w6-shutter .wl6 { position: absolute; inset: 0; background: repeating-conic-gradient(#ffffff0a 0 25%, #0000 0 50%) 50% 0 / 20u 20u, linear-gradient(#262a30, #16181c); }
+.w6-shutter .fr6 { position: absolute; left: 50%; top: 0; bottom: 9u; width: 150u; margin-left: -75u; overflow: hidden; }
+.w6-shutter .fr6 > * { position: absolute; }
+.w6-shutter .bk6 { left: 0; right: 0; bottom: 0; height: 46u; background: radial-gradient(ellipse 60% 90% at 50% 100%, #ff2e3f66, transparent 75%), repeating-conic-gradient(#ded8c81f 0 25%, #0000 0 50%) 50% 100% / 14u 7u, #0a0608; animation: w6alarm 1.6s ease-in-out infinite alternate; }
+@keyframes w6alarm { from { filter: brightness(.55); } to { filter: brightness(1.25); } }
+.w6-shutter .do6 { left: 0; right: 0; top: -40u; bottom: 0; background: linear-gradient(90deg, #0007, transparent 14% 86%, #0007), repeating-linear-gradient(#8b929f 0 .5u, #6a707c .5u 4.4u, #474c56 4.4u 5.6u, #24272e 5.6u 6u); box-shadow: 0 1u 3u #000; will-change: transform; }
+.w6-shutter .hz6 { position: absolute; left: 0; right: 0; bottom: 0; height: 6u; background: repeating-linear-gradient(-52deg, #e3a92c 0 5u, #17161b 5u 10u); box-shadow: 0 -.5u 0 #16181c, inset 0 -1.2u 0 #0007; } .w6-shutter .hl6 { position: absolute; left: 50%; bottom: 7.4u; width: 22u; height: 2.4u; margin-left: -11u; border-radius: 1u; background: linear-gradient(#c5ccd8, #4a4e5a); }
+.w6-shutter .tx6 { position: absolute; left: 0; right: 0; bottom: 13u; height: 46u; display: grid; place-items: center; }
+.w6-shutter .tx6 p { margin: 0; width: max-content; max-width: 122u; text-align: center; font: 400 18u/1.06 "LX Stencil", "LK Fat", sans-serif; text-transform: uppercase; }
+.w6-shutter .w { color: #2b2e36; opacity: .5; } .w6-shutter .w.on { opacity: 1; color: #fff4d6; text-shadow: 0 .5u 0 #17161b, 0 0 2u #17161b; }
+.w6-shutter .cw6 { left: 50%; bottom: -9u; width: 27u; height: 42u; margin-left: 24u; filter: drop-shadow(0 .6u .8u #000a); will-change: transform; }
+.w6-shutter .pl6 { position: absolute; top: 0; bottom: 9u; left: 50%; width: 7u; margin-left: -82u; background: linear-gradient(90deg, #1b1d22, #6d7380 40%, #2b2e36); box-shadow: 0 0 3u #000; } .w6-shutter .pl6.b6 { margin-left: 75u; }
+.w6-shutter .be6 { position: absolute; top: 7u; left: 50%; width: 6u; height: 6u; margin-left: -81.500u; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #ffe0b0, #ff9a1f 55%, #a3520c); } .w6-shutter .be6.b6 { margin-left: 75.500u; }
+.w6-shutter .be6::after { content: ""; position: absolute; inset: -14u; border-radius: 50%; background: radial-gradient(#ffa52e77, transparent 65%); animation: w6alarm2 .8s ease-in-out infinite alternate; } @keyframes w6alarm2 { from { opacity: .15; } to { opacity: 1; } }
+.w6-shutter .gr6 { position: absolute; left: 0; right: 0; bottom: 0; height: 9u; background: linear-gradient(#0009, transparent), repeating-linear-gradient(90deg, #ded8c8 0 9u, #17151b 9u 18u); box-shadow: 0 -.6u 0 #0c0b0f; }
+.w6-shutter.up .fr6 { width: 96u; margin-left: -48u; bottom: 20u; top: 14%; } .w6-shutter.up .do6 { top: -60u; } .w6-shutter.up .tx6 { bottom: 34%; height: 62u; } .w6-shutter.up .tx6 p { max-width: 84u; } .w6-shutter.up .gr6 { height: 20u; } .w6-shutter.up .pl6 { width: 5u; margin-left: -53u; bottom: 20u; top: 14%; } .w6-shutter.up .pl6.b6 { margin-left: 48u; } .w6-shutter.up .cw6 { margin-left: 12u; width: 32u; height: 50u; } .w6-shutter.up .be6 { top: 7%; margin-left: -46u; } .w6-shutter.up .be6.b6 { margin-left: 40u; } .w6-shutter.up .bk6 { height: 60u; }

@@ -141,11 +141,11 @@ Open **Settings, skins and more**, **Skins**. The road next to it shows every ch
 
 | Part | What is in it |
 |---|---|
-| Skins | 48 finished ones. **Surprise me** picks one, **Mix everything** throws the dice for every part. *Every song* gives you a new skin with every song |
+| Skins | 49 finished ones. **Surprise me** picks one, **Mix everything** throws the dice for every part. *Every song* gives you a new skin with every song |
 | 3D | notes with a body, how they turn, where the road goes, where you look from, what stands beside the road, and 3D glasses |
 | Notes | 25 flat shapes, 6 kinds of tails for long notes, the size, and words on the notes |
 | Road | 22 roads, 6 kinds of pads, width, slope, height and darkness |
-| Colors | 31 sets, and your own |
+| Colors | 32 sets, and your own |
 | Hits | 16 kinds of hits, what a long streak does to the road, and a sound for every hit |
 | Screen | 17 letterings, and what else is on the screen |
 | Saved | eight looks of your own. **Copy this look** turns yours into a short text for a friend |
