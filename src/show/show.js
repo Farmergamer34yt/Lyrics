@@ -431,8 +431,11 @@ var Show = ({ close: close }) => {
     });
   window.__recast = () => setCastV((v) => v + 1);
   window.__synced = SYNC.has(song.artist + " - " + song.track);
-  (React.useEffect(() => {
+  // (with what was chosen before the show stood)
+  (React.useLayoutEffect(() => {
     let C = (I) => change(I.detail || {});
+    window.removeEventListener("lyrics-set", keepEarly);
+    Object.keys(earlyPrefs).length && (change(earlyPrefs), (earlyPrefs = {}));
     return (window.addEventListener("lyrics-set", C), () => window.removeEventListener("lyrics-set", C));
   }, []),
     typeof window < "u" && ((window.__prefs = prefs), window.dispatchEvent(new CustomEvent("lyrics-prefs"))),

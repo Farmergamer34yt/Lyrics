@@ -2737,7 +2737,7 @@ The list is taken from the source by `tools/names.py`.
 
 | File | What it is | Names |
 |---|---|---|
-| `kit.js` | Building blocks for the screens: buttons, covers, thumbnails, short messages | `H`, `ICONS`, `setPref`, `nowInfo`, `fillBar`, `coverBox`, `moodText`, `button`, `toast`, `Thumbs`, `Skips` |
+| `kit.js` | Building blocks for the screens: buttons, covers, thumbnails, short messages | `H`, `ICONS`, `setPref`, `earlyPrefs`, `nowInfo`, `fillBar`, `coverBox`, `moodText`, `button`, `toast`, `Thumbs`, `Skips` |
 | `menu.js` | The menu and its rows | `MENU_ART`, `menuIcon`, `MiniPlayer`, `Menu`, `OPTION_NAMES`, `settingRow`, `fold`, `rowsIn`, `onOff`, `isOnOff`, `segments`, `dropdown`, `PrefRow`, `SliderRow` |
 | `tongue.js` | The app in another language: exchanges the texts of menus and games, never the words of a song | `Tongue` |
 | `gallery.js` | Page: Styles | `smallHead`, `wordTile`, `lookCss`, `modsHere`, `galleryItem`, `liveScene`, `sceneTile`, `sceneName`, `niceName` |
@@ -3850,6 +3850,7 @@ You may change it, give it another name and publish it ([LICENSE](../LICENSE)). 
 **New everywhere**
 - **Your music in numbers** on the page Songs: how long, how many, which ones the most, with a poster to send. It is counted on your device and stays there.
 - **A countdown to the new year** over the show, with fireworks at midnight.
+- A setting that is changed in the first moment after the start is no longer lost.
 
 **After closing: a new show for FNAF songs**
 - The haunted fair and its machines are gone. These songs now play in a dark pizza parlor with a checkered floor.

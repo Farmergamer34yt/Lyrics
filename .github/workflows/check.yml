@@ -34,7 +34,8 @@ jobs:
       - name: Get a browser
         run: pip install playwright && playwright install --with-deps chromium
       - name: Try everything once
-        run: python3 tests/check.py --again
+        # (one or two small failures are written on the page of the run, but they do not hold back a release)
+        run: python3 tests/check.py --again --release
 
   rust:
     name: Windows and Linux

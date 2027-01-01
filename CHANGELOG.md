@@ -17,6 +17,7 @@
 **New everywhere**
 - **Your music in numbers** on the page Songs: how long, how many, which ones the most, with a poster to send. It is counted on your device and stays there.
 - **A countdown to the new year** over the show, with fireworks at midnight.
+- A setting that is changed in the first moment after the start is no longer lost.
 
 **After closing: a new show for FNAF songs**
 - The haunted fair and its machines are gone. These songs now play in a dark pizza parlor with a checkered floor.
