@@ -10,7 +10,7 @@ The list is taken from the source by `tools/names.py`.
 
 | File | What it is | Names |
 |---|---|---|
-| `kit.js` | Building blocks for the screens: buttons, covers, thumbnails, short messages | `H`, `ICONS`, `setPref`, `nowInfo`, `fillBar`, `coverBox`, `moodText`, `button`, `toast`, `Thumbs`, `Skips` |
+| `kit.js` | Building blocks for the screens: buttons, covers, thumbnails, short messages | `H`, `ICONS`, `setPref`, `earlyPrefs`, `nowInfo`, `fillBar`, `coverBox`, `moodText`, `button`, `toast`, `Thumbs`, `Skips` |
 | `menu.js` | The menu and its rows | `MENU_ART`, `menuIcon`, `MiniPlayer`, `Menu`, `OPTION_NAMES`, `settingRow`, `fold`, `rowsIn`, `onOff`, `isOnOff`, `segments`, `dropdown`, `PrefRow`, `SliderRow` |
 | `tongue.js` | The app in another language: exchanges the texts of menus and games, never the words of a song | `Tongue` |
 | `gallery.js` | Page: Styles | `smallHead`, `wordTile`, `lookCss`, `modsHere`, `galleryItem`, `liveScene`, `sceneTile`, `sceneName`, `niceName` |

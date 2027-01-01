@@ -27,6 +27,10 @@ var ICONS = {
   skip: '<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.2"/><path d="M3.6 3.6l8.8 8.8"/></svg>',
 };
 var setPref = (o) => window.dispatchEvent(new CustomEvent("lyrics-set", { detail: o }));
+// what is chosen before the show stands waits here (see the effect for lyrics-set in show.js)
+var earlyPrefs = {},
+  keepEarly = (e) => Object.assign(earlyPrefs, e.detail);
+window.addEventListener("lyrics-set", keepEarly);
 var nowInfo = () => (window.__lyr && window.__lyr.meta && window.__lyr.meta.track ? window.__lyr : null);
 var fillBar = (tag, text, p) => H(tag + ".kf4", Object.assign({}, p), text);
 var coverBox = (src) =>

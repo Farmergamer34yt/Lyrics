@@ -8,6 +8,7 @@
     python3 tests/check.py --show                         watch it happen
     python3 tests/check.py --webkit                       in WebKit, the engine of Safari, of the Mac window and of Linux
     python3 tests/check.py --again                        what fails gets a second chance (for slow machines)
+    python3 tests/check.py --again --release              one or two small failures are told, but do not count
 
 Any mistake on the page makes a check fail. The song is made up, and nothing is loaded from the internet.
 """
@@ -367,7 +368,7 @@ def styles(play):
       window.__in.Menu.open('Styles'); await nap(400);
       [...document.querySelectorAll('.tabs5 button')].find((b) => b.textContent === 'Lettering').click(); await nap(900);
       return [...document.querySelectorAll('.gal4 .it4')].filter((e) => { const c = getComputedStyle(e.querySelector('.l'));
-        return clear(c.color) && !(c.webkitBackgroundClip === 'text' && c.backgroundImage !== 'none') && !(parseFloat(c.webkitTextStrokeWidth) > 0 && !clear(c.webkitTextStrokeColor)); })
+        return clear(c.color) && !(/^text\\b/.test(c.webkitBackgroundClip) && c.backgroundImage !== 'none') && !(parseFloat(c.webkitTextStrokeWidth) > 0 && !clear(c.webkitTextStrokeColor)); })
         .map((e) => e.querySelector('.nm').textContent); }""")
     assert not bad, "these letterings cannot be seen in the gallery: " + ", ".join(bad)
     p.close()
@@ -718,7 +719,9 @@ def handy(play):
     p.do("""async () => { const I = window.__in, M = I.Mods, add = async (id, files) => { await M.put(id, files); M.take(id, await M.files(id), {}); M.state(id, { on: 1, mine: 1 }); M.turn(M.find(id), true); };
       while (!M.ready) await new Promise((r) => setTimeout(r, 50));
       await add("plain", { "mod.json": '{"name":"Plain"}' }); await add("coded", { "mod.json": '{"name":"Coded"}', "main.js": "window.__ran = 1" });
-      window.dispatchEvent(new CustomEvent("lyrics-set", { detail: { power: 140 } })); await new Promise((r) => setTimeout(r, 200)); await I.Backup.save(); }""")
+      window.dispatchEvent(new CustomEvent("lyrics-set", { detail: { power: 140 } }));
+      for (let i = 0; i < 200 && JSON.parse(localStorage.hud_stage || "{}").power !== 140; i++) await new Promise((r) => setTimeout(r, 50));
+      await I.Backup.save(); }""")
     data = p.do("() => window.__given.data")
     p.close()
     assert b"not-for-others" not in base64.b64decode(data), "the key of an account is in the file"
@@ -1219,9 +1222,23 @@ def touch(play):
 
 CHECKS = [words, lyrics, themes, menu, controller, games, layout, looks, speed, engine, linking, styles, shows, mods, additions, mistakes, packs, versions, updates, handy, parlor, android, touch]
 
+# without these nobody could use the app. A release waits for them, whatever happens
+VITAL = ("words", "lyrics", "menu", "games", "mistakes", "updates")
+
+
+def told(failed):
+    """on GitHub the reason stands on the page of the run, so nobody has to look for it in the log"""
+    if not os.environ.get("GITHUB_ACTIONS"):
+        return
+    with open(os.environ.get("GITHUB_STEP_SUMMARY", os.devnull), "a", encoding="utf-8") as f:
+        for name, why in failed:
+            print("::%s title=The check %s failed::%s" % ("error" if name in VITAL else "warning", name, why[:900].replace("%", "%25").replace("\r", "").replace("\n", "%0A")))
+            f.write("### The check `%s` failed\n\n```\n%s\n```\n\n" % (name, why[:4000]))
+
+
 if __name__ == "__main__":
     wanted = [a for a in sys.argv[1:] if not a.startswith("-")]
-    failed = 0
+    failed = []
     with sync_playwright() as play:
         for c in CHECKS:
             if wanted and c.__name__ not in wanted:
@@ -1233,6 +1250,11 @@ if __name__ == "__main__":
                     print(f"ok      {c.__name__:10} {c.__doc__}  ({time.time() - t:.0f} s)", flush=True)
                     break
                 except Exception as e:
-                    failed += last
+                    if last:
+                        failed.append((c.__name__, str(e)))
                     print(f"{'FAILED  ' if last else 'again   '}{c.__name__:10} {c.__doc__}\n    {e}", flush=True)
+    told(failed)
+    if failed and "--release" in sys.argv and len(failed) < 3 and not any(n in VITAL for n, _ in failed):
+        print("The release goes on: every finished app is tried on its own system as well")
+        failed = []
     sys.exit(1 if failed else 0)

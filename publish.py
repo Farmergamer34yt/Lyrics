@@ -766,14 +766,20 @@ def finish(full, commit, public, old=(), want=("Release", "Website")):
                 good or report(full, commit)
     if good and os.path.exists(os.path.join(ROOT, REPORT)):
         os.remove(os.path.join(ROOT, REPORT))
-    say("\n" + ("Done. Everything is online:" if good else "This is online:"))
+    # (a green run is not enough: what counts is what people can download)
+    gone = [k for k in lacking(full) if k in SYSTEMS]
+    say("\n" + ("Done. Everything is online:" if good and not gone else "This is online:"))
     say(f"  The project   {HUB}/{full}")
     if public:
         say(f"  The website   {site_of(full)}" + ("" if look(site_of(full)) == 200 else "   (give it a few minutes)"))
     if api(f"repos/{full}/releases/latest")[0]:
         say(f"  Downloads     {HUB}/{full}/releases/latest")
+    if gone:
+        say(f"\nNot on the page Releases yet: {few(gone)}.")
+    if good and gone:
+        say(f"See why:  {CALL} --status")
     if not good:
-        if not {k for k in lacking(full) if k in SYSTEMS}:
+        if not gone:
             say("\nAll versions can be downloaded all the same. Only what GitHub wanted to add is missing.")
         say(f"What works and what does not:  {CALL} --status\nThe reason is in the file {REPORT}, in the folder {tidy(ROOT)}. Send it along when you ask somebody for help.")
     return good

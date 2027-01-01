@@ -47,7 +47,8 @@ def stage(folder):
     common.resources(folder)
     os.rename(os.path.join(folder, "LICENSE"), os.path.join(folder, "LICENSE.txt"))
     shutil.copy2(os.path.join(built, "Lyrics.exe"), folder)
-    loader = glob.glob(os.path.join(built, "build", "webview2-com-sys-*", "out", "x64", "WebView2Loader.dll"))
+    # (build/webview2-com-sys-HASH/out up to Cargo 1.99, build/webview2-com-sys/HASH/out after that)
+    loader = [p for p in glob.glob(os.path.join(built, "build", "webview2-com-sys*", "**", "WebView2Loader.dll"), recursive=True) if os.path.basename(os.path.dirname(p)) == "x64"]
     if not loader:
         sys.exit("WebView2Loader.dll was not found. Delete the folder ports/target and try again.")
     shutil.copy2(max(loader, key=os.path.getmtime), folder)
