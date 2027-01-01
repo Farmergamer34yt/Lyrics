@@ -56,8 +56,8 @@ PLAYER = """(() => {
 
 class Page:
     # host: another window around the page than the usual one. at: an address for it, instead of the file.
-    # net: what sites answer, as {part of the address: function(request) -> (status, text)}. shell: runs commands, as on a Mac
-    def __init__(self, play, title="Paper Lanterns", artist="The Testers", size=(1180, 720), host=None, at=None, net=None, shell=None, **store):
+    # phone: fingers instead of a mouse. net: what sites answer, as {part of the address: function(request) -> (status, text)}. shell: runs commands, as on a Mac
+    def __init__(self, play, title="Paper Lanterns", artist="The Testers", size=(1180, 720), host=None, at=None, net=None, shell=None, phone=False, **store):
         lines, t = [], 3.0
         for w in WORDS:
             lines.append("[%02d:%05.2f]%s" % (t // 60, t % 60, w))
@@ -67,7 +67,7 @@ class Page:
         if os.environ.get("CHROME"):
             args["executable_path"] = os.environ["CHROME"]
         self.browser = kind.launch(headless="--show" not in sys.argv, **args)
-        self.page = self.browser.new_page(viewport=dict(width=size[0], height=size[1]), service_workers="block")
+        self.page = self.browser.new_page(viewport=dict(width=size[0], height=size[1]), service_workers="block", **(dict(has_touch=True, is_mobile=True, device_scale_factor=2) if phone else {}))
         self.wrong = []
         self.page.on("pageerror", lambda e: self.wrong.append(str(e)[:300]))
         self.page.on("console", lambda m: self.wrong.append(m.text[:300]) if m.type == "error" and "ERR_" not in m.text and "Failed to load" not in m.text else None)
@@ -1115,7 +1115,109 @@ def parlor(play):
     p.close()
 
 
-CHECKS = [words, lyrics, themes, menu, controller, games, layout, looks, speed, engine, linking, styles, shows, mods, additions, mistakes, packs, versions, updates, handy, parlor]
+DROID = """(() => {
+  // Android as the window sees it: what Java answers, with the real bridge.js in front of it
+  const said = (window.__said = []), song = { state: "playing", title: "Paper Moon", artist: "The Template Band", cover: "", pos: 0, dur: 60, app: "spotify", name: "Spotify", browser: false, link: "" };
+  let ears = false, from = 0;
+  window.__droid = { ears: (v) => ((ears = v), (from = performance.now()), shell()), playing: (v) => (song.state = v ? "playing" : "paused") };
+  const shell = () => window.__shell && window.__shell({ ears, sdk: 35, version: "1", float: true, engine: null }),
+    answers = {
+      now: () => (ears ? Object.assign({}, song, { pos: ((performance.now() - from) / 1000) % 60 }) : null),
+      players: () => (ears ? [{ app: "spotify", name: "Spotify", browser: false, playing: true, title: song.title, artist: song.artist }] : []),
+      services: () => ["spotify"], inbox: () => [], alive: () => (setTimeout(shell, 0), ""),
+      update: (d) => (d.do === "how" ? { kind: "android", file: "Lyrics-Android.apk", asks: true, repo: "someone/Lyrics", can: true } : { step: "" }),
+    };
+  window.LyricsPort = { post(t) {
+    const m = JSON.parse(t);
+    if (m.k !== "a-key") throw Error("no key");
+    m.op === "now" || said.push([m.op, m.d]);
+    setTimeout(() => window.__lyricsReply(m.id, true, answers[m.op] ? answers[m.op](m.d) : ""), 0);
+  } };
+})();
+"""
+
+
+def android(play):
+    """the app for Android: the switch, the songs of other apps, the button for back, the small window"""
+    with open(os.path.join(ROOT, "ports", "android", "bridge.js"), encoding="utf-8") as f:
+        bridge = f.read()
+    ops = re.search(r"OPS = \{(.*?)\};", open(os.path.join(ROOT, "ports", "android", "src", "app", "lyrics", "MainActivity.java"), encoding="utf-8").read(), re.S).group(1)
+    bridge = bridge.replace("document.currentScript.remove();", "").replace("%KEY%", "a-key").replace("%OPS%", "[" + ops + "]").replace("%GRAPHICS%", '{"cards":[],"hz":120}')
+    words = json.dumps([{"id": 1, "trackName": "Paper Moon", "artistName": "The Template Band", "duration": 60, "instrumental": False, "plainLyrics": "", "syncedLyrics": "\n".join("[00:%02d.00]a paper moon is number %s" % (3 + i * 4, i) for i in range(12))}])
+    net = {"lrclib.net/api/search": lambda r: (200, words), "lrclib.net/api/get": lambda r: (200, json.dumps(json.loads(words)[0]))}
+    p = Page(play, size=(412, 892), phone=True, host="window.__LYRICS_TEST = 1;" + DROID + bridge, at="https://lyrics.localhost/", net=net, lyr_hint6="1")
+    p.wait(1.5)
+    assert "One switch" in p.do("() => document.querySelector('.hm4-lists').innerText"), "the card for the access"
+    p.page.click("text=Switch it on")
+    assert any(o == "allow" for o, _ in p.do("() => window.__said")), "nobody asked Android"
+    # the person has said yes: the song of another app is there
+    p.do("() => window.__droid.ears(true)")
+    p.page.wait_for_function("() => window.__lyr && window.__lyr.lines && window.__lyr.lines.length > 5", timeout=20000)
+    p.wait(1)
+    said = p.do("() => window.__said.filter((x) => x[0] === 'window' && /bars/.test(x[1].do)).map((x) => x[1].do)")
+    assert said[:1] == ["bars"] and said[-1] == "nobars", said
+    # back closes what is in front, and then the app
+    p.do("() => window.__menu('Players')")
+    p.wait(0.6)
+    assert p.do("() => window.__back()") is True and p.do("() => window.__back()") is False, "back"
+    p.do("() => window.__menu('Settings')")
+    p.wait(0.4)
+    p.page.click("text=Window")
+    p.wait(0.3)
+    assert "Words over other apps" in p.do("() => document.querySelector('.mn4').innerText"), "the switch for the small window"
+    p.do("() => window.__small(true)")
+    p.wait(0.8)
+    assert p.do("() => getComputedStyle(document.querySelector('.bar4')).display") == "none", "the bar in the small window"
+    p.do("() => window.__small(false)")
+    p.close()
+
+
+def touch(play):
+    """fingers: gestures in the show, five lanes at once, the numbers and the new year"""
+    p = Page(play, size=(412, 892), phone=True)
+    cdp = p.page.context.new_cdp_session(p.page)
+    T = lambda kind, *at: cdp.send("Input.dispatchTouchEvent", dict(type=kind, touchPoints=[dict(x=x, y=y, id=i) for i, (x, y) in enumerate(at)]))
+    tap = lambda x, y: (T("touchStart", (x, y)), T("touchEnd"))
+    p.go(6)
+    p.wait(1)
+    tap(200, 300)
+    p.wait(0.4)
+    assert p.do("() => document.body.classList.contains('awake')"), "a tap brings the bar"
+    a = p.do("() => window.__lyr.re")
+    tap(380, 300)
+    tap(381, 301)
+    p.wait(1.2)
+    assert p.do("() => window.__lyr.re") - a > 8, "two taps go on"
+    T("touchStart", (200, 600))
+    for i in range(1, 8):
+        T("touchMove", (200, 600 - i * 30))
+    T("touchEnd")
+    p.wait(0.4)
+    assert p.do("() => !!window.__in.Mods.list[0].api.parts.WholeText.el"), "up: all the words"
+    p.do("() => window.__in.Mods.list[0].api.parts.WholeText.close()")
+    # several fingers on the road
+    p.set(party=2)
+    p.wait(1.5)
+    y = p.do("() => { const b = document.querySelector('.f5'); return parseFloat(b.style.getPropertyValue('--ys')); }")
+    T("touchStart", (60, y), (206, y), (352, y))
+    p.wait(0.2)
+    assert p.do("() => document.querySelector('.f5').classList.contains('tall82')"), "the road for thumbs"
+    T("touchEnd")
+    p.set(party=0)
+    p.wait(0.6)
+    # what was heard is counted
+    n = p.do("() => { const N = window.__in.Mods.list[0].api.parts.Numbers; N.was -= 14000; N.tick(); N.was -= 14000; N.tick(); N.was -= 14000; N.tick(); return N.sum(); }")
+    assert n["plays"] == 1 and n["songs"][0][0] == "Paper Lanterns" and n["row"] == 1, n
+    # the year turns
+    p.do("() => { const Y = window.__in.Mods.list[0].api.parts.NewYear, t = new Date(2027, 0, 1).getTime() - 5200 - performance.now(); Y.now = () => t + performance.now(); }")
+    p.wait(1)
+    assert p.do("() => document.querySelector('.ny82').dataset.m") == "near"
+    p.wait(5.5)
+    assert "2027" in p.do("() => document.querySelector('.ny82').innerText")
+    p.close()
+
+
+CHECKS = [words, lyrics, themes, menu, controller, games, layout, looks, speed, engine, linking, styles, shows, mods, additions, mistakes, packs, versions, updates, handy, parlor, android, touch]
 
 if __name__ == "__main__":
     wanted = [a for a in sys.argv[1:] if not a.startswith("-")]

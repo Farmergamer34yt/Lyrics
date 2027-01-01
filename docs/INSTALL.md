@@ -14,6 +14,7 @@ There are two ways. Both end with the same app.
 | Graphics | none, with the level *Potato* | what is built into a processor from 2018 on, or any Apple M chip | RTX 3060, RX 6600 XT or better |
 | Memory | 4 GB | 8 GB | 16 GB |
 | Free disk space | 300 MB | 1 GB | 1 GB |
+| Phone | Android 10, 3 GB of memory | Android 12 or newer, 6 GB | |
 | Internet | to find the words | the same | the same |
 
 On Windows it also needs Microsoft WebView2. Windows 11 and most computers with Windows 10 have it, and where it is missing, Lyrics offers the free download. There is no version for Windows on ARM chips.
@@ -59,7 +60,8 @@ Everything the app needs is in the file, except for a few system libraries on Li
 | Fedora, openSUSE | `Lyrics-Linux-x86_64.rpm` |
 | Arch, Manjaro, EndeavourOS, CachyOS | `Lyrics-Linux-x86_64.pkg.tar.zst` |
 | Any other Linux | `Lyrics-Linux-x86_64.tar.gz` |
-| Phone, tablet, Chromebook, or just to try it | the version in the browser, see below |
+| Phone or tablet with Android 10 or newer | `Lyrics-Android.apk` |
+| iPhone, iPad, Chromebook, or just to try it | the version in the browser, see below |
 
 Linux computers with an ARM chip take the files with `arm64` in their name.
 
@@ -191,6 +193,31 @@ Lyrics follows every player that speaks MPRIS: Spotify, Firefox, Chrome, VLC, Rh
 
 Mods and songs are in `~/.local/share/lyrics`.
 
+## Android
+
+![Three phones: a song in the show, Hit the beat with wide lanes, all the words of a song](pictures/phone.jpg)
+
+For phones and tablets with Android 10 or newer.
+
+1. On the phone, open the page **[Releases](../../../releases/latest)** or the website, and take `Lyrics-Android.apk`.
+2. Open the file. The first time Android asks whether your browser may install apps. Press **Settings**, switch it on, and go back.
+3. Press **Install**. Play Protect may say that it does not know the maker. Press **More details**, **Install anyway**.
+4. Open Lyrics and press **Switch it on**. On the page that opens, allow Lyrics. Android calls this *access to notifications*, because it is the only way for an app to see which song another app plays. Lyrics does not read notifications.
+5. Start a song in Spotify, YouTube Music or any other app, and go back to Lyrics.
+
+**The switch is greyed out?** Since Android 13 that is so for apps that did not come out of a store:
+
+1. Tap the greyed out switch once, and close the message.
+2. Open the settings of the phone, **Apps**, **Lyrics**.
+3. Tap the three dots at the top right, **Allow restricted settings**. (The three dots only appear after the first step.)
+4. Go back to Lyrics and press **Switch it on** again.
+
+**Words over other apps:** go to the home screen while a song plays, and the show stays in a small window. Drag it where you like. Settings, Window switches this off.
+
+**Beats and Auto sync:** press **Listen** under Settings, Sound. A phone hears the music through its microphone, so it has to come out of a speaker. Without it the words still come in time with the player.
+
+**Good to know:** Google is changing how apps from outside of its store are installed. In more and more countries a phone wants a setup with a wait of one day first, unless the maker of the app has registered with Google. [What that means for a project of your own](PUBLISHING.md#android-the-signature)
+
 ## In the browser
 
 1. Open the website of this project and press **Try it in the browser**.
@@ -249,6 +276,8 @@ It builds Lyrics and installs it for you alone. Some downloads bring a finished 
 | macOS 15 or newer | Apple's command line tools. The installer asks for them when they are missing |
 | Linux | [Rust](https://rustup.rs) and a few libraries. When one is missing, the installer tells you the command that gets them |
 | Windows | [Rust](https://rustup.rs), `winget install BrechtSanders.WinLibs.POSIX.UCRT`, `winget install NSIS.NSIS`, then a new window and `python install.py` |
+
+For Android it takes Java 17 and the Android SDK, which [Android Studio](https://developer.android.com/studio) brings along: `python3 ports/android/package.py`. With `--install` it also goes onto the phone that is connected.
 
 Lyrics for Windows can also be built on Linux: `sudo apt install gcc-mingw-w64-x86-64 nsis`, then `python3 ports/windows/package.py`.
 

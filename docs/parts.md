@@ -39,6 +39,10 @@ The list is taken from the source by `tools/names.py`.
 | `gate.js` | Opens and closes the show | `landCache`, `landCopies`, `Landscape`, `ShowGate`, `Root` |
 | `styles.js` | Puts the styles on the page | `baseRules`, `baseFrames`, `baseStyle`, `polishCss`, `screenCss`, `extraFonts` |
 | `sync-bar.js` | The small bar for the timing of the words | `syncBar`, `syncOffset`, `syncOffsetText`, `syncAuto`, `syncBarSay`, `STRIP_SPAN`, `STRIP_NOW`, `stripRaf`, `syncStrip`, `stripDraw`, `stripGrab` |
+| `touch.js` | Phones and tablets: what fingers can do in the show, and a phone that you can feel | `Touch`, `touchStyle` |
+| `numbers.js` | Your music in numbers: how long, how many songs, which ones the most. It is counted here and stays here | `Numbers` |
+| `new-year.js` | The last minute of the year: a countdown over the show, and fireworks at midnight | `NewYear` |
+| `android.js` | What is different on Android: the button for back, the small window, what other apps share, and the access that shows what plays | `Droid` |
 | `end.js` | Wakes the controls when the mouse moves, and the opening title | `awakeTimer`, `wakeUp`, `barStyle`, `splash`, `seekStyle` |
 
 ## src/band

@@ -29,7 +29,7 @@ body:
     id: system
     attributes:
       label: Where does it run?
-      options: [macOS, Windows, Linux, Browser, Something else]
+      options: [macOS, Windows, Linux, Android, Browser, Something else]
     validations:
       required: true
   - type: input

@@ -24,6 +24,8 @@ For music sites in a browser, one switch is needed in the browser itself. *Chrom
 
 **On Windows**: press the volume keys or open the quick settings next to the clock. If Windows does not show the song there, it does not know about it, and neither does Lyrics. In Spotify: Settings, Display, **Show desktop overlay when using media keys**. The old iTunes does not tell Windows about its songs, but the app *Apple Music* from the Microsoft Store does. In Firefox: `media.hardwaremediakeys.enabled` in `about:config` has to be true.
 
+**On Android**: is the switch on the home screen on? Greyed out, or gone? [Here are the steps](INSTALL.md#android). Some phones end apps in the background to save power: Settings of the phone, Apps, Lyrics, Battery, **Unrestricted**.
+
 **On Linux**: `playerctl metadata` shows what your desktop knows. Players from a Flatpak or a Snap are seen as well, as long as they are allowed to talk to the session bus.
 
 ## No beat, no band, no Auto sync
@@ -32,6 +34,7 @@ For music sites in a browser, one switch is needed in the browser itself. *Chrom
 - **Mac**: System Settings, Privacy & Security, **Screen & System Audio Recording**, lower list, Lyrics has to be on. Then quit Lyrics and open it again.
 - **Windows**: Lyrics hears the device that is set as the output of Windows. A player that takes the device for itself (*exclusive mode*, often in programs for hi-fi) cannot be heard.
 - **Linux**: Lyrics needs PulseAudio or PipeWire with `pipewire-pulse`. In `pavucontrol`, **Recording**, Lyrics should listen to the *Monitor* of your speakers.
+- **Android**: the phone listens through its microphone. With headphones it hears nothing.
 - Music that plays on another device (a phone, a speaker in the next room) does not go through this computer. The words still come in time, but there is nothing to hear.
 
 ## The words are early or late
@@ -68,7 +71,8 @@ For music sites in a browser, one switch is needed in the browser itself. *Chrom
 - *This desktop has no window that asks for your password* (Linux): small desktops such as Hyprland or Sway need a program for that, a polkit agent, for example `hyprpolkitagent` or `polkit-gnome`. Or take the line that Lyrics shows you.
 - *Move Lyrics to the folder Applications first* (Mac): the app was opened from the folder Downloads or from the disk image.
 - *Lyrics was prevented from modifying apps on your Mac*: open **System Settings**, **Privacy & Security**, **App Management**, switch Lyrics on, and press **Update** once more.
-- Whatever it is, [the line for the terminal](INSTALL.md#with-one-line) works. Nothing is lost: the old version stays complete until the new one is in its place.
+- *Android did not install it*: allow Lyrics to install apps when Android asks, or get the file from the page of the project.
+- Whatever it is, on a computer [the line for the terminal](INSTALL.md#with-one-line) works. Nothing is lost: the old version stays complete until the new one is in its place.
 
 ## The keys that work everywhere do not work
 

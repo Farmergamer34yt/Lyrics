@@ -83,6 +83,15 @@ To change them:
 
 There are ready-made keys (`D F J K L`, `A S D F G`, `1 2 3 4 5`) and three layouts for controllers: *Buttons*, *Shoulders* and *Guitar*, for a plastic guitar from another game. With **Guitar strum** you hold the lanes and strum to play them.
 
+### On a phone
+
+The road is as wide as the screen, upright or sideways.
+
+- **Tap the lanes** with your thumbs, or with all fingers. Anywhere near the row of pads counts.
+- **Hold** the long notes. Slide to the next lane, and it plays as well.
+- **Overdrive:** tap the big circle when it glows.
+- Three lanes are easier on a small screen: Settings of the game, **Lanes**.
+
 ### Levels and parts
 
 | Level | How it feels |

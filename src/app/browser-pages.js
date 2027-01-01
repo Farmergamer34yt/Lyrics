@@ -227,19 +227,24 @@ var Browser = {
   // a shell on another system: the app follows whatever the computer plays
   follow: () => !Sys.can.web && !Sys.can.apps && !Sys.can.tabs,
   listening: () => {
-    let o = Sys.pageSound;
+    let o = Sys.pageSound,
+      way = Droid.is ? "mic" : "tab";
     return o
       ? settingRow(
           "Listen to the music",
           o.live()
-            ? "The app hears what this computer plays."
-            : "Beats, drops, the band and Auto sync need it. Only the sound that is playing is used.",
+            ? Droid.is
+              ? "The phone hears the music through its microphone."
+              : "The app hears what this computer plays."
+            : Droid.is
+              ? "Beats, drops, the band and Auto sync need it. The phone listens through its microphone, so the music has to come out of a speaker. Nothing is recorded."
+              : "Beats, drops, the band and Auto sync need it. Only the sound that is playing is used.",
           o.live()
             ? button("Stop", () => (o.stop(), Menu.again()))
             : button(
                 "Listen",
                 () =>
-                  o.open("tab").then(
+                  o.open(way).then(
                     () => setTimeout(Menu.again, 200),
                     (e) => toast(e.message),
                   ),
@@ -251,6 +256,7 @@ var Browser = {
   followHome: () => {
     let l = Object.keys(Links.all()),
       show = l.concat(["spotify", "music", "ytmusic"].filter((k) => !l.includes(k))).slice(0, 3);
+    if (Droid.deaf()) return [Droid.card()];
     return [
       H("h2", {}, "Where do you listen?"),
       show.map((k) =>
@@ -268,7 +274,7 @@ var Browser = {
           "div.hm4-p",
           {},
           H("div", {}, H("b", {}, "Listening is off"), H("span", {}, "Beats, the band and Auto sync need it")),
-          button("Listen", () => Sys.pageSound.open("tab").catch((e) => toast(e.message)), true),
+          button("Listen", () => Sys.pageSound.open(Droid.is ? "mic" : "tab").catch((e) => toast(e.message)), true),
         ),
     ];
   },

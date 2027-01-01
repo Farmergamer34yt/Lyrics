@@ -2,6 +2,22 @@
 
 ## 7.8.2
 
+**Lyrics for Android**
+- An app for phones and tablets with Android 10 or newer. It follows Spotify, YouTube Music, Apple Music and every other player, with their covers.
+- The words can stay in a small window over other apps.
+- Songs and mods from friends open with a tap, a song can be shared from Spotify, and a long press on the icon goes right to the games.
+- Updates from inside the app, checked before Android installs them.
+
+**Made for fingers, on every phone, tablet and touch screen**
+- Hit the beat takes as many fingers as it has lanes. On a phone the road is as wide as the screen.
+- Gestures in the show: tap twice to go back or on, swipe for another song, for all the words or for another look, two fingers for the size, hold for a picture of the line.
+- The phone taps along when you hit, cut or catch something, and in Night ride you can lean to steer.
+- A larger bar, all the words over the whole screen, and menus that also fit a phone on its side.
+
+**New everywhere**
+- **Your music in numbers** on the page Songs: how long, how many, which ones the most, with a poster to send. It is counted on your device and stays there.
+- **A countdown to the new year** over the show, with fireworks at midnight.
+
 **After closing: a new show for FNAF songs**
 - The haunted fair and its machines are gone. These songs now play in a dark pizza parlor with a checkered floor.
 - **Pizza parlor:** the words on the menu board, a lamp that stutters, lines on which the power goes out, and a steel claw that steals pizza.

@@ -252,8 +252,8 @@ Menu.pages.Styles = () => {
             "p",
             {},
             nowInfo()
-              ? "Little worlds in which the words show up. These are lines of the song that is on. Point at one to see it move, click it to use it for every song."
-              : "Little worlds in which the words show up. Point at one to see it move, click it to use it for every song.",
+              ? `Little worlds in which the words show up. These are lines of the song that is on. ${Touch.is ? "Tap one" : "Point at one to see it move, click it"} to use it for every song.`
+              : `Little worlds in which the words show up. ${Touch.is ? "Tap one" : "Point at one to see it move, click it"} to use it for every song.`,
           ),
           H(
             "div.row4",

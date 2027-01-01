@@ -2,7 +2,7 @@
 
 Play a song and its words become a show. Lyrics finds the words, listens to the music, works out the mood, and builds pictures, letters, scenes and a band on stage around every line. Then it turns the same song into games.
 
-**[Download for macOS, Windows and Linux](../../releases/latest)**, or **[watch it first, with sound](https://YOUR-NAME.github.io/Lyrics/)**
+**[Download for macOS, Windows, Linux and Android](../../releases/latest)**, or **[watch it first, with sound](https://YOUR-NAME.github.io/Lyrics/)**
 
 [![Release](../../actions/workflows/release.yml/badge.svg)](../../actions/workflows/release.yml)
 
@@ -47,6 +47,7 @@ Open **[Releases](../../releases/latest)** and take the file for your computer.
 | Ubuntu, Debian, Mint, Pop!_OS | `Lyrics-Linux-x86_64.deb` |
 | Fedora, openSUSE | `Lyrics-Linux-x86_64.rpm` |
 | Any other Linux | `Lyrics-Linux-x86_64.tar.gz` |
+| Phone or tablet with Android 10 or newer | `Lyrics-Android.apk`, [step by step](docs/INSTALL.md#android) |
 
 ### 2. Install it
 

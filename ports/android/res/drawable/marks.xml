@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE. The two marks of ports/icon.svg, inside of the part that no phone cuts away -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="512" android:viewportHeight="512">
+  <group android:translateX="102" android:translateY="102" android:scaleX="0.6" android:scaleY="0.6">
+    <group android:translateX="170" android:translateY="322">
+      <path android:fillColor="#fff6ea" android:pathData="M-66 0A66 66 0 1 0 66 0A66 66 0 0 0 -8 -65C-2 -106 24 -138 66 -156L48 -204C-22 -176 -66 -104 -66 0Z" />
+    </group>
+    <group android:translateX="342" android:translateY="322">
+      <path android:fillColor="#1b1022" android:pathData="M-66 0A66 66 0 1 0 66 0A66 66 0 0 0 -8 -65C-2 -106 24 -138 66 -156L48 -204C-22 -176 -66 -104 -66 0Z" />
+    </group>
+  </group>
+</vector>

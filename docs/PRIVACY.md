@@ -1,13 +1,15 @@
 # Privacy
 
-*Last changed on December 27, 2026. It covers the Lyrics app for macOS, Windows and Linux, the version that runs in the browser, and this website.*
+*Last changed on December 31, 2026. It covers the Lyrics app for macOS, Windows, Linux and Android, the version that runs in the browser, and this website.*
 
 **In short: Lyrics has no accounts, no ads and no tracking. The people who make it do not receive any data about you. What the app knows stays on your device. To find the words and the look of a song, it asks a few public services for that song, and nothing else.**
 
 ## What stays on your device
 
 - **Your settings, scores, mods and songs**, the last 60 songs that were shown, the words that were found, and the timing that the app has worked out for them.
-- **The sound.** With *Listen to the music* switched on, the app follows the sound that your device plays, to find the beat and the singing. It works this out on your device. Short pieces of sound are written to a temporary folder for that and deleted right after. No sound is kept, and none is sent anywhere. The version in the browser uses the microphone or the sound of another tab only when you choose that and your browser asks you first.
+- **The sound.** With *Listen to the music* switched on, the app follows the sound that your device plays, to find the beat and the singing. It works this out on your device. Short pieces of sound are written to a temporary folder for that and deleted right after. No sound is kept, and none is sent anywhere. The versions for Android and for the browser use the microphone or the sound of another tab only when you choose that, and your phone or browser asks you first.
+- **What you hear.** The app counts how long songs play, for *Your music in numbers*. That list stays on your device. *Settings*, *Data* switches it off and deletes it.
+- **On Android** the app sees which song other apps play, once you have switched that on. Android calls this access to notifications. The app does not read, keep or send notifications. With *Listen to the music* it uses the microphone, as described above.
 - **Linked players.** On this device the app only asks your players what is playing. It never sees your password.
 - **Linked accounts** (Spotify, Last.fm, ListenBrainz), if you add one: the key that the service hands out, or the user name you typed. Lyrics never asks for the password of a service. **Unlink** deletes it.
 
@@ -40,7 +42,7 @@ It sets no cookies, counts no visitors and loads nothing from other companies. T
 
 ## The parts that draw the window
 
-The app shows its window with the web view of your system: WebKit on macOS and Linux, Microsoft Edge WebView2 on Windows, or a Chromium browser that you have installed on Linux. These belong to Apple, Microsoft and others, and your system keeps them up to date. They may contact their makers the way they do for every other app. The privacy settings of your system apply to them.
+The app shows its window with the web view of your system: WebKit on macOS and Linux, Microsoft Edge WebView2 on Windows, Android System WebView on Android, or a Chromium browser that you have installed on Linux. These belong to Apple, Microsoft and others, and your system keeps them up to date. They may contact their makers the way they do for every other app. The privacy settings of your system apply to them.
 
 ## Children
 

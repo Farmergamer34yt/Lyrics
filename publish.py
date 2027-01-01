@@ -423,6 +423,8 @@ def show_plan(full, repo, d, public, packages):
         if system == "macOS" and MAC:
             files = "Lyrics-macOS.dmg, built on this Mac in a few minutes"
         say(f"        {system:<9}{files or 'built by GitHub, in about half an hour'}")
+    if not android_there(full, repo):
+        say("    - The app for Android gets a signature: a key is made on this computer and kept as a secret of the project on GitHub")
     say("    - GitHub then tries the app, builds it once more for all systems, and puts these files into the release")
 
 
@@ -621,7 +623,7 @@ def mac_version(full):
 
 
 def show_release(full):
-    """What is on the page Releases right now, system by system. True when all three are there."""
+    """What is on the page Releases right now, system by system. True when all are there."""
     have = assets(full) or set()
     say(f"\n  On the page Releases, version {build.version()}:")
     for system, mark in SYSTEMS.items():
@@ -634,8 +636,8 @@ def show_release(full):
     return all(any(n.startswith(m) for n in have) for m in SYSTEMS.values())
 
 
-SYSTEMS = {"macOS": "Lyrics-macOS", "Windows": "Lyrics-Windows", "Linux": "Lyrics-Linux"}
-FILES = {"macOS": "Lyrics-macOS.dmg", "Windows": "Lyrics-Windows-setup.exe", "Linux": "Lyrics-Linux-x86_64.tar.gz", "Checksums": "SHA256SUMS.txt"}
+SYSTEMS = {"macOS": "Lyrics-macOS", "Windows": "Lyrics-Windows", "Linux": "Lyrics-Linux", "Android": "Lyrics-Android"}
+FILES = {"macOS": "Lyrics-macOS.dmg", "Windows": "Lyrics-Windows-setup.exe", "Linux": "Lyrics-Linux-x86_64.tar.gz", "Android": "Lyrics-Android.apk", "Checksums": "SHA256SUMS.txt"}
 
 
 def lacking(full):
@@ -772,9 +774,46 @@ def finish(full, commit, public, old=(), want=("Release", "Website")):
         say(f"  Downloads     {HUB}/{full}/releases/latest")
     if not good:
         if not {k for k in lacking(full) if k in SYSTEMS}:
-            say("\nAll three versions can be downloaded all the same. Only what GitHub wanted to add is missing.")
+            say("\nAll versions can be downloaded all the same. Only what GitHub wanted to add is missing.")
         say(f"What works and what does not:  {CALL} --status\nThe reason is in the file {REPORT}, in the folder {tidy(ROOT)}. Send it along when you ask somebody for help.")
     return good
+
+
+# ----- the signature for Android
+def android_there(full, repo):
+    ok, said = run("gh", "secret", "list", "--repo", full) if repo else (True, "")
+    return ok and {"ANDROID_KEY", "ANDROID_CERT"} <= {l.split("\t")[0].split(" ")[0] for l in said.splitlines()}
+
+
+def android_key(full, repo):
+    """Android takes a new version only when it carries the same signature as the old one. So the key for it is made once, on this
+    computer. GitHub gets it as a secret, which nobody can read there anymore, and a copy stays here, outside of the project."""
+    if android_there(full, repo):
+        return True
+    import tempfile
+
+    sys.path.insert(0, os.path.join(ROOT, "ports", "android"))
+    from package import fresh_key
+
+    folder = os.path.join(os.path.expanduser("~"), ".config", "lyrics", "android-signing", full.replace("/", "-"))
+    key, cert = os.path.join(folder, "key.pk8"), os.path.join(folder, "cert.pem")
+    try:
+        if not (os.path.isfile(key) and os.path.isfile(cert)):
+            os.makedirs(folder, mode=0o700, exist_ok=True)
+            with tempfile.TemporaryDirectory(dir=folder) as t:
+                a, b = os.path.join(t, "key.pk8"), os.path.join(t, "cert.pem")
+                fresh_key(a, b)
+                os.replace(a, key)
+                os.replace(b, cert)
+        say("  The signature for Android:")
+        for name, path in (("ANDROID_KEY", key), ("ANDROID_CERT", cert)):
+            with open(path, "rb") as f:
+                keep(full, name, base64.b64encode(f.read()).decode())
+        say(f"    A copy is in {tidy(folder)}. Keep it, and never put it into the project: without it nobody can update the app.")
+        return True
+    except (OSError, subprocess.SubprocessError, Stop) as e:
+        say(f"  The signature for Android could not be made, so there is no app for Android this time. ({str(e)[:200]})")
+        return False
 
 
 # ----- downloads without a warning
@@ -922,6 +961,7 @@ def main():
         if not ok:
             raise Stop(f"GitHub did not make it public. Do it here, at the bottom of the page, and start again: {HUB}/{full}/settings")
     left = settings(full, repo, public)
+    android_key(full, repo) or left.append(f"Give Android its signature. Start this again: {CALL}")
     now = push(full)
     d["base"], d["new"] = (now if d["new"] == d["base"] else d["base"]), now
     say(f"  {d['files']} files are online.")
@@ -946,7 +986,9 @@ def main():
         mac_version(full)
         release(full, ready.packages())
     if show_release(full):
-        say("\n  All three versions are online. You can stop here and close this window.")
+        say("\n  All versions are online. You can stop here and close this window.")
+    elif not {k for k in lacking(full) if k in SYSTEMS} - {"Android"}:
+        say("\n  macOS, Windows and Linux are online. The one for Android comes from GitHub in about half an hour. You can close this window.")
 
     step(STEPS, "GitHub tries everything, and builds it once more")
     old, want = (), ("Release", "Website")

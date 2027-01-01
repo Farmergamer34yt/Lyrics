@@ -92,10 +92,10 @@
     const a = navigator.userAgent,
       d = get.dataset,
       phone = /Android|iPhone|iPad|Mobile/.test(a) || (/Mac/.test(a) && navigator.maxTouchPoints > 2),
-      [name, to] = phone ? ["Open it here", "play/"] : /Windows/.test(a) ? ["Download for Windows", d.windows] : /Mac/.test(a) ? ["Download for macOS", d.mac] : /Linux|X11/.test(a) ? ["Download for Linux", /Fedora|SUSE/.test(a) ? d.rpm : d.deb] : ["Install it", d.other];
+      [name, to] = /Android/.test(a) ? ["Download for Android", d.android] : phone ? ["Open it here", "play/"] : /Windows/.test(a) ? ["Download for Windows", d.windows] : /Mac/.test(a) ? ["Download for macOS", d.mac] : /Linux|X11/.test(a) ? ["Download for Linux", /Fedora|SUSE/.test(a) ? d.rpm : d.deb] : ["Install it", d.other];
     get.textContent = name;
     get.href = to;
-    phone && $(".get .quiet").remove();
+    phone && !/Android/.test(a) && $(".get .quiet").remove();
   }
 
   // ----- one video at a time

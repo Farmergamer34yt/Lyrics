@@ -177,4 +177,8 @@ app/gate.js
 app/styles.js
 app/run.js
 app/sync-bar.js
+app/touch.js
+app/numbers.js
+app/new-year.js
+app/android.js
 app/end.js

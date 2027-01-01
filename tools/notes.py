@@ -56,6 +56,7 @@ def main():
 | Fedora, openSUSE | `Lyrics-Linux-x86_64.rpm` |
 | Arch, Manjaro, EndeavourOS, CachyOS | `Lyrics-Linux-x86_64.pkg.tar.zst` |
 | Another Linux | `Lyrics-Linux-x86_64.tar.gz`, unpack it and run `./install.sh` |
+| Phone or tablet with Android 10 or newer | `Lyrics-Android.apk` |
 
 `arm64` is for Linux computers with an ARM chip.
 

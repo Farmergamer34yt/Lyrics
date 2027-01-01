@@ -316,6 +316,7 @@ var SettingsTabs = {
       H("h2", {}, "Window"),
       sw("Full screen", null, "full", "full"),
       sw("Small window in a corner", null, "mini", "mini"),
+      sw("Words over other apps", "When you leave the app while a song plays, the words stay in a small window.", "float", "float"),
       sw("Stay on top of other windows", null, "onTop", "ontop"),
       sh &&
         sh.displays > 1 &&
@@ -335,7 +336,8 @@ var SettingsTabs = {
           ),
         ),
       Awake.row(),
-      sh && H("h2", {}, "Starting"),
+      Touch.rows(),
+      sh && ("autoShow" in sh || "login" in sh) && H("h2", {}, "Starting"),
       sw("Open when music starts", null, "autoShow", "autoshow"),
       sw("Open when I log in", null, "login", "login"),
       sh &&
@@ -359,6 +361,7 @@ var SettingsTabs = {
   Data: () => [
     Backup.rows(),
     H("h2", {}, "What the app remembers"),
+    Numbers.row(),
     settingRow(
       "Songs shown before",
       "The list on the home screen.",
@@ -397,6 +400,14 @@ var LOGO = () =>
   `<svg viewBox="0 0 512 512"><rect width="512" height="512" rx="116" fill="#ff4f7d"/><path fill="#fff6ea" transform="translate(170 322)" d="${LineCard.MARK}"/><path fill="#1b1022" transform="translate(342 322)" d="${LineCard.MARK}"/></svg>`;
 var News = {
   list: [
+    ["Lyrics for Android", "An app for phones and tablets. It follows every player, and the words can stay over other apps."],
+    [
+      "Made for fingers",
+      "Hit the beat with your thumbs, gestures in the show, and a phone that you can feel. On every touch screen.",
+      "Games",
+    ],
+    ["Your music in numbers", "How long, how many, and which songs the most. It is counted here and stays here.", "Songs"],
+    ["The new year", "On December 31 the last minute counts down over the show, and there are fireworks at midnight."],
     [
       "After closing",
       "Songs about Five Nights at Freddy's play in a dark pizza parlor with a checkered floor. All of it was drawn for this app.",

@@ -9,7 +9,7 @@ From nothing to your first game, step by step. It takes about ten minutes.
 The quickest way is [one line for the terminal](INSTALL.md#with-one-line). With a file it goes like this:
 
 1. Open the page **Releases** of this project. It is on the right side of the front page.
-2. Take the file for your computer: `Lyrics-macOS.dmg`, `Lyrics-Windows-setup.exe`, or one of the files with `Linux` in the name.
+2. Take the file for your computer: `Lyrics-macOS.dmg`, `Lyrics-Windows-setup.exe`, `Lyrics-Android.apk`, or one of the files with `Linux` in the name.
 3. Open it and follow what it says. [Install](INSTALL.md) has every step for every system.
 
 On Linux, also install Chromium, Chrome, Brave, Edge or Vivaldi if none of them is there. Lyrics then draws two to four times as fast.

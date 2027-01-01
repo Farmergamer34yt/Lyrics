@@ -5,7 +5,7 @@
     python3 build.py && python3 tests/pictures.py            all of them
     python3 tests/pictures.py show together                  only some of them
 """
-import json, os, sys
+import base64, json, os, sys
 
 from playwright.sync_api import sync_playwright
 
@@ -235,7 +235,48 @@ def players(play):
     save(p, "players")
 
 
-ALL = [show, theme, parlor, jukebox, together, ride, cut, tower, orbit, song, mods, styles, home, beat, beat_3d, picture, maker, players, menu_page("menu", "Now playing"), menu_page("games", "Games"), menu_page("graphics", "Settings", "Graphics")]
+def phone(play):
+    """three phones side by side"""
+    shots = []
+
+    def one(f, **look):
+        p = Page(play, "Paper Lanterns", "The Testers", size=(390, 800), phone=True, hud_stage=json.dumps(dict(LOOK, **look)), lyr_seen=json.dumps(open(os.path.join(ROOT, "VERSION")).read().strip()), lyr_hint6="1", lyr_slow="99999999", lyr_gfx=json.dumps(dict(t=dict(name="test", hz=60), a="ultra")))
+        p.go(1)
+        p.wait(3)
+        f(p)
+        shots.append(base64.b64encode(p.page.screenshot(type="jpeg", quality=90)).decode())
+        p.browser.close()
+
+    def words(p):
+        p.do("() => window.__in.Mods.list[0].api.parts.WholeText.open()")
+        p.go(16)
+        p.wait(1.5)
+
+    def road(p):
+        p.set(party=2)
+        p.wait(1.5)
+        p.do("() => document.querySelector('[data-k=watch]').click()")
+        p.go(9)
+        p.wait(4)
+
+    def song(p):
+        choose(p, theme="Texting")
+        p.go(12)
+        p.wait(3)
+
+    one(song)
+    one(road)
+    one(words)
+    b = play.chromium.launch(executable_path=os.environ.get("CHROME"))
+    q = b.new_page(viewport=dict(width=SIZE[0], height=SIZE[1]))
+    q.set_content('<style>*{margin:0}body{height:100vh;display:flex;justify-content:center;gap:56px;align-items:center;background:#2a1536}img{height:640px;border-radius:38px;border:9px solid #0c0810;box-shadow:0 30px 70px #0009}</style>' + "".join(f'<img src="data:image/jpeg;base64,{s}">' for s in shots))
+    q.wait_for_timeout(500)
+    q.screenshot(path=os.path.join(FOLDER, "phone.jpg"), type="jpeg", quality=86)
+    b.close()
+    print("phone")
+
+
+ALL = [phone, show, theme, parlor, jukebox, together, ride, cut, tower, orbit, song, mods, styles, home, beat, beat_3d, picture, maker, players, menu_page("menu", "Now playing"), menu_page("games", "Games"), menu_page("graphics", "Settings", "Graphics")]
 if __name__ == "__main__":
     os.makedirs(FOLDER, exist_ok=True)
     want = sys.argv[1:]

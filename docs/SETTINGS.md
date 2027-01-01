@@ -123,9 +123,13 @@ The first two cost the most. Change them first when it stutters.
 |---|---|
 | Full screen | |
 | Small window in a corner | |
+| Words over other apps | On Android: when you leave the app while a song plays, the show stays in a small window |
 | Stay on top of other windows | Not on Wayland, where no program may do that by itself |
 | Display | Moves to the next one, when there are several |
 | Keep the screen on | When plugged in, always, off. While a song plays and the show can be seen, the screen does not go dark |
+| Gestures in the show | On phones and tablets: [what fingers can do](USING.md#with-your-fingers) |
+| Feel it | On phones: a short buzz when you hit, cut or catch something |
+| Lean to steer | On phones: in Night ride the bike follows the phone |
 | Open when music starts | |
 | Open when I log in | |
 | Save what you see | A picture of the show. On a Mac also a clip with sound |
@@ -138,6 +142,7 @@ What the system does not allow is not shown.
 |---|---|
 | Save to a file | Settings, scores, timings, songs and mods in one file. Your accounts for music are not in it |
 | Choose the file | Brings all of it back, here or on another computer. You can also drop the file onto the window |
+| Count what I hear | For *Your music in numbers* on the page Songs. **Start from zero** deletes it |
 | Clear the list | The songs on the home screen |
 | Bring them back | Everything that you have left out under **Styles** |
 | Back to the start | All settings. Scores, saved timings, songs and mods stay |
@@ -159,5 +164,6 @@ The version, what is new in it, and the way to report a problem. When there is a
 | macOS | `~/Library/Application Support/LyricsApp`, and the settings in `~/Library/WebKit/app.lyrics.show` |
 | Windows | `%LOCALAPPDATA%\Lyrics` |
 | Linux | `~/.local/share/lyrics` |
+| Android | in the app. Uninstalling it deletes everything, so use **Save to a file** first |
 
 Mods and songs are ordinary folders in there. To take everything along to another computer with the same system, quit Lyrics on both and copy what the table names.

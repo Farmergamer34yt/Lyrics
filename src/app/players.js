@@ -520,6 +520,7 @@ Menu.pages.Players = () => {
         ? "Play your own files, or let Lyrics hear another tab. With an account it also knows which song it is."
         : "Link the services you use. You stay signed in where you already are, so Lyrics never needs a password.",
     ),
+    Droid.deaf() && Droid.card(),
     top,
     Browser.own() && Browser.rows(),
     H("h2", {}, "Your services"),

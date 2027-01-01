@@ -988,7 +988,7 @@ var makeFest = (root, S, X, seat) => {
     down[lane] = performance.now();
     if (watch || !playing || run.dead != null) return;
     // with the strum on, a lane does nothing by itself (a click on a pad still does)
-    if (o.strum && who !== 2) return void (pend && strum(null, pend));
+    if (o.strum && who !== 2 && who !== 8) return void (pend && strum(null, pend));
     const t = moment(e),
       win = wins(),
       any = les ? les.any : o.any;
@@ -1095,7 +1095,7 @@ var makeFest = (root, S, X, seat) => {
         );
       return PadName.of(padNow, i);
     },
-    nameOf = (a, d = dev) => (d === "pad" ? btnName(o.pad[a]) : keyName(o.kb[a])),
+    nameOf = (a, d = dev) => (d === "touch" ? "" : d === "pad" ? btnName(o.pad[a]) : keyName(o.kb[a])),
     actOf = (m, c) => ACTS.map((q) => q[0]).find((a) => m[a] === c && (o.strum || a[0] !== "s"));
   // one thing was pressed or let go of, wherever that came from
   const fire = (a, dn, who, e) => {
@@ -1162,6 +1162,48 @@ var makeFest = (root, S, X, seat) => {
     return !0;
   };
   const letGo = () => held >= 0 && (release(held, 2), (held = -1));
+  // Fingers: as many as there are lanes. A finger that slides to the next lane plays that one, too
+  const thumbs5 = new Map(),
+    laneAt = (x, y) => {
+      if (!geo.lw || y < geo.ys - Math.max(geo.lw * 1.5, innerHeight * 0.2)) return -1;
+      const l = Math.floor((x - geo.cx) / geo.lw + HF);
+      // (next to the road counts as the lane at the edge)
+      return l < -1 || l > NL ? -1 : clamp(l, 0, NL - 1);
+    };
+  const touch = (e) => {
+    if (
+      !on ||
+      seat ||
+      sheet ||
+      card ||
+      (e.target.closest && e.target.closest("button, input, select, .bar4, .mn4, .f5-p, .f5-o, .f5-c, .f5-map"))
+    )
+      return;
+    let took = !1;
+    for (const f of e.changedTouches) {
+      const was = thumbs5.get(f.identifier),
+        hit = e.type === "touchstart" || e.type === "touchmove" ? laneAt(f.clientX, f.clientY) : -1;
+      if (e.type === "touchstart") {
+        const m = ui.mult && ui.mult.getBoundingClientRect();
+        if (m && Math.hypot(f.clientX - m.x - m.width / 2, f.clientY - m.y - m.height / 2) < Math.max(44, m.width))
+          (overdrive(), (took = !0));
+        else if (hit >= 0) {
+          (used("touch"), thumbs5.set(f.identifier, hit), (took = !0));
+          press(hit, 8, e);
+        }
+      } else if (was != null) {
+        took = !0;
+        if (e.type !== "touchmove") (thumbs5.delete(f.identifier), [...thumbs5.values()].includes(was) || release(was, 8));
+        else if (hit >= 0 && hit !== was) {
+          thumbs5.set(f.identifier, hit);
+          [...thumbs5.values()].includes(was) || release(was, 8);
+          press(hit, 8, e);
+        }
+      }
+    }
+    took && e.cancelable && e.preventDefault(); // (no click of a mouse afterwards)
+  };
+  const TOUCH = ["touchstart", "touchmove", "touchend", "touchcancel"];
   // Controllers have no events of their own, so this looks at them all the time, and more often than there are pictures
   let padNow = null,
     padWas = {},
@@ -1218,6 +1260,7 @@ var makeFest = (root, S, X, seat) => {
     a && fire(a, dn, 4, e);
   };
   const buzz = (k, ms) => {
+    dev === "touch" && !watch && Touch.buzz(k, ms);
     if (seat) padNow = seat.pad();
     const v = o.rumble && dev === "pad" && !watch && padNow && padNow.vibrationActuator;
     if (!v || !v.playEffect) return;
@@ -1398,7 +1441,7 @@ var makeFest = (root, S, X, seat) => {
       `<button class="f5-w" data-r data-k="sheet">Settings, skins and more</button>` +
       `<button class="f5-w${watch ? " on" : ""}" data-r data-k="watch">${watch ? "Stop watching, let me play" : "Watch how it is played"}</button>` +
       `<p>${b ? `Your best: <b>${num(b.s)}</b> ${"\u2605".repeat(Math.min(5, b.r))}${b.fc ? " full combo" : ""}` : "No score on this song yet"}${f ? `<br>To beat: <b>${num(f.s)}</b> by ${esc(f.by)}${f.on ? "" : " on " + esc(f.lv)}` : ""}${many ? `<br>${many}` : ""}</p>` +
-      `<p>${dev === "pad" ? `${esc(nameOf("od"))}: overdrive. ${esc(nameOf("pause"))}: pause.${o.pad.again ? ` Hold ${esc(nameOf("again"))}: restart.` : ""}` : `${esc(nameOf("od"))}: overdrive. ${esc(nameOf("pause"))}: pause. Hold ${esc(nameOf("again"))}: restart. Esc: leave.`}</p>`;
+      `<p>${dev === "touch" ? "Tap the lanes, hold the long ones. Tap the big circle for overdrive when it glows." : dev === "pad" ? `${esc(nameOf("od"))}: overdrive. ${esc(nameOf("pause"))}: pause.${o.pad.again ? ` Hold ${esc(nameOf("again"))}: restart.` : ""}` : `${esc(nameOf("od"))}: overdrive. ${esc(nameOf("pause"))}: pause. Hold ${esc(nameOf("again"))}: restart. Esc: leave.`}</p>`;
     mark();
   };
   const say6 = () => window.__toast && window.__toast("Themes for the words: " + OPT.themes[o.themes].toLowerCase());
@@ -3096,11 +3139,16 @@ var makeFest = (root, S, X, seat) => {
       own = !!(o.stage && !seat && !o.glasses),
       all = !!o.stage && !own,
       over = all && !!Fest.STAGES.list[o.stage].over;
+    const thumbs = dev === "touch" && !seat && Math.min(W, H) < 620;
+    box.classList.toggle("tall82", thumbs && W < H);
+    box.classList.toggle("flat82", thumbs && W >= H);
     K = (1.3 + (o.slope / 100) * 2.4) * V.k;
     const hw = seat
         ? Math.min(W * 0.43, H * 0.4) * [0, 0, 0, 0.72, 0.87, 1][NL]
-        : Math.min(W * 0.47, (Math.min(W * 0.47, H * 0.84) / 2) * (o.wide / 100) * [0, 0, 0, 0.72, 0.87, 1][NL]),
-      ys = (H * (seat ? 77 : o.height)) / 100,
+        : thumbs
+          ? Math.min(W * 0.47, H * 0.56 * (o.wide / 100)) // (thumbs are wide, and a phone is small)
+          : Math.min(W * 0.47, (Math.min(W * 0.47, H * 0.84) / 2) * (o.wide / 100) * [0, 0, 0, 0.72, 0.87, 1][NL]),
+      ys = (H * (seat ? 77 : thumbs ? Math.min(o.height, W < H ? 82 : 80) : o.height)) / 100,
       yv = H * V.v,
       // the picture is as wide as what stands beside the road, and as high as it
       half = all ? W / 2 : Math.min(W / 2, hw * (o.path || V.x || V.move ? 1.9 : 1.4)),
@@ -4118,6 +4166,7 @@ var makeFest = (root, S, X, seat) => {
     const m = mult() * (run.hot > 0 ? 2 : 1),
       into = mult() > 3 ? 1 : (run.streak % 10) / 10,
       key = m + "|" + run.streak;
+    ui.mult.classList.toggle("go82", dev === "touch" && run.od >= NEED && !(run.hot > 0));
     if (ui.mult._v !== key) {
       const up = +(ui.mult._v || "1").split("|")[0] < m;
       ui.mult._v = key;
@@ -4602,6 +4651,8 @@ var makeFest = (root, S, X, seat) => {
     else {
       ["keydown", "keyup"].forEach((n) => window.addEventListener(n, key, !0));
       window.addEventListener("mouseup", letGo);
+      TOUCH.forEach((n) => window.addEventListener(n, touch, { passive: !1 }));
+      Touch.is && (dev = "touch");
       window.addEventListener("mousemove", wake);
       wake();
       SYNC.play("game", !0);
@@ -4625,7 +4676,7 @@ var makeFest = (root, S, X, seat) => {
       panel();
       paint();
     };
-  const drop = () => ((hold = 0), (pend = null), [0, 1, 2, 3, 4].forEach((l) => release(l, 7)));
+  const drop = () => ((hold = 0), (pend = null), [0, 1, 2, 3, 4].forEach((l) => release(l, 15)));
   const close = () => {
     cancelAnimationFrame(raf);
     if (seat) {
@@ -4642,6 +4693,8 @@ var makeFest = (root, S, X, seat) => {
     window.addEventListener("keydown", hush, !0);
     setTimeout(() => window.removeEventListener("keydown", hush, !0), 1200);
     window.removeEventListener("mouseup", letGo);
+    TOUCH.forEach((n) => window.removeEventListener(n, touch));
+    thumbs5.clear();
     window.removeEventListener("mousemove", wake);
     window.removeEventListener("blur", drop);
     SYNC.play("game", !1);

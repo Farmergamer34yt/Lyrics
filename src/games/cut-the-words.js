@@ -466,7 +466,9 @@ Arcade.put("cut", {
           ? "Arrow keys: cut the way the arrow points"
           : G.dev === "pad"
             ? "Flick a stick through the words"
-            : "Swing the mouse through the words"
+            : G.dev === "touch"
+              ? "Swipe through the words"
+              : "Swing the mouse through the words"
         : "";
   },
   result: (G) => [

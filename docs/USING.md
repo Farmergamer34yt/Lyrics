@@ -41,7 +41,24 @@ Play a song in any player. Lyrics finds out what is on, looks up the words, list
 
 You can also drag a word through the picture, or hold the mouse and let go. Mods can add keys of their own. They are listed under Help.
 
-**With a controller**
+## With your fingers
+
+On a phone, a tablet or a computer with a touch screen:
+
+| | |
+|---|---|
+| Tap | the controls come, or go |
+| Tap twice at the left or right | ten seconds back or on |
+| Tap twice in the middle | play or pause |
+| Swipe left or right | the next song, or the one before |
+| Swipe up | all the words, over the whole screen |
+| Swipe down | another look |
+| Two fingers | larger or smaller words |
+| Hold | a picture of the line that is sung |
+
+In the games: [Hit the beat](GAMES.md#on-a-phone) takes as many fingers as it has lanes, and the others take taps and swipes.
+
+## With a controller
 
 | Button | What it does |
 |---|---|
@@ -199,6 +216,14 @@ If it stutters, look at the *frame rate* and the *sharpness of the picture* firs
 ![A line of a song as a small poster](pictures/line.jpg)
 
 **Save what you see** under Settings, Window takes a picture. On a Mac it also records clips with sound. They land in *Movies, Lyrics Clips* on a Mac and in *Pictures, Lyrics* on other systems.
+
+## Your music in numbers
+
+The page **Songs** shows how long you have listened, how many songs and artists it were, the last 14 days, and the songs you hear the most. **Make a picture** turns it into a poster to send. A song counts after half a minute. All of it is counted on your device and stays there; Settings, Data switches it off.
+
+## At the end of the year
+
+When the show is open on December 31, the last minute counts down on top of it, and at midnight there are fireworks. It waits while you play a game.
 
 ## Another language
 

@@ -16,10 +16,13 @@ var wakeUp = (e) => {
     (syncBar.style.opacity = 1),
     document.body.classList.add("awake"),
     clearTimeout(awakeTimer),
-    (awakeTimer = setTimeout(() => {
-      (document.querySelector(".bar4:hover") || document.body.classList.remove("awake"),
-        syncBar.matches(":hover") || syncBar.classList.contains("open") || (syncBar.style.opacity = 0));
-    }, 2500)));
+    (awakeTimer = setTimeout(
+      () => {
+        (document.querySelector(".bar4:hover") || document.body.classList.remove("awake"),
+          syncBar.matches(":hover") || syncBar.classList.contains("open") || (syncBar.style.opacity = 0));
+      },
+      Touch.is ? 4200 : 2500,
+    )));
 };
 window.addEventListener("mousemove", wakeUp);
 window.addEventListener("sync-song", () => SYNC.onState());

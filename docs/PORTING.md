@@ -7,6 +7,7 @@ Lyrics is one web page (`web/`, after `python3 build.py`) and a small native win
 | `ports/macos` | Swift, WKWebView | Spotify and Music, music sites in the browser | Core Audio | about 20 MB with everything |
 | `ports/windows` | Rust, WebView2 | the media controls of Windows: every player | WASAPI | about 16 MB |
 | `ports/linux` | Rust, a Chromium browser that is installed, or WebKitGTK | MPRIS: every player | PulseAudio or PipeWire | about 16 MB |
+| `ports/android` | Java, the WebView of Android | the media sessions of Android: every player | the page listens through the microphone | about 20 MB |
 | none | any browser | its own player, another tab, the room | the page listens by itself | |
 
 None of them brings a browser along, the way Electron does. They use what is part of the system or installed anyway, so they are small, start quickly, and need little memory. What costs time runs as native code: finding the beat, hearing the singing and the instruments.

@@ -194,7 +194,7 @@ var Arcade = {
         get colors() {
           return G.cols;
         },
-        dev: "mouse",
+        dev: Touch.is ? "touch" : "mouse",
         beat: 0,
         phase: 0,
         stick: [0, 0, 0, 0],
@@ -254,6 +254,7 @@ var Arcade = {
           Arcade.said && Arcade.G === G && Arcade.said.replaceChildren(H("span", { style: { color: col || "#fff3e2" } }, t));
         },
         rumble(k = 0.5, ms = 120) {
+          Touch.buzz(k, ms);
           for (let p of (navigator.getGamepads && navigator.getGamepads()) || [])
             if (p && p.vibrationActuator && p.vibrationActuator.playEffect)
               try {
@@ -401,7 +402,15 @@ var Arcade = {
     let e = G.energy.toFixed(2);
     Arcade.fuel._v !== e &&
       ((Arcade.fuel._v = e), Arcade.fuel.style.setProperty("--e", e), Arcade.fuel.classList.toggle("low", G.energy < 0.26));
-    let tip = Arcade.on ? "" : !key ? "Play a song. Its words come flying" : !G.playing && !Menu.isOpen ? "Paused. P goes on" : G.tip || "";
+    let tip = Arcade.on
+      ? ""
+      : !key
+        ? "Play a song. Its words come flying"
+        : !G.playing && !Menu.isOpen
+          ? Touch.is
+            ? "Paused"
+            : "Paused. P goes on"
+          : G.tip || "";
     Arcade.hint._v !== tip && ((Arcade.hint._v = tip), Arcade.hint.replaceChildren(tip ? H("span", {}, tip) : ""));
     // extras that are on, the fever, the race against the best run
     let chips = Object.keys(G.power)

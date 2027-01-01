@@ -106,6 +106,7 @@ Settings are kept as numbers, the place in a list of `show/options.js`. That is 
 |---|---|
 | `ports/shared/` | What the windows for Windows and Linux have in common, in Rust: `window.rs` (window, symbol, keys, commands), `bridge.rs` (the questions of the page), `page.rs` (hands out `web/`), `store.rs` (folders and settings), `heard.rs` and `clock.rs` (sound with its time), `beat.rs`, `ears.rs`, `listen.rs` (the two listeners) |
 | `ports/windows/`, `ports/linux/` | What is different there: players, sound, desktop, and `package.py`, which makes the files of a release |
+| `ports/android/` | The window for phones in Java, `bridge.js`, which runs in the page before the app, `package.py`, which builds it without Gradle, and `try.sh`, which tries it on a phone |
 | `ports/macos/` | The window for the Mac in one Swift file, and what builds the app and the disk image |
 | `listeners/` | The two listeners in C. `web/listen/` has the same for browsers, and what they have learned |
 | `site/`, `tools/site.py` | The website. It is made from these guides |
@@ -370,6 +371,10 @@ Menu, pages, home screen and start.
 | `settings.js` | Page: Settings |
 | `tongue.js` | The app in another language: exchanges the texts of menus and games, never the words of a song |
 | `updates.js` | Newer versions: is there one, getting it from inside of the app, and the way to the project. The work itself is done by the window (`ports/shared/src/update.rs`), or on a Mac by the commands in `system/system.js`. |
+| `touch.js` | What fingers can do in the show, vibration, and leaning to steer |
+| `numbers.js` | Your music in numbers: counts what is heard, on this device only |
+| `new-year.js` | The last minute of the year: a countdown and fireworks |
+| `android.js` | What is different on Android: the button for back, the small window, the one switch |
 | `awake.js` | The screen stays on, the music stops in the evening, and the keys for the full screen. |
 | `whole-text.js` | All the words of the song on one side, and a part of it again and again. |
 | `line-card.js` | A picture of a line: the words that were just sung as a small poster, to keep or to send |

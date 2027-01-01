@@ -52,7 +52,7 @@ From nothing to your first game, step by step. It takes about ten minutes.
 The quickest way is [one line for the terminal](#with-one-line). With a file it goes like this:
 
 1. Open the page **Releases** of this project. It is on the right side of the front page.
-2. Take the file for your computer: `Lyrics-macOS.dmg`, `Lyrics-Windows-setup.exe`, or one of the files with `Linux` in the name.
+2. Take the file for your computer: `Lyrics-macOS.dmg`, `Lyrics-Windows-setup.exe`, `Lyrics-Android.apk`, or one of the files with `Linux` in the name.
 3. Open it and follow what it says. [Install](#install-lyrics) has every step for every system.
 
 On Linux, also install Chromium, Chrome, Brave, Edge or Vivaldi if none of them is there. Lyrics then draws two to four times as fast.
@@ -156,6 +156,7 @@ There are two ways. Both end with the same app.
 | Graphics | none, with the level *Potato* | what is built into a processor from 2018 on, or any Apple M chip | RTX 3060, RX 6600 XT or better |
 | Memory | 4 GB | 8 GB | 16 GB |
 | Free disk space | 300 MB | 1 GB | 1 GB |
+| Phone | Android 10, 3 GB of memory | Android 12 or newer, 6 GB | |
 | Internet | to find the words | the same | the same |
 
 On Windows it also needs Microsoft WebView2. Windows 11 and most computers with Windows 10 have it, and where it is missing, Lyrics offers the free download. There is no version for Windows on ARM chips.
@@ -201,7 +202,8 @@ Everything the app needs is in the file, except for a few system libraries on Li
 | Fedora, openSUSE | `Lyrics-Linux-x86_64.rpm` |
 | Arch, Manjaro, EndeavourOS, CachyOS | `Lyrics-Linux-x86_64.pkg.tar.zst` |
 | Any other Linux | `Lyrics-Linux-x86_64.tar.gz` |
-| Phone, tablet, Chromebook, or just to try it | the version in the browser, see below |
+| Phone or tablet with Android 10 or newer | `Lyrics-Android.apk` |
+| iPhone, iPad, Chromebook, or just to try it | the version in the browser, see below |
 
 Linux computers with an ARM chip take the files with `arm64` in their name.
 
@@ -333,6 +335,31 @@ Lyrics follows every player that speaks MPRIS: Spotify, Firefox, Chrome, VLC, Rh
 
 Mods and songs are in `~/.local/share/lyrics`.
 
+### Android
+
+![Three phones: a song in the show, Hit the beat with wide lanes, all the words of a song](pictures/phone.jpg)
+
+For phones and tablets with Android 10 or newer.
+
+1. On the phone, open the page **[Releases](../../../releases/latest)** or the website, and take `Lyrics-Android.apk`.
+2. Open the file. The first time Android asks whether your browser may install apps. Press **Settings**, switch it on, and go back.
+3. Press **Install**. Play Protect may say that it does not know the maker. Press **More details**, **Install anyway**.
+4. Open Lyrics and press **Switch it on**. On the page that opens, allow Lyrics. Android calls this *access to notifications*, because it is the only way for an app to see which song another app plays. Lyrics does not read notifications.
+5. Start a song in Spotify, YouTube Music or any other app, and go back to Lyrics.
+
+**The switch is greyed out?** Since Android 13 that is so for apps that did not come out of a store:
+
+1. Tap the greyed out switch once, and close the message.
+2. Open the settings of the phone, **Apps**, **Lyrics**.
+3. Tap the three dots at the top right, **Allow restricted settings**. (The three dots only appear after the first step.)
+4. Go back to Lyrics and press **Switch it on** again.
+
+**Words over other apps:** go to the home screen while a song plays, and the show stays in a small window. Drag it where you like. Settings, Window switches this off.
+
+**Beats and Auto sync:** press **Listen** under Settings, Sound. A phone hears the music through its microphone, so it has to come out of a speaker. Without it the words still come in time with the player.
+
+**Good to know:** Google is changing how apps from outside of its store are installed. In more and more countries a phone wants a setup with a wait of one day first, unless the maker of the app has registered with Google. [What that means for a project of your own](#android-the-signature)
+
 ### In the browser
 
 1. Open the website of this project and press **Try it in the browser**.
@@ -392,6 +419,8 @@ It builds Lyrics and installs it for you alone. Some downloads bring a finished 
 | Linux | [Rust](https://rustup.rs) and a few libraries. When one is missing, the installer tells you the command that gets them |
 | Windows | [Rust](https://rustup.rs), `winget install BrechtSanders.WinLibs.POSIX.UCRT`, `winget install NSIS.NSIS`, then a new window and `python install.py` |
 
+For Android it takes Java 17 and the Android SDK, which [Android Studio](https://developer.android.com/studio) brings along: `python3 ports/android/package.py`. With `--install` it also goes onto the phone that is connected.
+
 Lyrics for Windows can also be built on Linux: `sudo apt install gcc-mingw-w64-x86-64 nsis`, then `python3 ports/windows/package.py`.
 
 To try changes to the page you need none of this, only Python: `python3 build.py --serve`.
@@ -424,6 +453,8 @@ For music sites in a browser, one switch is needed in the browser itself. *Chrom
 
 **On Windows**: press the volume keys or open the quick settings next to the clock. If Windows does not show the song there, it does not know about it, and neither does Lyrics. In Spotify: Settings, Display, **Show desktop overlay when using media keys**. The old iTunes does not tell Windows about its songs, but the app *Apple Music* from the Microsoft Store does. In Firefox: `media.hardwaremediakeys.enabled` in `about:config` has to be true.
 
+**On Android**: is the switch on the home screen on? Greyed out, or gone? [Here are the steps](#android). Some phones end apps in the background to save power: Settings of the phone, Apps, Lyrics, Battery, **Unrestricted**.
+
 **On Linux**: `playerctl metadata` shows what your desktop knows. Players from a Flatpak or a Snap are seen as well, as long as they are allowed to talk to the session bus.
 
 ### No beat, no band, no Auto sync
@@ -432,6 +463,7 @@ For music sites in a browser, one switch is needed in the browser itself. *Chrom
 - **Mac**: System Settings, Privacy & Security, **Screen & System Audio Recording**, lower list, Lyrics has to be on. Then quit Lyrics and open it again.
 - **Windows**: Lyrics hears the device that is set as the output of Windows. A player that takes the device for itself (*exclusive mode*, often in programs for hi-fi) cannot be heard.
 - **Linux**: Lyrics needs PulseAudio or PipeWire with `pipewire-pulse`. In `pavucontrol`, **Recording**, Lyrics should listen to the *Monitor* of your speakers.
+- **Android**: the phone listens through its microphone. With headphones it hears nothing.
 - Music that plays on another device (a phone, a speaker in the next room) does not go through this computer. The words still come in time, but there is nothing to hear.
 
 ### The words are early or late
@@ -468,7 +500,8 @@ For music sites in a browser, one switch is needed in the browser itself. *Chrom
 - *This desktop has no window that asks for your password* (Linux): small desktops such as Hyprland or Sway need a program for that, a polkit agent, for example `hyprpolkitagent` or `polkit-gnome`. Or take the line that Lyrics shows you.
 - *Move Lyrics to the folder Applications first* (Mac): the app was opened from the folder Downloads or from the disk image.
 - *Lyrics was prevented from modifying apps on your Mac*: open **System Settings**, **Privacy & Security**, **App Management**, switch Lyrics on, and press **Update** once more.
-- Whatever it is, [the line for the terminal](#with-one-line) works. Nothing is lost: the old version stays complete until the new one is in its place.
+- *Android did not install it*: allow Lyrics to install apps when Android asks, or get the file from the page of the project.
+- Whatever it is, on a computer [the line for the terminal](#with-one-line) works. Nothing is lost: the old version stays complete until the new one is in its place.
 
 ### The keys that work everywhere do not work
 
@@ -520,7 +553,7 @@ With an account it does: Spotify, Last.fm or ListenBrainz. [Music on another dev
 Songs that you have played before keep their words. New ones need a connection for a moment. The demo, the lessons, mods and songs with their own sound work without it.
 
 **Does it work on a phone?**
-The version in the browser does, with files of your own or with what it hears in the room. There is no app in the stores of Apple and Google.
+On Android there is [an app](#android). It follows Spotify, YouTube Music and every other player, and the words can stay in a small window over other apps. On an iPhone the version in the browser works, with files of your own or with what it hears in the room. There is no app in the stores of Apple and Google.
 
 **Is it safe?**
 The code is open, and GitHub builds the files from it. [What the app does and does not do](#security)
@@ -629,7 +662,24 @@ Play a song in any player. Lyrics finds out what is on, looks up the words, list
 
 You can also drag a word through the picture, or hold the mouse and let go. Mods can add keys of their own. They are listed under Help.
 
-**With a controller**
+### With your fingers
+
+On a phone, a tablet or a computer with a touch screen:
+
+| | |
+|---|---|
+| Tap | the controls come, or go |
+| Tap twice at the left or right | ten seconds back or on |
+| Tap twice in the middle | play or pause |
+| Swipe left or right | the next song, or the one before |
+| Swipe up | all the words, over the whole screen |
+| Swipe down | another look |
+| Two fingers | larger or smaller words |
+| Hold | a picture of the line that is sung |
+
+In the games: [Hit the beat](#on-a-phone) takes as many fingers as it has lanes, and the others take taps and swipes.
+
+### With a controller
 
 | Button | What it does |
 |---|---|
@@ -788,6 +838,14 @@ If it stutters, look at the *frame rate* and the *sharpness of the picture* firs
 
 **Save what you see** under Settings, Window takes a picture. On a Mac it also records clips with sound. They land in *Movies, Lyrics Clips* on a Mac and in *Pictures, Lyrics* on other systems.
 
+### Your music in numbers
+
+The page **Songs** shows how long you have listened, how many songs and artists it were, the last 14 days, and the songs you hear the most. **Make a picture** turns it into a poster to send. A song counts after half a minute. All of it is counted on your device and stays there; Settings, Data switches it off.
+
+### At the end of the year
+
+When the show is open on December 31, the last minute counts down on top of it, and at midnight there are fireworks. It waits while you play a game.
+
 ### Another language
 
 Every text of the menu can be translated with a mod: **Mods**, **Make a mod**, **A language**. As soon as there is one, **Settings**, **Show** has a choice of languages. The words of songs are never translated.
@@ -820,6 +878,8 @@ You stay signed in where you already are. Lyrics never asks for the password of 
 **macOS** asks once whether Lyrics may control the player or the browser. Press **OK**. A browser also needs one switch of its own, and the page Players says which one.
 
 **Windows and Linux** tell Lyrics about every player that runs. Nothing has to be allowed. A linked player comes first when several play at once, for example Spotify and a video.
+
+**Android** tells Lyrics about every music app, once you have switched that on: **Switch it on** on the home screen, [step by step](#android). You can also share a song from Spotify to Lyrics, and it opens there.
 
 **In the browser** Lyrics hears the tab that you share with it. Press **Open and link**, start a song in the new tab, come back and press **Listen to it**. Choose the tab, and switch on its sound in the same window. Then say which song it is, or link an account, which does that by itself.
 
@@ -1009,9 +1069,13 @@ The first two cost the most. Change them first when it stutters.
 |---|---|
 | Full screen | |
 | Small window in a corner | |
+| Words over other apps | On Android: when you leave the app while a song plays, the show stays in a small window |
 | Stay on top of other windows | Not on Wayland, where no program may do that by itself |
 | Display | Moves to the next one, when there are several |
 | Keep the screen on | When plugged in, always, off. While a song plays and the show can be seen, the screen does not go dark |
+| Gestures in the show | On phones and tablets: [what fingers can do](#with-your-fingers) |
+| Feel it | On phones: a short buzz when you hit, cut or catch something |
+| Lean to steer | On phones: in Night ride the bike follows the phone |
 | Open when music starts | |
 | Open when I log in | |
 | Save what you see | A picture of the show. On a Mac also a clip with sound |
@@ -1024,6 +1088,7 @@ What the system does not allow is not shown.
 |---|---|
 | Save to a file | Settings, scores, timings, songs and mods in one file. Your accounts for music are not in it |
 | Choose the file | Brings all of it back, here or on another computer. You can also drop the file onto the window |
+| Count what I hear | For *Your music in numbers* on the page Songs. **Start from zero** deletes it |
 | Clear the list | The songs on the home screen |
 | Bring them back | Everything that you have left out under **Styles** |
 | Back to the start | All settings. Scores, saved timings, songs and mods stay |
@@ -1045,6 +1110,7 @@ The version, what is new in it, and the way to report a problem. When there is a
 | macOS | `~/Library/Application Support/LyricsApp`, and the settings in `~/Library/WebKit/app.lyrics.show` |
 | Windows | `%LOCALAPPDATA%\Lyrics` |
 | Linux | `~/.local/share/lyrics` |
+| Android | in the app. Uninstalling it deletes everything, so use **Save to a file** first |
 
 Mods and songs are ordinary folders in there. To take everything along to another computer with the same system, quit Lyrics on both and copy what the table names.
 
@@ -1134,6 +1200,15 @@ To change them:
 3. Press the key or the button it should be. If that was taken, the two swap.
 
 There are ready-made keys (`D F J K L`, `A S D F G`, `1 2 3 4 5`) and three layouts for controllers: *Buttons*, *Shoulders* and *Guitar*, for a plastic guitar from another game. With **Guitar strum** you hold the lanes and strum to play them.
+
+#### On a phone
+
+The road is as wide as the screen, upright or sideways.
+
+- **Tap the lanes** with your thumbs, or with all fingers. Anywhere near the row of pads counts.
+- **Hold** the long notes. Slide to the next lane, and it plays as well.
+- **Overdrive:** tap the big circle when it glows.
+- Three lanes are easier on a small screen: Settings of the game, **Lanes**.
 
 #### Levels and parts
 
@@ -2691,6 +2766,10 @@ The list is taken from the source by `tools/names.py`.
 | `gate.js` | Opens and closes the show | `landCache`, `landCopies`, `Landscape`, `ShowGate`, `Root` |
 | `styles.js` | Puts the styles on the page | `baseRules`, `baseFrames`, `baseStyle`, `polishCss`, `screenCss`, `extraFonts` |
 | `sync-bar.js` | The small bar for the timing of the words | `syncBar`, `syncOffset`, `syncOffsetText`, `syncAuto`, `syncBarSay`, `STRIP_SPAN`, `STRIP_NOW`, `stripRaf`, `syncStrip`, `stripDraw`, `stripGrab` |
+| `touch.js` | Phones and tablets: what fingers can do in the show, and a phone that you can feel | `Touch`, `touchStyle` |
+| `numbers.js` | Your music in numbers: how long, how many songs, which ones the most. It is counted here and stays here | `Numbers` |
+| `new-year.js` | The last minute of the year: a countdown over the show, and fireworks at midnight | `NewYear` |
+| `android.js` | What is different on Android: the button for back, the small window, what other apps share, and the access that shows what plays | `Droid` |
 | `end.js` | Wakes the controls when the mouse moves, and the opening title | `awakeTimer`, `wakeUp`, `barStyle`, `splash`, `seekStyle` |
 
 ### src/band
@@ -2950,6 +3029,7 @@ Settings are kept as numbers, the place in a list of `show/options.js`. That is 
 |---|---|
 | `ports/shared/` | What the windows for Windows and Linux have in common, in Rust: `window.rs` (window, symbol, keys, commands), `bridge.rs` (the questions of the page), `page.rs` (hands out `web/`), `store.rs` (folders and settings), `heard.rs` and `clock.rs` (sound with its time), `beat.rs`, `ears.rs`, `listen.rs` (the two listeners) |
 | `ports/windows/`, `ports/linux/` | What is different there: players, sound, desktop, and `package.py`, which makes the files of a release |
+| `ports/android/` | The window for phones in Java, `bridge.js`, which runs in the page before the app, `package.py`, which builds it without Gradle, and `try.sh`, which tries it on a phone |
 | `ports/macos/` | The window for the Mac in one Swift file, and what builds the app and the disk image |
 | `listeners/` | The two listeners in C. `web/listen/` has the same for browsers, and what they have learned |
 | `site/`, `tools/site.py` | The website. It is made from these guides |
@@ -3214,6 +3294,10 @@ Menu, pages, home screen and start.
 | `settings.js` | Page: Settings |
 | `tongue.js` | The app in another language: exchanges the texts of menus and games, never the words of a song |
 | `updates.js` | Newer versions: is there one, getting it from inside of the app, and the way to the project. The work itself is done by the window (`ports/shared/src/update.rs`), or on a Mac by the commands in `system/system.js`. |
+| `touch.js` | What fingers can do in the show, vibration, and leaning to steer |
+| `numbers.js` | Your music in numbers: counts what is heard, on this device only |
+| `new-year.js` | The last minute of the year: a countdown and fireworks |
+| `android.js` | What is different on Android: the button for back, the small window, the one switch |
 | `awake.js` | The screen stays on, the music stops in the evening, and the keys for the full screen. |
 | `whole-text.js` | All the words of the song on one side, and a part of it again and again. |
 | `line-card.js` | A picture of a line: the words that were just sung as a small poster, to keep or to send |
@@ -3248,6 +3332,7 @@ Lyrics is one web page (`web/`, after `python3 build.py`) and a small native win
 | `ports/macos` | Swift, WKWebView | Spotify and Music, music sites in the browser | Core Audio | about 20 MB with everything |
 | `ports/windows` | Rust, WebView2 | the media controls of Windows: every player | WASAPI | about 16 MB |
 | `ports/linux` | Rust, a Chromium browser that is installed, or WebKitGTK | MPRIS: every player | PulseAudio or PipeWire | about 16 MB |
+| `ports/android` | Java, the WebView of Android | the media sessions of Android: every player | the page listens through the microphone | about 20 MB |
 | none | any browser | its own player, another tab, the room | the page listens by itself | |
 
 None of them brings a browser along, the way Electron does. They use what is part of the system or installed anyway, so they are small, start quickly, and need little memory. What costs time runs as native code: finding the beat, hearing the singing and the instruments.
@@ -3480,7 +3565,7 @@ Most of these can be done in a mod as well, with fewer steps.
 
 ## Put this project on GitHub
 
-Afterwards the page **Releases** has the app for macOS, Windows and Linux, and there is a website with all guides. From then on GitHub does it by itself: with every new version it tries the app, builds it for all systems, and puts the files online. All of it is free for a public project.
+Afterwards the page **Releases** has the app for macOS, Windows, Linux and Android, and there is a website with all guides. From then on GitHub does it by itself: with every new version it tries the app, builds it for all systems, and puts the files online. All of it is free for a public project.
 
 There are two ways. Both end in the same place.
 
@@ -3649,6 +3734,20 @@ Linux does not warn.
 
 `python3 publish.py --sign` shows what is filled in already, asks for the values below, and hands them to GitHub. Secret ones go straight from you to the tool of GitHub. After that every release is signed by itself, and nothing else has to be changed. Never put any of these values into a file of the project.
 
+#### Android: the signature
+
+Android puts a new version in the place of an old one only when both carry the same signature. So this project needs a key of its own, and it has to stay the same forever.
+
+`python3 publish.py` takes care of it the first time:
+
+1. It makes the key on your computer.
+2. It gives it to your project on GitHub as the two secrets `ANDROID_KEY` and `ANDROID_CERT`. Nobody can read them there anymore, but GitHub can sign with them.
+3. It keeps a copy in `~/.config/lyrics/android-signing`. Save that folder somewhere safe, for example on a USB stick. Never put it into the project.
+
+Without the two secrets GitHub still builds the app, but leaves it out of the release. When the key is lost, a new one works as well, but everybody then has to uninstall the app once.
+
+**Google wants to know who makes an app.** Google is bringing in a rule for phones that come with its services: apps should be registered by their maker, also when they do not come from the Play Store. It began in a few countries in September 2026, and more follow in 2027. An app that is not registered can still be installed, but the phone asks for a one-time setup and one day of patience. To spare people that, sign up in the [Android Developer Console](https://developer.android.com/developer-verification) and register the name `app.lyrics.show` together with your key.
+
 #### macOS: a certificate from Apple
 
 1. Join the [Apple Developer Program](https://developer.apple.com/programs/enroll/). Apple looks at it for a day or two.
@@ -3735,6 +3834,22 @@ You may change it, give it another name and publish it ([LICENSE](../LICENSE)). 
 ## What is new
 
 ### 7.8.2
+
+**Lyrics for Android**
+- An app for phones and tablets with Android 10 or newer. It follows Spotify, YouTube Music, Apple Music and every other player, with their covers.
+- The words can stay in a small window over other apps.
+- Songs and mods from friends open with a tap, a song can be shared from Spotify, and a long press on the icon goes right to the games.
+- Updates from inside the app, checked before Android installs them.
+
+**Made for fingers, on every phone, tablet and touch screen**
+- Hit the beat takes as many fingers as it has lanes. On a phone the road is as wide as the screen.
+- Gestures in the show: tap twice to go back or on, swipe for another song, for all the words or for another look, two fingers for the size, hold for a picture of the line.
+- The phone taps along when you hit, cut or catch something, and in Night ride you can lean to steer.
+- A larger bar, all the words over the whole screen, and menus that also fit a phone on its side.
+
+**New everywhere**
+- **Your music in numbers** on the page Songs: how long, how many, which ones the most, with a poster to send. It is counted on your device and stays there.
+- **A countdown to the new year** over the show, with fireworks at midnight.
 
 **After closing: a new show for FNAF songs**
 - The haunted fair and its machines are gone. These songs now play in a dark pizza parlor with a checkered floor.
@@ -4024,14 +4139,16 @@ Only the website has changed. The app is still version 7.8, so nobody has to upd
 
 ## Privacy
 
-*Last changed on December 27, 2026. It covers the Lyrics app for macOS, Windows and Linux, the version that runs in the browser, and this website.*
+*Last changed on December 31, 2026. It covers the Lyrics app for macOS, Windows, Linux and Android, the version that runs in the browser, and this website.*
 
 **In short: Lyrics has no accounts, no ads and no tracking. The people who make it do not receive any data about you. What the app knows stays on your device. To find the words and the look of a song, it asks a few public services for that song, and nothing else.**
 
 ### What stays on your device
 
 - **Your settings, scores, mods and songs**, the last 60 songs that were shown, the words that were found, and the timing that the app has worked out for them.
-- **The sound.** With *Listen to the music* switched on, the app follows the sound that your device plays, to find the beat and the singing. It works this out on your device. Short pieces of sound are written to a temporary folder for that and deleted right after. No sound is kept, and none is sent anywhere. The version in the browser uses the microphone or the sound of another tab only when you choose that and your browser asks you first.
+- **The sound.** With *Listen to the music* switched on, the app follows the sound that your device plays, to find the beat and the singing. It works this out on your device. Short pieces of sound are written to a temporary folder for that and deleted right after. No sound is kept, and none is sent anywhere. The versions for Android and for the browser use the microphone or the sound of another tab only when you choose that, and your phone or browser asks you first.
+- **What you hear.** The app counts how long songs play, for *Your music in numbers*. That list stays on your device. *Settings*, *Data* switches it off and deletes it.
+- **On Android** the app sees which song other apps play, once you have switched that on. Android calls this access to notifications. The app does not read, keep or send notifications. With *Listen to the music* it uses the microphone, as described above.
 - **Linked players.** On this device the app only asks your players what is playing. It never sees your password.
 - **Linked accounts** (Spotify, Last.fm, ListenBrainz), if you add one: the key that the service hands out, or the user name you typed. Lyrics never asks for the password of a service. **Unlink** deletes it.
 
@@ -4064,7 +4181,7 @@ It sets no cookies, counts no visitors and loads nothing from other companies. T
 
 ### The parts that draw the window
 
-The app shows its window with the web view of your system: WebKit on macOS and Linux, Microsoft Edge WebView2 on Windows, or a Chromium browser that you have installed on Linux. These belong to Apple, Microsoft and others, and your system keeps them up to date. They may contact their makers the way they do for every other app. The privacy settings of your system apply to them.
+The app shows its window with the web view of your system: WebKit on macOS and Linux, Microsoft Edge WebView2 on Windows, Android System WebView on Android, or a Chromium browser that you have installed on Linux. These belong to Apple, Microsoft and others, and your system keeps them up to date. They may contact their makers the way they do for every other app. The privacy settings of your system apply to them.
 
 ### Children
 
