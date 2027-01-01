@@ -83,7 +83,9 @@ songs/my-song/
 
 ## Words of your own
 
-When no library has the words of a song, or when you wrote it yourself:
+When no library has the words of a song, or when you wrote it yourself, play it, open **Now playing** and press **Choose a file** next to **Words of your own**. That is all for your own device.
+
+To send the words along with a song:
 
 1. Play the song, open **Songs**, and press **Keep this look**. That makes a folder for the song.
 2. Open **Mods**, **Open the folder**, and find the one with the name of the song.

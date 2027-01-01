@@ -99,3 +99,14 @@
 .droid82 h2 { margin: 0 0 8px !important; font-size: 18px; } .droid82 p { margin: 0 0 14px; }
 .small82 :is(.bar4, .hm4-lists, .syncbar, .tip4, .tst, .mn4, .hud4, .ask5) { display: none !important; }
 .steps82 { margin: 0 0 14px; padding-left: 22px; line-height: 1.6; }
+/* a year of music, and lines for a screen reader */
+.yr79 { margin-top: 14px; } .yr79 h3 { margin: 0; }
+.yr79-s { overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin; direction: rtl; } .yr79-s > div { direction: ltr; width: max-content; min-width: 100%; display: grid; grid-template-columns: repeat(53, minmax(10px, 1fr)); gap: 3px; }
+.yr79-m { height: 18px; font-size: 11.5px; color: var(--soft77); } .yr79-m span { grid-row: 1; white-space: nowrap; width: 0; }
+.yr79-d { grid-template-rows: repeat(7, auto); grid-auto-flow: column; } .yr79-d i { aspect-ratio: 1; border-radius: 3px; background: rgba(255, 243, 226, 0.08); }
+.yr79-d .s1 { background: #6b2746; } .yr79-d .s2 { background: #a93463; } .yr79-d .s3 { background: var(--pink77); } .yr79-d .s4 { background: #ffc7d8; }
+.yr79-b { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
+.yr79-b li { padding: 12px 14px; border-radius: 12px; background: rgba(255, 243, 226, 0.04); } .yr79-b li.on { background: rgba(255, 79, 139, 0.18); }
+.yr79-b :is(b, span, em) { display: block; } .yr79-b b { font-size: 14px; } .yr79-b span { font-size: 12.5px; color: var(--soft77); } .yr79-b em { margin-top: 6px; font: 600 12px/1 system-ui, sans-serif; color: #ffb3cb; }
+.yr79-b i { display: block; height: 4px; margin-top: 9px; border-radius: 2px; background: rgba(255, 243, 226, 0.12); } .yr79-b u { display: block; height: 100%; border-radius: 2px; background: var(--pink77); }
+.said79 { position: fixed; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

@@ -629,7 +629,7 @@ var Show = ({ close: close }) => {
         let Y = JSON.parse(localStorage.getItem("hud_lrc_last"));
         Y && Y.key === I && Y.raw && (Q = Y.raw);
       } catch {}
-      Q = SYNC.other(song.artist + " - " + song.track) || Songs.words(song.track, song.artist) || Q;
+      Q = WordsFile.own(song.artist, song.track) || SYNC.other(song.artist + " - " + song.track) || Songs.words(song.track, song.artist) || Q;
       window.__newLyrics = (raw) => (raw ? setLyric(raw) : setLyrV((v) => v + 1));
       return (
         Q

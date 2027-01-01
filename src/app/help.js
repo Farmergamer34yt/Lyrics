@@ -109,6 +109,12 @@ var HelpTabs = (() => {
         ["\u2191", "Jump over a barrier"],
         ["\u2193", "Duck under a beam"],
       ]),
+      h("Type along"),
+      p(
+        Touch.is
+          ? "Tap the next letter of the word. There are four to choose from."
+          : "Type the words before they reach the line, and begin with any of them. Space makes a break. On a controller you pick the next letter with the cross.",
+      ),
       h("Fill the gaps, Name that song"),
       p("Answer with 1 2 3 4, with D F J K, with the mouse, or with the four buttons of a controller."),
       go("Open the games", "Games", !0),

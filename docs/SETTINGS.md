@@ -45,6 +45,7 @@ What is changed most often is open. The rest is folded away under names like **M
 | Legibility | Readable, glowing | *Readable* adds a fine outline and a soft shade behind the words |
 | Korean as it sounds | On, off | Songs in Korean show how each line is said, in Latin letters |
 | Translation | Off, English, romanized, both | Only there when a script of your own translates (Mac) |
+| Lines for a screen reader | Off, on | VoiceOver, NVDA, TalkBack and others read each line when it is sung |
 | Lettering | Auto, or one of about 45 | Neon, chrome, fire, gold, graffiti, handwritten ... |
 | Coming in | Auto, or one of 28 | How the letters arrive |
 | One line into the next | Often, now and then, every line, off, or one of 14 | Swipes, spins and cuts. They come from the mod *Reel lyrics* |
@@ -142,7 +143,7 @@ What the system does not allow is not shown.
 |---|---|
 | Save to a file | Settings, scores, timings, songs and mods in one file. Your accounts for music are not in it |
 | Choose the file | Brings all of it back, here or on another computer. You can also drop the file onto the window |
-| Count what I hear | For *Your music in numbers* on the page Songs. **Start from zero** deletes it |
+| Count what I hear | For *Your music in numbers* and *A year of music* on the page Songs. **Start from zero** deletes it |
 | Clear the list | The songs on the home screen |
 | Bring them back | Everything that you have left out under **Styles** |
 | Back to the start | All settings. Scores, saved timings, songs and mods stay |

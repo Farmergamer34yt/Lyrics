@@ -114,6 +114,8 @@ figcaption { margin-top: .6rem; color: var(--soft); font-size: 1rem; line-height
 .reel img { border-radius: 4px; }
 .reel .a { grid-column: 1 / 9; grid-row: span 2; }
 .reel .b, .reel .c { grid-column: 9 / 13; }
+.reel.pair .a { grid-column: 1 / 7; } .reel.pair .b { grid-column: 7 / 13; }
+.reel.pair figcaption { font-size: 1rem; }
 .two .a { grid-column: 5 / 13; grid-row: 4 / span 2; }
 .two .b { grid-column: 1 / 5; grid-row: 4; }
 .two .c { grid-column: 1 / 5; grid-row: 5; }

@@ -7,6 +7,8 @@ var LyricFinder = {
   async get(artist, track, dur) {
     LyricFinder.broke = !1;
     if (Demo.on && track === Demo.track) return ((LyricFinder.from = "demo"), Demo.lrc);
+    let mine = WordsFile.own(artist, track);
+    if (mine) return mine;
     let id = songId(artist, track),
       had = Store("lyr_lrc:" + id),
       mod = await LyricFinder.mods(artist, track, dur, !0);

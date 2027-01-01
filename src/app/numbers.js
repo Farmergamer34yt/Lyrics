@@ -14,22 +14,29 @@ var Numbers = {
   on: () => Store("lyr_counts") !== !1,
   key: "",
   heard: 0,
+  at: 0,
   was: 0,
   dirty: 0,
   tick() {
     let N = Numbers,
       L = window.__lyr,
       now = performance.now(),
-      gone = Math.min(15, (now - N.was) / 1000);
+      // (a window in the background is only woken once a minute. More than that, and the computer was asleep)
+      gone = Math.min(75, (now - N.was) / 1000);
     N.was = now;
     if (!N.on() || !L || !L.meta || !L.meta.track || Source.kind === "demo" || !(L.isPlaying && L.isPlaying())) return;
     let a = N.all || N.load(),
       id = L.meta.track + "\n" + L.meta.artist,
       day = (a.d[N.day()] = a.d[N.day()] || [0, 0]); // seconds, songs
-    if (N.key !== id) ((N.key = id), (N.heard = 0));
+    if (N.key !== id) ((N.key = id), (N.heard = N.at = 0), (gone = Math.min(15, gone)));
+    // the same song from the start again counts once more
+    let re = L.re || 0;
+    if (N.heard >= 30 && re < 20 && N.at - re > 30) N.heard = 0;
+    N.at = re;
     let before = N.heard;
     N.heard += gone;
     day[0] += gone;
+    (a.h = a.h || Array(24).fill(0))[new Date().getHours()] += gone;
     // [title, artist, how often, seconds, cover, last time]
     let s = (a.s[id] = a.s[id] || [L.meta.track, L.meta.artist, 0, 0, "", 0]);
     s[3] += gone;
@@ -64,9 +71,8 @@ var Numbers = {
     l.forEach((x) => (by[x[1]] = by[x[1]] || [x[1], 0, 0]) && ((by[x[1]][1] += x[2]), (by[x[1]][2] += x[3])));
     // how many days in a row, up to today (or yesterday, when today has not begun)
     let row = 0,
-      t = Date.now();
-    if (!a.d[Numbers.day(t)]) t -= 864e5;
-    while (a.d[Numbers.day(t)] && row < 999) (row++, (t -= 864e5));
+      n = a.d[Numbers.day()] ? 0 : 1;
+    while (a.d[Numbers.day(Year.back(n))] && row < 999) (row++, n++);
     return {
       time: days.reduce((n, k) => n + a.d[k][0], 0),
       plays: days.reduce((n, k) => n + a.d[k][1], 0),
@@ -74,7 +80,7 @@ var Numbers = {
       artists: Object.values(by).sort((x, y) => y[1] - x[1] || y[2] - x[2]),
       row,
       since: days.sort()[0] || "",
-      last: Array.from({ length: 14 }, (_, i) => Numbers.day(Date.now() - (13 - i) * 864e5)).map((k) => [k, (a.d[k] || [0])[0]]),
+      last: Array.from({ length: 14 }, (_, i) => Numbers.day(Year.back(13 - i))).map((k) => [k, (a.d[k] || [0])[0]]),
     };
   },
   section() {
@@ -124,6 +130,7 @@ var Numbers = {
         ),
         H("div.row4", {}, button("Make a picture", N.picture, !0)),
       ),
+      Year.section(),
     ];
   },
   // the numbers as a poster, to keep or to send

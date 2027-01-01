@@ -8,7 +8,7 @@
 
 - **Your settings, scores, mods and songs**, the last 60 songs that were shown, the words that were found, and the timing that the app has worked out for them.
 - **The sound.** With *Listen to the music* switched on, the app follows the sound that your device plays, to find the beat and the singing. It works this out on your device. Short pieces of sound are written to a temporary folder for that and deleted right after. No sound is kept, and none is sent anywhere. The versions for Android and for the browser use the microphone or the sound of another tab only when you choose that, and your phone or browser asks you first.
-- **What you hear.** The app counts how long songs play, for *Your music in numbers*. That list stays on your device. *Settings*, *Data* switches it off and deletes it.
+- **What you hear.** The app counts how long songs play, for *Your music in numbers* and *A year of music*, and at which hour of the day. That list stays on your device. *Settings*, *Data* switches it off and deletes it.
 - **On Android** the app sees which song other apps play, once you have switched that on. Android calls this access to notifications. The app does not read, keep or send notifications. With *Listen to the music* it uses the microphone, as described above.
 - **Linked players.** On this device the app only asks your players what is playing. It never sees your password.
 - **Linked accounts** (Spotify, Last.fm, ListenBrainz), if you add one: the key that the service hands out, or the user name you typed. Lyrics never asks for the password of a service. **Unlink** deletes it.

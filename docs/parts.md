@@ -33,6 +33,8 @@ The list is taken from the source by `tools/names.py`.
 | `fonts-elsewhere.js` | Letters for computers that do not have the first choice | `AppleMusic` |
 | `awake.js` | The screen stays on while the words move, and the music can stop by itself in the evening | `Awake`, `Nap`, `fullScreen` |
 | `whole-text.js` | All the words of the song on one side: to read ahead, to go to a line, and to sing a part again and again | `WholeText` |
+| `words-file.js` | The words as a file: save them with the times that Auto sync has found, or use a file of your own for a song | `WordsFile` |
+| `read-out.js` | For people who listen to their screen: the show is a picture, so the line that is sung stands in a place where a screen reader finds it | `ReadOut` |
 | `line-card.js` | A picture of a line: the words that were just sung as a small poster, to keep or to send | `LineCard` |
 | `backup.js` | Everything in one file: settings, scores, timings, songs and mods. For another computer, or for a rainy day | `Backup` |
 | `find.js` | Find anything: Ctrl K (or Command K), or the button in the menu. Pages, settings, games, themes, songs from before, and things to do | `Finder` |
@@ -41,6 +43,7 @@ The list is taken from the source by `tools/names.py`.
 | `sync-bar.js` | The small bar for the timing of the words | `syncBar`, `syncOffset`, `syncOffsetText`, `syncAuto`, `syncBarSay`, `STRIP_SPAN`, `STRIP_NOW`, `stripRaf`, `syncStrip`, `stripDraw`, `stripGrab` |
 | `touch.js` | Phones and tablets: what fingers can do in the show, and a phone that you can feel | `Touch`, `touchStyle` |
 | `numbers.js` | Your music in numbers: how long, how many songs, which ones the most. It is counted here and stays here | `Numbers` |
+| `year.js` | A year of music: every day as a square, records, the time of the day, and badges. Made from what app/numbers.js has counted | `Year` |
 | `new-year.js` | The last minute of the year: a countdown over the show, and fireworks at midnight | `NewYear` |
 | `android.js` | What is different on Android: the button for back, the small window, what other apps share, and the access that shows what plays | `Droid` |
 | `end.js` | Wakes the controls when the mouse moves, and the opening title | `awakeTimer`, `wakeUp`, `barStyle`, `splash`, `seekStyle` |

@@ -138,6 +138,7 @@ var SettingsTabs = {
       PrefRow("text", "Legibility", "Readable adds a fine outline and a soft shade behind the words."),
       PrefRow("roman", "Korean as it sounds", "Songs in Korean show how each line is said, in our letters."),
       Menu.canTranslate && PrefRow("translate", "Translation"),
+      ReadOut.row(),
       H("h2", {}, "Style"),
       PrefRow("look", "Lettering"),
       PrefRow("enter", "Coming in"),
@@ -400,6 +401,10 @@ var LOGO = () =>
   `<svg viewBox="0 0 512 512"><rect width="512" height="512" rx="116" fill="#ff4f7d"/><path fill="#fff6ea" transform="translate(170 322)" d="${LineCard.MARK}"/><path fill="#1b1022" transform="translate(342 322)" d="${LineCard.MARK}"/></svg>`;
 var News = {
   list: [
+    ["Type along", "A new game: type every word before it is sung. With a finger or a controller you pick the letters.", "Games"],
+    ["A year of music", "Every day as a square, your records, the hour you listen most, and ten badges.", "Songs"],
+    ["The words as a file", "Save them as .lrc, .srt or text, or use a file of your own for a song.", "Now playing"],
+    ["For more people", "Lines for a screen reader, and a calm show when your system asks for less motion.", "Settings"],
     ["Lyrics for Android", "An app for phones and tablets. It follows every player, and the words can stay over other apps."],
     [
       "Made for fingers",

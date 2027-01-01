@@ -74,7 +74,7 @@ var GameShelf = {
             ),
             settingRow(
               "Colors",
-              "For all four games of this kind.",
+              "For all games of this kind.",
               GameShelf.pick("color", ["From the song", ...Fest.LOOKS.filter((q) => q[1]).map((q) => q[0])]),
             ),
             settingRow(
@@ -114,6 +114,7 @@ var GameShelf = {
       act("ride", 6),
       act("tower", 7),
       act("orbit", 8),
+      act("type", Arcade.IDS.indexOf("type")),
       {
         n: 3,
         name: "Fill the gaps",
@@ -143,7 +144,7 @@ var GameShelf = {
         best: best > 0 ? "Best: " + n1(best) : "",
       },
       ...Arcade.IDS.slice(9)
-        .map((id, i) => id && Arcade.list[id] && act(id, i + 9))
+        .map((id, i) => id && id !== "type" && Arcade.list[id] && act(id, i + 9))
         .filter(Boolean),
     ];
   },

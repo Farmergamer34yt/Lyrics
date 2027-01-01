@@ -175,7 +175,7 @@ The pages stand at the left, and on a phone at the bottom. The search above them
 |---|---|
 | Now playing | all the words, surprise me, play a game. Below: other lyrics, timing, mood, themes, kind of music |
 | Styles | everything the show can use, to look at and to pick: themes, pictures, letterings, rides, scenes, moves. What you do not like, you can leave out |
-| Games | [seven games](GAMES.md) made from the song that plays |
+| Games | [eight games](GAMES.md) made from the song that plays |
 | Songs | [your own songs and notes](SHARING.md), and files from friends |
 | Mods | [changes to the app](MODDING.md), made by others or by you |
 | Players | link Spotify, Apple Music and others, choose which ones count, and the last songs |
@@ -220,6 +220,35 @@ If it stutters, look at the *frame rate* and the *sharpness of the picture* firs
 ## Your music in numbers
 
 The page **Songs** shows how long you have listened, how many songs and artists it were, the last 14 days, and the songs you hear the most. **Make a picture** turns it into a poster to send. A song counts after half a minute. All of it is counted on your device and stays there; Settings, Data switches it off.
+
+**A year of music** below it has a square for every day of the last year. The brighter it is, the more you have heard. Next to it are your records, the hour at which you listen most, and ten badges.
+
+**Save as a table** writes the titles, the artists, how often and how long you heard them into a `.csv` file that Excel, Numbers and Google Sheets open.
+
+![A year of music](pictures/year.jpg)
+
+## The words as a file
+
+Under **Now playing**, **Words**:
+
+- **Save the words** writes them into a file, with the times that Auto sync has found.
+
+  | | |
+  |---|---|
+  | Lines with times (.lrc) | for players and other lyrics apps |
+  | Words with times (.lrc) | every word has its own time, for karaoke |
+  | Subtitles (.srt) | for a video |
+  | Only the text (.txt) | to read or to print |
+
+- **Words of your own** takes an `.lrc`, `.srt`, `.vtt` or `.txt` file for the song that plays. It is used from then on, before any library. Without times in it, Auto sync finds them. **Remove mine** goes back to the library.
+
+Words belong to whoever wrote them, so keep these files to yourself.
+
+## With a screen reader
+
+The show is a picture. **Settings**, **Words**, **Lines for a screen reader** puts each line where VoiceOver, NVDA, TalkBack and others find it, in the moment it is sung.
+
+When your system asks for less motion, the show leaves out flashes and shakes from the start. **Effects** on the page Games has the last word: *Everything* brings them back.
 
 ## At the end of the year
 
