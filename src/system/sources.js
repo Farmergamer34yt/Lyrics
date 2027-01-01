@@ -186,7 +186,9 @@ var tidyTitle = (t, a, u) => {
 var tidyVideo = (t, a) => {
   let marks = /[\[(][^\])]*\b(official|lyrics?|visuali[sz]er|audio|video|mv|m\/v)\b[^\])]*[\])]/i.test(t || ""),
     channel = /VEVO$|\s-\s*Topic$/.test(a || "");
-  return marks || channel ? tidyTitle(t, a, "https://www.youtube.com/watch") : [t, a];
+  let out = marks || channel ? tidyTitle(t, a, "https://www.youtube.com/watch") : [t, a];
+  NightSongs.hear(t, out);
+  return out;
 };
 var Webs = {
   state: null, // what the tab said last: { t, a, c, p, d, on, at, b, u }
@@ -226,7 +228,7 @@ var Webs = {
       } catch {}
       Webs.status[r.b] = "ok";
       if (!v || !v.t || v.p == null) return;
-      let [t, a] = tidyTitle(v.t, v.a, r.u),
+      let [t, a] = NightSongs.hear(v.t, tidyTitle(v.t, v.a, r.u)),
         key = a + " - " + t,
         // the tab says when it looked, by the same clock as this page
         then4 = v.n ? performance.now() - (Date.now() - v.n) : at,

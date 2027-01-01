@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE. A long press on the icon -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+  <shortcut android:shortcutId="words" android:enabled="true" android:icon="@mipmap/icon" android:shortcutShortLabel="@string/words">
+    <intent android:action="app.lyrics.PAGE" android:targetPackage="app.lyrics.show" android:targetClass="app.lyrics.MainActivity">
+      <extra android:name="page" android:value="Words" />
+    </intent>
+  </shortcut>
+  <shortcut android:shortcutId="games" android:enabled="true" android:icon="@mipmap/icon" android:shortcutShortLabel="@string/games">
+    <intent android:action="app.lyrics.PAGE" android:targetPackage="app.lyrics.show" android:targetClass="app.lyrics.MainActivity">
+      <extra android:name="page" android:value="Games" />
+    </intent>
+  </shortcut>
+  <shortcut android:shortcutId="styles" android:enabled="true" android:icon="@mipmap/icon" android:shortcutShortLabel="@string/styles">
+    <intent android:action="app.lyrics.PAGE" android:targetPackage="app.lyrics.show" android:targetClass="app.lyrics.MainActivity">
+      <extra android:name="page" android:value="Styles" />
+    </intent>
+  </shortcut>
+  <shortcut android:shortcutId="players" android:enabled="true" android:icon="@mipmap/icon" android:shortcutShortLabel="@string/players">
+    <intent android:action="app.lyrics.PAGE" android:targetPackage="app.lyrics.show" android:targetClass="app.lyrics.MainActivity">
+      <extra android:name="page" android:value="Players" />
+    </intent>
+  </shortcut>
+</shortcuts>

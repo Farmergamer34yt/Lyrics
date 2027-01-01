@@ -414,12 +414,17 @@ def show_plan(full, repo, d, public, packages):
         if d["over"]:
             say(f"      These were changed on GitHub after the last time and are replaced by the ones here: {few(d['over'])}")
     say(f"    - The website: {site_of(full)}" if public else "    - No website: for a private project GitHub wants a paid account")
+    if repo and not lacking(full):
+        say(f"    - Version {build.version()} is out already and stays as it is. Only the code and the website change.")
+        return
     say(f"    - The page Releases gets version {build.version()}:")
     for system, mark in SYSTEMS.items():
         files = few(n for n in packages if n.startswith(mark))
         if system == "macOS" and MAC:
             files = "Lyrics-macOS.dmg, built on this Mac in a few minutes"
         say(f"        {system:<9}{files or 'built by GitHub, in about half an hour'}")
+    if not android_there(full, repo):
+        say("    - The app for Android gets a signature: a key is made on this computer and kept as a secret of the project on GitHub")
     say("    - GitHub then tries the app, builds it once more for all systems, and puts these files into the release")
 
 
@@ -458,21 +463,110 @@ def website_on(full):
     return ok
 
 
+def wants_pull(full):
+    """The rule for main that says: only through a pull request. None when there is no such rule (or none that applies to everybody)."""
+    ok, rules = api(f"repos/{full}/rules/branches/main")
+    found = [x.get("parameters") or {} for x in rules if x.get("type") == "pull_request"] if ok and isinstance(rules, list) else []
+    return found or None
+
+
 def push(full):
+    """Brings the folder to main. Returns the commit that main is at afterwards."""
+    if commit_of("refs/remotes/origin/main") == commit_of("HEAD"):
+        return commit_of("HEAD")
+    if wants_pull(full):
+        return pull(full)
     for way in ((), ("-c", "http.version=HTTP/1.1")):
         ok, said = git(*way, "push", "-q", "-u", "origin", "main", fine=True)
         if ok:
-            return
+            return commit_of("HEAD")
         if not re.search(r"RPC failed|HTTP 4\d\d|HTTP 5\d\d|unexpected disconnect|timed out|hung up", said):
             break
         say("  The upload broke off. Once more, in another way.")
     if "workflow" in said and "scope" in said:
         raise Stop("GitHub wants one more permission. Type this, follow it, and start again:\n  gh auth refresh --hostname github.com --scopes repo,workflow")
+    if "through a pull request" in said:
+        return pull(full)
     if "GH013" in said or "push protection" in said.lower():
         raise Stop(f"GitHub has a rule against this upload. It says:\n{said[-1500:]}")
     if "protected branch" in said:
         raise Stop(f"The branch main is protected. Open {HUB}/{full}/settings/rules and {HUB}/{full}/settings/branches, take the rule away, and start again.")
     raise Stop(f"The upload did not work:\n{said[-1500:]}")
+
+
+def pull(full):
+    """The way around by the front door: a branch, a pull request, and that one is merged into main. For projects with a rule for main."""
+    v, owner = build.version(), full.split("/")[0]
+    branch, title = f"lyrics-{v}", f"Lyrics {v}"
+    say(f"  The branch main only takes pull requests, so this goes by way of the branch {branch}.")
+    for way in ((), ("-c", "http.version=HTTP/1.1")):
+        # (the branch belongs to this command. One that was left over from the last try is replaced)
+        ok, said = git(*way, "push", "-q", "--force", "origin", f"HEAD:refs/heads/{branch}", fine=True)
+        if ok:
+            break
+    if "workflow" in said and "scope" in said:
+        raise Stop("GitHub wants one more permission. Type this, follow it, and start again:\n  gh auth refresh --hostname github.com --scopes repo,workflow")
+    if not ok:
+        raise Stop(f"The branch {branch} could not be uploaded:\n{said[-1500:]}")
+    ok, there = api(f"repos/{full}/pulls?state=open&base=main&head={owner}:{branch}")
+    p = there[0] if ok and isinstance(there, list) and there else None
+    if not p:
+        ok, p = api(f"repos/{full}/pulls", "POST", title=title, head=branch, base="main", body=MARK)
+        if not ok:
+            raise Stop(f"The pull request could not be made: {why(p)}\nThe branch {branch} is online. Make it here: {HUB}/{full}/compare/main...{branch}")
+    page = p.get("html_url") or f"{HUB}/{full}/pull/{p['number']}"
+    say(f"  The pull request: {page}")
+    rules = wants_pull(full) or []
+    ok, said = api(f"repos/{full}/pulls/{p['number']}/reviews")
+    approved = ok and isinstance(said, list) and any(x.get("state") == "APPROVED" for x in said)
+    if not approved and max([x.get("required_approving_review_count") or 0 for x in rules] or [0]) > 0:
+        raise Stop(f"""The rule for main also wants somebody else to approve the pull request, and GitHub does not let you approve your own.
+Two ways to go on:
+  - Somebody else with access opens {page} and approves it. Then start this again.
+  - Or open {HUB}/{full}/settings/rules, click the rule, set "Required approvals" to 0, press Save changes, and start this again.""")
+    hows = [m for m in ("merge", "squash", "rebase") if all(m in (x.get("allowed_merge_methods") or [m]) for x in rules)] or ["merge"]
+    waited, end = False, time.time() + 60 * 60
+    while True:
+        for how in list(hows):
+            texts = {} if how == "rebase" else {"commit_title": title, "commit_message": MARK}
+            ok, m = api(f"repos/{full}/pulls/{p['number']}/merge", "PUT", merge_method=how, **texts)
+            if ok:
+                break
+            if re.search(r"(merge commits|squash merges|rebase merges|linear history).*(not allowed|required|must not)|must not contain merge", why(m), re.I) and len(hows) > 1:
+                hows.remove(how)  # (the project does not want this kind)
+                continue
+            break
+        if ok:
+            break
+        ok, now = api(f"repos/{full}/pulls/{p['number']}")
+        if ok and now.get("merged"):
+            break
+        state = now.get("mergeable_state") if ok else ""
+        ok, tests = api(f"repos/{full}/commits/{commit_of('HEAD')}/check-runs?per_page=100")
+        tests = (tests.get("check_runs") or []) if ok and isinstance(tests, dict) else []
+        failed = [t["name"] for t in tests if t.get("conclusion") in ("failure", "timed_out", "cancelled")]
+        # GitHub thinks for a moment about every new pull request. And a rule can ask for the tests first
+        early = time.time() < end - 59 * 60
+        if state == "dirty" or time.time() > end or not (early or re.search(r"status check|expected|in progress", why(m), re.I)) or (failed and not early):
+            raise Stop(f"GitHub does not merge the pull request yet: {why(m)}" + (f"\nThese tests did not go well: {few(failed)}" if failed else "") + f"\nOpen {page}, look at what it says at the bottom, and press Merge there. Then start this again.")
+        if not waited and not early:
+            say("  The rule wants the tests to go well first. That takes up to half an hour. Leave this window open.")
+            waited = True
+        time.sleep(min(WAIT * 2, 15))
+    # main has the same files now, in a commit of its own
+    git("fetch", "-q", "--prune", "origin")
+    new = commit_of("refs/remotes/origin/main")
+    if tree_of(new) != tree_of("HEAD"):
+        raise Stop(f"The pull request is merged, but main is not the same as this folder. Somebody changed it meanwhile. Start again: {CALL}")
+    git("update-ref", "refs/heads/main", new)
+    git("reset", "-q")
+    api(f"repos/{full}/git/refs/heads/{branch}", "DELETE")
+    say("  It is merged into main.")
+    return new
+
+
+def why(answer):
+    return str(answer.get("message") if isinstance(answer, dict) else answer)[:400]
 
 
 def assets(full):
@@ -529,7 +623,7 @@ def mac_version(full):
 
 
 def show_release(full):
-    """What is on the page Releases right now, system by system. True when all three are there."""
+    """What is on the page Releases right now, system by system. True when all are there."""
     have = assets(full) or set()
     say(f"\n  On the page Releases, version {build.version()}:")
     for system, mark in SYSTEMS.items():
@@ -542,8 +636,8 @@ def show_release(full):
     return all(any(n.startswith(m) for n in have) for m in SYSTEMS.values())
 
 
-SYSTEMS = {"macOS": "Lyrics-macOS", "Windows": "Lyrics-Windows", "Linux": "Lyrics-Linux"}
-FILES = {"macOS": "Lyrics-macOS.dmg", "Windows": "Lyrics-Windows-setup.exe", "Linux": "Lyrics-Linux-x86_64.tar.gz", "Checksums": "SHA256SUMS.txt"}
+SYSTEMS = {"macOS": "Lyrics-macOS", "Windows": "Lyrics-Windows", "Linux": "Lyrics-Linux", "Android": "Lyrics-Android"}
+FILES = {"macOS": "Lyrics-macOS.dmg", "Windows": "Lyrics-Windows-setup.exe", "Linux": "Lyrics-Linux-x86_64.tar.gz", "Android": "Lyrics-Android.apk", "Checksums": "SHA256SUMS.txt"}
 
 
 def lacking(full):
@@ -680,9 +774,46 @@ def finish(full, commit, public, old=(), want=("Release", "Website")):
         say(f"  Downloads     {HUB}/{full}/releases/latest")
     if not good:
         if not {k for k in lacking(full) if k in SYSTEMS}:
-            say("\nAll three versions can be downloaded all the same. Only what GitHub wanted to add is missing.")
+            say("\nAll versions can be downloaded all the same. Only what GitHub wanted to add is missing.")
         say(f"What works and what does not:  {CALL} --status\nThe reason is in the file {REPORT}, in the folder {tidy(ROOT)}. Send it along when you ask somebody for help.")
     return good
+
+
+# ----- the signature for Android
+def android_there(full, repo):
+    ok, said = run("gh", "secret", "list", "--repo", full) if repo else (True, "")
+    return ok and {"ANDROID_KEY", "ANDROID_CERT"} <= {l.split("\t")[0].split(" ")[0] for l in said.splitlines()}
+
+
+def android_key(full, repo):
+    """Android takes a new version only when it carries the same signature as the old one. So the key for it is made once, on this
+    computer. GitHub gets it as a secret, which nobody can read there anymore, and a copy stays here, outside of the project."""
+    if android_there(full, repo):
+        return True
+    import tempfile
+
+    sys.path.insert(0, os.path.join(ROOT, "ports", "android"))
+    from package import fresh_key
+
+    folder = os.path.join(os.path.expanduser("~"), ".config", "lyrics", "android-signing", full.replace("/", "-"))
+    key, cert = os.path.join(folder, "key.pk8"), os.path.join(folder, "cert.pem")
+    try:
+        if not (os.path.isfile(key) and os.path.isfile(cert)):
+            os.makedirs(folder, mode=0o700, exist_ok=True)
+            with tempfile.TemporaryDirectory(dir=folder) as t:
+                a, b = os.path.join(t, "key.pk8"), os.path.join(t, "cert.pem")
+                fresh_key(a, b)
+                os.replace(a, key)
+                os.replace(b, cert)
+        say("  The signature for Android:")
+        for name, path in (("ANDROID_KEY", key), ("ANDROID_CERT", cert)):
+            with open(path, "rb") as f:
+                keep(full, name, base64.b64encode(f.read()).decode())
+        say(f"    A copy is in {tidy(folder)}. Keep it, and never put it into the project: without it nobody can update the app.")
+        return True
+    except (OSError, subprocess.SubprocessError, Stop) as e:
+        say(f"  The signature for Android could not be made, so there is no app for Android this time. ({str(e)[:200]})")
+        return False
 
 
 # ----- downloads without a warning
@@ -830,7 +961,9 @@ def main():
         if not ok:
             raise Stop(f"GitHub did not make it public. Do it here, at the bottom of the page, and start again: {HUB}/{full}/settings")
     left = settings(full, repo, public)
-    push(full)
+    android_key(full, repo) or left.append(f"Give Android its signature. Start this again: {CALL}")
+    now = push(full)
+    d["base"], d["new"] = (now if d["new"] == d["base"] else d["base"]), now
     say(f"  {d['files']} files are online.")
     if repo and repo["default_branch"] != "main":
         api(f"repos/{full}", "PATCH", default_branch="main")
@@ -845,12 +978,17 @@ def main():
     release(full, {n: p for n, p in packages.items() if not n.startswith(SYSTEMS["macOS"])})
     for l in left:
         say(f"  One thing is left for you: {l}.")
-    if MAC:
+    if MAC and not lacking(full):
+        step(5, "The version for macOS")
+        say("  It is online already.")
+    elif MAC:
         step(5, "The version for macOS")
         mac_version(full)
         release(full, ready.packages())
     if show_release(full):
-        say("\n  All three versions are online. You can stop here and close this window.")
+        say("\n  All versions are online. You can stop here and close this window.")
+    elif not {k for k in lacking(full) if k in SYSTEMS} - {"Android"}:
+        say("\n  macOS, Windows and Linux are online. The one for Android comes from GitHub in about half an hour. You can close this window.")
 
     step(STEPS, "GitHub tries everything, and builds it once more")
     old, want = (), ("Release", "Website")

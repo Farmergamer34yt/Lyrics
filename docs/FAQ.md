@@ -18,7 +18,7 @@ With an account it does: Spotify, Last.fm or ListenBrainz. [Music on another dev
 Songs that you have played before keep their words. New ones need a connection for a moment. The demo, the lessons, mods and songs with their own sound work without it.
 
 **Does it work on a phone?**
-The version in the browser does, with files of your own or with what it hears in the room. There is no app in the stores of Apple and Google.
+On Android there is [an app](INSTALL.md#android). It follows Spotify, YouTube Music and every other player, and the words can stay in a small window over other apps. On an iPhone the version in the browser works, with files of your own or with what it hears in the room. There is no app in the stores of Apple and Google.
 
 **Is it safe?**
 The code is open, and GitHub builds the files from it. [What the app does and does not do](../SECURITY.md)

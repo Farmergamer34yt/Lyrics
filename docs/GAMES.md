@@ -83,6 +83,15 @@ To change them:
 
 There are ready-made keys (`D F J K L`, `A S D F G`, `1 2 3 4 5`) and three layouts for controllers: *Buttons*, *Shoulders* and *Guitar*, for a plastic guitar from another game. With **Guitar strum** you hold the lanes and strum to play them.
 
+### On a phone
+
+The road is as wide as the screen, upright or sideways.
+
+- **Tap the lanes** with your thumbs, or with all fingers. Anywhere near the row of pads counts.
+- **Hold** the long notes. Slide to the next lane, and it plays as well.
+- **Overdrive:** tap the big circle when it glows.
+- Three lanes are easier on a small screen: Settings of the game, **Lanes**.
+
 ### Levels and parts
 
 | Level | How it feels |
@@ -141,11 +150,11 @@ Open **Settings, skins and more**, **Skins**. The road next to it shows every ch
 
 | Part | What is in it |
 |---|---|
-| Skins | 48 finished ones. **Surprise me** picks one, **Mix everything** throws the dice for every part. *Every song* gives you a new skin with every song |
+| Skins | 49 finished ones. **Surprise me** picks one, **Mix everything** throws the dice for every part. *Every song* gives you a new skin with every song |
 | 3D | notes with a body, how they turn, where the road goes, where you look from, what stands beside the road, and 3D glasses |
 | Notes | 25 flat shapes, 6 kinds of tails for long notes, the size, and words on the notes |
 | Road | 22 roads, 6 kinds of pads, width, slope, height and darkness |
-| Colors | 31 sets, and your own |
+| Colors | 32 sets, and your own |
 | Hits | 16 kinds of hits, what a long streak does to the road, and a sound for every hit |
 | Screen | 17 letterings, and what else is on the screen |
 | Saved | eight looks of your own. **Copy this look** turns yours into a short text for a friend |

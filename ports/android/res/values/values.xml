@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lyrics, made by Joriel Fairbanks. MIT License, see LICENSE. -->
+<resources>
+  <color name="night">#0d0714</color>
+  <color name="pink">#ff4f7d</color>
+  <string name="games">Games</string>
+  <string name="words">All the words</string>
+  <string name="styles">Styles</string>
+  <string name="players">Players</string>
+  <style name="Lyrics" parent="@android:style/Theme.Material.NoActionBar">
+    <item name="android:windowBackground">@color/night</item>
+    <item name="android:statusBarColor">@color/night</item>
+    <item name="android:navigationBarColor">@color/night</item>
+    <item name="android:colorAccent">@color/pink</item>
+  </style>
+</resources>

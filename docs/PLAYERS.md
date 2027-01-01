@@ -25,6 +25,8 @@ You stay signed in where you already are. Lyrics never asks for the password of 
 
 **Windows and Linux** tell Lyrics about every player that runs. Nothing has to be allowed. A linked player comes first when several play at once, for example Spotify and a video.
 
+**Android** tells Lyrics about every music app, once you have switched that on: **Switch it on** on the home screen, [step by step](INSTALL.md#android). You can also share a song from Spotify to Lyrics, and it opens there.
+
 **In the browser** Lyrics hears the tab that you share with it. Press **Open and link**, start a song in the new tab, come back and press **Listen to it**. Choose the tab, and switch on its sound in the same window. Then say which song it is, or link an account, which does that by itself.
 
 ## Only some of your players

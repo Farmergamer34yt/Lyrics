@@ -22,7 +22,19 @@ var HelpTabs = (() => {
       p(
         "Play a song and its words appear by themselves. The app looks up the words, the genre and the mood, builds a show from them and listens along so that every line comes on time.",
       ),
-      h("Keys"),
+      Touch.is && [
+        h("With your fingers"),
+        keys([
+          ["Tap", "The controls come and go"],
+          ["Tap twice", "At the left or right: ten seconds back or on. In the middle: play or pause"],
+          ["Swipe \u2190 \u2192", "The next song, the song before"],
+          ["Swipe \u2191", "All the words"],
+          ["Swipe \u2193", "Another look"],
+          ["Two fingers", "Larger or smaller words"],
+          ["Hold", "A picture of the line that is sung"],
+        ]),
+      ],
+      h(Touch.is ? "With a keyboard" : "Keys"),
       keys([
         ["M", "Open this menu"],
         ["G", "Games"],
@@ -68,6 +80,8 @@ var HelpTabs = (() => {
     Games: () => [
       p("Every game is made from the song that plays. While you play, everything that shakes, flashes or gets in the way is left out."),
       h("Hit the beat"),
+      Touch.is &&
+        p("Tap the lanes with your thumbs or with all fingers, and hold the long notes. Tap the big circle for overdrive when it glows."),
       keys([
         ["D F J K L", "The five lanes"],
         ["Space", "Overdrive, when the bar is full"],
@@ -158,10 +172,31 @@ var HelpTabs = (() => {
           ? "Share the tab again and switch on its sound in the same window. Chrome and Edge on a computer can do that. Then tell the app which song it is and start it from the beginning."
           : "Open Players and link the app or the browser you use. The system asks once whether Lyrics may read it.",
       ),
+      Droid.is && [
+        h("Android says the setting is restricted"),
+        p("That happens with apps that did not come out of a store. Nothing is wrong with the file. Do this once:"),
+        H(
+          "ol.steps82",
+          {},
+          H("li", {}, "Press Switch it on, and tap the switch that is greyed out. Close the message."),
+          H("li", {}, "Open the page of this app in the settings of the phone, with the button below."),
+          H("li", {}, "Tap the three dots at the top right, then Allow restricted settings."),
+          H("li", {}, "Come back and press Switch it on again."),
+        ),
+        H(
+          "div.row4.go9",
+          {},
+          button("Page of this app", () => Sys.window("app")),
+          button("Switch it on", () => Sys.allow()),
+        ),
+      ],
       h("Late or early words"),
       p("Open Now playing and drag the timing, or let Auto sync listen."),
       h("No beat and no band"),
-      p("Open Settings, Sound and switch on Listen to the music."),
+      p(
+        "Open Settings, Sound and switch on Listen to the music." +
+          (Droid.is ? " The phone listens through its microphone, so it hears nothing from headphones." : ""),
+      ),
       h("The picture stutters"),
       p(
         "Open Settings, Graphics. Auto tests this computer and picks one of six levels from Potato to Extreme, and it steps down by itself when a song is too much. Potato needs no graphics chip at all.",

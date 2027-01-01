@@ -142,7 +142,11 @@ var Home = {
         Updates.found && [`Lyrics ${Updates.found.v} is ready`, "Update", Updates.show],
         Updates.fresh && ["A newer version is here", "Open it", () => location.reload()],
         off && ["Listening is off, so nothing moves to the beat", "Switch it on", () => ((Menu.tab5 = "Sound"), Menu.open("Settings"))],
-        News.fresh() && [`New in version ${VERSION}: Hit the beat in 3D, 32 more skins, pictures of a line`, "See it all", News.open],
+        News.fresh() && [
+          `New in version ${VERSION}: an app for Android, fingers in every game, your music in numbers`,
+          "See it all",
+          News.open,
+        ],
       ].filter(Boolean);
     Home.lists.replaceChildren(
       H(

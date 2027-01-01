@@ -361,7 +361,11 @@ Arcade.put("ride", {
           ? "Up: hop over it"
           : "Down: duck under it"
         : G.seen < 2 && now - G.first < 8000
-          ? "Left and right: change lanes"
+          ? G.dev === "touch"
+            ? Touch.tilt.on()
+              ? "Lean the phone: change lanes"
+              : "Swipe left and right: change lanes"
+            : "Left and right: change lanes"
           : "";
   },
   dust(G, n) {

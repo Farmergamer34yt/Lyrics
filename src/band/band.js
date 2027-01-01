@@ -98,6 +98,7 @@ var Band = (() => {
       lofi: ["keys", "bass", "drums"],
       gospel: ["choir", "organ", "drums"],
       holiday: ["choir", "mallets", "violin"],
+      haunt: ["organ", "electric", "drums", "bass"],
       kids: ["mallets", "winds", "acoustic"],
     },
     HAIRS = ["short", "bob", "messy", "tail", "bun", "long", "cap", "short", "hat"],

@@ -149,7 +149,13 @@ var Gaps = {
     q.tip = H(
       "button.tip",
       { type: "button", onClick: (e) => (e.currentTarget.blur(), Gaps.help()) },
-      q.list ? "Take two away (H), half the points" : "Show the first letter (Tab), half the points",
+      Touch.is
+        ? q.list
+          ? "Take two away, half the points"
+          : "Show the first letter, half the points"
+        : q.list
+          ? "Take two away (H), half the points"
+          : "Show the first letter (Tab), half the points",
     );
     Gaps.box.replaceChildren(
       H("p.line", {}, a > 0 && "\u2026 ", before + " ", q.blank, " " + after4),

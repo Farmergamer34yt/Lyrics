@@ -381,6 +381,7 @@ Menu.pages.Songs = () => {
       .slice()
       .sort((a, b) => b.at - a.at)
       .map(row),
+    Numbers.section(),
     H("h2", {}, "In the game"),
     settingRow(
       "Notes made by people",
@@ -430,5 +431,14 @@ window.__LYRICS_TEST &&
     },
     get Nap() {
       return Nap;
+    },
+    get Touch() {
+      return Touch;
+    },
+    get Numbers() {
+      return Numbers;
+    },
+    get NewYear() {
+      return NewYear;
     },
   });

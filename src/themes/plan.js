@@ -216,6 +216,8 @@ Ways.plan = (T, he, x) => {
   if (!T.length || !S.length || (x.how === 4 && !x.fix)) return C;
   let ids = Object.keys(WayTag).filter((k) => Ways.list[k] && (x.wide || Ways.list[k].tall)),
     fix = x.fix ? Ways.ids[x.fix - 1] : "",
+    // a song about those nights begins in the pizza parlor, and stays among what suits it
+    nights = x.g === "haunt" && !fix && !x.how && !x.chaos,
     first = (q, a) => T[q].words.length > 0 && (q === a || !T[q - 1].words.length || T[q].ln !== T[q - 1].ln),
     // stretches of four to ten whole lines: a verse, a chorus, half of a long rap
     R = [];
@@ -249,6 +251,7 @@ Ways.plan = (T, he, x) => {
       }
     R.push({ from: f, to: b, n: c, i, s, chorus: !!s.chorus });
   });
+  nights && (ids = ids.filter((k) => hasKey(WayTag[k].g || "", "haunt")));
   let used = [],
     since = 9,
     put = (r, k) => {
@@ -264,6 +267,7 @@ Ways.plan = (T, he, x) => {
     at = (r) => ({ key: x.key, g: x.g, m: r.s.mood, b: moodFamily(r.s.mood), e: castE(he, r.s) }),
     // the better a theme fits, the more often it comes, but it is not always the same one
     pick = (r, c, salt) => {
+      if (nights && !WayTag.parlor.off && !used.slice(-2).includes("parlor") && !(x.not || []).includes("parlor")) return "parlor";
       let skip = used.slice(-Math.min(12, ids.length - 3)),
         all = ids
           .filter((k) => !WayTag[k].off && !skip.includes(k))
@@ -292,8 +296,9 @@ Ways.plan = (T, he, x) => {
       asks = [];
     since++;
     if (r.n < 2 && !fix && x.how !== 2) return;
+    let opens = nights && !used.length && !WayTag.parlor.off && !(x.not || []).includes("parlor");
     // the words in it may ask for one
-    if (x.how !== 2)
+    if (x.how !== 2 && !opens)
       for (let l = r.from; l <= r.to; l++)
         for (let w of T[l].words)
           for (let k of (WaySay[bareWord(w.s)] || "").split(" "))
@@ -320,7 +325,9 @@ Ways.plan = (T, he, x) => {
     // after a theme the show goes on without one for a while
     if (since < 2 && !fix && x.how !== 2 && !x.chaos) want = ask && x.how !== 1 ? 0.3 : 0;
     else if (ask) want = Math.max(want, x.how === 1 ? 0.5 : 0.85);
-    if (dice >= want) return;
+    // (those five are why somebody plays such a song, so they come more often)
+    nights && since > 1 && (want = Math.max(want, 0.9));
+    if (dice >= want && !opens) return;
     // the second verse may go on in the theme of the first one
     let again = !x.chaos && !r.chorus && used.length === 1 && since > 1 && castHash(x.key + "|again") < 0.22 ? used[0] : "",
       k = fix || ask || again || pick(r, c, j);

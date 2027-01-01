@@ -31,6 +31,7 @@ FILES = {
     "tar": "Lyrics-Linux-x86_64.tar.gz",
     "deb-arm": "Lyrics-Linux-arm64.deb",
     "rpm-arm": "Lyrics-Linux-arm64.rpm",
+    "android": "Lyrics-Android.apk",
     "tar-arm": "Lyrics-Linux-arm64.tar.gz",
 }
 
@@ -314,7 +315,7 @@ def make():
         f'<div><h3>{g}</h3><ul>' + "".join(f'<li><a href="{a}/">{html.escape(n)}</a><p>{html.escape(t)}</p></li>' for _, a, n, t in l) + "</ul></div>" for g, l in GUIDES
     )
     home = fill("home.html", guides=lists, version=build.version(), here=address() or "https://YOUR-NAME.github.io/Lyrics/", releases=f"{GITHUB}/releases" if GITHUB else "install/", **{k.replace("-", "_"): download(k) for k in FILES})
-    write(os.path.join(OUT, "index.html"), frame("", "Lyrics: play a song, and watch the words", "Turns the music you play into a show of words, and into games. Free, for macOS, Windows, Linux and the browser.", body=home, kind="home"))
+    write(os.path.join(OUT, "index.html"), frame("", "Lyrics: play a song, and watch the words", "Turns the music you play into a show of words, and into games. Free, for macOS, Windows, Linux, Android and the browser.", body=home, kind="home"))
     lost = '<main class="lost" id="text"><h1 class="sung"><span>La la la</span></h1><p>Even singers forget a line. This page is not there.</p><p><a class="go" href="./">To the start</a></p></main>'
     write(os.path.join(OUT, "404.html"), frame(base(), "Not found | Lyrics", "This page is not there.", body=lost, kind="lost").replace('href="./"', f'href="{base()}"'))
     # the lines for the terminal: they need to know which project they belong to

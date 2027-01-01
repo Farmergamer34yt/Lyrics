@@ -41,7 +41,24 @@ Play a song in any player. Lyrics finds out what is on, looks up the words, list
 
 You can also drag a word through the picture, or hold the mouse and let go. Mods can add keys of their own. They are listed under Help.
 
-**With a controller**
+## With your fingers
+
+On a phone, a tablet or a computer with a touch screen:
+
+| | |
+|---|---|
+| Tap | the controls come, or go |
+| Tap twice at the left or right | ten seconds back or on |
+| Tap twice in the middle | play or pause |
+| Swipe left or right | the next song, or the one before |
+| Swipe up | all the words, over the whole screen |
+| Swipe down | another look |
+| Two fingers | larger or smaller words |
+| Hold | a picture of the line that is sung |
+
+In the games: [Hit the beat](GAMES.md#on-a-phone) takes as many fingers as it has lanes, and the others take taps and swipes.
+
+## With a controller
 
 | Button | What it does |
 |---|---|
@@ -112,14 +129,41 @@ On Windows the program is `Lyrics.exe` in `%LOCALAPPDATA%\Programs\Lyrics`.
 ## How the show is made
 
 - **Mood.** Lyrics reads the words and listens to the sound. A song can start wild and turn dark: then the look turns with it. *Now playing* shows the moods of the song as a line, and lets you pick another one.
-- **Kind of music.** The music store says what kind of music it is. Each of the 22 kinds has pictures, letterings, rides and moves of its own. A fast rap gets fast cars, a folk song a campfire.
+- **Kind of music.** The music store says what kind of music it is. Each of the 23 kinds has pictures, letterings, rides and moves of its own. A fast rap gets fast cars, a folk song a campfire.
 - **Words that set something off.** About 1,900 words have a scene, and more make a single word move. Sing about rain and it rains. English works best, and there are many words in Korean and Spanish. [All of them](names.md) are in a list.
-- **Themes.** For one part of a song the words show up inside a little world: a chat, a newspaper, a jukebox, a treasure map, a crossword. There are 48.
+- **Themes.** For one part of a song the words show up inside a little world: a chat, a newspaper, a jukebox, a treasure map, a crossword. There are 53.
 - **Rides.** A car, a train, a dragon or a lift carries the lines past.
 - **The band.** Lyrics hears which instruments play and puts them on a stage behind the words: a pianist, strings, a big band. K-pop songs get a dance group instead.
+- **After closing.** Fan songs about *Five Nights at Freddy's* play in a pizza parlor that closed long ago. [More about it](#after-closing)
 - **Some songs have a show of their own**, drawn for just that song.
 
 The same song always gets the same show. **Surprise me** makes another one.
+
+### After closing
+
+![A dark pizza parlor with a checkered floor, the words on the menu board](pictures/parlor.jpg)
+
+Songs about the *Five Nights at Freddy's* games are recognized, and get a show that suits them:
+
+- **Pizza parlor.** The words stand on the menu board above a checkered floor. The lamp stutters, on some lines the power goes out, and now and then a steel claw takes a slice of the pizza.
+- **Kitchen shutter.** A steel shutter comes down with every line. On some of them the claw holds it open, and slowly loses.
+- **Missing posters.** Every line is on a new notice, in the beam of a flashlight. The old ones come loose.
+- **Talking board** and **Dead channel**, an old TV between two stations.
+- **Doors** slam shut before most of these, and two claws pull them open again.
+- **The checkered parlor** is also a background, with lamps that flicker over an empty floor.
+- **In Hit the beat** there is the skin *After closing*. With *Every song* switched on, these songs bring it along.
+
+While a game is played, or with *Always calm*, the doors, shakes and flickers stay away.
+
+How a song is recognized:
+
+1. Lyrics knows more than 180 of these songs by their title and singer. Another song that only has the same title stays as it is.
+2. Every title that says FNAF, Five Nights at Freddy's or Sister Location counts, too. So do videos in the browser.
+3. One is missing? Open the menu, **Now playing**, and choose **After closing** as the kind of music. It works with any song, and Lyrics remembers it.
+
+To leave it out for a song, choose another kind of music there.
+
+The parlor, the claw and everything else in it were drawn for Lyrics. The posters show nobody: they are shapes without a face. The characters, logos and sounds of the games are not in the app. Lyrics is not made by, or connected to, the makers of Five Nights at Freddy's.
 
 ## The menu
 
@@ -172,6 +216,14 @@ If it stutters, look at the *frame rate* and the *sharpness of the picture* firs
 ![A line of a song as a small poster](pictures/line.jpg)
 
 **Save what you see** under Settings, Window takes a picture. On a Mac it also records clips with sound. They land in *Movies, Lyrics Clips* on a Mac and in *Pictures, Lyrics* on other systems.
+
+## Your music in numbers
+
+The page **Songs** shows how long you have listened, how many songs and artists it were, the last 14 days, and the songs you hear the most. **Make a picture** turns it into a poster to send. A song counts after half a minute. All of it is counted on your device and stays there; Settings, Data switches it off.
+
+## At the end of the year
+
+When the show is open on December 31, the last minute counts down on top of it, and at midnight there are fireworks. It waits while you play a game.
 
 ## Another language
 

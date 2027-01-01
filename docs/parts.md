@@ -39,6 +39,10 @@ The list is taken from the source by `tools/names.py`.
 | `gate.js` | Opens and closes the show | `landCache`, `landCopies`, `Landscape`, `ShowGate`, `Root` |
 | `styles.js` | Puts the styles on the page | `baseRules`, `baseFrames`, `baseStyle`, `polishCss`, `screenCss`, `extraFonts` |
 | `sync-bar.js` | The small bar for the timing of the words | `syncBar`, `syncOffset`, `syncOffsetText`, `syncAuto`, `syncBarSay`, `STRIP_SPAN`, `STRIP_NOW`, `stripRaf`, `syncStrip`, `stripDraw`, `stripGrab` |
+| `touch.js` | Phones and tablets: what fingers can do in the show, and a phone that you can feel | `Touch`, `touchStyle` |
+| `numbers.js` | Your music in numbers: how long, how many songs, which ones the most. It is counted here and stays here | `Numbers` |
+| `new-year.js` | The last minute of the year: a countdown over the show, and fireworks at midnight | `NewYear` |
+| `android.js` | What is different on Android: the button for back, the small window, what other apps share, and the access that shows what plays | `Droid` |
 | `end.js` | Wakes the controls when the mouse moves, and the opening title | `awakeTimer`, `wakeUp`, `barStyle`, `splash`, `seekStyle` |
 
 ## src/band
@@ -164,6 +168,7 @@ The list is taken from the source by `tools/names.py`.
 |---|---|---|
 | `grunk.js` | The show for GRUNK | `isGrunk`, `stayOn`, `GFONT`, `JFONT`, `GP`, `GSEC`, `GHITS`, `GWORD`, `GSFX`, `eIO`, `makeGrunk` |
 | `videos.js` | Songs with a music video of their own, and the engine that plays them | `D2`, `D2WHO`, `showOf`, `makeShows` |
+| `night-songs.js` | Songs that fans have written about the games of Five Nights at Freddy's: how the app knows them, and the haunted look they get | `NightSongs` |
 
 ## src/sync
 
@@ -183,5 +188,6 @@ The list is taken from the source by `tools/names.py`.
 | `letters.js` | Small pictures the themes share | `personSvg`, `svgBox`, `clockText`, `HEART_SVG` |
 | `pixels.js` | Pixel figures for the two old video games | `Pixels` |
 | `more-objects.js` | Themes: Television, Mixtape, Museum, Theater, Bus sign | `WayLine`, `WayDots` |
+| `haunted.js` | Themes: Pizza parlor, Talking board, Dead channel, Missing posters, Kitchen shutter | `CLAW`, `NobodyShapes` |
 | `plan.js` | Which theme fits which song and which line | `WayTag`, `WaySay` |
 | `gallery.js` | The themes in the settings and in the styles page | `rollUp`, `Hint`, `themeDemo`, `themeSheet`, `themePicture`, `themesTab` |

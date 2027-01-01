@@ -2,7 +2,7 @@
 
 Play a song and its words become a show. Lyrics finds the words, listens to the music, works out the mood, and builds pictures, letters, scenes and a band on stage around every line. Then it turns the same song into games.
 
-**[Download for macOS, Windows and Linux](../../releases/latest)**, or **[watch it first, with sound](https://farmergamer34yt.github.io/Lyrics/)**
+**[Download for macOS, Windows, Linux and Android](../../releases/latest)**, or **[watch it first, with sound](https://YOUR-NAME.github.io/Lyrics/)**
 
 [![Release](../../actions/workflows/release.yml/badge.svg)](../../actions/workflows/release.yml)
 
@@ -47,6 +47,7 @@ Open **[Releases](../../releases/latest)** and take the file for your computer.
 | Ubuntu, Debian, Mint, Pop!_OS | `Lyrics-Linux-x86_64.deb` |
 | Fedora, openSUSE | `Lyrics-Linux-x86_64.rpm` |
 | Any other Linux | `Lyrics-Linux-x86_64.tar.gz` |
+| Phone or tablet with Android 10 or newer | `Lyrics-Android.apk`, [step by step](docs/INSTALL.md#android) |
 
 ### 2. Install it
 
@@ -99,10 +100,10 @@ On Linux the show runs two to four times as fast when Chromium, Chrome, Brave, E
 
 ## What it can do
 
-- **The show.** More than 100 moving pictures, 48 themes in which the words turn into a chat, a jukebox or a treasure map, scenes for about 1,900 words, landscapes, rides, and a band that plays the instruments that are heard. It follows the mood when a song changes.
+- **The show.** More than 100 moving pictures, 53 themes in which the words turn into a chat, a jukebox or a treasure map, scenes for about 1,900 words, landscapes, rides, and a band that plays the instruments that are heard. It follows the mood when a song changes.
 - **Your players.** Link Spotify, Apple Music, YouTube Music and eight more services, in every version. With an account it also follows your phone, your TV or a speaker.
 - **Auto sync.** Listens to the singing and puts every word at the right moment. Everything happens on the computer itself.
-- **Seven games.** Hit the beat with five lanes for one to four players, 48 skins and roads in 3D, Cut the words, Night ride, Word tower, Orbit, Fill the gaps and Name that song. With goals for every song and a challenge every day. Any controller works.
+- **Seven games.** Hit the beat with five lanes for one to four players, 49 skins and roads in 3D, Cut the words, Night ride, Word tower, Orbit, Fill the gaps and Name that song. With goals for every song and a challenge every day. Any controller works.
 - **Mods for everything.** Pictures, letters, effects, rides, musicians, kinds of music, songs, games, whole languages. There is a template for each of them and an editor in the app.
 - **Songs to share.** Make your own notes for a song and send them as one file. Whoever opens it plays exactly the same song.
 - **Keeps itself up to date.** One button in the settings gets a new version, checks it and installs it. And one file takes your settings, scores, songs and mods to another computer.
@@ -158,4 +159,4 @@ The app asks [LRCLIB](https://lrclib.net), an open library, for the words of the
 
 Lyrics is made by **Joriel Fairbanks**. Copyright (c) 2026 Joriel Fairbanks, under the [MIT license](LICENSE): use it, change it and pass it on, and keep that line. The parts that were made by others keep their own licenses. They are listed in [NOTICES.txt](NOTICES.txt) and, for the windows of Windows and Linux, in [ports/NOTICES.txt](ports/NOTICES.txt). These files have to go wherever the app goes.
 
-Lyrics is not made by, or connected to, any of the players, stores and artists that it mentions.
+Lyrics is not made by, or connected to, any of the players, stores, artists and games that it mentions.

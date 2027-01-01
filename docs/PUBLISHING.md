@@ -1,6 +1,6 @@
 # Put this project on GitHub
 
-Afterwards the page **Releases** has the app for macOS, Windows and Linux, and there is a website with all guides. From then on GitHub does it by itself: with every new version it tries the app, builds it for all systems, and puts the files online. All of it is free for a public project.
+Afterwards the page **Releases** has the app for macOS, Windows, Linux and Android, and there is a website with all guides. From then on GitHub does it by itself: with every new version it tries the app, builds it for all systems, and puts the files online. All of it is free for a public project.
 
 There are two ways. Both end in the same place.
 
@@ -152,7 +152,7 @@ When something was changed on the website of GitHub in the meantime, `publish.py
 1. **A line about it**: the gear next to *About* on the front page. Tick **Use your GitHub Pages website**. `publish.py` has filled in both.
 2. **A picture for links**: Settings, General, **Social preview**. `docs/pictures/show.jpg` fits.
 3. **Discussions**: Settings, General, Features. A good place for mods that people have made.
-4. **Protect the main branch**: Settings, Rules, when more people work on it.
+4. **Protect the main branch**: Settings, Rules, when more people work on it. When a rule there asks for a pull request, `publish.py` makes one by itself: it uploads a branch, opens the pull request and merges it. Leave *Required approvals* at 0 when you work alone, because GitHub does not let you approve your own.
 
 ## Downloads without a warning
 
@@ -168,6 +168,20 @@ macOS and Windows warn about a file from a browser when its maker is new to them
 Linux does not warn.
 
 `python3 publish.py --sign` shows what is filled in already, asks for the values below, and hands them to GitHub. Secret ones go straight from you to the tool of GitHub. After that every release is signed by itself, and nothing else has to be changed. Never put any of these values into a file of the project.
+
+### Android: the signature
+
+Android puts a new version in the place of an old one only when both carry the same signature. So this project needs a key of its own, and it has to stay the same forever.
+
+`python3 publish.py` takes care of it the first time:
+
+1. It makes the key on your computer.
+2. It gives it to your project on GitHub as the two secrets `ANDROID_KEY` and `ANDROID_CERT`. Nobody can read them there anymore, but GitHub can sign with them.
+3. It keeps a copy in `~/.config/lyrics/android-signing`. Save that folder somewhere safe, for example on a USB stick. Never put it into the project.
+
+Without the two secrets GitHub still builds the app, but leaves it out of the release. When the key is lost, a new one works as well, but everybody then has to uninstall the app once.
+
+**Google wants to know who makes an app.** Google is bringing in a rule for phones that come with its services: apps should be registered by their maker, also when they do not come from the Play Store. It began in a few countries in September 2026, and more follow in 2027. An app that is not registered can still be installed, but the phone asks for a one-time setup and one day of patience. To spare people that, sign up in the [Android Developer Console](https://developer.android.com/developer-verification) and register the name `app.lyrics.show` together with your key.
 
 ### macOS: a certificate from Apple
 

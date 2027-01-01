@@ -577,6 +577,13 @@ var Ways = (() => {
             let box = H("div", { className: "w6 w6-" + w.k + (L[w.k].full ? " full" : "") + " in-" + (L[w.k].come || "zoom") });
             warm(w.k);
             host.append(box);
+            if (L[w.k].come === "doors") {
+              // two steel doors slam in front of the old picture and open onto the new one, pulled by a claw
+              let side = (c) => H("i." + c, {}, H("i.cw6", { html: svgBox(64, 100, CLAW) })),
+                doors = H("div.doors6", {}, side("dl6"), side("dr6"));
+              host.append(doors);
+              setTimeout(() => doors.remove(), 1100);
+            }
             now = start(w.k, box, E, w);
             since = x.now;
           }

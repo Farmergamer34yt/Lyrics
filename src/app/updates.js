@@ -98,6 +98,7 @@ var Updates = (() => {
         return me.found;
       },
       // what installs the newest version in a terminal, see site/install.sh and install.ps1
+      // (there is no terminal on a phone)
       line: () => (Sys.name === "windows" ? `irm ${me.site}install.ps1 | iex` : `curl -fsSL ${me.site}install.sh | bash`),
       open: () => Sys.open(me.found ? me.found.url : me.at + "/releases"),
       // to the place in the menu where it can be watched
@@ -107,7 +108,7 @@ var Updates = (() => {
           `${me.at}/issues/new?${new URLSearchParams({
             template: "problem.yml",
             version: VERSION,
-            system: { mac: "macOS", windows: "Windows", linux: "Linux", web: "Browser" }[Sys.name] || "Something else",
+            system: { android: "Android", mac: "macOS", windows: "Windows", linux: "Linux", web: "Browser" }[Sys.name] || "Something else",
           })}`,
         ),
 
@@ -122,7 +123,7 @@ var Updates = (() => {
         try {
           await Sys.update.get(me.found.v);
         } catch (e) {
-          now = { step: "failed", v: me.found.v, why: e.message, line: !0 };
+          now = { step: "failed", v: me.found.v, why: e.message, line: !Droid.is };
           return me.draw();
         }
         me.watch();
@@ -157,7 +158,8 @@ var Updates = (() => {
           Store("lyr_up", null);
           let s = await Sys.update.state().catch(() => ({}));
           // (somebody has closed the question for the password: the file is still here)
-          now = s.step === "ready" ? { step: "ready", v } : { step: "failed", v, why: s.why || e.message, line: s.line !== !1 };
+          now =
+            s.step === "ready" ? { step: "ready", v } : { step: "failed", v, why: s.why || e.message, line: !Droid.is && s.line !== !1 };
           me.draw();
         }
       },
@@ -206,7 +208,9 @@ var Updates = (() => {
           kids = say(
             `Installing Lyrics ${now.v}`,
             how.asks
-              ? "Your system asks for your password in a window of its own. After that, Lyrics opens again by itself."
+              ? Droid.is
+                ? "Android asks whether it may. After that, open Lyrics again."
+                : "Your system asks for your password in a window of its own. After that, Lyrics opens again by itself."
               : "Lyrics closes and opens again by itself.",
           );
         else if (s === "failed")
@@ -230,7 +234,11 @@ var Updates = (() => {
         else if (s === "ready")
           kids = say(
             `Lyrics ${now.v} is ready`,
-            how.asks ? "Your system will ask for your password." : "It takes a few seconds, and Lyrics opens again by itself.",
+            Droid.is
+              ? "Android will ask whether it may."
+              : how.asks
+                ? "Your system will ask for your password."
+                : "It takes a few seconds, and Lyrics opens again by itself.",
             H("div.row4", {}, button("Install it", me.install, !0)),
             news,
           );
@@ -241,7 +249,7 @@ var Updates = (() => {
               ? "GitHub is still putting it together. It is ready in about half an hour."
               : [
                   "Your settings, mods and scores stay.",
-                  how.asks && "Your system will ask for your password.",
+                  how.asks && (Droid.is ? "Android will ask whether it may." : "Your system will ask for your password."),
                   how.kind === "mac" && "macOS may ask once more whether Lyrics may hear the sound and control your players.",
                 ]
                   .filter(Boolean)

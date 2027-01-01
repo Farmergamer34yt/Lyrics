@@ -40,6 +40,8 @@ var GenreFind = {
     let id = songId(artist, track),
       mine = (Store("lyr_genre_mine") || {})[id] || (Store("lyr_genre_mine") || {})["*" + plainName(artist)];
     if (mine) return { g: mine, by: "you" };
+    let night = NightSongs.find(artist, track);
+    if (night) return { g: "haunt", by: "list", name: Genres.haunt.n };
     let c = Store("lyr_gen:" + id);
     return c ? { g: genreOf(c.n) || c.g, by: "store", name: c.n } : null;
   },
