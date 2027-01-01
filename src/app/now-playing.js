@@ -72,7 +72,7 @@ Menu.pages["Now playing"] = () => {
         all: "set for all songs",
         off: "switched off",
       }[g.by] || "",
-    src = { script: "your own lyrics script", lrclib: "LRCLIB, an open library", demo: "written for the demo", mod: "a mod" }[
+    src = { own: "your own file", script: "your own lyrics script", lrclib: "LRCLIB, an open library", demo: "written for the demo", mod: "a mod" }[
       LyricFinder.from
     ],
     pick = H(
@@ -125,6 +125,7 @@ Menu.pages["Now playing"] = () => {
         button("Look for other lyrics", () => (SYNC.find(), toast("Looking for other lyrics"))),
       ),
     ),
+    WordsFile.row(),
     T.length > 0 && [H("h2", {}, "Timing"), H("div.hold4")],
     S.length > 0 && [
       H("h2", {}, "The mood through the song"),

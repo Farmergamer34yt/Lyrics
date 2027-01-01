@@ -329,6 +329,7 @@ Games.
 | `cut-the-words.js` | Game: Cut the words. They fly up, hang in the air at the moment they are sung, and want to be cut in two |
 | `word-tower.js` | Game: Word tower. Every word swings in on a crane and is dropped when it is sung |
 | `orbit.js` | Game: Orbit. A shield turns around a record and catches the words |
+| `type-along.js` | Game: Type along. The words fall and are typed, or their letters are picked with a finger or a controller |
 | `night-ride.js` | Game: Night ride. A road at night, three lanes, and the words of the song stand on it exactly where they are sung |
 
 ### `src/mods/`
@@ -373,10 +374,13 @@ Menu, pages, home screen and start.
 | `updates.js` | Newer versions: is there one, getting it from inside of the app, and the way to the project. The work itself is done by the window (`ports/shared/src/update.rs`), or on a Mac by the commands in `system/system.js`. |
 | `touch.js` | What fingers can do in the show, vibration, and leaning to steer |
 | `numbers.js` | Your music in numbers: counts what is heard, on this device only |
+| `year.js` | A year of music: the days as squares, records, badges, and the table of all songs |
 | `new-year.js` | The last minute of the year: a countdown and fireworks |
 | `android.js` | What is different on Android: the button for back, the small window, the one switch |
 | `awake.js` | The screen stays on, the music stops in the evening, and the keys for the full screen. |
 | `whole-text.js` | All the words of the song on one side, and a part of it again and again. |
+| `words-file.js` | The words as a file: saves them as .lrc, .srt or text, and reads a file of your own |
+| `read-out.js` | The line that is sung, for screen readers |
 | `line-card.js` | A picture of a line: the words that were just sung as a small poster, to keep or to send |
 | `backup.js` | Everything in one file, for another computer. |
 | `find.js` | Find anything: the list of everything there is, and the box for it. |

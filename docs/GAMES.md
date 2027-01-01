@@ -21,6 +21,7 @@ Two things have to be on for the notes to fit: **Listen to the music** and **Aut
 | [Night ride](#night-ride) | ride a motorbike through the words | yes |
 | [Word tower](#word-tower) | let go of every word in time, and build | yes |
 | [Orbit](#orbit) | catch the words around a record | yes |
+| [Type along](#type-along) | type the words before they are sung | yes |
 | [Fill the gaps](#fill-the-gaps) | put missing words back | yes |
 | [Name that song](#name-that-song) | say which song it is | no |
 | [Finish the lyric](#finish-the-lyric) | shout the missing word, at a party | yes |
@@ -36,7 +37,7 @@ Everything you play adds to one **level**, from *Listener* to *Legend*. It is at
 - **Three goals** for every song in every action game, for example *A combo of 50* or *Never hit anything*. The same song always has the same goals. They are on the card of the game, and each one is worth points for your level.
 - **The challenge of the day** is one task with any song. Do it on several days in a row and it is worth more every time.
 
-Cut the words, Night ride, Word tower and Orbit share some rules:
+Cut the words, Night ride, Word tower, Orbit and Type along share some rules:
 
 | | |
 |---|---|
@@ -254,9 +255,30 @@ A record turns in the middle, and the words fly at it from every side. Turn the 
 | On the beat | press `Space`, click or press a button in the moment a word arrives: more points |
 | Stones | let them pass. They cost energy when they hit the shield |
 
-## The look of these four games
+## Type along
 
-*Cut the words*, *Night ride*, *Word tower* and *Orbit* share two choices on their page: **Colors**, from the song or any set of Hit the beat, and **Things to collect**, golden notes or something with a body, like coins or ducks.
+![Type along](pictures/type-along.jpg)
+
+The words fall towards a line, and each one has to be typed before it is sung.
+
+1. Begin with any word you see. The one that is due first has its letters on the keys below.
+2. Capital letters, accents and signs do not matter: `Don't` is `dont`, and `Café` is `cafe`. Korean is typed the way it sounds, and it stands above the word.
+3. `Space` makes a break, because `P` is a letter here.
+
+| | |
+|---|---|
+| No wrong key in a word | 30% more points |
+| Done with time to spare | 20% more points |
+| Important words | are yellow and count half as much again |
+| The magnet | writes the rest of a word after two letters |
+
+**With a finger or a controller** you pick the next letter out of four, and fewer words come. On a controller the cross does it.
+
+The level decides how fast you have to be. Songs in Chinese, Japanese or Thai cannot be typed letter by letter, so the game says so and waits for another one.
+
+## The look of these games
+
+*Cut the words*, *Night ride*, *Word tower*, *Orbit* and *Type along* share two choices on their page: **Colors**, from the song or any set of Hit the beat, and **Things to collect**, golden notes or something with a body, like coins or ducks.
 
 ## Fill the gaps
 

@@ -4,7 +4,9 @@
 var Calm = {
   on: !1,
   // games that need your eyes: hit the beat, fill the gaps, name that song, cut the words, night ride (and any game a mod adds)
-  needs: (p) => ((p.party || 0) >= 2 && p.calm !== 1) || p.calm === 2,
+  // Whoever has told the system to reduce motion gets a calm show as well, unless they choose "Everything"
+  less: window.matchMedia ? matchMedia("(prefers-reduced-motion: reduce)") : { matches: !1 },
+  needs: (p) => ((p.party || 0) >= 2 && p.calm !== 1) || p.calm === 2 || (Calm.less.matches && !p.calm),
   tick(root, p) {
     let on = Calm.needs(p);
     if (on === Calm.on && root.classList.contains("calm7") === on && root.classList.contains("still78") === (p.party || 0) < 2) return;

@@ -121,6 +121,38 @@ def orbit(play):
     save(p, "orbit")
 
 
+def type_along(play):
+    p = page(play)
+    p.set(party=p.do("() => window.__arc.IDS.indexOf('type')"))
+    p.go(2)
+    # types the words one after the other, and stops in the middle of one
+    for n in range(900):
+        got = p.do("""() => { const A = window.__arc, G = A.G, o = A.d && G.things && A.d.next(G); if (!o) return null; while (o.i < o.keys.length && !o.keys[o.i]) o.i++; return [G.typed, o.i, o.n, o.keys[o.i], G.things.length]; }""")
+        if got:
+            if got[0] > 4 and got[1] >= 3 and got[2] > 5 and got[4] > 1:
+                break
+            p.page.keyboard.press(got[3])
+        p.wait(0.16)
+    save(p, "type-along")
+
+
+def year(play):
+    import datetime, random
+
+    r, today, days = random.Random(7), datetime.date.today(), {}
+    for i in range(371):
+        if r.random() < (0.9 if i < 60 else 0.66):
+            days[str(today - datetime.timedelta(i))] = [r.randint(300, 7600), r.randint(2, 26)]
+    songs = {str(i): ["Song %d" % (i + 1), "Band %d" % (i % 27), 30 - i // 2, 5000, "", 1767268800000] for i in range(40)}
+    look = dict(hud_stage=json.dumps(LOOK), lyr_seen=json.dumps(open(os.path.join(ROOT, "VERSION")).read().strip()), lyr_hint6="1")
+    p = Page(play, "Paper Lanterns", "The Testers", size=SIZE, lyr_count=json.dumps(dict(d=days, s=songs, h=[900, 300] + [0] * 6 + [400 * i for i in range(14)] + [3000, 1200])), **look)
+    p.do("() => window.__menu('Songs')")
+    p.wait(1)
+    p.do("() => document.querySelector('.yr79').scrollIntoView()")
+    p.wait(0.5)
+    save(p, "year")
+
+
 def jukebox(play):
     p = page(play)
     choose(p, theme="Jukebox")
@@ -276,7 +308,7 @@ def phone(play):
     print("phone")
 
 
-ALL = [phone, show, theme, parlor, jukebox, together, ride, cut, tower, orbit, song, mods, styles, home, beat, beat_3d, picture, maker, players, menu_page("menu", "Now playing"), menu_page("games", "Games"), menu_page("graphics", "Settings", "Graphics")]
+ALL = [phone, show, theme, parlor, jukebox, together, ride, cut, tower, orbit, type_along, year, song, mods, styles, home, beat, beat_3d, picture, maker, players, menu_page("menu", "Now playing"), menu_page("games", "Games"), menu_page("graphics", "Settings", "Graphics")]
 if __name__ == "__main__":
     os.makedirs(FOLDER, exist_ok=True)
     want = sys.argv[1:]

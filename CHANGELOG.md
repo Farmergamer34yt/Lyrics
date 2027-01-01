@@ -1,5 +1,33 @@
 # What is new
 
+## 7.9
+
+**Type along, a new game**
+- The words of the song fall, and you type each one before it is sung. Begin with any word you see.
+- Capital letters, accents and signs do not matter. Korean is typed the way it sounds, and Greek and Cyrillic work with their own keyboards.
+- With a finger or a controller you pick the next letter out of four.
+- At the end it says how many words a minute you typed. It has goals for every song, and the challenge of the day can ask for it.
+
+**A year of music, on the page Songs**
+- Every day of the last year as a square, your records, and the hour at which you listen most.
+- Ten badges, from the first song to a hundred hours.
+- **Save as a table** writes all your songs into a file for Excel, Numbers or Google Sheets.
+
+**The words as a file, on the page Now playing**
+- Save the words of a song with the times that Auto sync has found: as `.lrc` by line or by word, as `.srt` subtitles, or as text.
+- Use a file of your own for a song: `.lrc`, `.srt`, `.vtt` or plain text. It is used from then on, before any library.
+
+**For more people**
+- *Lines for a screen reader* (Settings, Words): VoiceOver, NVDA and TalkBack read each line when it is sung.
+- When your system asks for less motion, the show is calm from the start. *Everything* under Effects brings the moves back.
+
+**Fixed**
+- `P` in Cut the words, Night ride, Word tower and Orbit paused and went on again at once. Now it pauses.
+- A song that plays on repeat counts every time, not only once.
+- Time is counted in full while the window is in the background.
+- Days in a row no longer break when the clocks change.
+- The link to the website on the front page of the project leads to the website.
+
 ## 7.8.2
 
 **Lyrics for Android**

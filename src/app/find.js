@@ -61,6 +61,10 @@ var Finder = {
     "recording" in sh &&
       act(sh.recording ? "Stop recording" : "Record a clip", () => setTimeout(() => setWindow("record"), 350), "video film");
     act("Make a picture of this line", LineCard.open, "card quote share poster image lyrics");
+    if (L) {
+      WordsFile.KINDS.forEach(([n, k]) => act("Save the words: " + n, () => WordsFile.save(k), "export download lrc srt subtitles text"));
+      act("Use my own words for this song", WordsFile.pick, "import lrc srt file lyrics text");
+    }
     act("Play the demo", () => Demo.start(), "without music try");
     act("Play the K-pop demo", () => Demo.start("kpop"), "without music try");
     Nap.CHOICES.slice(1).forEach((c, i) =>

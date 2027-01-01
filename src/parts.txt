@@ -98,6 +98,7 @@ games/cut-the-words.js
 games/night-ride.js
 games/word-tower.js
 games/orbit.js
+games/type-along.js
 app/games.js
 app/pad.js
 show/extras.js
@@ -169,6 +170,8 @@ mods/maker.js
 mods/songs-page.js
 app/awake.js
 app/whole-text.js
+app/words-file.js
+app/read-out.js
 app/line-card.js
 app/backup.js
 app/find.js
@@ -179,6 +182,7 @@ app/run.js
 app/sync-bar.js
 app/touch.js
 app/numbers.js
+app/year.js
 app/new-year.js
 app/android.js
 app/end.js

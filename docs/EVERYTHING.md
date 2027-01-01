@@ -796,7 +796,7 @@ The pages stand at the left, and on a phone at the bottom. The search above them
 |---|---|
 | Now playing | all the words, surprise me, play a game. Below: other lyrics, timing, mood, themes, kind of music |
 | Styles | everything the show can use, to look at and to pick: themes, pictures, letterings, rides, scenes, moves. What you do not like, you can leave out |
-| Games | [seven games](#games) made from the song that plays |
+| Games | [eight games](#games) made from the song that plays |
 | Songs | [your own songs and notes](#songs-and-mods-for-others-lyrpack), and files from friends |
 | Mods | [changes to the app](#make-your-own-mod), made by others or by you |
 | Players | link Spotify, Apple Music and others, choose which ones count, and the last songs |
@@ -841,6 +841,35 @@ If it stutters, look at the *frame rate* and the *sharpness of the picture* firs
 ### Your music in numbers
 
 The page **Songs** shows how long you have listened, how many songs and artists it were, the last 14 days, and the songs you hear the most. **Make a picture** turns it into a poster to send. A song counts after half a minute. All of it is counted on your device and stays there; Settings, Data switches it off.
+
+**A year of music** below it has a square for every day of the last year. The brighter it is, the more you have heard. Next to it are your records, the hour at which you listen most, and ten badges.
+
+**Save as a table** writes the titles, the artists, how often and how long you heard them into a `.csv` file that Excel, Numbers and Google Sheets open.
+
+![A year of music](pictures/year.jpg)
+
+### The words as a file
+
+Under **Now playing**, **Words**:
+
+- **Save the words** writes them into a file, with the times that Auto sync has found.
+
+  | | |
+  |---|---|
+  | Lines with times (.lrc) | for players and other lyrics apps |
+  | Words with times (.lrc) | every word has its own time, for karaoke |
+  | Subtitles (.srt) | for a video |
+  | Only the text (.txt) | to read or to print |
+
+- **Words of your own** takes an `.lrc`, `.srt`, `.vtt` or `.txt` file for the song that plays. It is used from then on, before any library. Without times in it, Auto sync finds them. **Remove mine** goes back to the library.
+
+Words belong to whoever wrote them, so keep these files to yourself.
+
+### With a screen reader
+
+The show is a picture. **Settings**, **Words**, **Lines for a screen reader** puts each line where VoiceOver, NVDA, TalkBack and others find it, in the moment it is sung.
+
+When your system asks for less motion, the show leaves out flashes and shakes from the start. **Effects** on the page Games has the last word: *Everything* brings them back.
 
 ### At the end of the year
 
@@ -991,6 +1020,7 @@ What is changed most often is open. The rest is folded away under names like **M
 | Legibility | Readable, glowing | *Readable* adds a fine outline and a soft shade behind the words |
 | Korean as it sounds | On, off | Songs in Korean show how each line is said, in Latin letters |
 | Translation | Off, English, romanized, both | Only there when a script of your own translates (Mac) |
+| Lines for a screen reader | Off, on | VoiceOver, NVDA, TalkBack and others read each line when it is sung |
 | Lettering | Auto, or one of about 45 | Neon, chrome, fire, gold, graffiti, handwritten ... |
 | Coming in | Auto, or one of 28 | How the letters arrive |
 | One line into the next | Often, now and then, every line, off, or one of 14 | Swipes, spins and cuts. They come from the mod *Reel lyrics* |
@@ -1088,7 +1118,7 @@ What the system does not allow is not shown.
 |---|---|
 | Save to a file | Settings, scores, timings, songs and mods in one file. Your accounts for music are not in it |
 | Choose the file | Brings all of it back, here or on another computer. You can also drop the file onto the window |
-| Count what I hear | For *Your music in numbers* on the page Songs. **Start from zero** deletes it |
+| Count what I hear | For *Your music in numbers* and *A year of music* on the page Songs. **Start from zero** deletes it |
 | Clear the list | The songs on the home screen |
 | Bring them back | Everything that you have left out under **Styles** |
 | Back to the start | All settings. Scores, saved timings, songs and mods stay |
@@ -1139,6 +1169,7 @@ Two things have to be on for the notes to fit: **Listen to the music** and **Aut
 | [Night ride](#night-ride) | ride a motorbike through the words | yes |
 | [Word tower](#word-tower) | let go of every word in time, and build | yes |
 | [Orbit](#orbit) | catch the words around a record | yes |
+| [Type along](#type-along) | type the words before they are sung | yes |
 | [Fill the gaps](#fill-the-gaps) | put missing words back | yes |
 | [Name that song](#name-that-song) | say which song it is | no |
 | [Finish the lyric](#finish-the-lyric) | shout the missing word, at a party | yes |
@@ -1154,7 +1185,7 @@ Everything you play adds to one **level**, from *Listener* to *Legend*. It is at
 - **Three goals** for every song in every action game, for example *A combo of 50* or *Never hit anything*. The same song always has the same goals. They are on the card of the game, and each one is worth points for your level.
 - **The challenge of the day** is one task with any song. Do it on several days in a row and it is worth more every time.
 
-Cut the words, Night ride, Word tower and Orbit share some rules:
+Cut the words, Night ride, Word tower, Orbit and Type along share some rules:
 
 | | |
 |---|---|
@@ -1372,9 +1403,30 @@ A record turns in the middle, and the words fly at it from every side. Turn the 
 | On the beat | press `Space`, click or press a button in the moment a word arrives: more points |
 | Stones | let them pass. They cost energy when they hit the shield |
 
-### The look of these four games
+### Type along
 
-*Cut the words*, *Night ride*, *Word tower* and *Orbit* share two choices on their page: **Colors**, from the song or any set of Hit the beat, and **Things to collect**, golden notes or something with a body, like coins or ducks.
+![Type along](pictures/type-along.jpg)
+
+The words fall towards a line, and each one has to be typed before it is sung.
+
+1. Begin with any word you see. The one that is due first has its letters on the keys below.
+2. Capital letters, accents and signs do not matter: `Don't` is `dont`, and `Café` is `cafe`. Korean is typed the way it sounds, and it stands above the word.
+3. `Space` makes a break, because `P` is a letter here.
+
+| | |
+|---|---|
+| No wrong key in a word | 30% more points |
+| Done with time to spare | 20% more points |
+| Important words | are yellow and count half as much again |
+| The magnet | writes the rest of a word after two letters |
+
+**With a finger or a controller** you pick the next letter out of four, and fewer words come. On a controller the cross does it.
+
+The level decides how fast you have to be. Songs in Chinese, Japanese or Thai cannot be typed letter by letter, so the game says so and waits for another one.
+
+### The look of these games
+
+*Cut the words*, *Night ride*, *Word tower*, *Orbit* and *Type along* share two choices on their page: **Colors**, from the song or any set of Hit the beat, and **Things to collect**, golden notes or something with a body, like coins or ducks.
 
 ### Fill the gaps
 
@@ -1512,7 +1564,9 @@ songs/my-song/
 
 ### Words of your own
 
-When no library has the words of a song, or when you wrote it yourself:
+When no library has the words of a song, or when you wrote it yourself, play it, open **Now playing** and press **Choose a file** next to **Words of your own**. That is all for your own device.
+
+To send the words along with a song:
 
 1. Play the song, open **Songs**, and press **Keep this look**. That makes a folder for the song.
 2. Open **Mods**, **Open the folder**, and find the one with the name of the song.
@@ -2760,6 +2814,8 @@ The list is taken from the source by `tools/names.py`.
 | `fonts-elsewhere.js` | Letters for computers that do not have the first choice | `AppleMusic` |
 | `awake.js` | The screen stays on while the words move, and the music can stop by itself in the evening | `Awake`, `Nap`, `fullScreen` |
 | `whole-text.js` | All the words of the song on one side: to read ahead, to go to a line, and to sing a part again and again | `WholeText` |
+| `words-file.js` | The words as a file: save them with the times that Auto sync has found, or use a file of your own for a song | `WordsFile` |
+| `read-out.js` | For people who listen to their screen: the show is a picture, so the line that is sung stands in a place where a screen reader finds it | `ReadOut` |
 | `line-card.js` | A picture of a line: the words that were just sung as a small poster, to keep or to send | `LineCard` |
 | `backup.js` | Everything in one file: settings, scores, timings, songs and mods. For another computer, or for a rainy day | `Backup` |
 | `find.js` | Find anything: Ctrl K (or Command K), or the button in the menu. Pages, settings, games, themes, songs from before, and things to do | `Finder` |
@@ -2768,6 +2824,7 @@ The list is taken from the source by `tools/names.py`.
 | `sync-bar.js` | The small bar for the timing of the words | `syncBar`, `syncOffset`, `syncOffsetText`, `syncAuto`, `syncBarSay`, `STRIP_SPAN`, `STRIP_NOW`, `stripRaf`, `syncStrip`, `stripDraw`, `stripGrab` |
 | `touch.js` | Phones and tablets: what fingers can do in the show, and a phone that you can feel | `Touch`, `touchStyle` |
 | `numbers.js` | Your music in numbers: how long, how many songs, which ones the most. It is counted here and stays here | `Numbers` |
+| `year.js` | A year of music: every day as a square, records, the time of the day, and badges. Made from what app/numbers.js has counted | `Year` |
 | `new-year.js` | The last minute of the year: a countdown over the show, and fireworks at midnight | `NewYear` |
 | `android.js` | What is different on Android: the button for back, the small window, what other apps share, and the access that shows what plays | `Droid` |
 | `end.js` | Wakes the controls when the mouse moves, and the opening title | `awakeTimer`, `wakeUp`, `barStyle`, `splash`, `seekStyle` |
@@ -3252,6 +3309,7 @@ Games.
 | `cut-the-words.js` | Game: Cut the words. They fly up, hang in the air at the moment they are sung, and want to be cut in two |
 | `word-tower.js` | Game: Word tower. Every word swings in on a crane and is dropped when it is sung |
 | `orbit.js` | Game: Orbit. A shield turns around a record and catches the words |
+| `type-along.js` | Game: Type along. The words fall and are typed, or their letters are picked with a finger or a controller |
 | `night-ride.js` | Game: Night ride. A road at night, three lanes, and the words of the song stand on it exactly where they are sung |
 
 #### `src/mods/`
@@ -3296,10 +3354,13 @@ Menu, pages, home screen and start.
 | `updates.js` | Newer versions: is there one, getting it from inside of the app, and the way to the project. The work itself is done by the window (`ports/shared/src/update.rs`), or on a Mac by the commands in `system/system.js`. |
 | `touch.js` | What fingers can do in the show, vibration, and leaning to steer |
 | `numbers.js` | Your music in numbers: counts what is heard, on this device only |
+| `year.js` | A year of music: the days as squares, records, badges, and the table of all songs |
 | `new-year.js` | The last minute of the year: a countdown and fireworks |
 | `android.js` | What is different on Android: the button for back, the small window, the one switch |
 | `awake.js` | The screen stays on, the music stops in the evening, and the keys for the full screen. |
 | `whole-text.js` | All the words of the song on one side, and a part of it again and again. |
+| `words-file.js` | The words as a file: saves them as .lrc, .srt or text, and reads a file of your own |
+| `read-out.js` | The line that is sung, for screen readers |
 | `line-card.js` | A picture of a line: the words that were just sung as a small poster, to keep or to send |
 | `backup.js` | Everything in one file, for another computer. |
 | `find.js` | Find anything: the list of everything there is, and the box for it. |
@@ -3833,6 +3894,34 @@ You may change it, give it another name and publish it ([LICENSE](../LICENSE)). 
 
 ## What is new
 
+### 7.9
+
+**Type along, a new game**
+- The words of the song fall, and you type each one before it is sung. Begin with any word you see.
+- Capital letters, accents and signs do not matter. Korean is typed the way it sounds, and Greek and Cyrillic work with their own keyboards.
+- With a finger or a controller you pick the next letter out of four.
+- At the end it says how many words a minute you typed. It has goals for every song, and the challenge of the day can ask for it.
+
+**A year of music, on the page Songs**
+- Every day of the last year as a square, your records, and the hour at which you listen most.
+- Ten badges, from the first song to a hundred hours.
+- **Save as a table** writes all your songs into a file for Excel, Numbers or Google Sheets.
+
+**The words as a file, on the page Now playing**
+- Save the words of a song with the times that Auto sync has found: as `.lrc` by line or by word, as `.srt` subtitles, or as text.
+- Use a file of your own for a song: `.lrc`, `.srt`, `.vtt` or plain text. It is used from then on, before any library.
+
+**For more people**
+- *Lines for a screen reader* (Settings, Words): VoiceOver, NVDA and TalkBack read each line when it is sung.
+- When your system asks for less motion, the show is calm from the start. *Everything* under Effects brings the moves back.
+
+**Fixed**
+- `P` in Cut the words, Night ride, Word tower and Orbit paused and went on again at once. Now it pauses.
+- A song that plays on repeat counts every time, not only once.
+- Time is counted in full while the window is in the background.
+- Days in a row no longer break when the clocks change.
+- The link to the website on the front page of the project leads to the website.
+
 ### 7.8.2
 
 **Lyrics for Android**
@@ -4148,7 +4237,7 @@ Only the website has changed. The app is still version 7.8, so nobody has to upd
 
 - **Your settings, scores, mods and songs**, the last 60 songs that were shown, the words that were found, and the timing that the app has worked out for them.
 - **The sound.** With *Listen to the music* switched on, the app follows the sound that your device plays, to find the beat and the singing. It works this out on your device. Short pieces of sound are written to a temporary folder for that and deleted right after. No sound is kept, and none is sent anywhere. The versions for Android and for the browser use the microphone or the sound of another tab only when you choose that, and your phone or browser asks you first.
-- **What you hear.** The app counts how long songs play, for *Your music in numbers*. That list stays on your device. *Settings*, *Data* switches it off and deletes it.
+- **What you hear.** The app counts how long songs play, for *Your music in numbers* and *A year of music*, and at which hour of the day. That list stays on your device. *Settings*, *Data* switches it off and deletes it.
 - **On Android** the app sees which song other apps play, once you have switched that on. Android calls this access to notifications. The app does not read, keep or send notifications. With *Listen to the music* it uses the microphone, as described above.
 - **Linked players.** On this device the app only asks your players what is playing. It never sees your password.
 - **Linked accounts** (Spotify, Last.fm, ListenBrainz), if you add one: the key that the service hands out, or the user name you typed. Lyrics never asks for the password of a service. **Unlink** deletes it.

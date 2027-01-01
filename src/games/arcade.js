@@ -104,7 +104,7 @@ var Arcade = {
         {},
         H("button.pause7", {
           type: "button",
-          title: "Pause (P)",
+          title: d.typed ? "Pause (Space)" : "Pause (P)",
           "aria-label": "Pause",
           html: ICONS.pause,
           onClick: (e) => (e.currentTarget.blur(), window.__lyr && window.__lyr.playpause()),
@@ -582,7 +582,8 @@ var Arcade = {
   hold: {}, // directions that are held down right now
   key(e) {
     let h = Arcade.KEYS[e.code];
-    if (h && e.type === "keyup") return void (Arcade.hold[h] = 0);
+    // (letting go of P or Esc is not a second press)
+    if (e.type === "keyup") return void (h && (Arcade.hold[h] = 0));
     if (
       window.__typing ||
       Menu.isOpen ||
@@ -595,6 +596,9 @@ var Arcade = {
     let w = Arcade.KEYS[e.code],
       eat = () => (e.preventDefault(), e.stopImmediatePropagation());
     if (e.code === "Escape") return (eat(), Arcade.on ? Arcade.shut() : setPref({ party: 0 }));
+    // (a game about typing wants the letters themselves)
+    if (Arcade.d.typed && !Arcade.on && Arcade.G.playing && [...e.key].length === 1 && e.key !== " ")
+      return (eat(), (Arcade.G.dev = "keys"), e.repeat || Arcade.d.typed(Arcade.G, e.key));
     if (e.code === "KeyP") return (eat(), window.__lyr && window.__lyr.playpause());
     if (!w) return;
     eat();

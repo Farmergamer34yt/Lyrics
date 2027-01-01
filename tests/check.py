@@ -310,7 +310,7 @@ def layout(play):
                 n == 2 and p.do("(i) => [...document.querySelectorAll('[data-k=sec]')][i].click()", i)
                 look(f"hit the beat, settings, page {n}, part {i + 1}", 0.35)
         p.do(click, "[data-k=done]")
-        for n, name in ((3, "fill the gaps"), (4, "name that song"), (5, "cut the words"), (6, "night ride"), (7, "word tower"), (8, "orbit")):
+        for n, name in ((3, "fill the gaps"), (4, "name that song"), (5, "cut the words"), (6, "night ride"), (7, "word tower"), (8, "orbit"), (p.do("() => window.__arc.IDS.indexOf('type')"), "type along")):
             p.set(party=n)
             look(name, 2)
             if n > 4:
@@ -1220,7 +1220,100 @@ def touch(play):
     p.close()
 
 
-CHECKS = [words, lyrics, themes, menu, controller, games, layout, looks, speed, engine, linking, styles, shows, mods, additions, mistakes, packs, versions, updates, handy, parlor, android, touch]
+def typing(play):
+    """Type along: the words can be typed on a keyboard and picked with a finger, and signs, accents and Korean are understood"""
+    parts = "window.__in.Mods.list[0].api.parts"
+    p = Page(play)
+    made = p.do("() => { const T = window.__arc.list.type, k = (s) => { const m = T.make(s); return m && m.keys.join(''); }; return [k(\"Don't\"), k('Café'), k('안녕'), k('夜に'), k('...'), k('Straße'), k('Привет')]; }")
+    assert made == ["dont", "cafe", "annyeong", None, None, "strase", "привет"], "other letters: %r" % made
+    p.go(1)
+    p.set(party=p.do("() => window.__arc.IDS.indexOf('type')"))
+    p.page.wait_for_function("() => window.__arc.G && window.__arc.G.things && window.__arc.G.things.length", timeout=20000)
+    nxt = "() => { const A = window.__arc, G = A.G, o = A.d.next(G); if (!o) return null; while (o.i < o.keys.length && !o.keys[o.i]) o.i++; return o.keys[o.i] || null; }"
+    p.page.keyboard.press("9")
+    assert p.do("() => window.__arc.G.typos") == 1, "a wrong key counts"
+    for _ in range(600):
+        c = p.do(nxt)
+        c and p.page.keyboard.press(c)
+        p.wait(0.02)
+        if p.do("() => window.__arc.G.typed") >= 6:
+            break
+    got = p.do("() => { const G = window.__arc.G; return [G.typed, G.typos, G.score, G.playing, document.querySelector('.mn4.on') === null]; }")
+    assert got[0] >= 6 and got[1] == 1 and got[2] > 300 and got[3], "typing: %r" % got
+    p.page.keyboard.press("Space")
+    p.page.wait_for_function("() => !window.__player_.on", timeout=5000)
+    p.close()
+    # one press of P in the other games is one pause
+    p = Page(play)
+    p.go(3)
+    p.set(party=5)
+    p.wait(1.5)
+    p.page.keyboard.press("p")
+    p.wait(0.5)
+    assert not p.do("() => window.__player_.on"), "P makes a break, and it stays"
+    p.close()
+    # with a finger: four letters, one of them is right
+    p = Page(play, size=(412, 892), phone=True)
+    p.go(1)
+    p.set(party=p.do("() => window.__arc.IDS.indexOf('type')"))
+    for _ in range(600):
+        at = p.do("() => { const A = window.__arc, G = A.G, o = A.d && G.things && A.d.next(G); if (!o) return null; const l = A.d.four(G, o), w = A.d.wide(G); return [G.W / 2 + w * ((l.indexOf(o.keys[o.i]) + 0.5) / 4 - 0.5), G.H * 0.85]; }")
+        at and p.page.touchscreen.tap(*at)
+        p.wait(0.03)
+        if p.do("() => window.__arc.G && window.__arc.G.typed") >= 2:
+            break
+    got = p.do("() => [window.__arc.G.typed, window.__arc.G.typos]")
+    assert got[0] >= 2 and got[1] == 0, "tapping: %r" % got
+    p.close()
+
+
+def files(play):
+    """the words can be saved with their times, and a file of one's own is used for its song, also after a restart"""
+    p = Page(play)
+    P = "window.__in.Mods.list[0].api.parts"
+    out = p.do("() => { const W = %s.WordsFile, l = W.lines(window.__lyr), m = window.__lyr.meta; return [l.length, W.write('lrc', l, m), W.write('words', l, m), W.write('srt', l, m), W.write('txt', l, m)]; }" % P)
+    assert out[0] == 12 and out[1].startswith("[ti:Paper Lanterns]\n[ar:The Testers]\n") and out[4].split("\n")[0] == WORDS[0], "the files: %r" % out[:2]
+    assert re.search(r"^\[\d\d:\d\d\.\d\d\]<\d\d:\d\d\.\d\d>Paper <\d\d:\d\d\.\d\d>lanterns ", out[2], re.M), out[2][:200]
+    t = [x.split(" --> ") for x in re.findall(r"^\d\d:.*-->.*$", out[3], re.M)]
+    assert len(t) == 12 and all(a < b for a, b in t) and all(t[i][1] <= t[i + 1][0] for i in range(11)), "subtitles overlap: %r" % t
+    # what was saved can be read again
+    back = p.do("(l) => l.map((x) => %s.WordsFile.read(x))" % P, out[1:4])
+    assert all(WORDS[0] in re.sub(r"<[^>]*>", "", b) for b in back), "%r" % back
+    got = p.do("() => { const W = %s.WordsFile; return [W.srtTime(3661.0456), W.lrcTime(59.999), W.read('1\\n00:00:05,000 --> 00:00:07,000\\n<i>One</i>\\ntwo\\n\\n2\\n00:00:12,500 --> 00:00:14,000\\nThree'), W.read('   ')]; }" % P)
+    assert got == ["01:01:01,046", "01:00.00", "[00:05.00]One two\n[00:07.00]\n[00:12.50]Three", ""], "%r" % got
+    p.do("() => %s.WordsFile.use('[00:02.00]My own words\\n[00:09.00]are on the screen\\n[00:30.00]until the end', window.__lyr.meta)" % P)
+    mine = "() => window.__lyr && window.__lyr.lines && window.__lyr.lines.some((l) => /own/.test(l.text))"
+    p.page.wait_for_function(mine, timeout=15000)
+    p.page.reload()
+    p.page.wait_for_function(mine, timeout=40000)
+    p.do("() => %s.WordsFile.drop()" % P)
+    p.page.wait_for_function("() => window.__lyr.lines.some((l) => /lanterns/.test(l.text))", timeout=15000)
+    # a screen reader gets the line
+    p.do("() => { localStorage.setItem('lyr_readout', 'true'); window.__player_.go(4); }")
+    p.page.wait_for_function("() => /lanterns/.test((document.querySelector('.said79') || {}).textContent)", timeout=8000)
+    p.close()
+
+
+def year(play):
+    """a year of music: 53 weeks, records and badges, also over the days on which the clocks change, and a safe table"""
+    p = Page(play, lyr_count=json.dumps(dict(d={}, s={"a": ["=1+1", 'Kim, "K"', 24, 5400, "", 1767268800000]}, h=[0] * 21 + [5400, 0, 0])))
+    got = p.do("""() => { const { Year, Numbers } = window.__in.Mods.list[0].api.parts, d = {};
+      const today = new Date(2026, 10, 3, 0, 30); // (two days after the clocks went back in America)
+      for (let i = 0; i < 40; i++) d[Numbers.day(Year.back(i, today))] = [i === 5 ? 9000 : 600, 3];
+      const y = Year.sum({ d, s: {}, h: Numbers.load().h }, today);
+      return [Object.keys(d).length, y.days[y.days.length - 1][0], new Date(y.days[0][0] + 'T12:00').getDay(), y.longest, y.on, y.best[1], y.hour, Year.shade(0, y), Year.shade(9000, y), Year.csv(Numbers.sum().songs).split('\\r\\n')[1], Year.badges().find((b) => b[0] === 'On repeat')[2]]; }""")
+    assert got[:9] == [40, "2026-11-03", 0, 40, 40, 9000, 21, 0, 4] and got[9].startswith('\'=1+1,"Kim, ""K""",24,90.0,') and got[10] == 24, "%r" % got
+    p.do("() => window.__menu('Songs')")
+    p.wait(0.8)
+    assert p.do("() => document.querySelectorAll('.yr79-d i').length") > 364 and p.do("() => document.querySelectorAll('.yr79-b .on').length") >= 1
+    # the same song once more counts once more
+    n = p.do("""() => { const N = window.__in.Mods.list[0].api.parts.Numbers, L = window.__lyr, go = (re) => { Object.defineProperty(L, 're', { value: re, configurable: true, writable: true }); N.was -= 14000; N.tick(); };
+      [5, 20, 34, 48, 3, 17, 31, 45].forEach(go); return Object.values(N.all.s).find((x) => x[0] === 'Paper Lanterns')[2]; }""")
+    assert n == 2, "heard twice, counted %r" % n
+    p.close()
+
+
+CHECKS = [words, lyrics, themes, menu, controller, games, layout, looks, speed, engine, linking, styles, shows, mods, additions, mistakes, packs, versions, updates, handy, parlor, android, touch, typing, files, year]
 
 # without these nobody could use the app. A release waits for them, whatever happens
 VITAL = ("words", "lyrics", "menu", "games", "mistakes", "updates")
